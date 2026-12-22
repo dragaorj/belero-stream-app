@@ -13,7 +13,7 @@ Nada daqui publica nada: o envio é feito à mão, no Partner Center.
 
 ## Montar o pacote
 
-A loja não aceita versão que começa com 0. Antes do envio, mude `src/versao.h` para 1.0.0 e compile.
+A loja não aceita versão que começa com 0. Antes do envio, mude `src/versao.h` para 1.0.0 e compile do zero (`cmake --build build --config Release --clean-first`).
 
 ```
 python pacotes/windows/junta.py <pasta Release> <pasta do OBS> <pasta do Visual C++> <pasta junta, nova>

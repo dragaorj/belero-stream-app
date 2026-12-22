@@ -1,0 +1,26 @@
+# Tira uma versão antiga da página de downloads. Ela vira rascunho: só a equipe vê, e nada é apagado.
+# Só roda quando alguém aperta "Run workflow".
+name: Esconder versão
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: Etiqueta da versão, como v0.9.0
+        required: true
+permissions:
+  contents: write
+jobs:
+  esconder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSAO: ${{ inputs.versao }}
+    steps:
+      - name: Virar rascunho e conferir
+        run: |
+          set -euo pipefail
+          gh release edit "$VERSAO" --draft
+          gh release list
+          test "$(gh release list --json tagName,isDraft -q "map(select(.tagName==\"$VERSAO\"))[0].isDraft")" = true
