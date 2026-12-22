@@ -6,7 +6,7 @@ App de live feito em cima do motor do OBS (libobs). Tudo roda no PC, de graça.
 
 Use o atalho "Belero Stream" da Área de Trabalho ou do menu Iniciar. Se eles sumirem, rode `criar-atalhos.ps1`. O programa fica em `build\Release\BeleroStream.exe`.
 
-Precisa do OBS Studio instalado em `C:\Program Files\obs-studio`: o app usa o motor e os plugins dele.
+Quem usa o instalador não precisa do OBS Studio, porque o motor já vai junto. Quem compila o app precisa dele instalado em `C:\Program Files\obs-studio`.
 
 ## Telas
 
@@ -60,11 +60,11 @@ Precisa do OBS Studio instalado em `C:\Program Files\obs-studio`: o app usa o mo
 - **Trancar no lugar:** a tela, a webcam e cada item têm um cadeado na lista "Nesta cena" (e no botão direito). Ele vale só para a versão que você está vendo; no Completo, ele pergunta se é na deitada, na em pé ou nas duas.
 - **Mudar painéis de lugar:** segure os pontinhos ao lado do nome do painel e solte em cima de outro. No meio, os dois trocam. Na beirada, dividem o espaço.
 - **Modo um monitor:** clique na última bolinha de baixo, "Um monitor". Ao minimizar, ficam na tela a webcam (só no formato dela, sem moldura), uma miniatura da live e uma barrinha com os controles. Dá para arrastar e esconder. O microfone e o som do PC têm um anel que enche com o volume: clique para deixar mudo (fica vermelho e riscado), role a rodinha para o volume e use o botão direito para trocar o microfone ou escolher de onde vem o som do PC. Nada disso aparece na live.
-- **Webcam:** câmera, seis formatos, tamanho, lugar e filtros (luz, contraste, cor, frio ou quente, nitidez, espelhar e tirar fundo verde). Com "Webcam sempre pronta" (Webcam > Câmera), ela abre junto com o app e aparece na hora; a luz da câmera fica acesa, mas a imagem só entra na live se você mostrar.
+- **Webcam:** câmera, sete formatos, tamanho, lugar e filtros (luz, contraste, cor, frio ou quente, nitidez, espelhar e tirar fundo verde). Com "Webcam sempre pronta" (Webcam > Câmera), ela abre junto com o app e aparece na hora; a luz da câmera fica acesa, mas a imagem só entra na live se você mostrar.
 - **Pausa:** a sua frase com a tela rolando atrás ou com fundo liso. Liga pelo botão, por F8 (se você ativar) ou por voz: "modo pausa", "voltei pra live".
 - **Clipes:** guarda os últimos 15, 30 ou 60 s na memória e salva com F9, Ctrl + Shift + C, pelo botão ou por voz: "clipa isso".
 - **Simone, assistente de voz:** em Opções > Comando de voz. Diga o nome e o pedido: "Simone, clipa isso", "Simone, próxima música", "Simone, que horas são", "Simone, abaixa o som do PC", "Simone, tela cheia", "Simone, muda para" e o nome de uma cena sua. Dizendo só "Simone", ela espera o pedido por 8 segundos. Responde falando com a voz do Windows; ao vivo ou gravando, só na tela. Escuta o microfone padrão do Windows, entende só português e só as frases da lista, e nada sai do computador. Ela não entra ao vivo por voz.
-- **Temas:** 18 temas (os 10 novos: Preto total, Oceano, Floresta, Vinho, Neon, Café, Céu, Menta, Pêssego e Areia), oito letras e a cor de destaque, com a opção "Sua cor" para escolher qualquer uma. Os de vidro mostram, embaçadas, as janelas que estão atrás.
+- **Temas:** 56 temas (18 de uma cor ou de vidro e 38 mesclados), oito letras e a cor de destaque, com a opção "Sua cor" para escolher qualquer uma. Os de vidro mostram, embaçadas, as janelas que estão atrás.
 
 - **Bandeja:** fechar no X fecha o app de vez (ao vivo ou gravando, ele pergunta antes). Em Opções > Geral dá para trocar: "Ao fechar, deixar na bandeja" mantém o app nos ícones do lado do relógio, e a live ou a gravação continua. Clique no ícone para abrir. Para sair, botão direito no ícone e "Sair do Belero Stream". Guardado sem live nem gravação, o app solta a câmera em 2 minutos.
 
@@ -124,7 +124,15 @@ cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
 ```
 
-`deps\obs-studio\libobs` tem os cabeçalhos do OBS, e `deps\lib\obs.lib` foi gerado a partir do `obs.dll` instalado.
+Estas peças são de outros projetos e ficam fora do repositório. Sem elas, não compila:
+
+| Onde fica | O que é | De onde vem |
+|---|---|---|
+| `deps\obs-studio\libobs` | cabeçalhos do OBS | código do [OBS Studio](https://github.com/obsproject/obs-studio), da mesma versão instalada no PC |
+| `deps\lib\obs.lib` | ligação com o motor | gerado a partir do `obs.dll` instalado |
+| `deps\simone` | bibliotecas e cabeçalhos da Simone | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) v1.13.8 e [llama.cpp](https://github.com/ggml-org/llama.cpp) b13595 |
+| `src\pessoa_video.onnx` | recorte da webcam, modelo de vídeo | `rvm_mobilenetv3_fp32.onnx`, do [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) v1.0.0 |
+| `src\pessoa.onnx` | recorte da webcam, modelo leve | MediaPipe Selfie Segmentation, em formato ONNX |
 
 Para testar sem mexer na sua configuração, abra o app com a variável `FYW_DADOS` apontando para outra pasta.
 

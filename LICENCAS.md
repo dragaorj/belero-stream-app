@@ -54,6 +54,21 @@ O instalador leva o motor do OBS Studio 33.0.3 sem nenhuma mudança, para ningu�
 | zlib | compressão | zlib | https://zlib.net |
 | Visual C++ Runtime, da Microsoft | base do Windows para o app abrir | redistribuição permitida pela Microsoft | não se aplica |
 
+## O que vai junto no Mac
+
+O `.dmg` leva o motor do OBS Studio e estas bibliotecas, com as outras de que elas dependem. O texto da licença de cada uma vai dentro do app, em `Contents/Resources/licencas/homebrew`.
+
+| Peça | Para quê | Licença | Código-fonte |
+|---|---|---|---|
+| SDL 3 | janela, teclado e mouse | zlib | https://github.com/libsdl-org/SDL |
+| Cairo | desenho da interface | LGPL 2.1 ou MPL 1.1 | https://cairographics.org |
+| Fontconfig | achar as letras | tipo MIT | https://www.freedesktop.org/wiki/Software/fontconfig |
+| HarfBuzz | montar o texto | tipo MIT | https://github.com/harfbuzz/harfbuzz |
+| librsvg | imagens SVG | LGPL 2.1 ou posterior | https://gitlab.gnome.org/GNOME/librsvg |
+| libwebp | imagens WebP | BSD 3 cláusulas | https://chromium.googlesource.com/webm/libwebp |
+
+No Linux, essas peças não vão no pacote: o sistema instala as dele.
+
 ## Página na internet
 
 - **GSAP 3.15.1 e ScrollTrigger**, da GreenSock/Webflow: animações da página. Licença padrão gratuita da GSAP (https://gsap.com/standard-license), que permite uso comercial em sites. Não entra no app.

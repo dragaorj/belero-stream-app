@@ -1,0 +1,174 @@
+<p align="center">
+  <img src=".github/pagina/capa.webp" width="100%" alt="Belero Stream: comande a live por voz, sem sair do jogo. À direita, uma pessoa de headset ri ao lado do monitor com o app aberto.">
+</p>
+
+<p align="center">
+  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-Windows.exe"><img src=".github/pagina/baixar-windows.webp" height="52" alt="Baixar para Windows"></a>&nbsp;
+  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-mac-arm64.dmg"><img src=".github/pagina/baixar-mac.webp" height="52" alt="Baixar para Mac"></a>&nbsp;
+  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/belero-stream_0.9.0_amd64.deb"><img src=".github/pagina/baixar-linux.webp" height="52" alt="Baixar para Linux"></a>
+</p>
+
+<p align="center">
+  Versão 0.9.0 · Mac e Linux em teste · <a href="#instalar">Como instalar</a> · <a href="LEIA-ME.md">Manual (Windows)</a>
+</p>
+
+O Belero Stream junta num programa só o que você precisa para fazer live: cenas, webcam, som, chat, gravação e clipes. Entra em várias plataformas ao mesmo tempo, na horizontal e na vertical, e a Simone, a assistente do app, troca de cena, clipa, grava, pausa e cuida do som por voz, em português.
+
+É grátis, sem plano pago e sem anúncio.
+
+> [!NOTE]
+> A versão completa é a do Windows. As de Mac e Linux estão em teste e ainda não têm a Simone, o recorte do fundo da webcam nem o volume por programa. [Veja a lista inteira](#o-que-ainda-falta-no-mac-e-no-linux).
+
+## O app por dentro
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/pagina/tela.webp">
+  <img src=".github/pagina/telas.webp" width="100%" alt="Telas reais do Belero Stream, uma depois da outra: início, webcam, som, painel, temas e live no ar na horizontal e na vertical.">
+</picture>
+
+## O que ele faz
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src=".github/pagina/webcam.webp" width="100%" alt="Sete formatos de webcam">
+      <h3>Webcam do seu jeito</h3>
+      <p>Sete formatos, fundo recortado ou desfocado sem pano verde, 12 filtros prontos e LUT.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src=".github/pagina/som.webp" width="100%" alt="Um controle de volume para cada som">
+      <h3>Cada som no seu volume</h3>
+      <p>Microfone, jogo, música e navegador separados. O som do PC pode abaixar sozinho quando você fala.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src=".github/pagina/painel.webp" width="100%" alt="Saúde da live e o que está acontecendo agora">
+      <h3>Painel da live</h3>
+      <p>Quantas pessoas estão vendo, quem apoiou e se a live está saudável. Mostra o histórico das últimas 60 lives.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src=".github/pagina/bot.webp" width="100%" alt="Opções do bot do chat">
+      <h3>Bot do chat</h3>
+      <p>Cuida do chat da Twitch enquanto você joga: comandos, avisos e filtro de palavrão, link e repetição.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src=".github/pagina/pausa.webp" width="100%" alt="Aviso de pausa: Fui no banheiro, já volto!">
+      <h3>Pausa com aviso</h3>
+      <p>A frase que você quiser cobre a live. A webcam some e o microfone pode ficar mudo.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src=".github/pagina/deck.webp" width="100%" alt="Botões grandes do Deck">
+      <h3>Deck</h3>
+      <p>Até 24 botões para trocar de cena, soltar som, clipar, gravar e abrir programas.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src=".github/pagina/gravacao.webp" width="100%" alt="Opções de gravação, de 1080p a 4K">
+      <h3>Gravação e clipes</h3>
+      <p>Até 4K no vídeo deitado. Cada gravação e cada clipe podem sair também em pé, em 1080 × 1920.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src=".github/pagina/temas.webp" width="100%" alt="Temas claros e escuros">
+      <h3>A sua cara</h3>
+      <p>56 temas, cor em cada bloco, painéis que você arrasta para onde quiser e 25 idiomas.</p>
+    </td>
+  </tr>
+</table>
+
+### Peça para a Simone
+
+| Você fala | O que acontece | Precisa da IA |
+|---|---|---|
+| “Simone, clipa isso” | os últimos segundos viram vídeo, com os clipes ligados | não |
+| “Simone, só a webcam” | a cena troca | não |
+| “Simone, abaixa o som do PC” | o volume diminui | não |
+| “Simone, vou no banheiro, bota o aviso aí” | a pausa entra no ar | sim |
+| “Simone, troca o título para noite de chefões” | o título muda na Twitch | sim |
+
+Sem a IA, a Simone entende uma lista de frases prontas. Com a IA, você pede do seu jeito. A IA é opcional, roda dentro do PC e não manda a sua voz para a internet. Ela pede um download de 3,6 GB e 12 GB de memória ou mais.
+
+### Onde dá para fazer live
+
+Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X e LinkedIn, juntas se você quiser. Também funciona com qualquer site que dê servidor e chave. Cada plataforma tem as próprias regras para liberar a live.
+
+## Instalar
+
+O projeto é privado: para baixar, entre no GitHub com uma conta que tenha acesso. Sem isso, o link mostra erro 404.
+
+| Sistema | Arquivo | Precisa de | Situação |
+|---|---|---|---|
+| **Windows** | [instalador .exe](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-Windows.exe), 162 MB | Windows 10 ou 11, de 64 bits | a versão completa |
+| **Mac** | [.dmg](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-mac-arm64.dmg), 53 MB | chip Apple (M1 ou mais novo) e macOS 15 ou mais novo | em teste |
+| **Linux** | [.deb](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/belero-stream_0.9.0_amd64.deb), 2,5 MB | Ubuntu 26.04 ou mais novo, de 64 bits (Intel ou AMD) | em teste |
+
+<details>
+<summary><b>Abrir no Mac pela primeira vez</b></summary>
+<br>
+
+1. Abra o `.dmg` e arraste o Belero Stream para Aplicativos.
+2. Abra o app. O Mac vai bloquear, porque ele ainda não tem a assinatura paga da Apple.
+3. Feche o aviso, vá em Ajustes do Sistema, Privacidade e Segurança, e clique em **Abrir Mesmo Assim**.
+4. Permita a câmera, o microfone e a gravação de tela. Depois, feche o app e abra de novo.
+
+</details>
+
+<details>
+<summary><b>Instalar no Linux</b></summary>
+<br>
+
+Na pasta do arquivo, rode:
+
+```bash
+sudo apt install ./belero-stream_0.9.0_amd64.deb
+```
+
+O apt baixa o que faltar, inclusive o OBS Studio, que é o motor do app.
+
+</details>
+
+### O que ainda falta no Mac e no Linux
+
+- Simone e comandos por voz
+- tirar ou desfocar o fundo da webcam sem pano verde
+- volume separado por programa
+- página da web, chat e convidados na tela da live
+- captura direta de jogo
+- corte automático dos silêncios
+- atalhos do teclado com outro programa na frente (no Linux, só funcionam em sessão X11)
+- esconder a janela do Belero Stream da live
+- ler a tela em voz alta
+- no Mac, mostrar a música que está tocando
+
+Para Mac com Intel ainda não há versão.
+
+## Para quem mexe no código
+
+O app é feito em C++, com interface desenhada por ele mesmo, em cima do motor do OBS Studio (libobs).
+
+| Pasta | O que tem |
+|---|---|
+| [`src`](src) | o app |
+| [`src/porta`](src/porta) | o que faz o mesmo código rodar no Mac e no Linux |
+| [`src/simone`](src/simone) | a assistente com IA |
+| [`src/idiomas`](src/idiomas) | os textos em cada idioma |
+| [`assets`](assets) | fontes e ícones |
+| [`pacotes`](pacotes/LEIA-ME.md) | como montar o instalador de cada sistema |
+
+Para compilar no Windows, siga o [manual](LEIA-ME.md#como-compilar-de-novo): ele diz quais peças ficam fora do repositório e de onde elas vêm. O pacote de Mac é montado na aba [Actions](../../actions/workflows/mac.yml).
+
+## Licença
+
+O motor do OBS e o recorte da webcam são GPL. Por isso, quem distribuir o Belero Stream precisa oferecer também o código-fonte, pela GPL 3. As peças usadas e as licenças de cada uma estão em [LICENCAS.md](LICENCAS.md).
+
+OBS Studio, Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X e LinkedIn são marcas dos seus donos, que não têm ligação com este projeto. A pessoa e o jogo das imagens foram criados por computador.
+
+<p align="center">
+  <br>
+  <img src="pacotes/icones/128.png" width="56" alt="">
+  <br>
+  Feito pela FYW, no Brasil · <a href="mailto:belerostream@gmail.com">belerostream@gmail.com</a>
+</p>

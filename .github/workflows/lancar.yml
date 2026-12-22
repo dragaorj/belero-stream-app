@@ -1,0 +1,43 @@
+# Põe os três pacotes na página de downloads (Releases). Só roda quando alguém aperta "Run workflow".
+# Windows e Linux chegam pelo ramo temporário "pacotes-prontos" (o do Windows em pedaços, pelo limite de 100 MB do GitHub); o do Mac vem de uma rodada do mac.yml.
+name: Lançar
+on:
+  workflow_dispatch:
+    inputs:
+      rodada:
+        description: Número da rodada do Mac (o final do endereço dela)
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  lancar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RODADA: ${{ inputs.rodada }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: pacotes-prontos
+          path: prontos
+      - name: Juntar, conferir e publicar
+        run: |
+          set -euo pipefail
+          versao=$(sed -n 's/^#define VERSAO "\(.*\)"/\1/p' src/versao.h)
+          cd prontos
+          cat Belero-Stream-*-Windows.exe.parte* > "Belero-Stream-$versao-Windows.exe"
+          sha256sum --strict -c SOMAS.txt
+          gh run download "$RODADA" -n Belero-Stream-macos-15 -D mac
+          mv mac/*.dmg .
+          sed 's# .*/# #' mac/*.sha256 > mac.txt
+          sha256sum --strict -c mac.txt
+          sha256sum "Belero-Stream-$versao-Windows.exe" ./*.dmg ./*.deb | sed 's# \./# #' > SHA256.txt
+          gh release create "v$versao" --prerelease --target "$GITHUB_SHA" --title "Belero Stream $versao" --notes-file ../.github/pagina/lancamento.md \
+            "Belero-Stream-$versao-Windows.exe" ./*.dmg ./*.deb SHA256.txt

@@ -25,3 +25,4 @@ build-*/
 *.png
 /.claude/
 !/pacotes/**/*.png
+__pycache__/
