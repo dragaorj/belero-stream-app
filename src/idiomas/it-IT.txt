@@ -1482,3 +1482,4 @@
 1482|Ritardo
 1483|Rispondi da qui
 1484|Twitch ha trattenuto questo messaggio.
+1485|Apri la chat del tuo canale per cambiarlo.

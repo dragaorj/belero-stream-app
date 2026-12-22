@@ -116,8 +116,10 @@ static bool GrabPlan(std::vector<int> &seq, const std::function<int(int)> &of, i
 }
 // A linha que está na mão fica apagada no lugar de onde saiu.
 static void GrabDim(int kind, int key, RectF r, float rad) { if (GrabIs(kind, key)) Fill(r, rad, (M().panel & 0xFFFFFF) | 0xB0000000); }
+static std::wstring SceneFoldName(int f);
 static void GrabDraw()
 {
+	if (grabNow.kind == 1 && (grabNow.key < 0 ? -grabNow.key > (int)cfg.scFold.size() : grabNow.key >= SceneAll())) { GrabStop(); return; }
 	if (!grabOn) return;
 	if (grabNow.kind == 0 && srcMax && grabPt.X > grabView.X - 40 && grabPt.X < grabView.GetRight() + 40) {
 		const int d = grabPt.Y < grabView.Y + 22 ? -5 : grabPt.Y > grabView.GetBottom() - 22 ? 5 : 0;
@@ -141,7 +143,7 @@ static void GrabDraw()
 		}
 	}
 	const bool scene = grabNow.kind == 1;
-	const std::wstring t = grabNow.key < 0 ? scene ? cfg.scFold[-grabNow.key - 1].name : FolderText(-grabNow.key) : scene ? SceneName(grabNow.key) : ElName(grabNow.key);
+	const std::wstring t = grabNow.key < 0 ? scene ? SceneFoldName(-grabNow.key) : FolderText(-grabNow.key) : scene ? SceneName(grabNow.key) : ElName(grabNow.key);
 	const wchar_t *icon = grabNow.key < 0 ? L"\uE8B7" : scene ? (grabNow.key == 0 ? L"\uE7F4" : grabNow.key < 4 ? ic[grabNow.key] : L"\uE734") : grabNow.key >= 10 && ItemOf(grabNow.key) ? KINDS[ItemOf(grabNow.key)->type].icon : grabNow.key == 0 ? L"\uE714" : grabNow.key == 1 ? L"\uE8D2" : grabNow.key == 2 ? L"\uE916" : L"\uE8BD";
 	const std::wstring how = grabHow != 3 ? L"" : grabRows[grabTo].key < 0 || grabRows[grabTo].in ? L"Guardar na pasta" : L"Agrupar";
 	const float w = min(300.f, max(150.f, TextW(t, 14, SEMI) + 64)), hw = how.empty() ? 0 : TextW(how, 12, SEMI) + 20;

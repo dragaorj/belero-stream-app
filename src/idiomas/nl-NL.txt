@@ -1482,3 +1482,4 @@
 1482|Vertraging
 1483|Hier antwoorden
 1484|Twitch heeft dit bericht tegengehouden.
+1485|Open de chat van je eigen kanaal om dit te wijzigen.

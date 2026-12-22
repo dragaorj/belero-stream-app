@@ -1482,3 +1482,4 @@
 1482|Fördröjning
 1483|Svara härifrån
 1484|Twitch höll kvar meddelandet.
+1485|Öppna chatten i din egen kanal för att ändra detta.

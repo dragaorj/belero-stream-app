@@ -47,7 +47,7 @@ static S Dizer(const S &t)
 		const bool brl = (c == L'R' || c == L'r') && i + 1 < n && t[i + 1] == L'$';
 		size_t k = i;
 		if (brl) { k = i + 2; while (k < n && t[k] == L' ') k++; }
-		if (k < n && Dig(t[k]) && (brl || i == 0 || !Let(t[i - 1]))) {
+		if (k < n && Dig(t[k])) { // "F10" vira "F dez"
 			auto grab = [&](size_t &p) { S d; while (p < n && (Dig(t[p]) || (t[p] == L'.' && p + 3 < n && Dig(t[p + 1]) && Dig(t[p + 2]) && Dig(t[p + 3]) && (p + 4 >= n || !Dig(t[p + 4]))))) { if (Dig(t[p])) d += t[p]; p++; } return d; };
 			const S a = grab(k);
 			S b;
@@ -56,16 +56,26 @@ static S Dizer(const S &t)
 			if (a.size() > 9 || b.size() > 9) { o += t.substr(i, k - i); i = k; continue; }
 			const long long x = _wtoi64(a.c_str()), y = b.empty() ? 0 : _wtoi64(b.c_str());
 			pad();
-			if (brl) {
+			S big;
+			if (brl) { const S m = next(k); for (auto q : {L"mil", L"milhão", L"milhões", L"bilhão", L"bilhões"}) if (m == q) big = m; }
+			auto dec = [&] { if (b.empty()) return; o += L" vírgula"; if (b[0] == L'0' || b.size() > 2) for (wchar_t d : b) o += L" " + Num(d - L'0'); else o += L" " + Num(y); };
+			if (!big.empty()) { // "R$ 2 milhões"
+				o += Num(x);
+				dec();
+				while (t[k] == L' ') k++;
+				k += big.size();
+				o += L" " + big + (big == L"mil" ? L" reais" : L" de reais");
+			} else if (brl) {
 				const long long z = b.size() == 1 ? y * 10 : y;
 				if (x || !z) o += Num(x) + (x == 1 ? L" real" : L" reais");
 				if (z) o += (x ? L" e " : L"") + Num(z) + (z == 1 ? L" centavo" : L" centavos");
 			} else if (hour) {
-				o += Num(x, true) + (y ? L" e " + Num(y) : x == 1 ? L" hora" : L" horas");
+				if (y && y < 10) o += Num(x, true) + (x == 1 ? L" hora e " : L" horas e ") + Num(y) + (y == 1 ? L" minuto" : L" minutos"); // 20:05 não é 25
+				else o += Num(x, true) + (y ? L" e " + Num(y) : x == 1 ? L" hora" : L" horas");
 				if (t.compare(k, 1, L"h") == 0) k++;
 			} else {
 				o += Num(x, b.empty() && Fem(next(k)));
-				if (!b.empty()) { o += L" vírgula"; if (b[0] == L'0' || b.size() > 2) for (wchar_t d : b) o += L" " + Num(d - L'0'); else o += L" " + Num(y); }
+				dec();
 			}
 			if (k < n && t[k] == L'%') { o += L" por cento"; k++; }
 			else if (k < n && Let(t[k])) o += L' '; // 60fps

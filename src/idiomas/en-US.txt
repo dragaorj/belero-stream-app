@@ -1482,3 +1482,4 @@
 1482|Delay
 1483|Reply from here
 1484|Twitch held this message.
+1485|Open your own channel’s chat to change this.

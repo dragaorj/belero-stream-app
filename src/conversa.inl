@@ -14,16 +14,30 @@ static void ChatAsk()
 	BotAsk();
 	if (botWaits) Say(L"Autorize no navegador para falar e cuidar do chat por aqui.");
 }
+static std::string chatWant; // o ajuste pedido antes de a Twitch dar a permissão
+static bool chatAgain; // já é a segunda tentativa: não abre o navegador de novo
+// A permissão chegou (ou não): faz o que a pessoa tinha pedido. Sem pedido, só relê como o chat está.
+static void ChatModePend(bool ok)
+{
+	const std::string b = chatWant;
+	chatWant.clear();
+	if (!ok || !ChatMine()) return;
+	chatAgain = !b.empty();
+	ChatModeAsk(b);
+}
 static void ChatModeGot(const TwJob &j)
 {
+	const bool again = chatAgain;
+	if (!j.pic.empty()) chatAgain = false;
 	if (j.code == 200) { chatMode = j; Redraw(); return; }
 	if (j.pic.empty()) return; // só estava olhando
-	if (j.code == 401 || j.code == 403) { ChatAsk(); return; }
+	if ((j.code == 401 || j.code == 403) && !again) { chatWant = j.pic; ChatAsk(); return; }
 	Say(L"A Twitch não deixou trocar. Tente de novo.", true);
 }
 static void ChatModeSet(const std::string &body)
 {
-	if (!ChatMine()) { ChatAsk(); return; }
+	if (bot.ok && !cfg.twPass.empty() && BotAway()) { Say(L"Abra o chat do seu canal para mudar isso.", true); return; }
+	if (!ChatMine()) { chatWant = body; ChatAsk(); return; }
 	ChatModeAsk(body);
 }
 // ---------- simular ----------
@@ -81,7 +95,6 @@ static void SlowItems(MenuB &b, int to)
 }
 static void MenuDelay() { MenuB b; b.head(L"Atraso da live"); DelayItems(b, b.m); b.show(); }
 static void MenuSlow() { MenuB b; b.head(L"Modo lento"); SlowItems(b, b.m); b.show(); }
-static bool chatChan; // trocando de canal
 static void ChatChan() { chatChan = true; Redraw(); PostMessageW(wnd, WM_APP + 78, 0, 0); }
 static void ChatLive() { cfg.showChat = !cfg.showChat; ApplyScene(); SaveCfg(); Say(cfg.showChat ? L"O chat aparece na live." : L"O chat saiu da live."); }
 static void MenuChat()
@@ -97,7 +110,7 @@ static void MenuChat()
 	b.add(w, L"Só inscritos", [] { ChatModeSet(chatMode.subOnly ? "{\"subscriber_mode\":false}" : "{\"subscriber_mode\":true}"); }, known && chatMode.subOnly);
 	b.add(w, L"Só emotes", [] { ChatModeSet(chatMode.emotes ? "{\"emote_mode\":false}" : "{\"emote_mode\":true}"); }, known && chatMode.emotes);
 	const int c = b.sub(L"Cuidar do chat");
-	auto put = [&](const wchar_t *t, bool *v) { b.add(c, t, [v] { *v = !*v; BotSave(); if (*v && !bot.on) BotFlip(); Redraw(); }, *v && bot.on); }; // quem apaga é o bot: ligar um liga ele
+	auto put = [&](const wchar_t *t, bool *v) { b.add(c, t, [v] { const bool to = !(*v && bot.on); *v = to; BotSave(); if (to && !bot.on) BotFlip(); Redraw(); }, *v && bot.on); }; // quem apaga é o bot: ligar um liga ele
 	put(L"Apagar palavrão", &bot.bad);
 	put(L"Apagar links", &bot.link);
 	put(L"Apagar gritaria e repetição", &bot.loud);

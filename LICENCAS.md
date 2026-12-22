@@ -24,8 +24,8 @@ Sim, sem pagar nada, inclusive em live que dá dinheiro.
 | Método do FidelityFX Super Resolution 1.0, © 2021 Advanced Micro Devices, escrito de novo em src/nitido.cpp | webcam melhorada para 4K | MIT |
 | Parakeet TDT 0.6B v3 (int8), da NVIDIA, convertido pelo projeto sherpa-onnx | ouvido da Simone (baixado só se a pessoa quiser) | CC BY 4.0: pede o crédito |
 | Qwen3.5 4B (Q4_K_M), da equipe Qwen, convertido pela Unsloth | entendimento da Simone (baixado só se a pessoa quiser) | Apache 2.0 |
-| Kokoro v1.0, de hexgrad, voz pf_dora | voz da Simone (baixado só se a pessoa quiser) | Apache 2.0 |
-| Dados do eSpeak NG | pronúncia da voz | GPL 3 ou posterior |
+| Canora Portuguese, da EmpirioLabs.ai, voz beatriz, versão modificada do Kokoro-82M, de hexgrad | voz da Simone (baixado só se a pessoa quiser) | Apache 2.0 |
+| Dados de português do eSpeak NG (src/simone/sons), com seis sons renomeados na tabela "phontab" | pronúncia da voz | GPL 3 ou posterior |
 | Silero VAD | percebe quando alguém fala | MIT |
 | sherpa-onnx v1.13.8, do k2-fsa | roda o ouvido e a voz | Apache 2.0 |
 | llama.cpp e ggml b13595 | roda o entendimento | MIT |

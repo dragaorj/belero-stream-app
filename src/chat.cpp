@@ -29,7 +29,13 @@ static std::deque<ChatIn> fresh;
 std::vector<ChatIn> ChatNew() { std::lock_guard<std::mutex> l(mx); std::vector<ChatIn> v(fresh.begin(), fresh.end()); fresh.clear(); return v; }
 void ChatDrop(const std::wstring &id) { if (id.empty()) return; std::lock_guard<std::mutex> l(mx); msgs.erase(std::remove_if(msgs.begin(), msgs.end(), [&](auto &m) { return m.id == id; }), msgs.end()); }
 
-void ChatFake(const std::wstring &who, const std::wstring &text) { std::lock_guard<std::mutex> l(mx); msgs.push_back({who, text, L"sim"}); if (msgs.size() > 60) msgs.pop_front(); }
+// Guarda as 60 últimas de cada tipo: as de mentira não empurram as de verdade para fora.
+static void Trim(bool sim)
+{
+	auto is = [&](const ChatMsg &m) { return (m.id == L"sim") == sim; };
+	if (std::count_if(msgs.begin(), msgs.end(), is) > 60) msgs.erase(std::find_if(msgs.begin(), msgs.end(), is));
+}
+void ChatFake(const std::wstring &who, const std::wstring &text) { std::lock_guard<std::mutex> l(mx); msgs.push_back({who, text, L"sim"}); Trim(true); }
 void ChatFakeEnd() { std::lock_guard<std::mutex> l(mx); msgs.erase(std::remove_if(msgs.begin(), msgs.end(), [](auto &m) { return m.id == L"sim"; }), msgs.end()); }
 void ChatWipe() { std::lock_guard<std::mutex> l(mx); msgs.clear(); }
 
@@ -114,7 +120,7 @@ static void Line(std::string l, SOCKET s, HWND h)
 	{
 		std::lock_guard<std::mutex> g(mx);
 		msgs.push_back({W(l.substr(1, ex - 1)), W(l.substr(tx + 2)), W(t["id"])});
-		if (msgs.size() > 60) msgs.pop_front();
+		Trim(false);
 		if (ours) {
 			const std::string who = l.substr(1, ex - 1), bd = "," + t["badges"];
 			fresh.push_back({W(who), W(t["display-name"].empty() ? who : t["display-name"]), W(l.substr(tx + 2)), W(t["id"]), W(t["room-id"]), bd.find(",broadcaster/") != bd.npos, t["mod"] == "1", bd.find(",vip/") != bd.npos, t["first-msg"] == "1"});

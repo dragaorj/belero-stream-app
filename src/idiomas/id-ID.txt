@@ -1482,3 +1482,4 @@
 1482|Jeda
 1483|Balas dari sini
 1484|Twitch menahan pesan ini.
+1485|Buka chat channel kamu untuk mengubah ini.

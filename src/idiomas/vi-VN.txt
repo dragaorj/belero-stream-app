@@ -1482,3 +1482,4 @@
 1482|Độ trễ
 1483|Trả lời từ đây
 1484|Twitch đã giữ lại tin nhắn này.
+1485|Mở chat của kênh bạn để thay đổi mục này.

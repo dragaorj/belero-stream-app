@@ -1482,3 +1482,4 @@
 1482|Întârziere
 1483|Răspunde de aici
 1484|Twitch a reținut acest mesaj.
+1485|Deschide chatul canalului tău ca să schimbi asta.

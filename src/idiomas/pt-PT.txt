@@ -1482,3 +1482,4 @@
 1482|Atraso
 1483|Responder daqui
 1484|A Twitch reteve esta mensagem.
+1485|Abre o chat do teu canal para mudar isto.

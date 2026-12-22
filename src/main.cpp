@@ -2755,6 +2755,7 @@ static void NewScene()
 }
 static MyScene airSc; // a cena que está na live, no modo estúdio
 static int airCur = -1, airScene;
+static void SceneTidy();
 static void DropScene(int i)
 {
 	if (i >= (int)cfg.mine.size()) return;
@@ -2768,6 +2769,7 @@ static void DropScene(int i)
 		for (wchar_t c : cfg.scOrd) if (c != L'e' + i) o += c > L'e' + i ? (wchar_t)(c - 1) : c;
 		cfg.scOrd = o;
 		for (auto &f : cfg.scFold) { o.clear(); for (wchar_t c : f.in) if (c != L'e' + i) o += c > L'e' + i ? (wchar_t)(c - 1) : c; f.in = o; }
+		SceneTidy();
 	}
 	{ int low = (1 << (4 + i)) - 1; cfg.lockS = (cfg.lockS & low) | (cfg.lockS >> 1 & ~low); }
 	naming = -1;
@@ -3350,6 +3352,7 @@ static void PastApply(const Past &p)
 }
 static void UndoGo(bool back)
 {
+	if (GetCapture() == wnd) ReleaseCapture(); // no meio de um arraste: solta antes, porque a lista vai mudar
 	BoxAct(back ? "desfazer" : "refazer");
 	SetFocus(wnd);
 	if (framing) FrameEnd();
@@ -3857,7 +3860,13 @@ static void SceneTidy()
 		for (wchar_t c : f.in) if (c >= L'a' && c - L'a' < SceneAll() && o.find(c) == o.npos) o += c;
 		f.in = o;
 	}
-	cfg.scFold.erase(std::remove_if(cfg.scFold.begin(), cfg.scFold.end(), [](auto &f) { return f.in.empty() || (f.in.size() < 2 && f.name.empty()); }), cfg.scFold.end());
+	auto dead = [](const auto &f) { return f.in.empty() || (f.in.size() < 2 && f.name.empty()); };
+	if (naming > 5800 && naming < NAME_FOLD) { // a pasta que está ganhando nome pode mudar de número
+		const int k = naming - 5801;
+		if (k >= (int)cfg.scFold.size() || dead(cfg.scFold[k])) naming = -1;
+		else naming -= (int)std::count_if(cfg.scFold.begin(), cfg.scFold.begin() + k, dead);
+	}
+	cfg.scFold.erase(std::remove_if(cfg.scFold.begin(), cfg.scFold.end(), dead), cfg.scFold.end());
 	const std::vector<int> all = SceneSeq(true);
 	std::wstring o;
 	for (int i : all) {
@@ -3975,7 +3984,7 @@ static void SceneStep(int i, int d)
 	if (n + d < 0 || n + d >= (int)v.size()) return;
 	const int to = v[n + d].key;
 	if (to < 0) { SceneDrop(i, to, d < 0 ? 1 : 2, false); return; }
-	SceneDrop(i, v[n + d].in ? -v[n + d].in : to, d < 0 ? 1 : 2, false);
+	SceneDrop(i, v[n + d].in && v[n + d].in != f ? -v[n + d].in : to, d < 0 ? 1 : 2, false);
 }
 // A linha de uma pasta de cenas. Um clique abre e fecha.
 static void SceneFolder(int f, RectF r, float rad, int size, DWORD fg, DWORD sub) // size: 0 pequena, 1 média, 2 grande
@@ -4199,7 +4208,7 @@ static void PieceDrop(int key, int to, int how, bool out)
 	bool with;
 	const int was = key >= 0 ? GrpOf(key) : 0;
 	if (!GrabPlan(seq, GrpOf, key, to, how, out, g, with)) return;
-	OrdSet(seq, key, with ? -1 : g);
+	OrdSet(seq, key, with ? 0 : g); // sai do grupo de antes, para ele não vir junto
 	if (with) { GrpJoin(key, to); Say(L"Agrupados. Agora eles andam juntos."); }
 	else if (g > 0 && g != was) Say(L"Dentro da pasta. Agora elas andam juntas.");
 	else if (!g && was) Say(L"Fora da pasta.");
@@ -4645,6 +4654,10 @@ static void GrabKey(int i)
 static bool TwBusy() { return TwState() == TW_OPEN || TwState() == TW_WAIT; }
 static void TwFaceGot(const std::string &pic);
 static void BotJob(const TwJob &j);
+static void ChatModePend(bool ok);
+static bool chatChan; // trocando de canal
+static std::wstring chatOn; // o canal que está aberto no chat
+static void ChatGo() { chatChan = false; chatOn = cfg.channel; ChatConnect(cfg.channel, wnd); }
 static void BotGot(const TwResult &r);
 static void BotLeft();
 static void BotPage(float x, float &y, float w);
@@ -4786,16 +4799,18 @@ static void OnTwitch()
 		SaveCfg();
 		if (cfg.twUser.empty() && s == TW_OK && !OutState(P_TWITCH)) { SetWindowTextW(edits[E_KEY0 + P_TWITCH], r.key.c_str()); cfg.twUser = r.name; SaveCfg(); }
 		if (IsWindowVisible(wnd)) SetForegroundWindow(wnd);
-		if (cfg.channel.empty() && !r.login.empty()) { SetWindowTextW(edits[E_CHAN], r.login.c_str()); ChatConnect(cfg.channel, wnd); SaveCfg(); }
+		if (cfg.channel.empty() && !r.login.empty()) { SetWindowTextW(edits[E_CHAN], r.login.c_str()); ChatGo(); SaveCfg(); }
+		ChatModePend(true);
 		if (say) TwDo(twWant); else Say(L"Bot ligado.");
 		return;
 	}
+	ChatModePend(false);
 	if (s == TW_FAIL) Say(L"A Twitch não respondeu. Tente de novo.", true);
 	else if (s == TW_LATE) Say(L"A Twitch não autorizou. Entre de novo.", true);
 	else {
 		if (!r.login.empty() && cfg.channel.empty()) {
 			SetWindowTextW(edits[E_CHAN], r.login.c_str());
-			ChatConnect(cfg.channel, wnd);
+			ChatGo();
 		}
 		if (s == TW_OK && !OutState(P_TWITCH)) {
 			SetWindowTextW(edits[E_KEY0 + P_TWITCH], r.key.c_str());
@@ -12092,7 +12107,7 @@ static LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l)
 	}
 	if (m == WM_CHAR && (w == VK_TAB || w == VK_RETURN)) {
 		if (w == VK_RETURN) {
-			if (h == edits[E_CHAN]) { chatChan = false; ChatConnect(cfg.channel, wnd); SaveCfg(); }
+			if (h == edits[E_CHAN]) { ChatGo(); SaveCfg(); }
 			if (h == edits[E_SAY]) { ChatSay(); return 0; } // o cursor fica para a próxima
 			if (h == edits[E_ADD]) { AddText(); return 0; }
 			if (h == edits[E_NAME]) { NameDone(); return 0; }
@@ -12409,7 +12424,7 @@ static void VoiceDo(int w)
 			if (!testing) VoiceMedia(w == VOICE_PLAY ? VK_MEDIA_PLAY_PAUSE : w == VOICE_NEXT ? VK_MEDIA_NEXT_TRACK : VK_MEDIA_PREV_TRACK);
 			Say(L"Pronto.");
 			return;
-		case VOICE_TIME: { SYSTEMTIME t; GetLocalTime(&t); Say(L"São " + std::to_wstring(t.wHour) + (t.wMinute ? L" e " + std::to_wstring(t.wMinute) : L" horas") + L"."); return; }
+		case VOICE_TIME: { SYSTEMTIME t; GetLocalTime(&t); Say((t.wHour == 1 ? L"É " : L"São ") + std::to_wstring(t.wHour) + (t.wMinute ? (t.wMinute < 10 ? L":0" : L":") + std::to_wstring(t.wMinute) : t.wHour == 1 ? L" hora" : L" horas") + L"."); return; }
 		case VOICE_LIVE: {
 			const ULONGLONG m = liveSince ? (GetTickCount64() - liveSince) / 60000 : 0;
 			Say(AnyLive() ? L"Você está ao vivo há " + std::to_wstring(m) + (m == 1 ? L" minuto." : L" minutos.") : OutState(O_REC) ? L"Você não está ao vivo, mas está gravando." : L"Você não está ao vivo.");
@@ -12850,7 +12865,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			const int in = b.sub(L"O que fica dentro");
 			for (int i : SceneSeq()) { const bool has = SceneFold(i) == f; b.add(in, SceneName(i), [i, f, has] { SceneDrop(i, -f, has ? 2 : 3, false); }, has); }
 			b.add(b.m, L"Mudar o nome", [f] { NameStart(NAME_SCF + f, SceneFoldName(f)); });
-			b.add(b.m, L"Desagrupar", [f] { cfg.scFold.erase(cfg.scFold.begin() + f - 1); SaveCfg(); Say(L"Grupo desfeito."); Redraw(); });
+			b.add(b.m, L"Desagrupar", [f] { if (naming == NAME_SCF + f) naming = -1; else if (naming > NAME_SCF + f && naming < NAME_FOLD) naming--; cfg.scFold.erase(cfg.scFold.begin() + f - 1); SaveCfg(); Say(L"Grupo desfeito."); Redraw(); });
 			b.show();
 		}
 		else if (page == PG_STUDIO && BarPiece(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K) >= 0) {
@@ -13006,6 +13021,10 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 				ApplyPause(cfg.mode > 7 && DarkMode() ? M().panel & 0xFFFFFF : DarkMode() ? 0x0E0F12 : M().raised & 0xFFFFFF, DarkMode() ? 0xFFFFFF : M().text & 0xFFFFFF);
 			}
 			Redraw();
+		}
+		if (HIWORD(w) == EN_KILLFOCUS && LOWORD(w) - 100 == E_CHAN && GetFocus()) { // desistiu de trocar de canal; em outra janela (sem foco aqui), ainda está escrevendo
+			chatChan = false;
+			if (!chatOn.empty() && cfg.channel != chatOn) SetWindowTextW(edits[E_CHAN], chatOn.c_str());
 		}
 		if (HIWORD(w) == EN_KILLFOCUS) { SaveCfg(); if (LOWORD(w) - 100 >= E_PIXID && LOWORD(w) - 100 <= E_YTKEY) NumKeys(cfg.link, wnd); }
 		if (HIWORD(w) == EN_KILLFOCUS || HIWORD(w) == EN_SETFOCUS) Redraw();
@@ -13169,6 +13188,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	GdiplusStartup(&tok, &gi, nullptr);
 	cfgPlain = PausePlain;
 	LoadCfg();
+	SceneTidy();
 	LangLoad(cfg.lang);
 #ifndef _WIN32
 	PxTr = [](const std::wstring &s) { return Tr(s); }; // os textos da camada saem no idioma escolhido
@@ -13270,7 +13290,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	Hotkeys();
 	DeckHotkeys(true);
 	DeckPlace();
-	if (!cfg.channel.empty()) ChatConnect(cfg.channel, wnd);
+	if (!cfg.channel.empty()) ChatGo();
 	NumKeys(cfg.link, wnd);
 	Tray(NIM_ADD);
 	SetTimer(wnd, 1, 66, nullptr);

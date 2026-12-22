@@ -1482,3 +1482,4 @@
 1482|Zpoždění
 1483|Odpovědět odsud
 1484|Twitch tuhle zprávu zadržel.
+1485|Pokud to chceš změnit, otevři chat svého kanálu.

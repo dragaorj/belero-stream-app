@@ -298,8 +298,10 @@ static void BotFlip()
 }
 static void BotJob(const TwJob &j)
 {
+	if (j.kind == TW_SAY && j.only && (j.code != 200 || !j.view) && !GetWindowTextLengthW(edits[E_SAY])) SetWindowTextW(edits[E_SAY], j.title.c_str()); // não foi: o texto volta para o campo
 	if (j.code == 401) {
 		if (bot.ok) { bot.ok = false; BotSave(); Say(L"A Twitch não liberou o bot. Permita de novo.", true); }
+		Redraw();
 		return;
 	}
 	if (j.only) { if (j.code != 200 || !j.view) Say(L"A Twitch segurou essa mensagem.", true); return; }
@@ -422,7 +424,7 @@ static void BotPage(float x, float &y, float w)
 			Txt(t, RectF(r.X + 42, r.Y, r.Width - 54, r.Height), 14, SEMI, M().text);
 		}});
 		if (need && !wait) v.push_back(To(L"botper", L"Permitir na Twitch", BotAsk));
-		if (away) v.push_back(To(L"botcan", L"Abrir o chat do meu canal", [] { SetWindowTextW(edits[E_CHAN], bot.login.c_str()); ChatConnect(cfg.channel, wnd); SaveCfg(); Redraw(); }));
+		if (away) v.push_back(To(L"botcan", L"Abrir o chat do meu canal", [] { SetWindowTextW(edits[E_CHAN], bot.login.c_str()); ChatGo(); SaveCfg(); Redraw(); }));
 	}
 	Group(x, y, w, L"", v);
 	auto sw = [&](const wchar_t *id, const wchar_t *t, const wchar_t *s, bool *b) { return Sw(w, id, t, s, *b, [b] { *b = !*b; BotSave(); Redraw(); }); };

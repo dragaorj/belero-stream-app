@@ -13,6 +13,7 @@
 #include <psapi.h>
 #include <winhttp.h>
 #include <algorithm>
+#include <filesystem>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
@@ -54,10 +55,11 @@ static std::wstring Plain(const std::wstring &t)
 	return o;
 }
 static std::vector<std::wstring> Words(const std::wstring &s) { std::vector<std::wstring> v; std::wstring w; for (wchar_t c : s + L" ") if (c == L' ') { if (!w.empty()) v.push_back(w); w.clear(); } else w += c; return v; }
-static bool IsName(const std::wstring &w)
+static bool IsName(const std::wstring &w, bool exact = false)
 {
 	static const wchar_t *N[] = {L"simone", L"simoni", L"simony", L"simon", L"simona", L"cimone", L"simones", L"symone", L"simonne", L"simonetta"};
 	for (auto n : N) if (w == n) return true;
+	if (exact) return false;
 	// Uma letra trocada, a mais ou a menos ainda é o nome: "semone", "simonee".
 	static const std::wstring T = L"simone";
 	if (w.size() < 5 || w.size() > 7 || !wcschr(L"scxz", w[0])) return false;
@@ -74,7 +76,7 @@ static std::wstring DropName(const std::wstring &t, bool &named)
 	std::wstring w;
 	for (wchar_t c : t + L" ") if (c == L' ') { if (!w.empty()) v.push_back(w); w.clear(); } else w += c;
 	for (size_t i = 0; i < v.size();) {
-		if (i + 1 < v.size() && v[i].size() < 4 && IsName(Plain(v[i]) + Plain(v[i + 1]))) { v[i] += v[i + 1]; v.erase(v.begin() + i + 1); } // "si mone"
+		if (i + 1 < v.size() && v[i].size() < 4 && IsName(Plain(v[i]) + Plain(v[i + 1]), true)) { v[i] += v[i + 1]; v.erase(v.begin() + i + 1); } // "si mone"; "sim, onde" não é
 		if (!IsName(Plain(v[i]))) { i++; continue; }
 		named = true;
 		const bool stop = i && wcschr(L".!?", v[i].back()); // o nome fechava a frase: a pontuação passa para a palavra de antes
@@ -294,6 +296,7 @@ static std::wstring dir, micId, outDir; // outDir: no teste a fala vai para arqu
 static Mind mind;
 static const SherpaOnnxOfflineRecognizer *ear;
 static const SherpaOnnxOfflineTts *mouth;
+static bool bea; // a voz é a Beatriz
 static std::atomic<bool> quit{false};
 static std::atomic<double> mute{0}, armed{-1e9}, asked{-1e9}; // até quando não ouve a própria voz; chamou pelo nome; o app fez uma pergunta de sim ou não
 static std::mutex qM;
@@ -402,12 +405,13 @@ static void Speak()
 		int rate = 24000;
 		SetPriorityClass(GetCurrentProcess(), NORMAL_PRIORITY_CLASS); // quem perguntou está esperando
 		for (size_t k = 0; k < parts.size() && !quit; k++) {
-			auto *a = S_OfflineTtsGenerate(mouth, U8(parts[k]).c_str(), 42, 1.0f); // 42: Dora, português do Brasil
+			auto *a = S_OfflineTtsGenerate(mouth, U8(parts[k]).c_str(), bea ? 0 : 42, bea ? 1.1f : 1.0f); // a Beatriz é mais calma: um pouco mais rápido; 42: Dora
 			if (!a || !a->n) { Out("erro\tfala"); if (a) S_DestroyOfflineTtsGeneratedAudio(a); continue; }
 			std::vector<float> f(a->samples, a->samples + a->n);
 			rate = a->sample_rate;
 			S_DestroyOfflineTtsGeneratedAudio(a);
 			fala::Pausas(f, rate, k + 1 == parts.size());
+			if (bea) for (float &x : f) x *= .7f; // ela vem no volume máximo
 			if (!first) first = Now() - t0;
 			if (!outDir.empty()) { all.insert(all.end(), f.begin(), f.end()); continue; }
 			// Enquanto esta toca, a próxima já vai sendo feita.
@@ -507,10 +511,23 @@ static void File(const std::wstring &p) // teste: um arquivo no lugar do microfo
 }
 
 // ---------- Baixar ----------
-struct Need { const wchar_t *host, *path, *file; long long size; const char *sha; const wchar_t *has; }; // has: o que prova que já foi aberto
+// O motor lê do próprio arquivo quantas vozes ele tem e a taxa do som. O da Beatriz não traz isso: vai no fim (campo 14 do ONNX), sem tocar no resto.
+static bool VoiceInfo(const std::wstring &f)
+{
+	static const char *M[][2] = {{"model_type", "kokoro"}, {"version", "2"}, {"has_espeak", "1"}, {"sample_rate", "24000"}, {"n_speakers", "1"}, {"speaker_names", "beatriz"}, {"voice", "pt-br"}, {"language", "pt"}, {"style_dim", "510,1,256"}};
+	Str o;
+	auto put = [](int field, const Str &s) { return Str(1, (char)(field << 3 | 2)) + (char)s.size() + s; }; // tudo aqui tem menos de 128 letras
+	for (auto &m : M) o += put(14, put(1, m[0]) + put(2, m[1]));
+	FILE *q = _wfopen(f.c_str(), L"ab");
+	if (!q) return false;
+	const bool ok = fwrite(o.data(), 1, o.size(), q) == o.size();
+	return !fclose(q) && ok;
+}
+struct Need { const wchar_t *host, *path, *file; long long size; const char *sha; const wchar_t *has; bool voice; }; // has: o que prova que já foi aberto; voice: falta juntar os dados que o motor pede
 static const Need NEEDS[] = {
 	{L"github.com", L"/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx", L"silero_vad.onnx", 643854, "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6", nullptr},
-	{L"github.com", L"/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2", L"voz.tar.bz2", 349886476, "60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4", L"kokoro-multi-lang-v1_0"},
+	{L"huggingface.co", L"/empiriolabsai/canora-portuguese/resolve/31b9c7c904c196c84c530df7d3211e64dc8cd4b4/voices/beatriz.bin", L"beatriz.bin", 522240, "2de1d337b1c2083ce6f2968f25899b87e2f3befd7c13046d47b4b1fd23c6e783", nullptr},
+	{L"huggingface.co", L"/empiriolabsai/canora-portuguese/resolve/31b9c7c904c196c84c530df7d3211e64dc8cd4b4/onnx/model.onnx", L"beatriz.onnx", 325500111, "b0c55f6b4125b551159bc13b6d27a31750f670392dacf0c7e829b1a7b304d1c7", nullptr, true},
 	{L"github.com", L"/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2", L"ouvido.tar.bz2", 488251891, "a2bc508667e1016024d4a335627c1f3d866a0b9e70a2279fed299b18e756e3d1", L"sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"},
 	{L"huggingface.co", L"/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf", L"Qwen3.5-4B-Q4_K_M.gguf", 2740937888, "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4", nullptr}};
 static long long Size(const std::wstring &p) { WIN32_FILE_ATTRIBUTE_DATA a; return GetFileAttributesExW(p.c_str(), GetFileExInfoStandard, &a) ? (long long)a.nFileSizeHigh << 32 | a.nFileSizeLow : -1; }
@@ -531,7 +548,11 @@ static Str Sha(const std::wstring &p)
 static bool Get(const Need &n, const std::wstring &to, long long before, long long total)
 {
 	long long have = std::max(0ll, Size(to));
-	if (have > n.size) { DeleteFileW(to.c_str()); have = 0; }
+	if (have > n.size) { // parou depois de VoiceInfo e antes de trocar o nome: volta ao tamanho original, e o Sha confere
+		std::error_code e;
+		std::filesystem::resize_file(to, n.size, e);
+		if (e) { DeleteFileW(to.c_str()); have = 0; } else have = n.size;
+	}
 	if (have == n.size) return true;
 	HINTERNET s = WinHttpOpen(L"BeleroStream", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, nullptr, nullptr, 0), c = WinHttpConnect(s, n.host, 443, 0), r = WinHttpOpenRequest(c, L"GET", n.path, nullptr, nullptr, nullptr, WINHTTP_FLAG_SECURE);
 	const std::wstring h = L"Range: bytes=" + std::to_wstring(have) + L"-";
@@ -569,6 +590,7 @@ static int Download()
 			if (!got) { Out("erro\tinternet"); return 1; }
 			Out("confere");
 			if (Sha(part) != n.sha) { DeleteFileW(part.c_str()); Out("erro\tassinatura"); return 1; } // veio diferente do original: não usa
+			if (n.voice && !VoiceInfo(part)) { DeleteFileW(part.c_str()); Out("erro\tdisco"); return 1; }
 			if (!n.has) { if (!MoveFileExW(part.c_str(), f.c_str(), MOVEFILE_REPLACE_EXISTING)) { Out("erro\tdisco"); return 1; } }
 			else { // abre numa pasta à parte e só depois põe no lugar: se parar no meio, nada fica pela metade
 				const std::wstring tmp = dir + L"\\abrindo";
@@ -607,7 +629,13 @@ static bool Open(int threads)
 	rc.model_config.transducer.encoder = enc.c_str(); rc.model_config.transducer.decoder = dec.c_str(); rc.model_config.transducer.joiner = joi.c_str();
 	rc.model_config.tokens = tok.c_str(); rc.model_config.num_threads = std::min(4, threads); rc.model_config.provider = "cpu"; rc.model_config.model_type = "nemo_transducer";
 	rc.decoding_method = "greedy_search";
-	const Str km = K + "model.onnx", kv = K + "voices.bin", kt = K + (fala::Sons(W(K)) ? "tokens-pt.txt" : "tokens.txt"), kd = K + "espeak-ng-data";
+	// A voz é a Beatriz. Quem baixou a IA antes dela tem a Dora, que continua valendo.
+	wchar_t me[MAX_PATH];
+	GetModuleFileNameW(nullptr, me, MAX_PATH);
+	*wcsrchr(me, L'\\') = 0;
+	const Str P = U8(me) + "\\sons\\";
+	bea = Size(dir + L"\\beatriz.onnx") > 0 && Size(dir + L"\\beatriz.bin") > 0;
+	const Str km = bea ? D + "\\beatriz.onnx" : K + "model.onnx", kv = bea ? D + "\\beatriz.bin" : K + "voices.bin", kt = bea ? P + "tokens.txt" : K + (fala::Sons(W(K)) ? "tokens-pt.txt" : "tokens.txt"), kd = (bea ? P : K) + "espeak-ng-data";
 	SherpaOnnxOfflineTtsConfig tc{};
 	tc.model.kokoro.model = km.c_str(); tc.model.kokoro.voices = kv.c_str(); tc.model.kokoro.tokens = kt.c_str(); tc.model.kokoro.data_dir = kd.c_str(); tc.model.kokoro.lang = "pt-br"; tc.model.kokoro.length_scale = 1;
 	tc.model.num_threads = std::min(4, threads); tc.model.provider = "cpu"; tc.max_num_sentences = 1; tc.silence_scale = 1; // as pausas quem ajusta é a fala.h

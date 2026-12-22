@@ -1482,3 +1482,4 @@
 1482|Opóźnienie
 1483|Odpowiedz stąd
 1484|Twitch zatrzymał tę wiadomość.
+1485|Aby to zmienić, otwórz czat swojego kanału.

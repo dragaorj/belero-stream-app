@@ -225,7 +225,7 @@ bool SimReady(bool now)
 	if (!now && at && GetTickCount64() - at < 2000) return q;
 	at = GetTickCount64();
 	const std::wstring d = SimPath() + L"\\";
-	return q = There(d + L"silero_vad.onnx") && There(d + L"kokoro-multi-lang-v1_0\\model.onnx") && There(d + L"sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8\\encoder.int8.onnx") && There(d + L"Qwen3.5-4B-Q4_K_M.gguf");
+	return q = There(d + L"silero_vad.onnx") && (There(d + L"beatriz.onnx") && There(d + L"beatriz.bin") || There(d + L"kokoro-multi-lang-v1_0\\model.onnx")) && There(d + L"sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8\\encoder.int8.onnx") && There(d + L"Qwen3.5-4B-Q4_K_M.gguf");
 }
 bool SimFits() { MEMORYSTATUSEX m{sizeof m}; return GlobalMemoryStatusEx(&m) && m.ullTotalPhys > 11ull << 30; }
 bool SimUp() { std::lock_guard<std::mutex> g(simM); return simP[0] != nullptr; }

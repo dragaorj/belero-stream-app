@@ -1482,3 +1482,4 @@
 1482|Gecikme
 1483|Buradan yanıtla
 1484|Twitch bu mesajı beklemeye aldı.
+1485|Bunu değiştirmek için kendi kanalının sohbetini aç.
