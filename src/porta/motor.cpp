@@ -955,6 +955,11 @@ static void CamActive(void *q, calldata_t *c)
 }
 obs_source_t *PxCria(const char *id, const char *name, obs_data_t *d, obs_data_t *hot, bool priv)
 {
+#ifdef __APPLE__
+	// Sem a permissão, a imagem da tela vem preta e sem aviso. O pedido é do próprio Mac e leva até o ajuste; vale depois de reabrir o app.
+	static bool asked;
+	if (!asked && !strcmp(id, "monitor_capture")) { asked = true; if (!CGPreflightScreenCaptureAccess()) { blog(LOG_WARNING, "Belero: o Mac ainda nao deixou ver a tela"); CGRequestScreenCaptureAccess(); } }
+#endif
 	const char *mine = Pair(id);
 	if (!mine) { blog(LOG_WARNING, "Belero: %s nao tem par aqui", id); return nullptr; }
 	if (!Has(mine)) {
