@@ -975,6 +975,39 @@ obs_source_t *PxCria(const char *id, const char *name, obs_data_t *d, obs_data_t
 				obs_source_t *t = obs_get_source_by_name("Tela");
 				obs_data_t *c = t ? obs_source_get_settings(t) : nullptr;
 				blog(LOG_WARNING, "diag: Tela %ux%u ativa %d mostrando %d fps %.1f quadro %.0f ms atrasos %u ajustes %s", t ? obs_source_get_width(t) : 0, t ? obs_source_get_height(t) : 0, t ? obs_source_active(t) : -1, t ? obs_source_showing(t) : -1, obs_get_active_fps(), obs_get_average_frame_time_ns() / 1e6, obs_get_lagged_frames(), c ? obs_data_get_json(c) : "-");
+				// A imagem da fonte pura (sem filtros), com filtros e de um retangulo feito na hora.
+				if (t && i % 4 == 1) {
+					string say;
+					obs_enter_graphics();
+					gs_texrender_t *r = gs_texrender_create(GS_BGRA, GS_ZS_NONE);
+					gs_stagesurf_t *st = gs_stagesurface_create(256, 192, GS_BGRA);
+					for (int k = 0; k < 3; k++) {
+						gs_texrender_reset(r);
+						if (!gs_texrender_begin(r, 256, 192)) { say += " sem alvo"; continue; }
+						vec4 cl; vec4_set(&cl, 0.2f, 0.f, 0.f, 1.f);
+						gs_clear(GS_CLEAR_COLOR, &cl, 0, 0);
+						gs_ortho(0, 1024, 0, 768, -100, 100);
+						gs_blend_state_push(); gs_blend_function(GS_BLEND_ONE, GS_BLEND_ZERO);
+						if (k == 0) obs_source_default_render(t);
+						else if (k == 1) obs_source_video_render(t);
+						else { gs_effect_t *e = obs_get_base_effect(OBS_EFFECT_SOLID); vec4 v; vec4_set(&v, 0, 1, 0, 1); gs_effect_set_vec4(gs_effect_get_param_by_name(e, "color"), &v); while (gs_effect_loop(e, "Solid")) gs_draw_sprite(nullptr, 0, 1024, 768); }
+						gs_blend_state_pop();
+						gs_texrender_end(r);
+						gs_stage_texture(st, gs_texrender_get_texture(r));
+						uint8_t *px; uint32_t ln;
+						std::set<uint32_t> cs; char b[99] = "";
+						if (gs_stagesurface_map(st, &px, &ln)) {
+							for (int y = 0; y < 192; y++) for (int x = 0; x < 256; x++) cs.insert(((uint32_t *)(px + y * ln))[x]);
+							snprintf(b, sizeof b, " [%d] %d cores, meio %08x canto %08x", k, (int)cs.size(), ((uint32_t *)(px + 96 * ln))[128], ((uint32_t *)px)[0]);
+							gs_stagesurface_unmap(st);
+						}
+						say += b;
+					}
+					gs_stagesurface_destroy(st);
+					gs_texrender_destroy(r);
+					obs_leave_graphics();
+					blog(LOG_WARNING, "diag: imagem%s", say.c_str());
+				}
 				obs_data_release(c);
 				obs_source_release(t);
 			}

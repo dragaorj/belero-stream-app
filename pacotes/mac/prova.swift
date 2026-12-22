@@ -23,8 +23,16 @@ func le(_ foto: String) -> [Achado] {
 	}
 }
 final class Conta: NSObject, SCStreamOutput {
-	var n = 0, cheios = 0
-	func stream(_ s: SCStream, didOutputSampleBuffer b: CMSampleBuffer, of t: SCStreamOutputType) { n += 1; if CMSampleBufferGetImageBuffer(b) != nil { cheios += 1 } }
+	var n = 0, cheios = 0; var cores = Set<UInt32>()
+	func stream(_ s: SCStream, didOutputSampleBuffer b: CMSampleBuffer, of t: SCStreamOutputType) { 
+		n += 1
+		guard let im = CMSampleBufferGetImageBuffer(b) else { return }
+		cheios += 1
+		CVPixelBufferLockBaseAddress(im, .readOnly)
+		let p = CVPixelBufferGetBaseAddress(im)!, l = CVPixelBufferGetBytesPerRow(im)
+		for y in stride(from: 4, to: CVPixelBufferGetHeight(im), by: 16) { for x in stride(from: 4, to: CVPixelBufferGetWidth(im), by: 16) { cores.insert(p.load(fromByteOffset: y * l + x * 4, as: UInt32.self)) } }
+		CVPixelBufferUnlockBaseAddress(im, .readOnly)
+	}
 }
 switch a.count > 2 ? a[1] : "" {
 case "ve":
@@ -55,7 +63,7 @@ case "fluxo": // o mesmo caminho do motor, sem o motor: a máquina entrega a tel
 			let s = SCStream(filter: SCContentFilter(display: d, excludingWindows: []), configuration: g, delegate: nil)
 			try s.addStreamOutput(c, type: .screen, sampleHandlerQueue: DispatchQueue(label: "f"))
 			try await s.startCapture(); try await Task.sleep(nanoseconds: 4_000_000_000); try await s.stopCapture()
-			print("a máquina entregou \(c.n) avisos e \(c.cheios) imagens em 4 s")
+			print("a máquina entregou \(c.n) avisos e \(c.cheios) imagens em 4 s, com \(c.cores.count) cores")
 		} catch { print("FALHOU: \(error)") }
 		fim.signal()
 	}
