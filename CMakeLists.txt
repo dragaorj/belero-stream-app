@@ -41,5 +41,4 @@ target_link_libraries(BeleroSimone PRIVATE ole32 winmm winhttp bcrypt normaliz u
 target_link_options(BeleroSimone PRIVATE /ENTRY:wmainCRTStartup)
 set_target_properties(BeleroSimone PROPERTIES RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}/Release/simone")
 add_custom_command(TARGET BeleroSimone POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
-  "${CMAKE_SOURCE_DIR}/deps/simone/bin" "$<TARGET_FILE_DIR:BeleroSimone>"
-  COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different "${CMAKE_SOURCE_DIR}/src/simone/sons" "$<TARGET_FILE_DIR:BeleroSimone>/sons")
+  "${CMAKE_SOURCE_DIR}/deps/simone/bin" "$<TARGET_FILE_DIR:BeleroSimone>")
