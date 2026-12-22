@@ -59,11 +59,11 @@ case "fluxo": // o mesmo caminho do motor, sem o motor: a máquina entrega a tel
 		do {
 			let k = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
 			guard let d = k.displays.first else { sai("sem monitor") }
-			let g = SCStreamConfiguration(); g.width = 1024; g.height = 768; g.pixelFormat = kCVPixelFormatType_32BGRA
+			let g = SCStreamConfiguration(); g.width = 1024; g.height = 768; g.pixelFormat = a[2] == "l10r" ? kCVPixelFormatType_ARGB2101010LEPacked : kCVPixelFormatType_32BGRA
 			let s = SCStream(filter: SCContentFilter(display: d, excludingWindows: []), configuration: g, delegate: nil)
 			try s.addStreamOutput(c, type: .screen, sampleHandlerQueue: DispatchQueue(label: "f"))
 			try await s.startCapture(); try await Task.sleep(nanoseconds: 4_000_000_000); try await s.stopCapture()
-			print("a máquina entregou \(c.n) avisos e \(c.cheios) imagens em 4 s, com \(c.cores.count) cores")
+			print("a máquina entregou \(c.n) avisos e \(c.cheios) imagens em 4 s, com \(c.cores.count) cores (\(a[2]))")
 		} catch { print("FALHOU: \(error)") }
 		fim.signal()
 	}
