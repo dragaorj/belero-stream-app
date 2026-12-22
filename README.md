@@ -101,19 +101,8 @@ O projeto é privado: para baixar, entre no GitHub com uma conta que tenha acess
 | Sistema | Arquivo | Precisa de | Situação |
 |---|---|---|---|
 | **Windows** | [instalador .exe](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-Windows.exe), 162 MB | Windows 10 ou 11, de 64 bits | a versão completa |
-| **Mac** | [.dmg](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-mac-arm64.dmg), 53 MB | chip Apple (M1 ou mais novo) e macOS 15 ou mais novo | em teste |
+| **Mac** | [.dmg](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-mac-arm64.dmg), 53 MB | chip Apple (M1 ou mais novo) e macOS 15 ou mais novo | em teste. [Veja como abrir](#abrir-no-mac-pela-primeira-vez) |
 | **Linux** | [.deb](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/belero-stream_0.9.0_amd64.deb), 2,5 MB | Ubuntu 26.04 ou mais novo, de 64 bits (Intel ou AMD) | em teste |
-
-<details>
-<summary><b>Abrir no Mac pela primeira vez</b></summary>
-<br>
-
-1. Abra o `.dmg` e arraste o Belero Stream para Aplicativos.
-2. Abra o app. O Mac vai bloquear, porque ele ainda não tem a assinatura paga da Apple.
-3. Feche o aviso, vá em Ajustes do Sistema, Privacidade e Segurança, e clique em **Abrir Mesmo Assim**.
-4. Permita a câmera, o microfone e a gravação de tela. Depois, feche o app e abra de novo.
-
-</details>
 
 <details>
 <summary><b>Instalar no Linux</b></summary>
@@ -128,6 +117,37 @@ sudo apt install ./belero-stream_0.9.0_amd64.deb
 O apt baixa o que faltar, inclusive o OBS Studio, que é o motor do app.
 
 </details>
+
+### Abrir no Mac pela primeira vez
+
+Na primeira vez, o Mac bloqueia o Belero Stream, porque a Apple cobra uma assinatura anual para verificar os apps de fora da App Store. Você libera só este app, e a proteção do Mac continua ligada.
+
+**1. Arraste para Aplicativos**<br>
+Abra o arquivo que você baixou e arraste o Belero Stream para a pasta Aplicativos.
+
+<img src=".github/pagina/mac-1.webp" width="440" alt="">
+
+**2. Abra o app e feche o aviso**<br>
+O Mac mostra um aviso e não abre o app. Clique em **OK**. Se aparecer “Mover para o Lixo”, não clique nele.
+
+<img src=".github/pagina/mac-2.webp" width="440" alt="">
+
+**3. Clique em Abrir Mesmo Assim**<br>
+Abra **Ajustes do Sistema** e entre em **Privacidade e Segurança**. Role até Segurança e clique em **Abrir Mesmo Assim**. O botão só fica lá por cerca de uma hora depois da tentativa.
+
+<img src=".github/pagina/mac-3.webp" width="440" alt="">
+
+**4. Confirme com a sua senha**<br>
+Clique em **Abrir** e digite a senha do Mac, se ele pedir. O app abre e fica liberado.
+
+<img src=".github/pagina/mac-4.webp" width="440" alt="">
+
+**5. Permita câmera, microfone e tela**<br>
+Permita quando o Mac pedir. Depois, feche o app e abra de novo, para a tela aparecer na live.
+
+<img src=".github/pagina/mac-5.webp" width="440" alt="">
+
+A Apple explica esses passos [nesta página](https://support.apple.com/pt-br/102445).
 
 ### O que ainda falta no Mac e no Linux
 

@@ -4,6 +4,7 @@
 #include <set>
 // Belero Stream: janela, menus e desenho. As cores e medidas vêm do sistema de design no Figma.
 #include <random>
+#include "pacote.h"
 #include "engine.h"
 #include "editar.h"
 #include "idioma.h"
@@ -6485,6 +6486,7 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 			}});
 			else if (SimReady()) {
 				a.push_back(Sw(w, L"simo", L"Entender do seu jeito, com IA", L"Você fala como quiser e ela entende. Usa 4 GB de memória enquanto está ligada.", cfg.voiceAi, SimSwitch));
+				a.push_back(To(L"simr", L"Denunciar uma resposta da IA", [] { if (!testing) ShellExecuteW(wnd, L"open", L"mailto:belerostream@gmail.com?subject=Resposta%20da%20Simone", nullptr, nullptr, SW_SHOWNORMAL); }));
 				a.push_back(To(L"simd", L"Apagar a IA do PC", [] { Confirm(L"Apagar a IA da Simone deste PC?", L"Apagar", [] { cfg.voiceAi = false; SaveCfg(); const bool on = cfg.voice; SimDrop(); if (on) VoiceOn(); Say(L"A IA foi apagada. Dá para baixar de novo quando quiser."); }); }, L"\uE74D", true));
 			} else a.push_back(To(L"simb", L"Baixar a IA da Simone", [] {
 				if (!SimFits()) { Say(L"Este PC tem pouca memória para a IA. As frases prontas continuam funcionando.", true); return; }
@@ -12941,6 +12943,9 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 			return 0;
 		}
 	}
+#ifdef _WIN32
+	auto folder = [](REFKNOWNFOLDERID id) { return KnownDir(id); };
+#else
 	auto folder = [](REFKNOWNFOLDERID id) {
 		PWSTR p = nullptr;
 		SHGetKnownFolderPath(id, 0, nullptr, &p);
@@ -12948,10 +12953,18 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 		CoTaskMemFree(p);
 		return s;
 	};
+#endif
 	CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 	std::wstring baseD = test ? L"" : folder(FOLDERID_RoamingAppData), baseV = test ? L"" : folder(FOLDERID_Videos);
 #ifdef FYW_MEDIR
 	{ wchar_t t[MAX_PATH]; if (GetEnvironmentVariableW(L"FYW_MUDA", t, MAX_PATH)) { baseD = std::wstring(t) + L"\\dados"; baseV = std::wstring(t) + L"\\videos"; } } // teste da troca de nome
+#endif
+#ifdef _WIN32
+	if (InPackage() && !baseD.empty()) {
+		const std::wstring o = KnownDir(FOLDERID_RoamingAppData, true) + L"\\Belero Stream", n = baseD + L"\\Belero Stream";
+		StoreCopy(o, n);
+		movedDirs.push_back({o, n});
+	}
 #endif
 	dataDir = baseD.empty() ? std::wstring(env) : NewHome(baseD, L"\\config.ini");
 	videoDir = baseV.empty() ? dataDir + L"\\Videos" : NewHome(baseV, nullptr);
@@ -12970,6 +12983,13 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	chmod(PxCaminho(dataDir.c_str()).c_str(), 0700); // chaves, conversas e o registro: só para quem é dono da pasta
 #endif
 	simDir = baseD.empty() ? dataDir + L"\\simone" : folder(FOLDERID_LocalAppData) + L"\\Belero Stream\\simone"; // grande demais para a pasta que o Windows leva de um PC para outro
+#ifdef _WIN32
+	if (InPackage() && !baseD.empty() && !SimReady()) { // a IA que a versão do instalador já baixou serve: são 3,6 GB
+		const std::wstring mine = simDir;
+		simDir = KnownDir(FOLDERID_LocalAppData, true) + L"\\Belero Stream\\simone";
+		if (!SimReady(true)) simDir = mine;
+	}
+#endif
 
 	// O motor vem do OBS instalado. Os plugins dele só acham os DLLs se a pasta for adicionada assim.
 #ifdef _WIN32
@@ -12982,6 +13002,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	SetDllDirectoryW(bin.c_str());
 	AddDllDirectory(bin.c_str());
 	SetCurrentDirectoryW(bin.c_str());
+	// Dentro do pacote da loja a pasta acima pode não valer. Com o motor já aberto, ele é achado pelo nome.
+	LoadLibraryExW((bin + L"\\obs.dll").c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
 #endif
 
 	GdiplusStartupInput gi;
@@ -13006,7 +13028,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	}
 
 	// Identidade própria na barra de tarefas: sem ela, o Windows mostra o ícone guardado do atalho, e não o da janela.
-	SetCurrentProcessExplicitAppUserModelID(testing ? L"Fyw.BeleroStream.Teste" : L"Fyw.BeleroStream");
+	// No pacote da loja, quem dá a identidade é o próprio pacote.
+	if (!InPackage()) SetCurrentProcessExplicitAppUserModelID(testing ? L"Fyw.BeleroStream.Teste" : L"Fyw.BeleroStream");
 	WNDCLASSEXW wc{sizeof wc};
 	wc.lpfnWndProc = Proc;
 	wc.hInstance = inst;

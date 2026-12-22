@@ -218,11 +218,11 @@ static std::wstring SimPath()
 	return simDir;
 }
 bool SimHas() { static const bool q = There(SimExe()); return q; }
-bool SimReady()
+bool SimReady(bool now)
 {
 	static ULONGLONG at;
 	static bool q;
-	if (at && GetTickCount64() - at < 2000) return q;
+	if (!now && at && GetTickCount64() - at < 2000) return q;
 	at = GetTickCount64();
 	const std::wstring d = SimPath() + L"\\";
 	return q = There(d + L"silero_vad.onnx") && There(d + L"kokoro-multi-lang-v1_0\\model.onnx") && There(d + L"sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8\\encoder.int8.onnx") && There(d + L"Qwen3.5-4B-Q4_K_M.gguf");

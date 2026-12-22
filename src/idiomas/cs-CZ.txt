@@ -1442,3 +1442,4 @@
 1442|„{}“ v tomto systému zatím nefunguje.
 1443|Otevře se, když kliknete a chcete psát.
 1444|Tvoje webkamera v okénku nade vším.
+1445|Nahlásit odpověď AI

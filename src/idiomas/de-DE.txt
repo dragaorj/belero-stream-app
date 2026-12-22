@@ -1442,3 +1442,4 @@
 1442|„{}“ funktioniert auf diesem System noch nicht.
 1443|Öffnet sich, wenn du zum Schreiben klickst.
 1444|Deine Webcam in einem kleinen Fenster über allem.
+1445|KI-Antwort melden

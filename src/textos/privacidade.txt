@@ -7,7 +7,7 @@ O Belero Stream é um programa de live para Windows, feito pela FYW. Esta págin
 - O que você configura fica no seu computador.
 - Os dados só saem dele quando vão para um serviço que você usa, como a Twitch, para medir a sua conexão ou para o motor do OBS procurar atualizações.
 ## O que fica no seu computador
-Os ajustes ficam na pasta %APPDATA%\Belero Stream. As gravações ficam em Vídeos\Belero Stream, ou na pasta que você escolher. Os clipes ficam sempre em Vídeos\Belero Stream\Clipes.
+Os ajustes ficam na pasta %APPDATA%\Belero Stream. Na versão da Microsoft Store, ficam na pasta do pacote do app, e desinstalar também apaga esses ajustes. As gravações ficam em Vídeos\Belero Stream, ou na pasta que você escolher. Os clipes ficam sempre em Vídeos\Belero Stream\Clipes.
 - Contas e chaves: as chaves das lives, a autorização da Twitch, o segredo do LivePix e a chave do YouTube ficam protegidos pelo Windows e só abrem no seu usuário deste computador.
 - Ajustes sem essa proteção: seu nome, os canais, o nome da conta da Twitch, os títulos, os servidores das lives, o ID do LivePix, os aparelhos escolhidos, a janela capturada, os programas de som, os botões do Deck, os textos da cena, os nomes dos convidados e os caminhos dos arquivos que você usa.
 - Bot do chat: as palavras proibidas, os comandos e os avisos que você escreveu, também sem essa proteção.
@@ -57,7 +57,7 @@ Os dados ficam no computador até você apagar. “Redefinir tudo” volta os aj
 - Chat da Twitch: o nome do canal continua salvo, e o app segue lendo o chat público dele. Para parar, apague o nome no campo do canal.
 - YouTube e LivePix: no painel da live, abra “Conectar contas”, apague a chave no campo dela e aperte Pronto. Para que ela pare de valer, apague também no Google Cloud ou no LivePix. Apagar no app não apaga nada no site de cada um.
 - Histórico das lives: sair das contas não apaga o que já foi guardado. Feche o app e apague a pasta “lives”, dentro da pasta do app.
-- Tudo: saia da Twitch, feche o app e apague a pasta %APPDATA%\Belero Stream. Gravações e clipes você apaga na pasta deles.
+- Tudo: saia da Twitch, feche o app e apague a pasta %APPDATA%\Belero Stream. Na versão da Microsoft Store, basta desinstalar o app. Gravações e clipes você apaga na pasta deles.
 ## Seus direitos
 A Lei Geral de Proteção de Dados (LGPD) garante, entre outros, o direito de saber quais dados uma empresa tem sobre você e com quem ela os compartilhou, corrigir, apagar, levar para outro serviço e retirar uma autorização que você deu. Como a FYW não recebe os dados do app, quem consulta e apaga é você, no seu computador. Para dados guardados pelas plataformas, fale com cada uma. Se você escrever para a FYW, seu contato será usado só para responder, e você pode pedir para apagar a conversa. Você também pode reclamar à Agência Nacional de Proteção de Dados (ANPD).
 ## Crianças e adolescentes

@@ -60,6 +60,7 @@ cmake --build "$obra/build" -- -k 0 # segue até o fim para mostrar todos os err
 pasta=$(mktemp -d "$obra/dmg.XXXXXX")
 python3 "$aqui/monta.py" "$obra/build/Belero Stream.app/Contents/MacOS/Belero Stream" "$obra/OBS.app" "$(brew --prefix)" "$versao" "$pasta/Belero Stream.app"
 ln -s /Applications "$pasta/Applications"
+cp "$aqui/guia/Como abrir - How to open.pdf" "$pasta/" # o Mac bloqueia o app na primeira vez; o guia ensina a liberar
 dmg="$saida/Belero-Stream-$versao-mac-$(uname -m).dmg"
 hdiutil create -ov -volname "Belero Stream" -srcfolder "$pasta" -fs HFS+ -format UDZO "$dmg"
 (cd "$saida" && shasum -a 256 "$(basename "$dmg")" > "$(basename "$dmg").sha256")

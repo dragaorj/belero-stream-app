@@ -1442,3 +1442,4 @@
 1442|« {} » ne fonctionne pas encore sur ce système.
 1443|S'ouvre quand vous cliquez pour écrire.
 1444|Votre webcam dans une petite fenêtre au-dessus de tout.
+1445|Signaler une réponse de l’IA

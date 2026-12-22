@@ -1442,3 +1442,4 @@
 1442|“{}” belum berfungsi di sistem ini.
 1443|Terbuka saat Anda mengeklik untuk menulis.
 1444|Webcam kamu di jendela kecil di atas segalanya.
+1445|Laporkan jawaban AI

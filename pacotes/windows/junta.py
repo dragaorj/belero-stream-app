@@ -6,7 +6,8 @@ if sai.exists(): sys.exit(f'{sai} já existe: escolha uma pasta nova')
 def leva(de, para): para.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(de, para)
 def pasta(de, para, fora=('.pdb', '.map')):
     for f in de.rglob('*'):
-        if f.is_file() and f.suffix.lower() not in fora: leva(f, para / f.relative_to(de))
+        if f.is_file() and f.suffix.lower() not in fora and 'virtualcam' not in f.name: # a câmera virtual pede administrador, e o app não usa
+            leva(f, para / f.relative_to(de))
 for n in ('BeleroStream.exe', 'obs-ffmpeg-mux.exe', 'obs-nvenc-test.exe'): leva(app / n, sai / n)
 pasta(app / 'simone', sai / 'simone')
 M = sai / 'motor'

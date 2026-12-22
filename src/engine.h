@@ -451,7 +451,7 @@ extern std::atomic<int> voiceSt;      // 0 parada, 1 ouvindo, 2 entrando som, 3 
 // A Simone com IA: o programa à parte (pasta "simone"), que só existe na memória enquanto está ligada. Avisa com WM_SIMONE e uma linha de texto.
 extern std::wstring simDir;
 bool SimHas();   // o programa veio junto com o app
-bool SimReady(); // a IA já foi baixada
+bool SimReady(bool now = false); // a IA já foi baixada
 bool SimFits();  // este PC tem memória para ela
 bool SimUp();    // está aberta
 std::wstring SimStart(HWND notify, const std::vector<std::wstring> &scenes, const std::wstring &mic);

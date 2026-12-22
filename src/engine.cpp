@@ -1,3 +1,4 @@
+#include "pacote.h"
 #include "engine.h"
 #include <thread>
 #include <map>
@@ -3208,7 +3209,7 @@ bool EngineStart(HWND notify)
 			      "obs-outputs", "rtmp-services", "obs-filters", "obs-text", "image-source"})
 		Load(m);
 	LoadWeb();
-	LoadPlugins();
+	if (!InPackage()) LoadPlugins(); // a Microsoft Store não aceita código de fora do pacote
 	obs_post_load_modules();
 
 	// A faixa 2 do som é só dos microfones; todo o resto fica fora dela.

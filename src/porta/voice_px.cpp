@@ -18,7 +18,7 @@ void ReadSay(const std::wstring &t, const std::wstring &)
 	if (!t.empty() && !said) { said = true; blog(LOG_WARNING, "Voz: ler em voz alta ainda nao existe nesta plataforma"); }
 }
 bool SimHas() { return false; }
-bool SimReady() { return false; }
+bool SimReady(bool) { return false; }
 bool SimFits() { return false; }
 bool SimUp() { return false; }
 std::wstring SimStart(HWND, const std::vector<std::wstring> &, const std::wstring &) { return NAO; }

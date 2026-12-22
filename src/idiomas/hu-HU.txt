@@ -1442,3 +1442,4 @@
 1442|A(z) „{}” ezen a rendszeren még nem működik.
 1443|Akkor nyílik meg, amikor írni kattintasz.
 1444|A webkamerád egy kis ablakban minden felett.
+1445|MI-válasz jelentése

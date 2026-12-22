@@ -1442,3 +1442,4 @@
 1442|“{}” bu sistemde henüz çalışmıyor.
 1443|Yazmak için tıkladığınızda açılır.
 1444|Web kameran her şeyin üstünde küçük bir pencerede.
+1445|Yapay zekâ yanıtını bildir

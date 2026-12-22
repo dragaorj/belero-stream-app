@@ -1442,3 +1442,4 @@
 1442|”{}” fungerar inte på det här systemet än.
 1443|Öppnas när du klickar för att skriva.
 1444|Din webbkamera i ett litet fönster ovanpå allt.
+1445|Rapportera ett AI-svar

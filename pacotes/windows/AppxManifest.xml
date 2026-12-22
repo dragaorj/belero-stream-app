@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+	xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+	xmlns:uap6="http://schemas.microsoft.com/appx/manifest/uap/windows10/6"
+	xmlns:uap7="http://schemas.microsoft.com/appx/manifest/uap/windows10/7"
+	xmlns:uap11="http://schemas.microsoft.com/appx/manifest/uap/windows10/11"
+	xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+	IgnorableNamespaces="uap uap6 uap7 uap11 rescap">
+	<Identity Name=@NOME@ Publisher=@EDITOR@ Version=@VERSAO@ ProcessorArchitecture="x64"/>
+	<Properties>
+		<DisplayName>Belero Stream</DisplayName>
+		<PublisherDisplayName>@MOSTRA@</PublisherDisplayName>
+		<Logo>imagens\Loja.png</Logo>
+	</Properties>
+	<Dependencies>
+		<TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0"/>
+	</Dependencies>
+	<Resources>
+		<Resource Language="pt-BR"/>
+		<Resource Language="en-US"/>
+	</Resources>
+	<Applications>
+		<Application Id="BeleroStream" Executable="BeleroStream.exe" EntryPoint="Windows.FullTrustApplication">
+			<uap:VisualElements DisplayName="Belero Stream" Description="Programa grátis para fazer live" BackgroundColor="transparent" Square150x150Logo="imagens\Medio.png" Square44x44Logo="imagens\Pequeno.png">
+				<uap:DefaultTile Wide310x150Logo="imagens\Largo.png"/>
+			</uap:VisualElements>
+		</Application>
+	</Applications>
+	<Extensions>
+		<uap6:Extension Category="windows.loaderSearchPathOverride">
+			<uap6:LoaderSearchPathOverride>
+				<uap6:LoaderSearchPathEntry FolderPath="motor\bin\64bit"/>
+			</uap6:LoaderSearchPathOverride>
+		</uap6:Extension>
+	</Extensions>
+	<Capabilities>
+		<Capability Name="internetClient"/>
+		<uap11:Capability Name="graphicsCaptureWithoutBorder"/>
+		<uap7:Capability Name="globalMediaControl"/>
+		<rescap:Capability Name="runFullTrust"/>
+		<DeviceCapability Name="microphone"/>
+		<DeviceCapability Name="webcam"/>
+	</Capabilities>
+</Package>

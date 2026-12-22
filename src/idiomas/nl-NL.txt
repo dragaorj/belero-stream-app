@@ -1442,3 +1442,4 @@
 1442|‘{}’ werkt nog niet op dit systeem.
 1443|Opent wanneer je klikt om te typen.
 1444|Je webcam in een klein venster boven alles.
+1445|Een AI-antwoord melden

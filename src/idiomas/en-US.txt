@@ -1442,3 +1442,4 @@
 1442|“{}” doesn’t work on this system yet.
 1443|Opens when you click to type.
 1444|Your webcam in a small window on top of everything.
+1445|Report an AI answer

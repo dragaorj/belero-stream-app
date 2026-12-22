@@ -1442,3 +1442,4 @@
 1442|„{}” nu funcționează încă pe acest sistem.
 1443|Se deschide când dai clic ca să scrii.
 1444|Camera ta într-o fereastră mică deasupra a tot.
+1445|Raportează un răspuns AI
