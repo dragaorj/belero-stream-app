@@ -114,7 +114,9 @@ def main():
     for n in ('LICENCAS.md', 'assets/GPL-2.0.txt', 'assets/GPL-3.0.txt', 'assets/OFL-1.1.txt', 'assets/icones/LICENSE-phosphor.txt'): shutil.copy(RAIZ / n, lic)
     for p in sorted(casas):
         fs = [f for f in p.iterdir() if f.is_file() and re.match(r'(LICEN[SC]E|COPYING|COPYRIGHT|NOTICE)', f.name, re.I)]
-        if not fs: print('aviso: sem arquivo de licença em', p)
+        if not fs and p.parent.name == 'glib': # LGPL 2.1, mas o Homebrew não guarda o texto; o do Cairo é o mesmo
+            fs = [f for c in casas for f in c.glob('COPYING-LGPL-2.1')][:1]
+        if not fs: para(f'sem arquivo de licença em {p}')
         d = lic / 'homebrew' / f'{p.parent.name}-{p.name}'; d.mkdir(parents=True)
         for f in fs: shutil.copy(f, d)
 

@@ -35,7 +35,7 @@ struct FcApi {
 	FcApi()
 	{
 #ifdef __APPLE__
-		void *l = Lib({"libfontconfig.1.dylib", "/opt/homebrew/lib/libfontconfig.1.dylib", "/usr/local/lib/libfontconfig.1.dylib"});
+		void *l = Lib({"@executable_path/../Frameworks/libfontconfig.1.dylib", "libfontconfig.1.dylib", "/opt/homebrew/lib/libfontconfig.1.dylib", "/usr/local/lib/libfontconfig.1.dylib"});
 #else
 		void *l = Lib({"libfontconfig.so.1"});
 #endif
@@ -66,7 +66,7 @@ struct HbApi {
 	HbApi()
 	{
 #ifdef __APPLE__
-		void *l = Lib({"libharfbuzz.0.dylib", "/opt/homebrew/lib/libharfbuzz.0.dylib", "/usr/local/lib/libharfbuzz.0.dylib"});
+		void *l = Lib({"@executable_path/../Frameworks/libharfbuzz.0.dylib", "libharfbuzz.0.dylib", "/opt/homebrew/lib/libharfbuzz.0.dylib", "/usr/local/lib/libharfbuzz.0.dylib"});
 #else
 		void *l = Lib({"libharfbuzz.so.0"});
 #endif
