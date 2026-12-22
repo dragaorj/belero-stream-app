@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Windows | `windows/junta.py` e `windows/monta.bat` | instalador .exe com o motor junto | ver a pasta `windows` |
 | Linux | `bash pacotes/linux/pacote.sh` | `.deb` | instalado, aberto e removido no Ubuntu 26.04 (WSL, tela virtual) |
-| Mac | aba Actions do GitHub, "Mac", "Run workflow" | `.dmg` para Apple Silicon e para Intel | **nunca compilado nem aberto** |
+| Mac | aba Actions do GitHub, "Mac", "Run workflow" | `.dmg` para Apple Silicon e para Intel | compila, abre, troca de cena, grava e fecha na máquina do GitHub (Apple Silicon); **falta um Mac de verdade** |
 
 A versão vem de `src/versao.h`. Os ícones em `icones/` são a logo original ("Belero verde bola preta"), só reduzida.
 
@@ -23,6 +23,7 @@ A versão vem de `src/versao.h`. Os ícones em `icones/` são a logo original ("
 - O app exige o macOS da máquina que compilou (15) ou mais novo.
 - A assinatura é "ad-hoc", sem conta da Apple. Na primeira vez o Mac recusa; a pessoa libera em Ajustes do Sistema, Privacidade e Segurança, "Abrir Mesmo Assim". Sem esse aviso, só com a conta paga de desenvolvedor da Apple.
 - As versões das bibliotecas do Homebrew não são fixas; o registro da rodada mostra quais entraram.
+- A máquina do GitHub não tem placa de vídeo e entrega a tela em branco no formato do motor. A imagem da tela na gravação só dá para conferir num Mac de verdade.
 - O navegador do OBS (páginas, chat na live e convidados) não vai junto.
 
 ## Ao distribuir

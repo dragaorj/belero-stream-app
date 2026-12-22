@@ -32,10 +32,12 @@ fecha
 echo "# 2. Uso normal: aberto pelo terminal, que nesta máquina já pode ver a tela"
 # A máquina não tem placa de vídeo: menos quadros e só a versão deitada, para dar tempo de desenhar. A primeira parte já abriu as duas.
 mkdir -p "$d/dados"; printf '[app]\nduas_versoes=0\ntela_leve=1\n' > "$d/dados/config.ini"
-BELERO_DIAG=1 BELERO_QUADROS=10 FYW_DADOS="$d/dados" "$app/Contents/MacOS/Belero Stream" > "$d/saida.txt" 2>&1 & p=$!
+BELERO_QUADROS=10 FYW_DADOS="$d/dados" "$app/Contents/MacOS/Belero Stream" > "$d/saida.txt" 2>&1 & p=$!
 passo 3-abriu "" 16
-"$d/prova" fluxo bgra; "$d/prova" fluxo meio
-sample $p 3 -file "$d/amostra.txt" > /dev/null 2>&1; echo "## a linha da imagem"; grep -A60 "graphics thread" "$d/amostra.txt" | head -70 | cut -c1-170
+# No Apple Silicon com macOS 15 o motor pede a tela em 16 bits por cor ("meio"). A máquina virtual do GitHub entrega essa imagem em branco
+# até sem o nosso app: ali o vídeo só prova a tela de pausa (3 cores), e a imagem da tela fica para um Mac de verdade.
+minimo=20; "$d/prova" fluxo bgra; "$d/prova" fluxo meio | tee "$d/meio.txt"
+[ "$(uname -m)" = arm64 ] && grep -q 'com 1 cores (meio)' "$d/meio.txt" && { minimo=3; echo "AVISO: esta máquina não entrega a tela no formato do motor"; }
 passo 4-so-tela '^(Só tela|Screen only)$' 12
 "$d/prova" cores "$d/4-so-tela.png"
 passo 5-gravando '(Gravar|Record)$' 20
@@ -45,7 +47,7 @@ passo 6-parou '(Parar|Stop)$' 5
 echo "## gravações"
 find "$d/dados" -newer "$d/prova" -type f \( -name '*.mp4' -o -name '*.mov' -o -name '*.mkv' \) 2>/dev/null | tee "$d/videos.txt"
 [ -s "$d/videos.txt" ] || { echo "FALHOU: nenhum vídeo"; ruim=1; }
-while read -r f; do ls -l "$f"; "$d/prova" video "$f" || ruim=1; done < "$d/videos.txt"
+while read -r f; do ls -l "$f"; "$d/prova" video "$f" $minimo || ruim=1; done < "$d/videos.txt"
 fecha
 for q in primeira dados; do
 	echo "## diário: $q"; head -c 300 "$d/$q/travadas.txt" 2>/dev/null
