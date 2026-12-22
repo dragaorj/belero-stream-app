@@ -2,6 +2,7 @@
 # Uso: python guia.py   (precisa do Pillow e do Edge ou Chrome; os textos dos botões são os que a Apple usa em support.apple.com/pt-br/102445)
 import base64, html, pathlib, re, shutil, subprocess, tempfile
 from PIL import Image
+BASE = 'https://belerostream.live' # o endereço do site
 AQUI = pathlib.Path(__file__).resolve().parent; RAIZ = AQUI.parents[2]; SITE = RAIZ / 'site'; PAG = RAIZ / '.github/pagina'
 LOGO = (RAIZ / 'pacotes/icones/belero.svg').read_text('utf-8')
 LOGO = re.sub(r'width="1024" height="1024"', '', LOGO)
@@ -112,7 +113,9 @@ if SITE.exists():
 <meta name="description" content="{e(t['desc'])}">
 <link rel="icon" href="/logo.svg">
 <link rel="stylesheet" href="/estilo.css">
-<link rel="alternate" hreflang="{T[o]['lang']}" href="{la}">
+<link rel="canonical" href="{BASE}{eu}">
+<link rel="alternate" hreflang="{t['lang']}" href="{BASE}{eu}"><link rel="alternate" hreflang="{T[o]['lang']}" href="{BASE}{la}">
+<meta property="og:title" content="{e(t['titulo'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="{BASE}/img/compartilhar{"" if k == "pt" else "-en"}.jpg">
 </head>
 <body>
 <header><div class="caixa"><a class="marca" href="{casa}" style="color:inherit;text-decoration:none"><img class="logo" src="/logo.svg" alt="">Belero Stream</a><nav><a href="{casa}">{t['voltar']}</a><a href="{la}" lang="{T[o]['lang']}">{t['outra']}</a></nav></div></header>
