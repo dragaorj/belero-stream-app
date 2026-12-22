@@ -595,7 +595,7 @@ static const Face FACES[] = {
 	{L"Bahnschrift", L"Bahnschrift", nullptr, .98f, false},
 	{L"Trebuchet MS", L"Trebuchet MS", nullptr, .95f, false},
 	{L"Verdana", L"Verdana", nullptr, .84f, false},
-	{L"Chakra Petch", L"Chakra Petch", nullptr, 1.f, true}, // só para o nome do app; fica fora da lista de letras
+	{L"Google Sans", L"Fyw GSans", L"Fyw GSans SemiBold", .98f, true}, // o nome do app: é sempre esta, em qualquer letra e idioma
 };
 enum { FACE_N = 8, FACE_MARCA = 8 };
 static int faceNow = -1; // só para desenhar o nome de cada letra com ela mesma
@@ -13243,7 +13243,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	cfg.lang = LANGS[lang].code;
 	// As fontes vão dentro do próprio programa.
 	fonts = new PrivateFontCollection;
-	for (int id : {10, 11, 12, 13, 14, 15, 16, 17, 18, 19}) {
+	for (int id : {10, 11, 12, 14, 15, 16, 17, 18, 19}) {
 		HRSRC q = FindResourceW(inst, MAKEINTRESOURCEW(id), RT_RCDATA);
 		if (!q) continue;
 		void *b = LockResource(LoadResource(inst, q));

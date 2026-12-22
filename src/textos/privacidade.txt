@@ -1,14 +1,14 @@
 # Política de privacidade
 Última atualização: 22 de dezembro de 2026
-O Belero Stream é um programa de live para Windows, feito pela Fyw. Esta página conta o que ele guarda, o que ele envia e como você apaga tudo.
+O Belero Stream é um programa de live para Windows, Mac e Linux, feito pela Fyw. Esta página conta o que ele guarda, o que ele envia e como você apaga tudo.
 ## Em resumo
 - O Belero Stream não tem servidor próprio. A Fyw não recebe seus vídeos, suas chaves, seu chat nem suas estatísticas.
 - O app não tem anúncios, não mede o que você faz e não envia relatórios de erro.
 - O que você configura fica no seu computador.
 - Os dados só saem dele quando vão para um serviço que você usa, como a Twitch, para medir a sua conexão ou para o motor do OBS procurar atualizações.
 ## O que fica no seu computador
-Os ajustes ficam na pasta %APPDATA%\Belero Stream. Na versão da Microsoft Store, ficam na pasta do pacote do app, e desinstalar também apaga esses ajustes. As gravações ficam em Vídeos\Belero Stream, ou na pasta que você escolher. Os clipes ficam sempre em Vídeos\Belero Stream\Clipes.
-- Contas e chaves: as chaves das lives, a autorização da Twitch, o segredo do LivePix e a chave do YouTube ficam protegidos pelo Windows e só abrem no seu usuário deste computador.
+No Windows, os ajustes ficam na pasta %APPDATA%\Belero Stream. No Mac, em Biblioteca/Application Support/Belero Stream. No Linux, em .config/Belero Stream. Na versão da Microsoft Store, ficam na pasta do pacote do app, e desinstalar também apaga esses ajustes. As gravações ficam em Vídeos\Belero Stream, ou na pasta que você escolher. Os clipes ficam sempre em Vídeos\Belero Stream\Clipes.
+- Contas e chaves: as chaves das lives, a autorização da Twitch, o segredo do LivePix e a chave do YouTube ficam protegidos pelo Windows e só abrem no seu usuário deste computador. No Mac e no Linux, ficam cifrados com uma chave que só o seu usuário lê.
 - Ajustes sem essa proteção: seu nome, os canais, o nome da conta da Twitch, os títulos, os servidores das lives, o ID do LivePix, os aparelhos escolhidos, a janela capturada, os programas de som, os botões do Deck, os textos da cena, os nomes dos convidados e os caminhos dos arquivos que você usa.
 - Bot do chat: as palavras proibidas, os comandos e os avisos que você escreveu, também sem essa proteção.
 - Imagens da cena: cópias de algumas imagens, convertidas para aparecer na live.

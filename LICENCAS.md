@@ -36,7 +36,6 @@ Sim, sem pagar nada, inclusive em live que dá dinheiro.
 | Inter, © 2020 The Inter Project Authors | letra | SIL OFL 1.1 |
 | Google Sans, © 2025 The Google Sans Project Authors | letra | SIL OFL 1.1 |
 | Montserrat, © 2011 The Montserrat Project Authors | letra | SIL OFL 1.1 |
-| Chakra Petch, © 2018 The Chakra Petch Project Authors | letra do nome do app | SIL OFL 1.1 |
 | Phosphor Icons 2.1, © 2020 Phosphor Icons (assets/icones) | ícones da interface no Linux e no Mac | MIT |
 | Banco de dados do Unicode 15.0.0, © Unicode, Inc. (src/porta/acentos.inl) | letras com acento no Linux e no Mac | Unicode 3 |
 | Simple Icons | logos das plataformas | CC0 1.0 |

@@ -8,16 +8,16 @@ O Belero Stream é um programa livre, sob a GNU GPL, versão 3. Estas são as pe
 ## Fundo da webcam
 - MediaPipe Selfie Segmentation, do Google. Apache 2.0.
 - Robust Video Matting, de Peter Lin e outros. GPL 3.
+- ONNX Runtime, da Microsoft: roda esses modelos. MIT.
+## Simone
 - Parakeet TDT 0.6B v3, da NVIDIA, convertido pelo projeto sherpa-onnx: o ouvido da Simone. CC BY 4.0.
 - Qwen3.5 4B, da equipe Qwen (Alibaba Cloud), convertido pela Unsloth: o entendimento da Simone. Apache 2.0.
 - Kokoro, de hexgrad: a voz da Simone. Apache 2.0. A pronúncia vem do eSpeak NG. GPL 3.
 - Silero VAD, da equipe Silero: percebe quando alguém fala. MIT.
 - sherpa-onnx, do projeto k2-fsa. Apache 2.0.
 - llama.cpp e ggml, de Georgi Gerganov e outros. MIT.
-- ONNX Runtime, da Microsoft. MIT.
 - LLVM OpenMP, do projeto LLVM. Apache 2.0 com exceções do LLVM.
 ## Letras
-- Chakra Petch, © 2018 The Chakra Petch Project Authors. SIL OFL 1.1.
 - Google Sans, © 2025 The Google Sans Project Authors. SIL OFL 1.1.
 - Inter, © 2020 The Inter Project Authors. SIL OFL 1.1.
 - Montserrat, © 2011 The Montserrat Project Authors. SIL OFL 1.1.

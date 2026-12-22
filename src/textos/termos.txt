@@ -1,8 +1,8 @@
 # Termos de uso
 Última atualização: 22 de dezembro de 2026
-Estes termos valem para o Belero Stream, programa de live para Windows feito pela Fyw. Ao usar o app, você concorda com eles.
+Estes termos valem para o Belero Stream, programa de live para Windows, Mac e Linux, feito pela Fyw. Ao usar o app, você concorda com eles.
 ## O que o app faz
-Ele monta a sua cena, transmite para as plataformas que você escolher, grava e faz clipes no seu computador. O instalador do Windows já leva o motor do OBS. No Linux, o sistema instala o OBS Studio junto.
+Ele monta a sua cena, transmite para as plataformas que você escolher, grava e faz clipes no seu computador. Os instaladores do Windows e do Mac já levam o motor do OBS. No Linux, o sistema instala o OBS Studio junto.
 ## Preço
 O app é grátis, até em live que dá dinheiro. Serviços de outras empresas podem ter preço próprio, e a sua internet é por sua conta.
 ## Licença
