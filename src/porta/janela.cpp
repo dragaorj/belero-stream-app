@@ -455,7 +455,9 @@ static bool Liga()
 	SDL_SetHint(SDL_HINT_QUIT_ON_LAST_WINDOW_CLOSE, "0");
 	SDL_SetHint(SDL_HINT_MOUSE_FOCUS_CLICKTHROUGH, "1");
 	SDL_SetHint(SDL_HINT_MOUSE_AUTO_CAPTURE, "0");
+#ifndef __APPLE__ // no Mac o SDL só sabe pintar a janela pela placa: com "0" ela ficava vazia
 	SDL_SetHint(SDL_HINT_FRAMEBUFFER_ACCELERATION, "0");
+#endif
 #ifdef TEM_X11
 	Xis();
 	if (!getenv("SDL_VIDEODRIVER") && !getenv("SDL_VIDEO_DRIVER")) SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "x11"); // o motor desenha em janelas do X11
@@ -598,7 +600,7 @@ static void Mostra(Win *w, RECT r)
 	}
 #endif
 	SDL_Surface *s = SDL_GetWindowSurface(t->sw);
-	if (!s) return;
+	if (!s) { static bool told; if (!told) { told = true; fprintf(stderr, "Belero Stream: não deu para pintar a janela (%s).\n", SDL_GetError()); } return; }
 	r = Cruza(r, {0, 0, s->w, s->h});
 	if (!Tem(r)) return;
 	SDL_ConvertPixels(r.right - r.left, r.bottom - r.top, SDL_PIXELFORMAT_ARGB8888, p.px + (size_t)r.top * p.w + r.left, p.w * 4, s->format, (BYTE *)s->pixels + (size_t)r.top * s->pitch + r.left * SDL_BYTESPERPIXEL(s->format), s->pitch);
@@ -1487,6 +1489,7 @@ bool PxJanelaNativa(HWND h, PxNativa &o)
 	void *n = MacJanela(t);
 	if (!n) return false;
 	if (w->up && !w->view) {
+		SDL_GetWindowSurface(t->sw); // o SDL põe a camada dele agora; se viesse depois, taparia a prévia
 		w->view = Oc<void *>(Oc<void *>((void *)objc_getClass("NSView"), "alloc"), "initWithFrame:", MacRect{0, 0, 1, 1});
 		Oc<void>(w->view, "setWantsLayer:", (signed char)1);
 		Lugar(w);

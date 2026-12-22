@@ -4,18 +4,23 @@
 set -uo pipefail
 app=$1; d=$2; mkdir -p "$d/dados"; d=$(cd "$d" && pwd)
 swiftc -O "$(dirname "$0")/prova.swift" -o "$d/prova" || exit 1
-export FYW_DADOS="$d/dados"
 ruim=0
-"$app/Contents/MacOS/Belero Stream" > "$d/saida.txt" 2>&1 & p=$!
-vivo() { kill -0 $p 2>/dev/null || { wait $p; echo "FALHOU: o app fechou sozinho em \"$1\" (código $?)"; tail -60 "$d/saida.txt"; ls -t ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -1 | while read -r f; do cp "$f" "$d/"; head -c 9000 "$f"; done; exit 1; }; }
+# Aberto pelo sistema, como quem clica no ícone.
+open -n -a "$app" --env FYW_DADOS="$d/dados" --stdout "$d/saida.txt" --stderr "$d/saida.txt" || exit 1
+p=; for i in $(seq 20); do p=$(pgrep -f "$app/Contents/MacOS/Belero Stream" | head -1); [ -n "$p" ] && break; sleep .5; done
+[ -n "$p" ] || { echo "FALHOU: não abriu"; exit 1; }
+( sleep 4; sample $p 2 -file "$d/amostra.txt" > /dev/null 2>&1 ) & # o que ele faz enquanto abre
+vivo() { kill -0 $p 2>/dev/null || { echo "FALHOU: o app fechou sozinho em \"$1\""; tail -60 "$d/saida.txt"; ls -t ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -1 | while read -r f; do cp "$f" "$d/"; head -c 9000 "$f"; done; exit 1; }; }
 passo() { # nome regex espera
 	echo "## $1"
 	[ -z "$2" ] || "$d/prova" clica "$d/antes.png" "$2" || ruim=1
 	sleep "$3"; vivo "$1"; "$d/prova" ve "$d/$1.png" || ruim=1
 }
-passo 1-abriu "" 10
+passo 1-abriu "" 12
+"$d/prova" cores "$d/1-abriu.png"
 passo 2-inicio '^(Pular|Skip)$' 3
 passo 3-so-tela '^(Só tela|Screen only)$' 3
+"$d/prova" cores "$d/3-so-tela.png"
 passo 4-vertical '^.{0,3}Vertical$' 3
 passo 5-gravando '(Gravar|Record)$' 12
 passo 6-parou '(Parar|Stop)( |$)|Gravando|Recording' 5
@@ -25,8 +30,10 @@ find ~/Movies ~/Desktop ~/Documents "$d/dados" -newer "$d/prova" -type f \( -nam
 while read -r f; do ls -l "$f"; "$d/prova" video "$f"; done < "$d/videos.txt"
 echo "## fechou"
 kill $p; for i in 1 2 3 4 5 6 7 8 9 10; do kill -0 $p 2>/dev/null || break; sleep 1; done
-if kill -0 $p 2>/dev/null; then echo "FALHOU: não fechou em 10 s"; kill -9 $p; ruim=1; else wait $p; echo "código $?"; fi
+if kill -0 $p 2>/dev/null; then echo "FALHOU: não fechou em 10 s"; kill -9 $p; ruim=1; else echo "sim"; fi
 echo "## o que o app escreveu"; tail -60 "$d/saida.txt"
-find "$d/dados" -type f | sed "s#$d/##"
+echo "## travadas"; head -c 6000 "$d/dados/travadas.txt" 2>/dev/null
+echo "## diário"; head -c 30000 "$d/dados/log.txt" 2>/dev/null
+echo "## enquanto abria"; grep -A70 'Thread_.*[Mm]ain' "$d/amostra.txt" 2>/dev/null | head -80 | cut -c1-200
 rm -f "$d/prova"
 exit $ruim

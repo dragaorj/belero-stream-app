@@ -1,5 +1,6 @@
 // Confere o app aberto sem ninguém olhando: lê os textos da tela, clica neles e abre o vídeo gravado. Só para a máquina de teste do GitHub.
 //   prova ve <foto.png>            fotografa a tela e escreve as janelas do app e os textos
+//   prova cores <foto.png>         as cores da janela do app, em uma grade
 //   prova clica <foto.png> <regex> clica no primeiro texto que combina
 //   prova video <arquivo>          duração, tamanho e se dá para ler os quadros
 import AppKit
@@ -27,6 +28,18 @@ case "ve":
 		if !["Dock", "Window Server", "Control Center", "SystemUIServer", "Wallpaper"].contains(dono) { print("janela de \(dono): \(Int(l["Width"] ?? 0))x\(Int(l["Height"] ?? 0)) em \(Int(l["X"] ?? 0)),\(Int(l["Y"] ?? 0))") }
 	}
 	print("textos: " + le(a[2]).map { $0.t }.joined(separator: " | "))
+case "cores":
+	print("licença para ver a tela: \(CGPreflightScreenCaptureAccess())")
+	guard let im = NSImage(contentsOfFile: a[2]), let t = im.tiffRepresentation, let b = NSBitmapImageRep(data: t) else { sai("sem foto") }
+	let k = Double(b.pixelsWide) / CGDisplayBounds(CGMainDisplayID()).width
+	let ws = (CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []).filter { ($0[kCGWindowOwnerName as String] as? String) == "Belero Stream" }
+	guard let l = ws.compactMap({ $0[kCGWindowBounds as String] as? [String: Double] }).max(by: { $0["Width"]! < $1["Width"]! }) else { sai("sem janela") }
+	for y in 0..<12 {
+		print((0..<16).map { x in
+			let c = b.colorAt(x: Int((l["X"]! + (Double(x) + 0.5) / 16 * l["Width"]!) * k), y: Int((l["Y"]! + (Double(y) + 0.5) / 12 * l["Height"]!) * k))
+			return c.map { String(format: "%02x%02x%02x", Int($0.redComponent * 255), Int($0.greenComponent * 255), Int($0.blueComponent * 255)) } ?? "fora"
+		}.joined(separator: " "))
+	}
 case "clica":
 	let v = le(a[2])
 	guard let q = v.first(where: { $0.t.range(of: a[3], options: [.regularExpression, .caseInsensitive]) != nil }) else { sai("não achei \(a[3]) na tela") }
@@ -48,5 +61,5 @@ case "video":
 		fim.signal()
 	}
 	fim.wait()
-default: sai("uso: prova ve|clica|video ...")
+default: sai("uso: prova ve|cores|clica|video ...")
 }
