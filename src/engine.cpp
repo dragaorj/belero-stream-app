@@ -81,7 +81,7 @@ static bool forceX264;
 static int camFallback; // 0 o melhor tamanho da câmera, 1 o 720p, 2 o que ela preferir
 static int camW, camH, camWait;
 static void GrpTidy();
-struct Out { obs_output_t *out; obs_service_t *svc; int state; };
+struct Out { obs_output_t *out; obs_service_t *svc; int state; bool cut; }; // cut: já foi cortada, só falta o aviso de que parou
 static Out outs[O_COUNT];
 
 // ---------- texto e configurações ----------
@@ -337,7 +337,10 @@ void LoadCfg()
 			t.s[k] = min(1.f, max(.02f, gi((L"t" + q).c_str(), 300) / 1000.f));
 			CutRead(GS(sec.c_str(), (L"corte" + q).c_str()), t.cut[k]);
 		}
-		if (t.id >= 10 && t.type >= 0 && t.type < IT_COUNT) { SvgFit(t); cfg.items.push_back(t); }
+		if (t.id >= 10 && t.type >= 0 && t.type < IT_COUNT) {
+			if (iniOther.empty()) SvgFit(t); // abre o arquivo da página: num estúdio, só depois da limpeza, em StudioRead
+			cfg.items.push_back(t);
+		}
 	}
 	{
 		// Camadas: aproveita a ordem guardada e completa com o que faltar.
@@ -442,7 +445,8 @@ void LoadCfg()
 		}
 	}
 	cfg.trans = Clamp(GI(L"troca_tipo", 1), TROCA_N); cfg.transMs = min(2000, max(100, GI(L"troca_tempo", 350)));
-	cfg.vMode = Clamp(GI(L"em_pe_modo", 0), 3); cfg.vCut = min(75, max(15, GI(L"em_pe_corte", 32))); cfg.font = max(0, GI(L"letra", 0));
+	cfg.vMode = Clamp(GI(L"em_pe_modo", 0), 3); cfg.vCut = min(75, max(15, GI(L"em_pe_corte", 32))); cfg.font = max(0, GI(L"letra", 1));
+	if (!cfg.font && !GI(L"letra_nova", 0)) cfg.font = 1; // a Google Sans virou a letra do app: quem estava na de antes passa para ela, uma vez só
 	for (int k = 0; k < 2; k++) {
 		std::wstring n = std::to_wstring(k);
 		cfg.spZ[k] = min(500, max(100, GI((L"em_pe_zoom" + n).c_str(), 100))); cfg.spX[k] = GI((L"em_pe_x" + n).c_str(), 0) / 1000.f; cfg.spY[k] = GI((L"em_pe_y" + n).c_str(), 0) / 1000.f;
@@ -675,7 +679,7 @@ static void CfgWrite2()
 		const DeckKey &q = cfg.keys[i];
 		PS(sec.c_str(), L"faz", std::to_wstring(q.act)); PS(sec.c_str(), L"alvo", q.arg); PS(sec.c_str(), L"nome", q.name); PS(sec.c_str(), L"tecla", std::to_wstring(q.vk)); PS(sec.c_str(), L"junto", std::to_wstring(q.mod));
 	}
-	PI(L"troca_tipo", cfg.trans); PI(L"troca_tempo", cfg.transMs); PI(L"em_pe_modo", cfg.vMode); PI(L"em_pe_corte", cfg.vCut); PI(L"letra", cfg.font);
+	PI(L"troca_tipo", cfg.trans); PI(L"troca_tempo", cfg.transMs); PI(L"em_pe_modo", cfg.vMode); PI(L"em_pe_corte", cfg.vCut); PI(L"letra", cfg.font); PI(L"letra_nova", 1);
 	for (int k = 0; k < 2; k++) {
 		std::wstring n = std::to_wstring(k);
 		PI((L"em_pe_zoom" + n).c_str(), cfg.spZ[k]); PI((L"em_pe_x" + n).c_str(), (int)lroundf(cfg.spX[k] * 1000)); PI((L"em_pe_y" + n).c_str(), (int)lroundf(cfg.spY[k] * 1000));
@@ -2007,6 +2011,7 @@ int GrpOf(int e)
 // Grupo sem nome precisa de duas peças; pasta com nome fica até vazia. Os números são sempre 1, 2, 3.
 static void GrpTidy()
 {
+	std::lock_guard<std::recursive_mutex> k(itemsMx); // a prévia lê os grupos enquanto desenha: quem muda um grupo segura esta trava
 	auto &v = cfg.grp;
 	v.erase(std::remove_if(v.begin(), v.end(), [](const std::pair<int, int> &q) { return q.second < 1 || q.second > 30 || (q.first >= 10 ? !ItemOf(q.first) : q.first < 0 || q.first > 3); }), v.end());
 	auto &nm = cfg.grpName;
@@ -2025,7 +2030,6 @@ static void GrpTidy()
 	nm = nn;
 	cfg.grpShut = shut;
 	// As peças de um grupo ficam juntas na pilha, no lugar da que está mais na frente.
-	std::lock_guard<std::recursive_mutex> k(itemsMx);
 	for (int g = 1; g <= n; g++) {
 		std::vector<int> in, out;
 		int below = 0; // quantas de fora ficam atrás da mais alta
@@ -2036,6 +2040,7 @@ static void GrpTidy()
 }
 void GrpUndo(int g)
 {
+	std::lock_guard<std::recursive_mutex> k(itemsMx);
 	auto &v = cfg.grp;
 	v.erase(std::remove_if(v.begin(), v.end(), [g](const std::pair<int, int> &q) { return q.second == g; }), v.end());
 	if (g < (int)cfg.grpName.size()) cfg.grpName[g].clear();
@@ -2043,6 +2048,7 @@ void GrpUndo(int g)
 }
 void GrpLeave(int e)
 {
+	std::lock_guard<std::recursive_mutex> k(itemsMx);
 	auto &v = cfg.grp;
 	v.erase(std::remove_if(v.begin(), v.end(), [e](const std::pair<int, int> &q) { return q.first == e; }), v.end());
 	GrpTidy();
@@ -2058,6 +2064,7 @@ int GrpNew(const std::wstring &name)
 }
 int GrpInto(int e, int g)
 {
+	std::lock_guard<std::recursive_mutex> k(itemsMx);
 	auto &v = cfg.grp;
 	v.erase(std::remove_if(v.begin(), v.end(), [e](const std::pair<int, int> &q) { return q.first == e; }), v.end());
 	v.push_back({e, g});
@@ -2066,10 +2073,8 @@ int GrpInto(int e, int g)
 }
 void OrdSet(const std::vector<int> &front, int e, int g)
 {
-	{
-		std::lock_guard<std::recursive_mutex> k(itemsMx);
-		cfg.z.assign(front.rbegin(), front.rend());
-	}
+	std::lock_guard<std::recursive_mutex> k(itemsMx);
+	cfg.z.assign(front.rbegin(), front.rend());
 	if (g >= 0) {
 		auto &v = cfg.grp;
 		v.erase(std::remove_if(v.begin(), v.end(), [e](const std::pair<int, int> &q) { return q.first == e; }), v.end());
@@ -2105,16 +2110,14 @@ std::wstring LayFull(const std::wstring &s)
 void LayRead(const std::wstring &s)
 {
 	const auto f = LayCut(s);
+	std::lock_guard<std::recursive_mutex> k(itemsMx);
 	cfg.baseOff = 0;
 	if (f.size() < 5) return;
 	std::vector<int> z;
 	auto put = [&](int e) { if ((e >= 0 && e < 4 || e >= 10 && ItemOf(e)) && std::find(z.begin(), z.end(), e) == z.end()) z.push_back(e); };
 	for (const wchar_t *p = f[0].c_str(); *p;) { wchar_t *e; const long q = wcstol(p, &e, 10); if (e == p) break; put((int)q); p = *e ? e + 1 : e; }
-	{
-		std::lock_guard<std::recursive_mutex> k(itemsMx);
-		for (int e : cfg.z) put(e);
-		cfg.z = z;
-	}
+	for (int e : cfg.z) put(e);
+	cfg.z = z;
 	cfg.grp.clear();
 	int a, b, n;
 	for (const wchar_t *p = f[1].c_str(); swscanf_s(p, L"%d:%d,%n", &a, &b, &n) == 2; p += n) if (!GrpOf(a)) cfg.grp.push_back({a, b});
@@ -2125,6 +2128,7 @@ void LayRead(const std::wstring &s)
 }
 void GrpJoin(int e, int with)
 {
+	std::lock_guard<std::recursive_mutex> k(itemsMx);
 	int g = GrpOf(with);
 	if (!g) { g = GrpTop() + 1; if (g > 30) return; cfg.grp.push_back({with, g}); }
 	auto &v = cfg.grp;
@@ -3374,13 +3378,20 @@ bool EngineStart(HWND notify)
 	ApplyFilters();
 	for (auto &i : cfg.items) ItemMake(i);
 	obs_set_output_source(0, obs_scene_get_source(sets[0].sc));
-	obs_data_t *a = obs_data_create();
-	obs_data_set_string(a, "device_id", "default");
+	// Nasce já no aparelho escolhido: o microfone padrão não abre à toa quando a pessoa usa outro.
+	// Cada som com os seus ajustes: o OBS guarda este mesmo objeto, e dividido entre os dois o aparelho de um entrava no do outro.
+	auto born = [](const char *kind, const char *name, const std::wstring &id) {
+		obs_data_t *a = obs_data_create();
+		obs_data_set_string(a, "device_id", id.empty() ? "default" : U8(id).c_str());
 #ifdef FYW_MEDIR
-	if (GI(L"falsa", 0)) obs_data_set_string(a, "device_id", "nenhum"); // teste não abre o microfone de verdade
+		if (GI(L"falsa", 0)) obs_data_set_string(a, "device_id", "nenhum"); // teste não abre o microfone de verdade
 #endif
-	desk = obs_source_create("wasapi_output_capture", "Som do PC", a, nullptr);
-	mic = obs_source_create("wasapi_input_capture", "Microfone", a, nullptr);
+		obs_source_t *s = obs_source_create(kind, name, a, nullptr);
+		obs_data_release(a);
+		return s;
+	};
+	desk = born("wasapi_output_capture", "Som do PC", cfg.deskId);
+	mic = born("wasapi_input_capture", "Microfone", cfg.micId);
 #ifdef FYW_MEDIR
 	if (GI(L"falsa", 0) && GI(L"pessoa", 0) == 2) {
 		obs_source_release(mic);
@@ -3392,7 +3403,6 @@ bool EngineStart(HWND notify)
 		obs_source_set_audio_mixers(mic, 0x3f);
 	}
 #endif
-	obs_data_release(a);
 	fMic = obs_fader_create(OBS_FADER_CUBIC);
 	fDesk = obs_fader_create(OBS_FADER_CUBIC);
 	mMic = obs_volmeter_create(OBS_FADER_CUBIC);
@@ -3960,13 +3970,15 @@ void DisplayDestroy()
 }
 
 // ---------- saídas: plataformas, gravação e clipes usam o mesmo vídeo codificado ----------
-static void Post(int idx, int ev, int code) { PostMessageW(wnd, WM_ENGINE, (WPARAM)(idx * 16 + ev), code); }
-static int IdxOf(void *p) { return (int)(intptr_t)p; }
-static void SigStart(void *p, calldata_t *) { Post(IdxOf(p), EV_START, 0); }
-static void SigStop(void *p, calldata_t *c) { Post(IdxOf(p), EV_STOP, (int)calldata_int(c, "code")); }
-static void SigRe(void *p, calldata_t *) { Post(IdxOf(p), EV_RECONNECT, 0); }
-static void SigBack(void *p, calldata_t *) { Post(IdxOf(p), EV_BACK, 0); }
-static void SigSaved(void *p, calldata_t *) { Post(IdxOf(p), EV_SAVED, 0); }
+// O aviso diz também de qual vez ele é: um atrasado, da live que já acabou, não pode encerrar a nova.
+static int outRun[O_COUNT];
+bool OutLate(int i, int run) { return i < 0 || i >= O_COUNT || run != outRun[i]; }
+static void Post(void *p, int ev, int code) { const intptr_t v = (intptr_t)p; PostMessageW(wnd, WM_ENGINE, (WPARAM)((v >> 8) << 16 | ((v & 255) * 16 + ev)), code); }
+static void SigStart(void *p, calldata_t *) { Post(p, EV_START, 0); }
+static void SigStop(void *p, calldata_t *c) { Post(p, EV_STOP, (int)calldata_int(c, "code")); }
+static void SigRe(void *p, calldata_t *) { Post(p, EV_RECONNECT, 0); }
+static void SigBack(void *p, calldata_t *) { Post(p, EV_BACK, 0); }
+static void SigSaved(void *p, calldata_t *) { Post(p, EV_SAVED, 0); }
 
 static bool HasEncoder(const char *want)
 {
@@ -4265,7 +4277,8 @@ static bool Begin(int i, const char *type, obs_data_t *settings, obs_service_t *
 					obs_output_set_reconnect_settings(o, cfg.aTries, 3);
 				}
 				signal_handler_t *sh = obs_output_get_signal_handler(o);
-				void *p = (void *)(intptr_t)i;
+				outRun[i] = (outRun[i] + 1) & 0x3FFF;
+				void *p = (void *)((intptr_t)outRun[i] << 8 | i);
 				signal_handler_connect(sh, "start", SigStart, p);
 				signal_handler_connect(sh, "stop", SigStop, p);
 				signal_handler_connect(sh, "reconnect", SigRe, p);
@@ -4300,7 +4313,7 @@ std::wstring GoLive()
 {
 	auto use = [](int i) { return liveTest ? i == P_TWITCH : cfg.plat[i]; };
 	static const wchar_t *NAME[] = {L"Twitch", L"YouTube", L"Kick", L"TikTok", L"Instagram", L"Facebook", L"Kwai", L"X", L"LinkedIn", L"Outra"};
-	static const char *SRV[] = {"rtmp://live.twitch.tv/app", "rtmp://a.rtmp.youtube.com/live2"}; // as outras dão o endereço junto com a chave
+	static const char *SRV[] = {"rtmps://live.twitch.tv:443/app", "rtmps://a.rtmps.youtube.com:443/live2"}; // cifrado; as outras dão o endereço junto com a chave
 	bool any = false;
 	for (int i = 0; i < P_COUNT; i++) {
 		if (!use(i)) continue;
@@ -4325,13 +4338,19 @@ std::wstring GoLive()
 	}
 	return bad.empty() ? L"" : L"Não iniciou: " + bad + L".";
 }
+static std::atomic<int> cutting{0}; // quantas estão sendo cortadas agora
 void EndLive()
 {
 	for (int i = 0; i < P_COUNT; i++) {
-		if (!outs[i].out) continue;
+		if (!outs[i].out || outs[i].cut) continue;
+		if (outs[i].state == ST_ON) { obs_output_stop(outs[i].out); continue; }
 		// Enquanto conecta não há nada para terminar de enviar: corta na hora.
-		if (outs[i].state == ST_ON) obs_output_stop(outs[i].out);
-		else obs_output_force_stop(outs[i].out);
+		// Sem internet, o corte espera a conexão desistir, o que leva vários segundos: fora da linha da janela, o app não congela.
+		obs_output_t *o = obs_output_get_ref(outs[i].out);
+		if (!o) continue;
+		outs[i].cut = true;
+		cutting++;
+		std::thread([o] { obs_output_force_stop(o); obs_output_release(o); cutting--; }).detach();
 	}
 }
 static std::wstring Stamp()
@@ -4455,22 +4474,24 @@ void BothSet(bool on)
 
 void EngineStop()
 {
+	// Primeiro as gravações: o arquivo precisa fechar direito antes de sair.
+	for (int i : {O_REC, O_RECV, O_MARK, O_MARKV}) {
+		if (!outs[i].out) continue;
+		obs_output_stop(outs[i].out);
+		for (int k = 0; k < 100 && obs_output_active(outs[i].out); k++) Sleep(50);
+	}
+	FiltSave();
+	// Arquivos fechados e tudo salvo. Se a internet, um fone ou uma câmera prender a saída, o app fecha assim mesmo.
+	std::thread([] { Sleep(6000); TerminateProcess(GetCurrentProcess(), 0); }).detach();
 	for (int i = 0; i < O_COUNT; i++) {
 		if (!outs[i].out) continue;
-		// A gravação precisa fechar o arquivo direito antes de sair.
-		if (i == O_REC || i == O_RECV || i == O_MARK || i == O_MARKV) {
-			obs_output_stop(outs[i].out);
-			for (int k = 0; k < 100 && obs_output_active(outs[i].out); k++) Sleep(50);
-		}
-		if (obs_output_active(outs[i].out)) obs_output_force_stop(outs[i].out);
+		if (!outs[i].cut && obs_output_active(outs[i].out)) obs_output_force_stop(outs[i].out);
 		OutputEnded(i);
 	}
+	while (cutting) Sleep(20); // ainda conectava quando mandaram encerrar
 	// O motor desenha em outra linha de execução: para de desenhar antes de soltar a webcam.
 	BallSet(false, 0, 0);
 	obs_remove_main_rendered_callback(BallFrame, nullptr);
-	FiltSave();
-	// Arquivos fechados e tudo salvo. Se um fone ou uma câmera prender a saída, o app fecha assim mesmo.
-	std::thread([] { Sleep(6000); TerminateProcess(GetCurrentProcess(), 0); }).detach();
 	while (!plays.empty()) PlayDrop(plays.begin(), false);
 	while (!vus.empty()) VuDrop(vus.begin()->first);
 	while (!fx.empty()) FiltDrop(fx.begin()->first, false);
@@ -4646,38 +4667,64 @@ std::wstring StudioNew(const std::wstring &name)
 	}
 	return L"";
 }
-void StudioKeep()
+bool StudioKeep()
 {
-	if (!GoodId(cfg.studio)) return;
+	if (!GoodId(cfg.studio)) return false;
 	std::wstring n = StudioTitle(cfg.studio);
-	if (!n.empty()) StudioWrite(cfg.studio, n);
+	return !n.empty() && StudioWrite(cfg.studio, n);
 }
-// Um caminho de rede num arquivo de outra pessoa faria o Windows se identificar para o computador dela.
-static bool FarPath(std::wstring s)
+// Um caminho de rede num arquivo de outra pessoa faria o Windows se identificar para o computador dela, e há muitos jeitos de disfarçar um.
+// Por isso nada aqui procura o que é proibido: só passa o que é conhecido, conferido no texto inteiro.
+static bool OwnFile(const std::wstring &s) // um arquivo ou pasta deste PC: C:\pasta\nome
 {
-	size_t a = 0;
-	while (a < s.size() && (s[a] <= L' ' || s[a] == L'"' || s[a] == L'\'')) a++;
-	s.erase(0, a);
-	for (auto &c : s) c = c == L'\\' ? L'/' : (wchar_t)towlower(c);
-	const bool file = s.rfind(L"file:", 0) == 0;
-	if (file) s.erase(0, 5);
-	size_t n = 0;
-	while (n < s.size() && s[n] == L'/') n++;
-	if (n && n + 1 < s.size() && iswalpha(s[n]) && s[n + 1] == L':' && (file || n == 1)) return false; // file:///C:/...
-	if (s.rfind(L"//./display", 0) == 0) return false;
-	if (s.rfind(L"//?/", 0) == 0) { // o nome de um aparelho deste PC: \\?\usb#...
-		size_t k = 4;
-		while (k < s.size() && iswalpha(s[k])) k++;
-		if (k > 4 && k < s.size() && s[k] == L'#') return false;
+#ifdef _WIN32
+	const int d = s.size() > 2 && s[1] == L':' && (s[2] == L'\\' || s[2] == L'/') ? s[0] | 32 : 0;
+	if (d < 'a' || d > 'z') return false;
+	size_t i = 3;
+	const wchar_t *const bad = L":*?\"<>|";
+#else
+	if (s.empty() || (s[0] != L'\\' && s[0] != L'/')) return false;
+	size_t i = 1;
+	const wchar_t *const bad = L""; // aqui esses sinais cabem num nome
+#endif
+	for (size_t e; i < s.size(); i = e + 1) {
+		e = min(s.find_first_of(L"\\/", i), s.size());
+		bool name = false;
+		for (size_t k = i; k < e; k++) {
+			if (s[k] < 32 || wcschr(bad, s[k])) return false;
+			name |= s[k] != L'.' && s[k] != L' ';
+		}
+		if (!name) return false; // duas barras seguidas, "." ou ".."
 	}
-	return file || n > 1 || s.rfind(L"/??/", 0) == 0;
+	return true;
 }
-static bool FarText(const std::wstring &s) // também quando o caminho vem depois de outro texto, como em "a|b"
+// No navegador do OBS, http://absolute/ é outro nome para os arquivos do PC e da rede: o site precisa ter ponto, ser localhost ou um número entre [ ].
+static bool OwnSite(const std::wstring &s)
 {
-	for (size_t i = 0; i < s.size(); i++) {
-		const bool first = !i || wcschr(L"|;,\n\t\"'<>=(", s[i - 1]);
-		if (first && FarPath(s.substr(i, 24))) return true;
-	}
+	for (wchar_t c : s) if (c < 32) return false; // o navegador tira a quebra de linha do meio do endereço
+	const size_t a = !_wcsnicmp(s.c_str(), L"https://", 8) ? 8 : !_wcsnicmp(s.c_str(), L"http://", 7) ? 7 : 0;
+	if (!a) return false;
+	std::wstring h = s.substr(a, s.find_first_of(L"\\/?#", a) - a);
+	h.erase(0, h.rfind(L'@') + 1); // antes do @ não é o site
+	return h.find(L'.') != h.npos || h[0] == L'[' || (!_wcsnicmp(h.c_str(), L"localhost", 9) && (h.size() == 9 || h[9] == L':')); // localhostx já seria outro computador da rede
+}
+static bool OwnPage(const std::wstring &s) // um site ou uma página deste PC, como as que o app cria: file:///C:/pasta/nome.html?v=2
+{
+	if (OwnSite(s)) return true;
+	if (_wcsnicmp(s.c_str(), L"file:///", 8)) return false;
+	std::wstring f = s.substr(8, s.find_first_of(L"?#", 8) - 8);
+#ifndef _WIN32
+	if (f.compare(0, 1, L"/")) f = L"/" + f;
+#endif
+	return OwnFile(f);
+}
+// Nos ajustes de um filtro o texto é livre. Com barra, só passa se for inteiro um arquivo deste PC ou uma página.
+static bool OwnText(const std::wstring &s) { return s.find_first_of(L"\\/") == s.npos || OwnFile(s) || OwnPage(s); }
+// Com o nome de uma fonte no lugar do de um filtro, o OBS abriria o microfone ou uma página sem aparecer no painel. Os do próprio app não vêm num arquivo.
+static bool OwnFilt(const char *id)
+{
+	const char *q;
+	for (size_t i = 0; obs_enum_filter_types(i, &q); i++) if (!strcmp(q, id)) return strncmp(id, "fyw_", 4) != 0;
 	return false;
 }
 static void FarDrop(obs_data_t *d, int deep = 0)
@@ -4685,7 +4732,7 @@ static void FarDrop(obs_data_t *d, int deep = 0)
 	std::vector<std::string> gone;
 	for (obs_data_item_t *i = obs_data_first(d); i; obs_data_item_next(&i)) {
 		const auto t = obs_data_item_gettype(i);
-		if (t == OBS_DATA_STRING && FarText(W(obs_data_item_get_string(i)))) gone.push_back(obs_data_item_get_name(i));
+		if (t == OBS_DATA_STRING && !OwnText(W(obs_data_item_get_string(i)))) gone.push_back(obs_data_item_get_name(i));
 		else if (t == OBS_DATA_OBJECT || t == OBS_DATA_ARRAY) {
 			if (deep > 20) { gone.push_back(obs_data_item_get_name(i)); continue; }
 			if (t == OBS_DATA_OBJECT) {
@@ -4693,8 +4740,9 @@ static void FarDrop(obs_data_t *d, int deep = 0)
 			} else if (obs_data_array_t *a = obs_data_item_get_array(i)) {
 				for (size_t k = obs_data_array_count(a); k-- > 0;) {
 					obs_data_t *o = obs_data_array_item(a, k);
-					// O filtro VST carrega um programa do disco: só entra o que a própria pessoa escolher.
-					if (strstr(obs_data_get_string(o, "id"), "vst")) obs_data_array_erase(a, k);
+					const char *id = obs_data_get_string(o, "id");
+					// O filtro VST carrega um programa do disco: só entra o que a própria pessoa escolher. No primeiro nível, cada lista é a dos filtros de uma peça.
+					if (strstr(id, "vst") || (!deep && !OwnFilt(id))) obs_data_array_erase(a, k);
 					else FarDrop(o, deep + 1);
 					obs_data_release(o);
 				}
@@ -4704,17 +4752,41 @@ static void FarDrop(obs_data_t *d, int deep = 0)
 	}
 	for (auto &k : gone) obs_data_erase(d, k.c_str());
 }
-// Estúdio que veio de um arquivo: nada de botão que abre programa ou aperta teclas, nem de caminho de rede.
+// Estúdio que veio de um arquivo: nada de atalho de teclado, de botão que abre programa ou aperta teclas, de caminho de rede nem de microfone aberto.
 // Confere depois de ler, com os valores que o app vai mesmo usar. Quando a pessoa guarda o estúdio, a marca some.
 static void StudioClean(Cfg &c)
 {
-	auto prog = [](int a) { return a == DK_OPEN || a == DK_CLOSE || a == DK_KEYS; };
+	auto ok = [](const DeckKey &k) {
+		if (k.act == DK_VIDEO || k.act == DK_SOUND) return OwnFile(k.arg);
+		if (k.act == DK_SITE) return OwnSite(k.arg);
+		return k.act != DK_OPEN && k.act != DK_CLOSE && k.act != DK_KEYS; // nos outros, é só o número ou o nome de uma cena
+	};
 	for (auto *v : {&c.deck, &c.keys}) for (auto &k : *v) {
-		if (prog(k.act)) { k.arg.clear(); k.vk = 0; }
-		else if (FarText(k.arg)) k.arg.clear();
+		k.vk = k.mod = 0; // o atalho vale no PC inteiro: um que veio no arquivo poderia começar a live ou abrir o microfone sem a pessoa querer
+		if (!ok(k)) k.arg.clear();
 	}
-	for (auto &k : c.keys) if (k.act == DK_SITE) k.vk = 0;
-	for (auto &t : c.items) if (t.type != IT_TEXT && FarText(t.data)) t.data.clear();
+	std::set<std::string> plug;
+	for (auto &k : PlugKinds()) plug.insert(k.id);
+	std::set<int> ids;
+	for (size_t i = 0; i < c.items.size();) {
+		Item &t = c.items[i];
+		const bool twin = !ids.insert(t.id).second; // dois com o mesmo número: o som ligado de um abriria o microfone do outro
+		// Um convidado do arquivo é da sala de outra pessoa: a voz de quem abriu o estúdio iria parar lá.
+		// E um plugin com o nome de uma peça do OBS abriria qualquer uma delas, até o microfone, sem aparecer no painel Som.
+		if (twin || IsGuest(t) || (t.type == IT_PLUG && !plug.count(U8(t.data)))) {
+			if (!twin) c.z.erase(std::remove(c.z.begin(), c.z.end(), t.id), c.z.end());
+			c.items.erase(c.items.begin() + i);
+			continue;
+		}
+		if (t.type == IT_WEB && !OwnPage(t.data)) t.data.clear();
+		if ((t.type == IT_IMAGE || t.type == IT_VIDEO || t.type == IT_MUSIC || t.type == IT_SLIDES) && !OwnFile(t.data)) t.data.clear();
+		if (t.type == IT_WIN || t.type == IT_MON || t.type == IT_CAM) t.data.clear(); // é do outro PC; aqui poderia abrir a janela do mesmo programa
+		if (t.type == IT_MICX || t.type == IT_OUT) t.on = false; // o mudo do microfone não vale para eles: a pessoa liga se quiser
+		t.hide = false; // nenhum som do arquivo fica fora do painel
+		i++;
+	}
+	c.hideMic = c.hidePc = c.winHide = false; // nem o microfone, nem o som do PC, nem o de um programa
+	for (auto &a : c.apps) a.hide = false;
 }
 bool StudioRead(const std::wstring &id, Past &p)
 {
@@ -4759,13 +4831,37 @@ bool StudioRead(const std::wstring &id, Past &p)
 		iniOther = tmp;
 		LoadCfg();
 		iniOther.clear();
+		if (other) { StudioClean(cfg); GrpTidy(); }
+		for (auto &t : cfg.items) SvgFit(t);
 		p.c = cfg;
 		cfg = keep;
 	}
 	DeleteFileW(tmp.c_str());
 	Cfg &n = p.c;
-	if (other) StudioClean(n);
-	for (int i = 0; i < P_COUNT; i++) { n.key[i] = cfg.key[i]; n.server[i] = cfg.server[i]; }
+	for (int i = 0; i < P_COUNT; i++) {
+		n.key[i] = cfg.key[i]; n.server[i] = cfg.server[i];
+		if (!other) continue;
+		n.plat[i] = cfg.plat[i]; // onde a live sai é escolha da pessoa, não do arquivo
+		if (n.plat[i]) n.platHide[i] = false;
+	}
+	if (other) {
+		// Os aparelhos são os deste PC, e toda cena mostra a tela ou a janela que a pessoa já mostra agora. O monitor do arquivo não existe aqui:
+		// no lugar dele entraria o principal. E sem janela apareceria o monitor inteiro de quem mostra só uma.
+		n.camId = cfg.camId; n.micId = cfg.micId; n.deskId = cfg.deskId; n.monId = cfg.monId; n.winId = cfg.winId;
+		auto here = [](MyScene &m) { m.mon = cfg.monId; m.win = cfg.winId; };
+		for (auto &m : n.pad) here(m);
+		for (auto &m : n.mine) here(m);
+		here(n.base);
+		n.micOn = cfg.micOn; n.pauseMute = cfg.pauseMute; // o mudo do microfone também continua como estava
+		// E o que a pessoa calou no som do PC não volta para a live: nem a conversa de um programa mudo, nem a música que ela tirou do VOD.
+		n.deskOn &= cfg.deskOn; n.winOn &= cfg.winOn; n.sepSnd |= cfg.sepSnd; n.vodMus |= cfg.vodMus; n.ytMus |= cfg.ytMus;
+		for (auto &a : cfg.apps) if (!a.on) {
+			bool has = false;
+			for (auto &q : n.apps) if (q.exe == a.exe) { has = true; q.on = false; }
+			if (!has) n.apps.insert(n.apps.begin(), a);
+			for (auto &t : n.items) if (t.type == IT_APPSND && Low(t.data.substr(t.data.rfind(L':') + 1)) == a.exe) t.on = false;
+		}
+	}
 	n.monName = cfg.monName; n.lang = cfg.lang; n.recDir = cfg.recDir; n.channel = cfg.channel; n.twUser = cfg.twUser; n.twPass = cfg.twPass; for (int i = 0; i < 4; i++) n.link[i] = cfg.link[i];
 	n.one = cfg.one; n.oneX = cfg.oneX; n.oneY = cfg.oneY; n.oneW = cfg.oneW; n.me = cfg.me; n.oneBlock = cfg.oneBlock; n.barDock = cfg.barDock; n.dockX = cfg.dockX; n.dockT = cfg.dockT; n.barRes = cfg.barRes; n.blkX = cfg.blkX; n.blkY = cfg.blkY; n.blkS = cfg.blkS; n.tray = cfg.tray;
 	n.studio = id;
@@ -4793,13 +4889,8 @@ bool StudioImport(const std::wstring &file)
 	obs_data_t *a = obs_data_get_obj(d, "ajustes");
 	bool ok = false;
 	if (a) {
-		// Arquivo de outra pessoa: StudioClean tira o que é perigoso ao abrir. Os aparelhos são os deste PC.
+		// Arquivo de outra pessoa: com esta marca, StudioRead tira o que é perigoso ao abrir e usa os aparelhos deste PC.
 		obs_data_set_string(d, "importado", "1");
-		obs_data_set_string(a, "app|camera", U8(cfg.camId).c_str());
-		obs_data_set_string(a, "app|microfone", U8(cfg.micId).c_str());
-		obs_data_set_string(a, "app|saida_som", U8(cfg.deskId).c_str());
-		obs_data_set_string(a, "app|monitor", U8(cfg.monId).c_str());
-		obs_data_set_string(a, "app|janela", "");
 		obs_data_release(a);
 		std::wstring n = W(obs_data_get_string(d, "nome")).substr(0, 30);
 		obs_data_set_string(d, "nome", U8(n.empty() ? L"Estúdio" : n).c_str());
@@ -4809,6 +4900,35 @@ bool StudioImport(const std::wstring &file)
 			ok = obs_data_save_json_safe(d, U8(f).c_str(), "tmp", "bak");
 			break;
 		}
+	}
+	obs_data_release(d);
+	return ok;
+}
+// O arquivo que vai para outra pessoa: sem os convidados (o endereço deles leva a senha da sala) e sem o que só vale neste PC.
+bool StudioCopy(const std::wstring &id, const std::wstring &to)
+{
+	if (!GoodId(id) || GetFileAttributesW(to.c_str()) != INVALID_FILE_ATTRIBUTES) return false;
+	obs_data_t *d = StudioData(StudioFile(id));
+	if (!d) return false;
+	bool ok = false;
+	if (obs_data_t *a = obs_data_get_obj(d, "ajustes")) {
+		std::set<std::string> mine = {"app|meu_nome", "app|canal", "twitch|conta", "app|grav_pasta", "app|camera", "app|microfone", "app|saida_som", "app|monitor", "app|janela", "app|estudio"};
+		std::set<std::string> sec = {"telas|"};
+		std::vector<std::string> all;
+		auto part = [](const std::string &k) { return k.substr(0, k.find('|') + 1); };
+		for (obs_data_item_t *i = obs_data_first(a); i; obs_data_item_next(&i)) {
+			const std::string k = obs_data_item_get_name(i), v = obs_data_item_get_string(i), at = part(k), what = k.substr(at.size());
+			const bool item = at.rfind("item", 0) == 0;
+			all.push_back(k);
+			if (v.find("/convidado.html?") != v.npos) { if (item) sec.insert(at); else mine.insert(k); }
+			// Cada cena guarda a sua tela, e um item de monitor, webcam ou som guarda o aparelho: o de uma webcam pode ter até o número de série.
+			if (at.rfind("cena", 0) == 0 && (what == "monitor" || what == "janela")) mine.insert(k);
+			const int t = item && what == "tipo" ? atoi(v.c_str()) : -1;
+			if ((t == IT_MON || t == IT_CAM || t == IT_MICX || t == IT_OUT) && strcmp(obs_data_get_string(a, (at + "dado").c_str()), "default")) mine.insert(at + "dado"); // o padrão existe em todo PC
+		}
+		for (auto &k : all) if (mine.count(k) || sec.count(part(k))) obs_data_erase(a, k.c_str());
+		obs_data_release(a);
+		ok = obs_data_save_json(d, U8(to).c_str());
 	}
 	obs_data_release(d);
 	return ok;

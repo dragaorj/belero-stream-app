@@ -599,7 +599,7 @@ static const Face FACES[] = {
 };
 enum { FACE_N = 8, FACE_MARCA = 8 };
 static int faceNow = -1; // só para desenhar o nome de cada letra com ela mesma
-static int FaceAt() { int i = faceNow >= 0 ? faceNow : cfg.font; return i < 0 || i > FACE_MARCA || (i == FACE_MARCA && faceNow != i) ? 0 : i; }
+static int FaceAt() { int i = faceNow >= 0 ? faceNow : cfg.font; return i < 0 || i > FACE_MARCA || (i == FACE_MARCA && faceNow != i) ? 1 : i; }
 static float TxtZ() { return cfg.txt == 2 ? 1.28f : cfg.txt ? 1.14f : 1.f; }
 static Font *F(float size, int w)
 {
@@ -656,7 +656,7 @@ static void Txt(const std::wstring &pt, RectF r, float size, int w, DWORD c, int
 #else
 	const std::wstring s = rawText ? pt : Tr(pt);
 #endif
-	if (lang || cfg.txt || cfg.bold) { RectF q = r; if (cfg.txt && ax == 1 && q.Width > 40) q.Width -= 12; size = FitSize(s, q, size, w, wrap); }
+	if (lang || cfg.txt || cfg.bold || FaceAt()) { RectF q = r; if (cfg.txt && ax == 1 && q.Width > 40) q.Width -= 12; size = FitSize(s, q, size, w, wrap); }
 	if (cfg.read && onMain && G) { Matrix m; G->GetTransform(&m); PointF p(ax == 1 ? r.X + r.Width / 2 : ax ? r.GetRight() - 6 : r.X + 6, r.Y + min(r.Height / 2, 14.f)); m.TransformPoints(&p); said[{(int)p.Y, (int)p.X}] = s; }
 	StringFormat f(StringFormat::GenericTypographic());
 	f.SetAlignment(ax == 0 ? StringAlignmentNear : ax == 1 ? StringAlignmentCenter : StringAlignmentFar);
@@ -4664,21 +4664,38 @@ static void BotPage(float x, float &y, float w);
 static void BotGo();
 static void BotDone();
 static bool botWaits;
+static bool twEnter; // a pessoa pediu para entrar com a conta: só aí a autorização troca a chave da live que já está aqui
+static std::wstring twLive; // a chave foi trocada na mão no meio da live: esta é a de antes, que continua no ar até a live acabar
+// A chave da Twitch leva o número da conta: live_<número>_... Diz se ela é de outra conta, e não da que foi autorizada.
+// Vazia, pela metade ou em outro formato, não dá para saber: fica tudo como está.
+static bool TwOther(const std::wstring &key, const std::wstring &pass)
+{
+	const size_t a = key.find(L"live_"), b = a == key.npos ? a : key.find_first_not_of(L"0123456789", a + 5);
+	return b != key.npos && b > a + 5 && key[b] == L'_' && !pass.empty() && key.compare(a + 5, b - a - 5, pass, 0, pass.find(L'\n'));
+}
+// Esquece a conta da Twitch aqui e cancela a autorização lá.
+static void TwitchOff()
+{
+	if (cfg.twUser.empty() && cfg.twPass.empty()) return;
+	cfg.twUser.clear();
+	TwLeave(cfg.twPass);
+	TwFaceGot("");
+	cfg.twPass.clear();
+	BotLeft();
+}
 static void TwitchLogin()
 {
 	if (OutState(P_TWITCH)) { Say(L"Encerre a live para mudar isso."); return; }
 	if (TwBusy()) { TwStop(); Say(L"Entrada cancelada."); return; }
 	if (!cfg.twUser.empty()) {
-		cfg.twUser.clear();
-		TwLeave(cfg.twPass);
-		TwFaceGot("");
-		cfg.twPass.clear();
-		BotLeft();
+		TwitchOff();
 		SetWindowTextW(edits[E_KEY0 + P_TWITCH], L"");
 		SaveCfg();
 		Say(L"Você saiu da Twitch.");
 		return;
 	}
+	twEnter = true;
+	botWaits = false; // o pedido do bot que ela cancelou antes não conta mais
 	TwStart(wnd);
 	Redraw();
 }
@@ -4693,7 +4710,7 @@ static void TwDo(const TwJob &j)
 	if (q.pass.empty()) {
 		twWant = q;
 		twWaits = true;
-		if (!TwBusy()) TwStart(wnd);
+		if (!TwBusy()) { twEnter = false; TwStart(wnd); }
 		Say(L"Autorize a Twitch no navegador para trocar o título e o jogo.");
 		return;
 	}
@@ -4744,7 +4761,7 @@ static void OnTwJobDo(TwJob *p)
 {
 	TwJob j = *p;
 	delete p;
-	if (cfg.twPass.empty()) return; // saiu da conta no meio
+	if (cfg.twPass.empty() || (cfg.twPass != j.ask && cfg.twPass != j.was && cfg.twPass != j.pass)) return; // saiu da conta no meio, entrou em outra ou já autorizou de novo
 	if (cfg.twPass != j.pass) { cfg.twPass = j.pass; SaveCfg(); }
 	if (j.kind == TW_SAY || j.kind == TW_DEL) { BotJob(j); return; }
 	if (j.kind == TW_MODE) { ChatModeGot(j); return; }
@@ -4752,6 +4769,7 @@ static void OnTwJobDo(TwJob *p)
 	if (j.kind == TW_FACE && j.code != 401) { if (!j.pic.empty()) TwFaceGot(j.pic); return; }
 	if (j.code == 401) {
 		cfg.twPass.clear();
+		if (!twLive.empty()) cfg.twUser.clear(); // a chave já foi trocada na mão: sem autorização, o nome não diz de quem ela é
 		SaveCfg();
 		if (j.kind != TW_READ && j.kind != TW_NOW && j.kind != TW_FACE) TwDo(j);
 		return;
@@ -4791,17 +4809,28 @@ static void OnTwitch()
 	if (s == TW_WAIT) { Say(L"Confira o código " + r.code + L" no navegador e autorize."); return; }
 	if (s == TW_OPEN || s == TW_IDLE) return;
 	TwStop();
-	if (!r.pass.empty()) { cfg.twPass = r.pass; BotGot(r); }
-	const bool say = twWaits, go = twWaits || botWaits;
-	twWaits = botWaits = false;
-	if (go && !r.pass.empty()) {
-		// Veio do título ou do jogo: a chave da live não muda, e pode estar ao vivo.
+	// enter: a pessoa pediu para entrar com a conta, fora da live. in: e a chave veio. Só aí a chave que já está aqui muda.
+	const bool got = !r.pass.empty(), say = twWaits, go = twWaits || botWaits, enter = twEnter && !botWaits && !OutState(P_TWITCH), in = enter && s == TW_OK;
+	twEnter = twWaits = botWaits = false;
+	if (got && !in && TwOther(twLive.empty() ? cfg.key[P_TWITCH] : twLive, r.pass)) {
+		// Outra conta não serve: o título, o jogo e o bot iriam para um canal e a live para outro. Fica tudo como estava.
+		TwLeave(r.pass);
+		ChatModePend(false);
+		Say(enter ? L"A Twitch não liberou a chave. Cole ela aqui." : go ? L"A chave da live é de outra conta. Troque de conta no navegador e tente de novo." : L"Encerre a live para mudar isso.", true);
+		if (IsWindowVisible(wnd)) SetForegroundWindow(wnd);
+		return;
+	}
+	if (got) { cfg.twPass = r.pass; BotGot(r); }
+	if (got && !enter) {
+		// Veio do título, do jogo ou do bot, e pode estar ao vivo: a chave que já está aqui não muda. Sem nenhuma, entra a dessa conta, para ela não ter que autorizar de novo antes da live.
+		if (s == TW_OK && cfg.key[P_TWITCH].empty() && !OutState(P_TWITCH)) { cfg.key[P_TWITCH] = r.key; SetWindowTextW(edits[E_KEY0 + P_TWITCH], r.key.c_str()); }
+		// O nome só fica se a chave daqui é a dessa conta.
+		if (s == TW_OK && cfg.key[P_TWITCH] == r.key) cfg.twUser = r.name; else if (cfg.twUser != r.name) cfg.twUser.clear();
 		SaveCfg();
-		if (cfg.twUser.empty() && s == TW_OK && !OutState(P_TWITCH)) { SetWindowTextW(edits[E_KEY0 + P_TWITCH], r.key.c_str()); cfg.twUser = r.name; SaveCfg(); }
 		if (IsWindowVisible(wnd)) SetForegroundWindow(wnd);
 		if (cfg.channel.empty() && !r.login.empty()) { SetWindowTextW(edits[E_CHAN], r.login.c_str()); ChatGo(); SaveCfg(); }
-		ChatModePend(true);
-		if (say) TwDo(twWant); else Say(L"Bot ligado.");
+		ChatModePend(go);
+		if (say) TwDo(twWant); else Say(go ? std::wstring(L"Bot ligado.") : L"Twitch ligada: " + r.name);
 		return;
 	}
 	ChatModePend(false);
@@ -4812,7 +4841,8 @@ static void OnTwitch()
 			SetWindowTextW(edits[E_CHAN], r.login.c_str());
 			ChatGo();
 		}
-		if (s == TW_OK && !OutState(P_TWITCH)) {
+		if (in) {
+			cfg.key[P_TWITCH] = r.key; // antes do campo: assim ele não acha que foi trocada na mão
 			SetWindowTextW(edits[E_KEY0 + P_TWITCH], r.key.c_str());
 			cfg.twUser = r.name;
 			cfg.plat[P_TWITCH] = true;
@@ -4822,6 +4852,7 @@ static void OnTwitch()
 			TwFaceAsk();
 		} else Say(L"A Twitch não liberou a chave. Cole ela aqui.", true);
 		SaveCfg();
+		if (got && say) TwDo(twWant); // o título esperava esta mesma autorização
 	}
 	if (IsWindowVisible(wnd)) SetForegroundWindow(wnd);
 }
@@ -7629,7 +7660,7 @@ static void Look(RectF a)
 	int at = 0; // quantas entraram na lista
 	{
 		float fx = x, fw = (a.Width - 48 - 8 * (fp - 1)) / fp;
-		for (int i = 0; i < FACE_N; i++) {
+		for (int i : {1, 0, 2, 3, 4, 5, 6, 7}) { // a Google Sans, que é a do app, vem primeiro
 #ifndef _WIN32
 			static const std::vector<bool> has = [] { std::vector<bool> o; for (auto &q : FACES) o.push_back(q.own || FontFamily(q.reg).IsAvailable()); return o; }();
 			if (!has[i]) continue; // letras que vêm no Windows só aparecem se a pessoa tiver
@@ -9972,6 +10003,11 @@ static void MenuSnd(int e)
 	MenuB b;
 	b.add(b.m, L"Ligado", [e] { SndMute(e); }, t->on);
 	b.add(b.m, L"Mudar o nome", [e] { Rename(e); });
+	if (t->type == IT_MICX || t->type == IT_OUT) { // veio do estúdio de outro PC, ou o aparelho mudou: escolhe outro sem refazer o cartão
+		const bool in = t->type == IT_MICX;
+		int d = b.sub(in ? L"Trocar microfone" : L"Outra saída de som");
+		for (auto &v : Devices(in ? 1 : 4)) { std::wstring id = v.id; b.add(d, v.name, [e, id] { ItemSet(e, id); ApplyAudio(); SaveCfg(); }, t->data == id); }
+	}
 	SndMenu(b, e);
 	const bool mus = ItMusic(*t);
 	b.add(b.m, L"Este som é música", [e, mus] { if (Item *q = ItemOf(e)) q->mus = !mus; ApplyAudio(); SaveCfg(); MusSaid(!mus); }, mus);
@@ -10159,6 +10195,7 @@ static void ResetAll()
 	if (paused) SetPause(false);
 	cfg = n;
 	UiFit();
+	MakeEditFont();
 	PadsInit();
 	SetWindowTextW(edits[E_BIT], std::to_wstring(cfg.cBit).c_str());
 	SetMode(cfg.mode, cfg.accent);
@@ -12637,6 +12674,11 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			SetPropW(h, L"FywOcupado", (HANDLE)(INT_PTR)(Busy() ? 2 : 1)); // o instalador lê isto e não mexe no app no meio de uma live
 			BoxBeat();
 			GuestWatch();
+			if (!twLive.empty() && !OutState(P_TWITCH)) { // a live acabou: agora vale a chave nova
+				twLive.clear();
+				if (TwOther(cfg.key[P_TWITCH], cfg.twPass)) { TwitchOff(); SaveCfg(); }
+			}
+			if (!testing) LiveReady(cfg.plat[P_TWITCH] || liveTest, cfg.plat[P_YOUTUBE]); // o teste usa a Twitch mesmo desligada
 			if (cfg.voice) {
 				static bool first = true;
 				static std::vector<std::wstring> known;
@@ -12991,7 +13033,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 	case WM_SENSE: if (Glass()) GlassUse((DWORD *)l, false); delete[] (DWORD *)l; return 0;
 	case WM_GUEST: GuestEvent(w != 0); return 0;
 	case WM_EDIT: EditEnd((EditResult *)l); return 0;
-	case WM_ENGINE: OnEngine((int)w / 16, (int)w % 16, (int)l); return 0;
+	case WM_ENGINE: if (const int i = (int)(w & 0xFFFF); !OutLate(i / 16, (int)(w >> 16))) OnEngine(i / 16, i % 16, (int)l); return 0;
 	case WM_CTLCOLOREDIT: {
 		const int i = EditIx((HWND)l);
 		DWORD t = editBr[i] ? editFg[i] : M().text, e = editBr[i] ? editBg[i] : EditColor();
@@ -13005,7 +13047,12 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			int i = LOWORD(w) - 100;
 			std::wstring s = EditText((HWND)l);
 			if (i < P_COUNT) {
-				if (i == P_TWITCH && s != cfg.key[i]) cfg.twUser.clear(); // chave trocada na mão
+				if (i == P_TWITCH && s != cfg.key[i]) {
+					// Chave de outra conta: o título e o bot não podem continuar indo para a de antes. No meio da live, a de antes ainda é a do canal no ar.
+					if (OutState(i)) { if (twLive.empty()) twLive = cfg.key[i]; }
+					else if (TwOther(s, cfg.twPass)) { TwitchOff(); Say(L"Você saiu da Twitch."); }
+					if (cfg.twPass.empty()) cfg.twUser.clear(); // sem autorização, o nome não diz de quem é a chave nova
+				}
 				cfg.key[i] = s;
 				platBad[i] = 0;
 			}
@@ -13233,6 +13280,9 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 
 	wnd = CreateWindowExW(0, L"FywStudio", L"Belero Stream", WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, CW_USEDEFAULT, CW_USEDEFAULT, 1200, 800, nullptr, nullptr, inst, nullptr);
 	dpiK = K = GetDpiForWindow(wnd) / 96.f;
+#ifdef FYW_MEDIR
+	if (const wchar_t *z = _wgetenv(L"FYW_ESCALA")) dpiK = K = (float)wcstod(z, nullptr); // fotografa em alta mesmo num monitor comum
+#endif
 	for (HWND &pv : preview) pv = CreateWindowExW(0, L"FywPrevia", L"", WS_CHILD, 0, 0, 640, 360, wnd, nullptr, inst, nullptr);
 	const std::wstring val[] = {cfg.channel, cfg.pauseText, cfg.title, std::to_wstring(cfg.cBit), L"", L"", cfg.game, cfg.link[0], cfg.link[1], cfg.link[2], cfg.link[3], L"", L"", L"", L""};
 	for (int i = 0; i < E_COUNT; i++) {
@@ -13296,6 +13346,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	SetTimer(wnd, 1, 66, nullptr);
 	SetTimer(wnd, 2, 500, nullptr);
 	BoxStart();
+	// A chave foi trocada pela de outra conta no meio da live, e o app fechou antes de esquecer a de antes.
+	if (TwOther(cfg.key[P_TWITCH], cfg.twPass)) { TwitchOff(); SaveCfg(); Say(L"Você saiu da Twitch."); }
 	if (!cfg.twPass.empty()) { TwJob j; j.pass = cfg.twPass; TwAsk(wnd, j); TwFaceAsk(); }
 	enterAt = Now() + 200;
 	if (!cfg.toured && page == PG_STUDIO && !fxOn) TourGo(0);

@@ -1,0 +1,839 @@
+[
+ {
+  "v": "0.0.1",
+  "data": "2026-12-20",
+  "nome": {
+   "pt": "Prévia, som e Twitch",
+   "en": "Preview, audio and Twitch"
+  },
+  "novo": [
+   {
+    "pt": "Veja a sua tela na prévia antes de entrar ao vivo",
+    "en": "See your screen in the preview before you go live"
+   },
+   {
+    "pt": "Junte o som do PC e o microfone, que fica mudo num clique",
+    "en": "Mix your PC audio and your mic, and mute the mic with a click"
+   },
+   {
+    "pt": "Entre ao vivo na Twitch em 720p a 60 quadros",
+    "en": "Go live on Twitch in 720p at 60 frames per second"
+   },
+   {
+    "pt": "Atrase a live em até 2 minutos contra quem espia o jogo",
+    "en": "Delay your stream by up to 2 minutes to avoid stream snipers"
+   },
+   {
+    "pt": "A chave da live fica guardada só no seu PC",
+    "en": "Your stream key is stored only on your PC"
+   }
+  ],
+  "melhor": [],
+  "corrigido": []
+ },
+ {
+  "v": "0.0.2",
+  "data": "2026-12-20",
+  "nome": {
+   "pt": "Gravação, clipes e chat",
+   "en": "Recording, clips and chat"
+  },
+  "novo": [
+   {
+    "pt": "Guarde os últimos 15, 30 ou 60 segundos num clipe",
+    "en": "Save the last 15, 30 or 60 seconds as a clip"
+   },
+   {
+    "pt": "Clipe pelo botão, pela tecla F9 ou por voz, em português",
+    "en": "Clip with a button, the F9 key or your voice, in Portuguese"
+   },
+   {
+    "pt": "Cubra a live com um aviso quando precisar sair",
+    "en": "Cover the stream with a notice when you step away"
+   },
+   {
+    "pt": "Grave a live em vídeo no seu PC",
+    "en": "Record your stream to your PC"
+   },
+   {
+    "pt": "Leia o chat da Twitch sem sair do app",
+    "en": "Read your Twitch chat without leaving the app"
+   },
+   {
+    "pt": "Escolha entre temas claros, escuros e coloridos",
+    "en": "Choose from light, dark and colorful themes"
+   }
+  ],
+  "melhor": [],
+  "corrigido": []
+ },
+ {
+  "v": "0.0.3",
+  "data": "2026-12-20",
+  "nome": {
+   "pt": "Arraste tudo na prévia",
+   "en": "Drag anything in the preview"
+  },
+  "novo": [
+   {
+    "pt": "Arraste webcam, título, contador e chat direto na prévia",
+    "en": "Drag the webcam, title, counter and chat right in the preview"
+   },
+   {
+    "pt": "Escolha qual monitor, janela ou webcam vai para a live",
+    "en": "Choose which monitor, window or webcam goes on stream"
+   },
+   {
+    "pt": "Faça live na vertical para o TikTok",
+    "en": "Stream vertically to TikTok"
+   },
+   {
+    "pt": "Escolha a qualidade da live, da mais leve à máxima",
+    "en": "Pick your stream quality, from light to maximum"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "A gravação passou de 720p para 1080p",
+    "en": "Recordings went from 720p to 1080p"
+   },
+   {
+    "pt": "A tela do app se arruma sozinha no monitor vertical",
+    "en": "The app rearranges itself on a vertical monitor"
+   },
+   {
+    "pt": "A webcam aparece e some na hora em que você clica",
+    "en": "The webcam shows and hides the moment you click"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "O app congelava uns 5 segundos ao procurar câmeras",
+    "en": "The app froze for about 5 seconds while looking for cameras"
+   }
+  ]
+ },
+ {
+  "v": "0.1.0",
+  "data": "2026-12-20",
+  "nome": {
+   "pt": "Live com um monitor só",
+   "en": "Streaming with one monitor"
+  },
+  "novo": [
+   {
+    "pt": "Minimize o app e cuide da live por cima do jogo",
+    "en": "Minimize the app and run your stream over the game"
+   },
+   {
+    "pt": "Ponha site, imagem, vídeo, texto ou outra webcam na cena",
+    "en": "Add a website, image, video, text or another webcam to a scene"
+   },
+   {
+    "pt": "Copie a chave no site e ela entra sozinha no app",
+    "en": "Copy your key on the site and the app fills it in"
+   },
+   {
+    "pt": "Teste a live na Twitch sem ninguém ver",
+    "en": "Test your Twitch stream without anyone seeing it"
+   },
+   {
+    "pt": "Esconda o app para ele não aparecer na live",
+    "en": "Hide the app so it doesn’t show up on stream"
+   },
+   {
+    "pt": "Deixe o app perto do relógio ao fechar a janela",
+    "en": "Keep the app next to the clock when you close the window"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "O app ficou bem mais leve e fluido",
+    "en": "The app runs much lighter and smoother"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "Painéis sumiam quando você puxava a divisa entre eles",
+    "en": "Panels vanished when you dragged the line between them"
+   }
+  ]
+ },
+ {
+  "v": "0.1.1",
+  "data": "2026-12-20",
+  "nome": {
+   "pt": "Gravação em 4K e filtros",
+   "en": "4K recording and filters"
+  },
+  "novo": [
+   {
+    "pt": "Grave em 4K a 60 quadros sem mudar a live",
+    "en": "Record in 4K at 60 frames per second without changing the stream"
+   },
+   {
+    "pt": "Use 12 filtros prontos na webcam ou salve os seus",
+    "en": "Use 12 ready-made webcam filters or save your own"
+   },
+   {
+    "pt": "Crie as suas cenas, além das que já vêm prontas",
+    "en": "Create your own scenes on top of the built-in ones"
+   },
+   {
+    "pt": "Troque os painéis de lugar arrastando",
+    "en": "Swap panels by dragging them"
+   },
+   {
+    "pt": "Ponha a webcam em um de nove lugares com um clique",
+    "en": "Put the webcam in one of nine spots with a click"
+   },
+   {
+    "pt": "Ajuste live, gravação, som e atalhos na página Opções",
+    "en": "Adjust your stream, recording, sound and shortcuts on the Options page"
+   },
+   {
+    "pt": "Use o tema de vidro, claro ou escuro, que embaça o que está atrás",
+    "en": "Use the light or dark glass theme, which blurs what’s behind the app"
+   }
+  ],
+  "melhor": [],
+  "corrigido": [
+   {
+    "pt": "O app às vezes caía ao ser fechado",
+    "en": "The app sometimes crashed when you closed it"
+   }
+  ]
+ },
+ {
+  "v": "0.2.0",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "App em 25 idiomas",
+   "en": "The app in 25 languages"
+  },
+  "novo": [
+   {
+    "pt": "Use o app em 25 idiomas, com troca na hora",
+    "en": "Use the app in 25 languages and switch instantly"
+   },
+   {
+    "pt": "Mexa no microfone e no som do PC sem sair do jogo",
+    "en": "Control the mic and PC audio without leaving the game"
+   },
+   {
+    "pt": "Tranque a webcam para ela não sair do lugar",
+    "en": "Lock the webcam so it stays in place"
+   },
+   {
+    "pt": "A pasta abre sozinha quando a gravação termina",
+    "en": "The folder opens by itself when a recording ends"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "Ao arrastar um painel, você vê onde ele vai cair",
+    "en": "When you drag a panel, you can see where it will land"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "A webcam flutuante travava ao mudar de tamanho",
+    "en": "The floating webcam stuttered when you resized it"
+   }
+  ]
+ },
+ {
+  "v": "0.2.1",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Webcam sem pano verde",
+   "en": "No green screen needed"
+  },
+  "novo": [
+   {
+    "pt": "Desfoque ou recorte o fundo da webcam sem pano verde",
+    "en": "Blur or remove your webcam background without a green screen"
+   },
+   {
+    "pt": "Grave e clipe na horizontal e na vertical de uma vez",
+    "en": "Record and clip in horizontal and vertical at once"
+   },
+   {
+    "pt": "Use vários plugins do OBS dentro do app",
+    "en": "Use several OBS plugins inside the app"
+   },
+   {
+    "pt": "Desfaça e refaça com Ctrl+Z e Ctrl+Y",
+    "en": "Undo and redo with Ctrl+Z and Ctrl+Y"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "Grave, troque de cena e mexa na webcam por voz",
+    "en": "Record, switch scenes and control the webcam by voice"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "A live às vezes pegava o monitor errado",
+    "en": "The stream sometimes picked the wrong monitor"
+   },
+   {
+    "pt": "O app dizia “Tudo pronto” sem a chave da live",
+    "en": "The app said “All set” with no stream key"
+   }
+  ]
+ },
+ {
+  "v": "0.3.0",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Deck e Meus estúdios",
+   "en": "Deck and My studios"
+  },
+  "novo": [
+   {
+    "pt": "Monte um Deck de botões que flutua por cima do jogo",
+    "en": "Build a Deck of buttons that floats over your game"
+   },
+   {
+    "pt": "Salve painéis, cenas, tema e Deck como um estúdio",
+    "en": "Save panels, scenes, theme and Deck as one studio"
+   },
+   {
+    "pt": "Troque de cena com 16 transições",
+    "en": "Switch scenes with 16 transitions"
+   },
+   {
+    "pt": "Divida o vídeo vertical entre a webcam e a tela",
+    "en": "Split the vertical video between your webcam and screen"
+   },
+   {
+    "pt": "Clique num texto da prévia para mudar a frase",
+    "en": "Click any text in the preview to change it"
+   },
+   {
+    "pt": "Escolha entre oito tipos de letra",
+    "en": "Choose from eight fonts"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "Os menus ficaram num lugar só, sem páginas repetidas",
+    "en": "All menus are in one place, with no repeated pages"
+   }
+  ],
+  "corrigido": []
+ },
+ {
+  "v": "0.4.0",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Entrar com a Twitch",
+   "en": "Sign in with Twitch"
+  },
+  "novo": [
+   {
+    "pt": "Entre com a Twitch e a chave da live vem sozinha",
+    "en": "Sign in with Twitch and your stream key comes in by itself"
+   },
+   {
+    "pt": "Troque o título e o jogo da Twitch durante a live",
+    "en": "Change your Twitch title and game while you’re live"
+   },
+   {
+    "pt": "Mostre a música que está tocando, com capa e nome",
+    "en": "Show the song that’s playing, with its cover and name"
+   },
+   {
+    "pt": "Corte os silêncios da gravação sem perder o vídeo original",
+    "en": "Cut the silences from a recording and keep the original video"
+   },
+   {
+    "pt": "Corte a webcam ou uma imagem puxando a beirada",
+    "en": "Crop the webcam or an image by pulling its edge"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "O recorte do fundo acompanha melhor quem se mexe",
+    "en": "Background removal keeps up better when you move"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "Voltar os painéis ao normal fechava o app",
+    "en": "Setting the panels back to normal closed the app"
+   },
+   {
+    "pt": "O tema de vidro dava travadas",
+    "en": "The glass theme caused stutters"
+   }
+  ]
+ },
+ {
+  "v": "0.5.0",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Modo estúdio",
+   "en": "Studio mode"
+  },
+  "novo": [
+   {
+    "pt": "Prepare a próxima cena antes de mostrar na live",
+    "en": "Set up the next scene before you show it on stream"
+   },
+   {
+    "pt": "Ajuste o volume de cada programa separado",
+    "en": "Set the volume of each program on its own"
+   },
+   {
+    "pt": "Ponha qualquer menu do app como painel na tela inicial",
+    "en": "Turn any app menu into a panel on the home screen"
+   },
+   {
+    "pt": "Veja quanto o seu PC está trabalhando durante a live",
+    "en": "See how hard your PC is working during the stream"
+   },
+   {
+    "pt": "Agrupe a webcam e a moldura para andarem juntas",
+    "en": "Group the webcam and its frame so they move together"
+   },
+   {
+    "pt": "Mude a sua voz com oito efeitos, como robô e monstro",
+    "en": "Change your voice with eight effects, like robot and monster"
+   },
+   {
+    "pt": "Toque guitarra e outros instrumentos direto na live",
+    "en": "Play guitar and other instruments straight into your stream"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "GIF e outras imagens animadas tocam em repetição",
+    "en": "GIFs and other animated images play on a loop"
+   }
+  ],
+  "corrigido": []
+ },
+ {
+  "v": "0.5.1",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Cenas independentes",
+   "en": "Independent scenes"
+  },
+  "novo": [
+   {
+    "pt": "Faça live em 1440p ou 4K no YouTube",
+    "en": "Stream in 1440p or 4K on YouTube"
+   },
+   {
+    "pt": "Passe o mouse no “?” para ler uma explicação curta",
+    "en": "Hover over the “?” to read a short explanation"
+   },
+   {
+    "pt": "Na live vertical, arraste a imagem e escolha o que fica no centro",
+    "en": "In vertical streams, drag the image to choose what stays in the center"
+   },
+   {
+    "pt": "Arraste uma imagem para perto da webcam e ela encaixa",
+    "en": "Drag an image near the webcam and it snaps into place"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "O que você muda numa cena não mexe nas outras",
+    "en": "What you change in one scene leaves the others alone"
+   },
+   {
+    "pt": "A webcam ampliada para 4K ficou mais limpa e nítida",
+    "en": "The webcam upscaled to 4K looks cleaner and sharper"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "Escolher um filtro travava o app por um instante",
+    "en": "Choosing a filter froze the app for a moment"
+   },
+   {
+    "pt": "A câmera virtual de outro programa podia fechar o app",
+    "en": "Another program’s virtual camera could close the app"
+   }
+  ]
+ },
+ {
+  "v": "0.6.0",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Simone e painel da live",
+   "en": "Simone and the stream dashboard"
+  },
+  "novo": [
+   {
+    "pt": "Chame a Simone por voz, em português, e peça clipe, música ou cena",
+    "en": "Call Simone by voice, in Portuguese, and ask for clips, music or scenes"
+   },
+   {
+    "pt": "Veja público, pico, mensagens e seguidores num painel só",
+    "en": "See viewers, peak, messages and followers on one dashboard"
+   },
+   {
+    "pt": "Reveja os números das suas lives passadas",
+    "en": "Look back at the numbers from your past streams"
+   },
+   {
+    "pt": "No modo livre, ponha cada bloco onde quiser",
+    "en": "In free mode, put each block wherever you like"
+   },
+   {
+    "pt": "Mude a barra principal para cima, para baixo ou para o lado",
+    "en": "Move the main bar to the top, bottom or side"
+   },
+   {
+    "pt": "Pinte cada bloco da tela com uma cor sua",
+    "en": "Paint each block of the screen in your own color"
+   }
+  ],
+  "melhor": [],
+  "corrigido": [
+   {
+    "pt": "Reabrir os painéis trazia de volta até os que você tinha fechado",
+    "en": "Reopening the panels brought back even the ones you had closed"
+   }
+  ]
+ },
+ {
+  "v": "0.6.1",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Convidados por link",
+   "en": "Guests by link"
+  },
+  "novo": [
+   {
+    "pt": "Mande um link e o convidado entra pelo navegador",
+    "en": "Send a link and your guest joins from the browser"
+   },
+   {
+    "pt": "Mostre os convidados em grade, em destaque ou do lado",
+    "en": "Show guests in a grid, in the spotlight or on the side"
+   },
+   {
+    "pt": "Escreva título e jogo diferentes para cada plataforma",
+    "en": "Write a different title and game for each platform"
+   },
+   {
+    "pt": "Troque a barrinha por um bloco flutuante do tamanho que quiser",
+    "en": "Swap the control bar for a floating block of any size"
+   },
+   {
+    "pt": "Deixe o Deck na barra principal, na tela inicial ou flutuando",
+    "en": "Keep the Deck on the main bar, on the home screen or floating"
+   }
+  ],
+  "melhor": [],
+  "corrigido": []
+ },
+ {
+  "v": "0.7.0",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Acessibilidade e boas-vindas",
+   "en": "Accessibility and a welcome tour"
+  },
+  "novo": [
+   {
+    "pt": "Use cores para daltonismo, texto maior, alto contraste e leitura em voz alta",
+    "en": "Use color blind modes, bigger text, high contrast and read aloud"
+   },
+   {
+    "pt": "Conheça cada parte do app em poucos passos",
+    "en": "Get to know each part of the app in a few steps"
+   },
+   {
+    "pt": "Mude o tamanho de um bloco ou do app inteiro",
+    "en": "Resize a single block or the whole app"
+   },
+   {
+    "pt": "Escolha entre as interfaces Original, Névoa e Simples",
+    "en": "Choose between the Original, Mist and Simple interfaces"
+   },
+   {
+    "pt": "Divida a tela com um convidado no modo duo",
+    "en": "Split the screen with a guest in duo mode"
+   },
+   {
+    "pt": "Prenda a barra de controles no topo, embaixo ou ao lado do Iniciar",
+    "en": "Pin the control bar at the top, bottom or next to Start"
+   },
+   {
+    "pt": "Deixe o microfone nítido na imagem quando o fundo está desfocado",
+    "en": "Keep your mic sharp in the picture when the background is blurred"
+   }
+  ],
+  "melhor": [],
+  "corrigido": [
+   {
+    "pt": "O app travava ao clicar no botão de esconder da live",
+    "en": "The app froze when you clicked the button to hide it from the stream"
+   }
+  ]
+ },
+ {
+  "v": "0.7.1",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Mais lugares para transmitir",
+   "en": "More places to stream"
+  },
+  "novo": [
+   {
+    "pt": "Faça live no Instagram, Facebook, Kwai, X e LinkedIn",
+    "en": "Go live on Instagram, Facebook, Kwai, X and LinkedIn"
+   },
+   {
+    "pt": "Use qualquer outro site que dê servidor e chave",
+    "en": "Use any other site that gives you a server and a key"
+   },
+   {
+    "pt": "Veja duração, pico e seguidores quando a live acaba",
+    "en": "See the length, peak and followers when your stream ends"
+   },
+   {
+    "pt": "Saiba o que cada plataforma pede para liberar a live",
+    "en": "Find out what each platform needs before you can go live"
+   },
+   {
+    "pt": "Se a live não entrar, o app mostra o motivo",
+    "en": "If the stream doesn’t start, the app shows you why"
+   }
+  ],
+  "melhor": [],
+  "corrigido": [
+   {
+    "pt": "O menu do botão direito demorava a seguir o mouse",
+    "en": "The right-click menu lagged behind the mouse"
+   }
+  ]
+ },
+ {
+  "v": "0.8.0",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Bot do chat",
+   "en": "Chat bot"
+  },
+  "novo": [
+   {
+    "pt": "Deixe o bot apagar palavrão, link, gritaria e repetição",
+    "en": "Let the bot delete swearing, links, shouting and repeated messages"
+   },
+   {
+    "pt": "Crie comandos e avisos automáticos para o chat da Twitch",
+    "en": "Create commands and automatic notices for your Twitch chat"
+   },
+   {
+    "pt": "Guarde as peças da cena em pastas",
+    "en": "Keep the pieces of a scene in folders"
+   },
+   {
+    "pt": "Oculte as cenas prontas que você não usa",
+    "en": "Hide the built-in scenes you don’t use"
+   },
+   {
+    "pt": "Mostre a música de sete jeitos, como um disco girando",
+    "en": "Show your song in seven styles, like a spinning record"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "Tela inicial e menus mais limpos, com menos botões à mostra",
+    "en": "A cleaner home screen and menus, with fewer buttons showing"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "Esconder tudo da cena deixava a webcam e a tela aparecendo",
+    "en": "Hiding everything in a scene left the webcam and screen showing"
+   }
+  ]
+ },
+ {
+  "v": "0.8.1",
+  "data": "2026-12-21",
+  "nome": {
+   "pt": "Logo nova e prévia maior",
+   "en": "New logo and bigger preview"
+  },
+  "novo": [
+   {
+    "pt": "O app ganhou logo própria, no topo e no ícone",
+    "en": "The app got its own logo, at the top and on the icon"
+   },
+   {
+    "pt": "Tire a webcam, a tela ou o título das cenas prontas",
+    "en": "Remove the webcam, screen or title from the built-in scenes"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "O visual padrão virou preto com verde",
+    "en": "The default look became black and green"
+   },
+   {
+    "pt": "A prévia ficou maior logo que o app abre",
+    "en": "The preview is bigger as soon as the app opens"
+   },
+   {
+    "pt": "A janela abre no tamanho e no lugar que você deixou",
+    "en": "The window opens at the size and place you left it"
+   },
+   {
+    "pt": "Passe o mouse numa peça da lista para ver onde ela está",
+    "en": "Hover over a piece in the list to see where it is"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "A divisa entre os painéis travava ao ser puxada",
+    "en": "The line between panels got stuck when you dragged it"
+   }
+  ]
+ },
+ {
+  "v": "0.8.2",
+  "data": "2026-12-22",
+  "nome": {
+   "pt": "O nome Belero Stream",
+   "en": "The name Belero Stream"
+  },
+  "novo": [
+   {
+    "pt": "O app passou a se chamar Belero Stream",
+    "en": "The app is now called Belero Stream"
+   },
+   {
+    "pt": "A logo pulsa em vermelho enquanto você está ao vivo",
+    "en": "The logo pulses red while you’re live"
+   },
+   {
+    "pt": "Comece e termine um clipe por voz, do tamanho que quiser",
+    "en": "Start and end a clip by voice, as long as you like"
+   },
+   {
+    "pt": "Toque música na live sem ela ficar na gravação da Twitch",
+    "en": "Play music on stream and keep it out of the Twitch VOD"
+   },
+   {
+    "pt": "Com a IA opcional, a Simone entende pedidos do seu jeito",
+    "en": "With the optional AI, Simone understands requests in your own words"
+   },
+   {
+    "pt": "Leia privacidade, termos de uso e licenças dentro do app",
+    "en": "Read the privacy policy, terms and licenses inside the app"
+   }
+  ],
+  "melhor": [],
+  "corrigido": [
+   {
+    "pt": "A plaquinha da música não parava no canto da webcam",
+    "en": "The song card wouldn’t stay in the corner of the webcam"
+   }
+  ]
+ },
+ {
+  "v": "0.9.0",
+  "data": "2026-12-22",
+  "nome": {
+   "pt": "Windows, Linux e Mac",
+   "en": "Windows, Linux and Mac"
+  },
+  "novo": [
+   {
+    "pt": "Instale no Windows sem precisar ter o OBS",
+    "en": "Install it on Windows, with no need for OBS"
+   },
+   {
+    "pt": "Experimente a versão de teste para Linux, feita para o Ubuntu",
+    "en": "Try the test version for Linux, made for Ubuntu"
+   },
+   {
+    "pt": "Experimente a versão de teste para Mac com chip Apple",
+    "en": "Try the test version for Macs with an Apple chip"
+   },
+   {
+    "pt": "Veja o número da sua versão nas Opções",
+    "en": "See your version number in Options"
+   },
+   {
+    "pt": "Remova o app quando quiser sem perder ajustes nem gravações",
+    "en": "Uninstall the app anytime and keep your settings and recordings"
+   }
+  ],
+  "melhor": [],
+  "corrigido": []
+ },
+ {
+  "v": "0.9.1",
+  "data": "2026-12-22",
+  "nome": {
+   "pt": "Chat mais completo",
+   "en": "A more complete chat"
+  },
+  "novo": [
+   {
+    "pt": "Simule mensagens no chat para testar antes da live",
+    "en": "Simulate chat messages to test before you go live"
+   },
+   {
+    "pt": "Responda no chat da Twitch, use o modo lento e escolha quem fala",
+    "en": "Reply in Twitch chat, use slow mode and choose who can chat"
+   },
+   {
+    "pt": "Siga um guia com figuras para abrir o app no Mac",
+    "en": "Follow a picture guide to open the app on a Mac"
+   },
+   {
+    "pt": "O código do app agora é público, com licença GPL 3",
+    "en": "The app’s code is now public, under the GPL 3 license"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "Arraste uma cena para mudar a ordem ou solte em outra para agrupar",
+    "en": "Drag a scene to reorder it, or drop it on another to group them"
+   },
+   {
+    "pt": "O app inteiro agora usa a letra Google Sans",
+    "en": "The whole app now uses the Google Sans font"
+   },
+   {
+    "pt": "Abrir um estúdio de outra pessoa ficou mais seguro",
+    "en": "Opening a studio made by someone else is safer"
+   },
+   {
+    "pt": "A live na Twitch e no YouTube vai por conexão segura",
+    "en": "Twitch and YouTube streams go over a secure connection"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "Na janela vertical, as opções abriam sem botão de voltar",
+    "en": "In a vertical window, the settings opened with no back button"
+   },
+   {
+    "pt": "A Simone errava alguns sons, números e horas ao falar",
+    "en": "Simone got some sounds, numbers and times wrong when speaking"
+   },
+   {
+    "pt": "Abrir um estúdio importado apagava as cenas de quem ainda não tinha criado o seu",
+    "en": "Opening an imported studio erased your scenes if you hadn’t created a studio yet"
+   },
+   {
+    "pt": "Sem internet, o app congelava alguns segundos ao encerrar a live",
+    "en": "With no internet, the app froze for a few seconds when ending a stream"
+   }
+  ]
+ }
+]

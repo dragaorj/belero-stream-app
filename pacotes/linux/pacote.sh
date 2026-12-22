@@ -35,7 +35,7 @@ cat > "$p/DEBIAN/control" <<F
 Package: belero-stream
 Version: $versao
 Architecture: $arq
-Maintainer: ${MANTENEDOR:-FYW <belero-stream@localhost>}
+Maintainer: ${MANTENEDOR:-Fyw <belero-stream@localhost>}
 Section: video
 Priority: optional
 Installed-Size: $(du -sk --exclude=DEBIAN "$p" | cut -f1)

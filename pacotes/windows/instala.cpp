@@ -1,9 +1,9 @@
 // Instalador do Belero Stream para Windows. Um arquivo só: o programa e, colado no fim dele, o app comprimido.
 //   instala.exe                      abre a janela
 //   instala.exe /S [/D=pasta]        instala sem perguntar
-//   desinstalar.exe /remover         tira o app (os ajustes e as gravações da pessoa ficam)
+//   desinstalar.exe [/remover [/S]]  tira o app. Os ajustes e as gravações ficam; a IA da Simone só sai se a pessoa disser sim (com /S, fica)
 //   instala.exe /empacota <pasta> <saída.exe>   monta o instalador (só para quem faz o app)
-// Com /teste não cria atalho nem mexe na lista de programas do Windows.
+// Com /teste não cria atalho nem mexe na lista de programas do Windows ou na IA da Simone.
 #define NOMINMAX
 #include <windows.h>
 #include <bcrypt.h>
@@ -140,17 +140,38 @@ static bool Acha(FILE *i, Fim &f)
 {
 	return i && !_fseeki64(i, -(long long)sizeof f, SEEK_END) && fread(&f, sizeof f, 1, i) == 1 && !memcmp(f.selo, SELO, 16);
 }
+static wstring Local(const wchar_t *r) // caminho dentro de %LOCALAPPDATA%; vazio se o Windows não disser onde é
+{
+	PWSTR p = nullptr;
+	SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &p);
+	wstring s = p ? p + wstring(r) : L"";
+	CoTaskMemFree(p);
+	return s;
+}
 static wstring Pasta()
 {
 	wchar_t b[2048]; DWORD n = sizeof b;
 	if (!teste && !RegGetValueW(HKEY_CURRENT_USER, CHAVE, L"InstallLocation", RRF_RT_REG_SZ, nullptr, b, &n) && *b) return b;
-	PWSTR p = nullptr;
-	SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &p);
-	wstring s = wstring(p ? p : L"") + L"\\Programs\\Belero Stream";
-	CoTaskMemFree(p);
-	return s;
+	return Local(L"\\Programs\\Belero Stream");
 }
 static bool Aberto() { return !teste && FindWindowW(L"FywStudio", nullptr); }
+static const wchar_t *Feche() { return T(L"O Belero Stream está aberto. Feche o app e tente de novo.", L"Belero Stream is open. Close it and try again."); }
+struct Trava { // a mesma que o app usa para não abrir duas vezes: com ela na mão, ele não abre no meio da troca
+	HANDLE h = nullptr; bool dele = false;
+	Trava()
+	{
+		for (int i = 0; i < 60 && !teste; i++) { // ao fechar, o app some da tela uns segundos antes de terminar: aí espera por ele, até 15 s
+			h = CreateMutexW(nullptr, FALSE, L"FywStudioAberto");
+			const DWORD q = GetLastError();
+			dele = q == ERROR_ALREADY_EXISTS || q == ERROR_ACCESS_DENIED;
+			if (!dele || Aberto()) return;
+			if (h) CloseHandle(h);
+			h = nullptr;
+			Sleep(250);
+		}
+	}
+	~Trava() { if (h) CloseHandle(h); }
+};
 // Só nomes simples, dentro da pasta: nada de "..", unidade ou caminho absoluto.
 static bool Seguro(const wstring &n)
 {
@@ -158,9 +179,12 @@ static bool Seguro(const wstring &n)
 	for (auto &p : fs::path(n)) if (p == L"..") return false;
 	return true;
 }
-static std::set<wstring> Lista(const fs::path &d)
+// Para o Windows, "Qt6Core.dll" e "qt6core.dll" são o mesmo arquivo: um nome que só mudou de maiúscula não é sobra da versão antiga.
+struct Ordem { bool operator()(const wstring &a, const wstring &b) const { return _wcsicmp(a.c_str(), b.c_str()) < 0; } };
+typedef std::set<wstring, Ordem> Nomes;
+static Nomes Lista(const fs::path &d)
 {
-	std::set<wstring> s;
+	Nomes s;
 	if (FILE *i = _wfopen((d / L"instalado.txt").c_str(), L"rb")) {
 		string t; char b[4096];
 		for (size_t n; (n = fread(b, 1, sizeof b, i)) > 0;) t.append(b, n);
@@ -169,7 +193,20 @@ static std::set<wstring> Lista(const fs::path &d)
 	}
 	return s;
 }
-static void Tira(const fs::path &d, const std::set<wstring> &v) // apaga só o que o instalador pôs, e as pastas que ficarem vazias
+static bool Anota(const fs::path &d, const Nomes &v) // grava a lista que Lista() lê
+{
+	string t;
+	for (auto &n : v) t += U8(n) + "\n";
+	FILE *l = _wfopen((d / L"instalado.txt").c_str(), L"wb");
+	const bool ok = l && fwrite(t.data(), 1, t.size(), l) == t.size();
+	return !(l && fclose(l)) && ok;
+}
+static void TiraVazia(const fs::path &p) // confere antes: RemoveDirectoryW tira um atalho de pasta (junção) mesmo com arquivos do outro lado
+{
+	std::error_code e;
+	if (fs::is_empty(p, e) && !e) RemoveDirectoryW(p.c_str());
+}
+static void Tira(const fs::path &d, const Nomes &v) // apaga só o que o instalador pôs, e as pastas que ficarem vazias
 {
 	std::error_code e;
 	std::set<fs::path> dirs;
@@ -177,7 +214,42 @@ static void Tira(const fs::path &d, const std::set<wstring> &v) // apaga só o q
 		fs::remove(d / n, e);
 		for (fs::path p = fs::path(n).parent_path(); !p.empty(); p = p.parent_path()) dirs.insert(p);
 	}
-	for (auto i = dirs.rbegin(); i != dirs.rend(); ++i) RemoveDirectoryW((d / *i).c_str());
+	for (auto i = dirs.rbegin(); i != dirs.rend(); ++i) TiraVazia(d / *i);
+}
+static bool Existe(const fs::path &p) { return GetFileAttributesW(p.c_str()) != INVALID_FILE_ATTRIBUTES; }
+// Muda um arquivo de lugar. O antivírus às vezes segura um arquivo por um instante: tenta de novo.
+// Se a pessoa levou uma pasta do app para outro disco, o Windows copia e depois apaga. Quando não consegue apagar, ele diz que deu certo e o original fica.
+static bool Leva(const fs::path &a, const fs::path &b, DWORD como = 0)
+{
+	std::error_code e;
+	fs::create_directories(b.parent_path(), e);
+	for (int i = 0; i < 6; i++) {
+		if (MoveFileExW(a.c_str(), b.c_str(), MOVEFILE_COPY_ALLOWED | como)) {
+			for (; i < 6 && Existe(a) && !DeleteFileW(a.c_str()); i++) Sleep(150);
+			return true;
+		}
+		const DWORD q = GetLastError();
+		if (q != ERROR_SHARING_VIOLATION && q != ERROR_ACCESS_DENIED) return false;
+		Sleep(150);
+	}
+	return false;
+}
+static const wchar_t *NOVA = L".belero-nova", *VELHA = L".belero-velha"; // pastas de passagem da instalação, dentro da pasta do app
+static void Apaga(const fs::path &p) // o remove_all para no primeiro arquivo preso; aqui ele não segura os outros
+{
+	std::error_code e;
+	if (fs::symlink_status(p, e).type() == fs::file_type::directory) for (fs::directory_iterator i(p, e), z; !e && i != z; i.increment(e)) Apaga(i->path());
+	fs::remove(p, e);
+}
+static void Varre(const fs::path &d, const wchar_t *que, Nomes *tinha = nullptr) // tira de "d" o que começa com este nome; "tinha" recebe as listas que estavam lá dentro
+{
+	std::error_code e;
+	std::vector<fs::path> v;
+	for (fs::directory_iterator i(d, e), z; !e && i != z; i.increment(e)) if (i->path().filename().wstring().rfind(que, 0) == 0) v.push_back(i->path());
+	for (auto &p : v) {
+		if (tinha) tinha->merge(Lista(p));
+		for (int t = 0; t < 6 && Existe(p); t++) { if (t) Sleep(150); Apaga(p); }
+	}
 }
 static void Atalho(REFKNOWNFOLDERID id, const fs::path &exe, bool cria)
 {
@@ -206,7 +278,7 @@ static void Registra(const fs::path &d, u64 bytes)
 	auto s = [&](const wchar_t *n, const wstring &v) { RegSetValueExW(k, n, 0, REG_SZ, (const BYTE *)v.c_str(), (DWORD)(v.size() + 1) * 2); };
 	auto n = [&](const wchar_t *c, DWORD v) { RegSetValueExW(k, c, 0, REG_DWORD, (const BYTE *)&v, 4); };
 	const wstring q = L"\"" + (d / L"desinstalar.exe").wstring() + L"\"";
-	s(L"DisplayName", L"Belero Stream"); s(L"DisplayVersion", W(VERSAO)); s(L"Publisher", L"FYW");
+	s(L"DisplayName", L"Belero Stream"); s(L"DisplayVersion", W(VERSAO)); s(L"Publisher", L"Fyw");
 	s(L"DisplayIcon", (d / L"BeleroStream.exe").wstring()); s(L"InstallLocation", d.wstring());
 	s(L"UninstallString", q + L" /remover"); s(L"QuietUninstallString", q + L" /remover /S");
 	n(L"EstimatedSize", (DWORD)(bytes >> 10)); n(L"NoModify", 1); n(L"NoRepair", 1);
@@ -234,14 +306,20 @@ static wstring Instala(const fs::path &d)
 	}
 	std::error_code e;
 	fs::create_directories(d, e);
+	// A sobra de uma instalação interrompida sai antes de medir o espaço. A lista que estiver nela diz o que mais tirar no fim.
+	const auto tinha = Lista(d); auto old = tinha;
+	Varre(d, NOVA, &old); Varre(d, VELHA, &old);
+	if (old != tinha) Anota(d, old); // se esta também não terminar, a próxima ainda sabe o que é do app
 	const auto sp = fs::space(d, e);
 	if (e) return T(L"Não consegui criar a pasta do app.", L"Couldn’t create the app folder.");
 	if (sp.available < f.total + (200ull << 20)) return T(L"Falta espaço no disco. O Belero Stream precisa de 800 MB livres.", L"Not enough disk space. Belero Stream needs 800 MB free.");
-	const auto old = Lista(d);
-	std::set<wstring> now;
+	// Tudo é gravado e conferido numa pasta ao lado. O app que já funciona só é tocado no fim, numa troca de nomes que volta atrás se falhar.
+	const fs::path nova = d / NOVA;
+	struct Sai { const fs::path &d; ~Sai() { Varre(d, NOVA); } } sai{d};
+	Nomes now;
 	_fseeki64(i, f.pos, SEEK_SET);
 	string head; // pedaço do cabeçalho do próximo arquivo
-	u64 left = 0, done = 0; FILE *o = nullptr; bool bad = false; wstring busy;
+	u64 left = 0, done = 0; FILE *o = nullptr; bool bad = false;
 	auto feed = [&](const char *p, size_t n) {
 		done += n;
 		while (n && !bad) {
@@ -261,10 +339,10 @@ static wstring Instala(const fs::path &d)
 			memcpy(&left, head.data() + 4 + nn, 8);
 			head.clear();
 			if (!Seguro(name)) { bad = true; return; }
-			const fs::path to = d / name;
+			const fs::path to = nova / name;
 			fs::create_directories(to.parent_path(), e);
 			o = _wfopen(to.c_str(), L"wb");
-			if (!o) { busy = name; bad = true; return; }
+			if (!o) { bad = true; return; }
 			now.insert(name);
 			if (!left) { fclose(o); o = nullptr; }
 		}
@@ -283,22 +361,42 @@ static wstring Instala(const fs::path &d)
 	}
 	CloseDecompressor(c);
 	if (o) fclose(o);
-	if (!busy.empty()) return wstring(T(L"Feche o Belero Stream e tente de novo. Arquivo em uso: ", L"Close Belero Stream and try again. File in use: ")) + busy;
-	if (bad || now.size() != f.arqs) return T(L"Não consegui gravar os arquivos do app. Tente de novo.", L"Couldn’t write the app files. Try again.");
+	const wchar_t *GRAVA = T(L"Não consegui gravar os arquivos do app. Tente de novo.", L"Couldn’t write the app files. Try again.");
+	if (bad || now.size() != f.arqs) return GRAVA;
 	{ // o desinstalador é este mesmo programa, sem o app colado
-		FILE *u = _wfopen((d / L"desinstalar.exe").c_str(), L"wb");
+		FILE *u = _wfopen((nova / L"desinstalar.exe").c_str(), L"wb");
 		std::vector<char> m((size_t)f.pos);
 		_fseeki64(i, 0, SEEK_SET);
 		const bool ok = u && fread(m.data(), 1, m.size(), i) == m.size() && fwrite(m.data(), 1, m.size(), u) == m.size();
-		if ((u && fclose(u)) || !ok) return T(L"Não consegui gravar os arquivos do app. Tente de novo.", L"Couldn’t write the app files. Try again.");
+		if ((u && fclose(u)) || !ok) return GRAVA;
 	}
-	now.insert(L"desinstalar.exe");
-	string t;
-	for (auto &n : now) t += U8(n) + "\n";
-	t += "instalado.txt\n";
-	if (FILE *l = _wfopen((d / L"instalado.txt").c_str(), L"wb")) { fwrite(t.data(), 1, t.size(), l); fclose(l); }
-	std::set<wstring> gone; // o que a versão anterior tinha e esta não tem mais
-	for (auto &n : old) if (!now.count(n) && n != L"instalado.txt") gone.insert(n);
+	now.insert(L"desinstalar.exe"); now.insert(L"instalado.txt");
+	if (!Anota(nova, now)) return GRAVA;
+	const Trava trava;
+	if (Aberto() || trava.dele) return Feche(); // a pessoa abriu o app enquanto os arquivos eram gravados; nada foi trocado ainda
+	fs::path velha = d / VELHA;
+	for (int q = 2; Existe(velha); q++) velha = d / (VELHA + std::to_wstring(q)); // a de antes ainda está em uso
+	std::vector<wstring> foi; wstring preso;
+	for (auto &n : now) {
+		if (Existe(d / n) && (!Leva(d / n, velha / n) || Existe(d / n))) { preso = n; break; }
+		foi.push_back(n);
+		if (!Leva(nova / n, d / n)) { preso = n; break; }
+	}
+	if (!preso.empty()) {
+		bool volta = true;
+		Nomes mais; // o que não existia antes sai, junto com as pastas criadas para ele
+		for (auto &n : foi) {
+			// Mudar de lugar dá certo até com um .exe aberto; apagar, não. Se o novo não sair, o antigo tenta entrar por cima dele.
+			if (Existe(d / n)) Leva(d / n, nova / n, MOVEFILE_REPLACE_EXISTING);
+			if (Existe(velha / n)) volta &= Leva(velha / n, d / n, MOVEFILE_REPLACE_EXISTING); else mais.insert(n);
+		}
+		Tira(d, mais);
+		if (volta) Varre(d, VELHA);
+		return wstring(T(L"Feche o Belero Stream e tente de novo. Arquivo em uso: ", L"Close Belero Stream and try again. File in use: ")) + preso;
+	}
+	Varre(d, VELHA);
+	Nomes gone; // o que a versão anterior tinha e esta não tem mais
+	for (auto &n : old) if (!now.count(n)) gone.insert(n);
 	Tira(d, gone);
 	if (!teste) {
 		Atalho(FOLDERID_Desktop, d / L"BeleroStream.exe", true);
@@ -309,35 +407,48 @@ static wstring Instala(const fs::path &d)
 	andou = 1000;
 	return L"";
 }
-static int Remove(fs::path d, bool filho)
+static int Remove(fs::path d, bool filho, bool ia)
 {
+	std::error_code e;
+	const fs::path sim = Local(L"\\Belero Stream\\simone"); // a IA que a Simone baixou fica fora da pasta do app
+	auto pedeFechar = [] { if (!mudo) MessageBoxW(nullptr, T(L"Feche o Belero Stream antes de remover.", L"Close Belero Stream before removing it."), L"Belero Stream", MB_ICONINFORMATION); return 3; };
 	if (!filho) { // roda de uma cópia na pasta temporária, para poder apagar a si mesmo
-		if (Aberto()) {
-			if (!mudo) MessageBoxW(nullptr, T(L"Feche o Belero Stream antes de remover.", L"Close Belero Stream before removing it."), L"Belero Stream", MB_ICONINFORMATION);
-			return 3;
-		}
+		if (Aberto()) return pedeFechar();
 		if (!mudo && MessageBoxW(nullptr, T(L"Remover o Belero Stream deste PC?\n\nOs seus ajustes e as suas gravações continuam guardados.", L"Remove Belero Stream from this PC?\n\nYour settings and recordings will be kept."), L"Belero Stream", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) return 1;
+		// Pergunta em vez de apagar direto: a versão da loja usa a mesma pasta. Sem ninguém para responder, ela fica.
+		ia = !mudo && !teste && Existe(sim) && !fs::is_empty(sim, e) && MessageBoxW(nullptr, T(L"Apagar também a IA da Simone?\n\nEla ocupa até 3,6 GB. Dá para baixar de novo quando quiser.", L"Delete Simone’s AI too?\n\nIt uses up to 3.6 GB. You can download it again whenever you like."), L"Belero Stream", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES;
 		wchar_t t[MAX_PATH];
 		GetTempPathW(MAX_PATH, t);
 		const wstring c = wstring(t) + L"belero-remover-" + std::to_wstring(GetCurrentProcessId()) + L".exe";
 		if (!CopyFileW(Me().c_str(), c.c_str(), FALSE)) return 2;
-		wstring cmd = L"\"" + c + L"\" /remover /filho" + (mudo ? L" /S" : L"") + (teste ? L" /teste" : L"") + L" /D=" + d.wstring();
+		wstring cmd = L"\"" + c + L"\" /remover /filho" + (mudo ? L" /S" : L"") + (teste ? L" /teste" : L"") + (ia ? L" /ia" : L"") + L" /D=" + d.wstring();
 		STARTUPINFOW si{sizeof si}; PROCESS_INFORMATION pi;
 		if (!CreateProcessW(c.c_str(), &cmd[0], nullptr, nullptr, FALSE, 0, nullptr, t, &si, &pi)) return 2;
 		CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
 		return 0;
 	}
 	Sleep(900);
-	const auto v = Lista(d);
-	if (v.empty()) return 2;
+	if (Trava().dele && Aberto()) return pedeFechar(); // se o app ainda está fechando, a Trava espera: até terminar, ele segura os arquivos
+	auto v = Lista(d);
+	Varre(d, NOVA, &v); Varre(d, VELHA, &v); // uma troca interrompida deixa nelas a lista da outra versão
+	if (v.empty()) { // sem a lista não dá para saber o que é do app
+		if (!mudo) MessageBoxW(nullptr, T(L"Não consegui remover o Belero Stream. Instale de novo e depois remova.", L"Couldn’t remove Belero Stream. Install it again and then remove it."), L"Belero Stream", MB_ICONINFORMATION);
+		return 2;
+	}
 	if (!teste) {
 		Atalho(FOLDERID_Desktop, d / L"BeleroStream.exe", false);
 		Atalho(FOLDERID_Programs, d / L"BeleroStream.exe", false);
-		RegDeleteTreeW(HKEY_CURRENT_USER, CHAVE);
+		const fs::path r = Pasta(); // uma cópia velha não tira da lista do Windows a instalação que vale
+		if (!Existe(r / L"desinstalar.exe") || fs::equivalent(r, d, e)) RegDeleteTreeW(HKEY_CURRENT_USER, CHAVE);
 	}
 	Tira(d, v);
-	RemoveDirectoryW(d.c_str());
-	if (!mudo) MessageBoxW(nullptr, T(L"O Belero Stream foi removido.", L"Belero Stream was removed."), L"Belero Stream", MB_ICONINFORMATION);
+	TiraVazia(d);
+	wstring fim = T(L"O Belero Stream foi removido.", L"Belero Stream was removed.");
+	if (ia) {
+		Varre(sim, L""); TiraVazia(sim); TiraVazia(sim.parent_path()); // primeiro o que está dentro: vale também para quem levou a pasta para outro disco
+		if (Existe(sim)) fim += T(L"\n\nNão consegui apagar a IA da Simone. Ela ficou nesta pasta:\n", L"\n\nCouldn’t delete Simone’s AI. It’s still in this folder:\n") + sim.wstring();
+	}
+	if (!mudo) MessageBoxW(nullptr, fim.c_str(), L"Belero Stream", MB_ICONINFORMATION);
 	MoveFileExW(Me().c_str(), nullptr, MOVEFILE_DELAY_UNTIL_REBOOT);
 	return 0;
 }
@@ -378,7 +489,7 @@ static void Pinta(Graphics &g)
 }
 static void Comeca()
 {
-	if (Aberto()) { fase = ERRO; erro = T(L"O Belero Stream está aberto. Feche o app e tente de novo.", L"Belero Stream is open. Close it and try again."); InvalidateRect(wnd, nullptr, FALSE); return; }
+	if (Aberto()) { fase = ERRO; erro = Feche(); InvalidateRect(wnd, nullptr, FALSE); return; }
 	fase = INDO; visto = 0; andou = 0; SetTimer(wnd, 1, 16, nullptr);
 	std::thread([] { CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED); auto *e = new wstring(Instala(dir)); PostMessageW(wnd, WM_APP, 0, (LPARAM)e); CoUninitialize(); }).detach();
 }
@@ -416,19 +527,22 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
 	CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 	en = PRIMARYLANGID(GetUserDefaultUILanguage()) != LANG_PORTUGUESE;
 	int n; wchar_t **a = CommandLineToArgvW(GetCommandLineW(), &n);
-	bool tira = false, filho = false;
+	bool tira = !_wcsicmp(fs::path(Me()).filename().c_str(), L"desinstalar.exe"), filho = false, ia = false; // com dois cliques nele, sem /remover, também é para tirar
 	for (int i = 1; i < n; i++) {
 		const wstring s = a[i];
 		if (s == L"/empacota" && i + 2 < n) return Empacota(a[i + 1], a[i + 2]);
-		if (s == L"/S") mudo = true; else if (s == L"/teste") teste = true; else if (s == L"/remover") tira = true; else if (s == L"/filho") filho = true; else if (s == L"/en") en = true;
+		if (s == L"/S") mudo = true; else if (s == L"/teste") teste = true; else if (s == L"/remover") tira = true; else if (s == L"/filho") filho = true; else if (s == L"/ia") ia = true; else if (s == L"/en") en = true;
 	}
 	if (const wchar_t *d = wcsstr(GetCommandLineW(), L"/D=")) { // sempre o último; aspas sobrando não contam
 		dir = d + 3;
 		while (!dir.empty() && wcschr(L"\" \\", dir.back())) dir.pop_back();
 		if (!dir.empty() && dir[0] == L'"') dir.erase(0, 1);
 	}
-	if (tira) return Remove(dir.empty() ? fs::path(Me()).parent_path() : fs::path(dir), filho);
+	if (tira) return Remove(dir.empty() ? fs::path(Me()).parent_path() : fs::path(dir), filho, ia);
+	std::error_code e;
 	if (dir.empty()) dir = Pasta();
+	// Pasta com outras coisas da pessoa: o app fica numa só dele. Se tem a .belero-nova, a pasta já era do app e a instalação parou no meio.
+	else if (fs::exists(dir, e) && !fs::is_empty(dir, e) && !Lista(dir).count(L"BeleroStream.exe") && !Existe(fs::path(dir) / NOVA)) dir += L"\\Belero Stream";
 	if (mudo) {
 		if (Aberto()) return 3;
 		const string e = U8(Instala(dir)); // no modo sem janela, o motivo vai para a saída de erro

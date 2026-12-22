@@ -737,7 +737,7 @@
 737|Fișier salvat. Conține adresele alertelor tale: trimite-l doar cui ai încredere.
 738|Nu s-a putut salva aici. Există deja un fișier cu acest nume?
 739|Studio Belero Stream
-740|Studio adăugat. Butoanele din Deck care deschid programe au fost omise, pentru siguranță.
+740|Studio adăugat. Toate scurtăturile și butoanele din Deck care deschid programe au fost omise, pentru siguranță.
 741|Acest fișier nu este un studio.
 742|Păstrează panourile, scenele, tema, fontul, Deck și setările. Se salvează în contul tău Windows, fără cheile de live.
 743|Deschis
@@ -1483,3 +1483,5 @@
 1483|Răspunde de aici
 1484|Twitch a reținut acest mesaj.
 1485|Deschide chatul canalului tău ca să schimbi asta.
+1486|Studioul meu
+1487|Cheia live-ului este a altui cont. Schimbă contul în browser și încearcă din nou.

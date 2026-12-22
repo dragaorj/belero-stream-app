@@ -737,7 +737,7 @@
 737|File salvato. Contiene gli indirizzi dei tuoi alert: invialo solo a persone fidate.
 738|Impossibile salvare lì. Esiste già un file con questo nome?
 739|Studio di Belero Stream
-740|Studio aggiunto. I pulsanti del Deck che aprono programmi sono stati esclusi, per sicurezza.
+740|Studio aggiunto. Tutte le scorciatoie e i pulsanti del Deck che aprono programmi sono stati esclusi, per sicurezza.
 741|Questo file non è uno studio.
 742|Salva pannelli, scene, tema, carattere, Deck e impostazioni. Resta nel tuo utente Windows, senza le chiavi delle dirette.
 743|Aperto
@@ -1483,3 +1483,5 @@
 1483|Rispondi da qui
 1484|Twitch ha trattenuto questo messaggio.
 1485|Apri la chat del tuo canale per cambiarlo.
+1486|Il mio studio
+1487|La chiave della diretta è di un altro account. Cambia account nel browser e riprova.

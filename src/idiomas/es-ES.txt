@@ -737,7 +737,7 @@
 737|Archivo guardado. Incluye las direcciones de tus alertas: envíalo solo a gente de confianza.
 738|No se pudo guardar ahí. ¿Ya existe un archivo con ese nombre?
 739|Estudio de Belero Stream
-740|Estudio añadido. Los botones del Deck que abren programas se han omitido, por seguridad.
+740|Estudio añadido. Todos los atajos y los botones del Deck que abren programas se han omitido, por seguridad.
 741|Este archivo no es un estudio.
 742|Guarda paneles, escenas, tema, fuente, Deck y ajustes. Queda en tu usuario de Windows y no incluye las claves de los directos.
 743|Abierto
@@ -1483,3 +1483,5 @@
 1483|Responder desde aquí
 1484|Twitch ha retenido este mensaje.
 1485|Abre el chat de tu canal para cambiar esto.
+1486|Mi estudio
+1487|La clave del directo es de otra cuenta. Cambia de cuenta en el navegador e inténtalo de nuevo.

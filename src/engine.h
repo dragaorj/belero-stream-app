@@ -64,7 +64,7 @@ struct Cfg {
 	SndOpt so[2]; // microfone e som do PC
 	int spZ[2] = {100, 100}; // enquadramento do modo dividido: webcam e tela
 	float spX[2] = {}, spY[2] = {};
-	int font = 0; // letra do app
+	int font = 1; // letra do app: a Google Sans
 	std::wstring studio; // qual estúdio da pessoa está aberto
 	// Atalhos do teclado que já vêm prontos. 2: Ctrl, 4: Shift.
 	std::vector<DeckKey> keys{{DK_LIVE, L"", L"", VK_F10, 6}, {DK_REC, L"", L"", VK_F11, 6}, {DK_PAUSE, L"", L"", VK_F8, 6}, {DK_CLIP, L"", L"", VK_F9, 0}, {DK_MIC, L"", L"", VK_F5, 6}, {DK_DESK, L"", L"", VK_F6, 6}, {DK_CAM, L"", L"", VK_F7, 6},
@@ -176,6 +176,7 @@ Use UseNow(bool app); // app: só o Fyw Studio; senão, o PC inteiro
 void UseStop();
 float FpsNow();
 void NetWatch();       // começa a medir a internet
+void LiveReady(bool twitch, bool youtube); // deixa prontos os certificados dos servidores da live
 void NetUse(float &up, float &down); // o PC inteiro, em Mb/s
 int NetMs();           // demora em ms; -1 medindo, -2 sem internet
 int NetFails();        // falhas nas últimas 5 medidas
@@ -401,6 +402,7 @@ std::wstring MarkOn(); // clipe com começo e fim escolhidos
 void MarkOff();
 void BothSet(bool on);
 void OutputEnded(int idx);
+bool OutLate(int idx, int run); // aviso atrasado, de uma vez que já acabou
 int OutState(int idx);
 void SetOutState(int idx, int st);
 bool AnyLive();
@@ -441,7 +443,7 @@ struct TwResult { std::wstring code, login, name, key, pass; bool chat = false; 
 void TwChat(bool want); // a próxima entrada pede também para escrever e apagar no chat
 enum { TW_READ, TW_SEND, TW_FIND, TW_NOW, TW_FACE, TW_SAY /* title: o texto; volta view 1 se saiu */, TW_DEL /* gameId: a mensagem */, TW_MODE /* pic: o que mudar no chat, em json; vazio só olha */ };
 // Um pedido para a Twitch. Volta em WM_TWITCH com w = 1; quem recebe apaga. code: 200/204 deu certo, 401 precisa entrar de novo.
-struct TwJob { bool only = false; /* só da Twitch, não o geral */ int kind = 0, view = -1, fol = -1, slow = 0; bool folOnly = false, subOnly = false, emotes = false; std::wstring pass, title, gameId, game; std::string pic; /* TW_FACE: a foto, como veio */ int code = 0; std::vector<std::pair<std::wstring, std::wstring>> found; };
+struct TwJob { bool only = false; /* só da Twitch, não o geral */ int kind = 0, view = -1, fol = -1, slow = 0; bool folOnly = false, subOnly = false, emotes = false; std::wstring ask, was; /* a autorização que a janela mandou e a que valeu no pedido */ std::wstring pass, title, gameId, game; std::string pic; /* TW_FACE: a foto, como veio */ int code = 0; std::vector<std::pair<std::wstring, std::wstring>> found; };
 void TwAsk(HWND notify, const TwJob &j);
 void TwLeave(const std::wstring &pass);
 void TwStart(HWND notify); // avisa com WM_TWITCH a cada mudança
@@ -479,11 +481,12 @@ struct StudioInfo { std::wstring id, name; int mode = 0, accent = 0; };
 std::vector<StudioInfo> Studios();
 std::wstring StudioFile(const std::wstring &id);
 std::wstring StudioNew(const std::wstring &name); // guarda o de agora com esse nome; vazio se falhou
-void StudioKeep(); // guarda o de agora no estúdio aberto
+bool StudioKeep(); // guarda o de agora no estúdio aberto; falso se nenhum está aberto ou se não deu
 bool StudioRead(const std::wstring &id, Past &p);
 void StudioRename(const std::wstring &id, const std::wstring &name);
 void StudioDrop(const std::wstring &id);
 bool StudioImport(const std::wstring &file);
+bool StudioCopy(const std::wstring &id, const std::wstring &to); // o arquivo para mandar a outra pessoa
 bool Backdrop(HWND h, bool on, float blur);
 bool BackdropPaint(const void *bits, int w, int h, RECT r);
 bool BackdropOn();

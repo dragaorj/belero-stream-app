@@ -137,6 +137,8 @@ static void Ask(HWND h, TwJob *j)
 	static std::wstring oldPass, newPass;
 	const std::wstring given = j->pass;
 	if (!oldPass.empty() && given == oldPass) j->pass = newPass;
+	j->ask = given;
+	j->was = j->pass;
 	std::string p = U8(j->pass), uid, token, fresh, out;
 	size_t a = p.find('\n'), b = a == std::string::npos ? a : p.find('\n', a + 1);
 	if (b != std::string::npos) { uid = p.substr(0, a); token = p.substr(a + 1, b - a - 1); fresh = p.substr(b + 1); }

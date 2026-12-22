@@ -737,7 +737,7 @@
 737|Arquivo salvo. Ele leva os endereços dos seus alertas: mande só para quem você confia.
 738|Não deu para salvar aí. Já existe um arquivo com esse nome?
 739|Estúdio do Belero Stream
-740|Estúdio adicionado. Os botões do Deck que abrem programas ficaram de fora, por segurança.
+740|Estúdio adicionado. Todos os atalhos e os botões do Deck que abrem programas ficaram de fora, por segurança.
 741|Esse arquivo não é um estúdio.
 742|Guarda painéis, cenas, tema, letra, Deck e ajustes. Fica salvo no seu usuário do Windows, e as chaves das lives não vão junto.
 743|Aberto
@@ -1483,3 +1483,5 @@
 1483|Responder daqui
 1484|A Twitch segurou essa mensagem.
 1485|Abra o chat do seu canal para mudar isso.
+1486|Meu estúdio
+1487|A chave da live é de outra conta. Troque de conta no navegador e tente de novo.

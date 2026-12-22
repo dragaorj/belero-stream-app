@@ -737,7 +737,7 @@
 737|File tersimpan. Isinya termasuk alamat alert kamu: kirim hanya ke orang yang kamu percaya.
 738|Tidak bisa disimpan di situ. Apakah sudah ada file dengan nama ini?
 739|Studio Belero Stream
-740|Studio ditambahkan. Demi keamanan, tombol Deck yang membuka program tidak disertakan.
+740|Studio ditambahkan. Demi keamanan, semua pintasan dan tombol Deck yang membuka program tidak disertakan.
 741|File ini bukan studio.
 742|Menyimpan panel, scene, tema, font, Deck, dan pengaturan. Tersimpan di akun Windows kamu, tanpa kunci siaran.
 743|Terbuka
@@ -1483,3 +1483,5 @@
 1483|Balas dari sini
 1484|Twitch menahan pesan ini.
 1485|Buka chat channel kamu untuk mengubah ini.
+1486|Studio saya
+1487|Kunci siaran milik akun lain. Ganti akun di browser lalu coba lagi.

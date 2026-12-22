@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/pagina/capa.webp" width="100%" alt="Belero Stream: comande a live por voz, sem sair do jogo. À direita, uma pessoa de headset ri ao lado do monitor com o app aberto.">
+  <img src=".github/pagina/capa.webp" width="100%" alt="Belero Stream, o programa de live que já vem completo. À direita, uma pessoa de headset ri ao lado do monitor com o app aberto e do letreiro de neon da logo.">
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Versão 0.9.1 · Mac e Linux em teste · <a href="#instalar">Como instalar</a> · <a href="LEIA-ME.md">Manual (Windows)</a>
+  Versão 0.9.1 · Mac e Linux em teste · <a href="https://belerostream.live">Site</a> · <a href="https://belerostream.live/novidades.html">Novidades</a> · <a href="#instalar">Como instalar</a> · <a href="LEIA-ME.md">Manual (Windows)</a>
 </p>
 
 O Belero Stream junta num programa só o que você precisa para fazer live: cenas, webcam, som, chat, gravação e clipes. Entra em várias plataformas ao mesmo tempo, na horizontal e na vertical, e a Simone, a assistente do app, troca de cena, clipa, grava, pausa e cuida do som por voz, em português.
@@ -179,7 +179,7 @@ Para compilar no Windows, siga o [manual](LEIA-ME.md#como-compilar-de-novo): ele
 
 ## Licença
 
-Copyright (C) 2026 FYW. O Belero Stream é software livre, sob a [GNU GPL versão 3](LICENSE). O nome e a logo Belero Stream não fazem parte dessa permissão.
+Copyright (C) 2026 Fyw. O Belero Stream é software livre, sob a [GNU GPL versão 3](LICENSE). O nome e a logo Belero Stream não fazem parte dessa permissão.
 
 O motor do OBS e o recorte da webcam são GPL. Por isso, quem distribuir o Belero Stream precisa oferecer também o código-fonte, pela GPL 3. As peças usadas e as licenças de cada uma estão em [LICENCAS.md](LICENCAS.md).
 
@@ -189,5 +189,5 @@ OBS Studio, Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X, LinkedI
   <br>
   <img src="pacotes/icones/128.png" width="56" alt="">
   <br>
-  Feito pela FYW, no Brasil · <a href="mailto:belerostream@gmail.com">belerostream@gmail.com</a>
+  Feito pela Fyw, no Brasil · <a href="mailto:belerostream@gmail.com">belerostream@gmail.com</a>
 </p>

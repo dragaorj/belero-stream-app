@@ -737,7 +737,7 @@
 737|Datei gespeichert. Sie enthält die Adressen deiner Alerts: Schick sie nur an Leute, denen du vertraust.
 738|Speichern hier nicht möglich. Gibt es schon eine Datei mit diesem Namen?
 739|Belero-Stream-Studio
-740|Studio hinzugefügt. Deck-Buttons, die Programme öffnen, wurden zur Sicherheit weggelassen.
+740|Studio hinzugefügt. Alle Hotkeys und die Deck-Buttons, die Programme öffnen, wurden zur Sicherheit weggelassen.
 741|Diese Datei ist kein Studio.
 742|Speichert Panels, Szenen, Design, Schrift, Deck und Einstellungen. Liegt in deinem Windows-Benutzer, ohne deine Stream-Keys.
 743|Geöffnet
@@ -1483,3 +1483,5 @@
 1483|Von hier antworten
 1484|Twitch hat diese Nachricht zurückgehalten.
 1485|Öffne den Chat deines Kanals, um das zu ändern.
+1486|Mein Studio
+1487|Der Stream-Key gehört zu einem anderen Konto. Wechsle im Browser das Konto und versuch es noch einmal.

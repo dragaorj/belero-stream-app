@@ -1,6 +1,6 @@
 # Licenças do Belero Stream
 
-Copyright (C) 2026 FYW. O Belero Stream é software livre, sob a **GNU GPL versão 3** ([LICENSE](LICENSE)). O nome e a logo Belero Stream não fazem parte dessa permissão.
+Copyright (C) 2026 Fyw. O Belero Stream é software livre, sob a **GNU GPL versão 3** ([LICENSE](LICENSE)). O nome e a logo Belero Stream não fazem parte dessa permissão.
 
 Tudo o que o app usa é gratuito. Este arquivo diz de onde vem cada peça e o que ela pede em troca. É um resumo para ajudar, não é parecer de um advogado: antes de vender ou distribuir o app, vale confirmar com um.
 

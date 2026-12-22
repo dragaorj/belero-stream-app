@@ -127,7 +127,7 @@ if SITE.exists():
 <section><h2>{t['duv']}</h2>
 {duv}<p><a href="{t['apple'][1]}">{e(t['apple'][0])}</a></p></section>
 </main></div>
-<footer><div class="caixa">Belero Stream, {'feito pela FYW' if k == 'pt' else 'made by FYW'}.</div></footer>
+<footer><div class="caixa">Belero Stream, {'feito pela Fyw' if k == 'pt' else 'made by Fyw'}.</div></footer>
 </body>
 </html>
 ''', 'utf-8')

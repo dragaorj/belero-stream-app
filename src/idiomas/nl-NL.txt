@@ -737,7 +737,7 @@
 737|Bestand opgeslagen. Het bevat de adressen van je meldingen: stuur het alleen naar mensen die je vertrouwt.
 738|Kan daar niet opslaan. Bestaat er al een bestand met die naam?
 739|Studio van Belero Stream
-740|Studio toegevoegd. Deck-knoppen die programma's openen zijn weggelaten, voor de veiligheid.
+740|Studio toegevoegd. Alle sneltoetsen en de Deck-knoppen die programma's openen zijn weggelaten, voor de veiligheid.
 741|Dit bestand is geen studio.
 742|Bewaart panelen, scènes, thema, lettertype, Deck en instellingen. Staat in je Windows-account, zonder je streamsleutels.
 743|Geopend
@@ -1483,3 +1483,5 @@
 1483|Hier antwoorden
 1484|Twitch heeft dit bericht tegengehouden.
 1485|Open de chat van je eigen kanaal om dit te wijzigen.
+1486|Mijn studio
+1487|De streamsleutel hoort bij een ander account. Wissel van account in de browser en probeer het opnieuw.

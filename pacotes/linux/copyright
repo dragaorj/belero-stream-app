@@ -4,11 +4,11 @@ Comment: A lista completa das peças, em português, está em LICENCAS.md, nesta
  O motor (libobs) e o FFmpeg não vão neste pacote: vêm dos pacotes do sistema.
 
 Files: *
-Copyright: 2026 FYW
+Copyright: 2026 Fyw
 License: GPL-3
 
 Files: usr/bin/belero-stream
-Copyright: 2026 FYW
+Copyright: 2026 Fyw
  2020 The Inter Project Authors
  2025 The Google Sans Project Authors
  2011 The Montserrat Project Authors

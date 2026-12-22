@@ -737,7 +737,7 @@
 737|Fájl mentve. Benne vannak az értesítéseid címei: csak olyannak küldd el, akiben megbízol.
 738|Ide nem sikerült menteni. Van már ilyen nevű fájl?
 739|Belero Stream stúdió
-740|Stúdió hozzáadva. A Deck programokat megnyitó gombjai biztonsági okból kimaradtak.
+740|Stúdió hozzáadva. Az összes gyorsbillentyű és a Deck programokat megnyitó gombjai biztonsági okból kimaradtak.
 741|Ez a fájl nem stúdió.
 742|Tartalmazza a paneleket, jeleneteket, témát, betűtípust, Decket és beállításokat. A Windows-fiókodba mentődik, az élők kulcsai nélkül.
 743|Nyitva
@@ -1483,3 +1483,5 @@
 1483|Válasz innen
 1484|A Twitch visszatartotta ezt az üzenetet.
 1485|Ehhez nyisd meg a saját csatornád chatjét.
+1486|Stúdióm
+1487|Az élő kulcsa egy másik fiókhoz tartozik. Válts fiókot a böngészőben, és próbáld újra.

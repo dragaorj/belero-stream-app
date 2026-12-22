@@ -737,7 +737,7 @@
 737|Plik zapisany. Zawiera adresy twoich alertów: wysyłaj go tylko zaufanym osobom.
 738|Nie udało się tu zapisać. Może istnieje już plik o tej nazwie?
 739|Studio Belero Stream
-740|Studio dodane. Przyciski Deck otwierające programy pominięto ze względów bezpieczeństwa.
+740|Studio dodane. Wszystkie skróty i przyciski Deck otwierające programy pominięto ze względów bezpieczeństwa.
 741|Ten plik nie jest studiem.
 742|Zawiera panele, sceny, motyw, czcionkę, Deck i ustawienia. Zapisuje się na twoim koncie Windows, bez kluczy transmisji.
 743|Otwarte
@@ -1483,3 +1483,5 @@
 1483|Odpowiedz stąd
 1484|Twitch zatrzymał tę wiadomość.
 1485|Aby to zmienić, otwórz czat swojego kanału.
+1486|Moje studio
+1487|Klucz transmisji należy do innego konta. Przełącz konto w przeglądarce i spróbuj ponownie.

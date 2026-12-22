@@ -737,7 +737,7 @@
 737|Ficheiro guardado. Leva os endereços dos teus alertas: envia só a pessoas de confiança.
 738|Não foi possível guardar aí. Já existe um ficheiro com esse nome?
 739|Estúdio do Belero Stream
-740|Estúdio adicionado. Os botões do Deck que abrem programas ficaram de fora, por segurança.
+740|Estúdio adicionado. Todos os atalhos e os botões do Deck que abrem programas ficaram de fora, por segurança.
 741|Este ficheiro não é um estúdio.
 742|Guarda painéis, cenas, tema, letra, Deck e ajustes. Fica no teu utilizador do Windows, e as chaves das emissões não vão incluídas.
 743|Aberto
@@ -1483,3 +1483,5 @@
 1483|Responder daqui
 1484|A Twitch reteve esta mensagem.
 1485|Abre o chat do teu canal para mudar isto.
+1486|O meu estúdio
+1487|A chave da emissão é de outra conta. Muda de conta no navegador e tenta de novo.

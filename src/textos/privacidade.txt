@@ -1,8 +1,8 @@
 # Política de privacidade
 Última atualização: 22 de dezembro de 2026
-O Belero Stream é um programa de live para Windows, feito pela FYW. Esta página conta o que ele guarda, o que ele envia e como você apaga tudo.
+O Belero Stream é um programa de live para Windows, feito pela Fyw. Esta página conta o que ele guarda, o que ele envia e como você apaga tudo.
 ## Em resumo
-- O Belero Stream não tem servidor próprio. A FYW não recebe seus vídeos, suas chaves, seu chat nem suas estatísticas.
+- O Belero Stream não tem servidor próprio. A Fyw não recebe seus vídeos, suas chaves, seu chat nem suas estatísticas.
 - O app não tem anúncios, não mede o que você faz e não envia relatórios de erro.
 - O que você configura fica no seu computador.
 - Os dados só saem dele quando vão para um serviço que você usa, como a Twitch, para medir a sua conexão ou para o motor do OBS procurar atualizações.
@@ -34,9 +34,9 @@ O chat da Twitch passa só pela memória. As mensagens comuns não são gravadas
 - Depois que você clica em “Pegar minha chave”, o app olha o que você copiar por até 5 minutos, para achar a chave da live. Ele aproveita só a chave ou o servidor e limpa a área de transferência quando acha a chave. Se o histórico do Windows (tecla Windows + V) estiver ligado, apague a chave por lá também.
 ## Serviços que o app usa
 Cada serviço recebe o que precisa para funcionar e também o seu endereço de internet (IP), como em qualquer site. O que ele faz com isso segue a política dele.
-- Plataformas de live: recebem o vídeo, o som e a sua chave, direto do seu computador, quando você entra ao vivo ou faz o teste de transmissão. Na Twitch e no YouTube, essa conexão não tem criptografia. Nas outras, depende do servidor: os que começam com rtmps:// têm.
-- Twitch: se você entrar com a conta, o app lê a chave da live, o título, o jogo, a foto, quantas pessoas assistem e o total de seguidores. Ele muda o título e o jogo quando você pede. Se você ligar o bot, ele também escreve no chat e apaga mensagens.
-- Chat da Twitch: é lido como visitante, por uma conexão sem criptografia. Só o nome do canal é enviado.
+- Plataformas de live: recebem o vídeo, o som e a sua chave, direto do seu computador, quando você entra ao vivo ou faz o teste de transmissão. Na Twitch e no YouTube, essa conexão é criptografada. Nas outras, depende do servidor: os que começam com rtmps:// também têm criptografia. Com a Twitch (que já vem ligada) ou o YouTube ligados, o app também abre uma conexão rápida com o servidor deles, sem enviar nenhum conteúdo, para conferir o certificado. Isso acontece ao iniciar o app e quando você liga a plataforma ou o teste de transmissão. Se falhar, ele tenta de novo 30 segundos depois, até conseguir.
+- Twitch: se você entrar com a conta ou autorizar o título, o jogo ou o bot, o app lê a chave da live, o título, o jogo, a foto, quantas pessoas assistem e o total de seguidores. Ele muda o título e o jogo quando você pede. Se você ligar o bot, ele também escreve no chat e apaga mensagens.
+- Chat da Twitch: é lido como visitante, por uma conexão criptografada. Só o nome do canal é enviado.
 - Medidor de internet: para medir o tempo de resposta, o app abre uma conexão com a Twitch a cada 5 segundos enquanto o medidor estiver na tela, mesmo sem conta. Ele já vem ligado. Nenhum conteúdo é enviado.
 - Projeto OBS: quando o app abre, o motor do OBS pode procurar atualizações no site obsproject.com, que recebe a versão do motor. Nada da sua live é enviado.
 - YouTube: os números do painel usam os Serviços de API do YouTube, com uma chave criada por você. O app envia a chave e o canal e recebe os números da live, as mensagens do chat com o nome de quem escreveu e os apoios. Das mensagens comuns, ele só conta quantas são e quantas pessoas escreveram. Ao usar essa parte, valem também os Termos do YouTube e a Política de Privacidade do Google.
@@ -50,16 +50,16 @@ Cada serviço recebe o que precisa para funcionar e também o seu endereço de i
 ## Dados do seu público e dos convidados
 O histórico guarda nomes, valores e mensagens de quem apoiou a live. As gravações podem ter a voz e a imagem de convidados. Você decide o que fazer com esses dados: avise as pessoas e guarde só o necessário.
 ## Estúdios que você exporta
-O arquivo de um estúdio não leva as chaves das lives, do LivePix nem do YouTube. Ele leva o resto: seu nome, o canal, a conta da Twitch, os títulos, os endereços dos alertas, os links das salas de convidados com a senha, os programas de som, os botões do Deck e os caminhos dos seus arquivos. Mande só para quem você confia.
+O arquivo de um estúdio não leva as chaves das lives, do LivePix nem do YouTube. Também não leva os convidados, seu nome, o canal nem a conta da Twitch. Ele leva o resto: os títulos, os endereços dos alertas, os nomes das janelas usadas nas cenas, os programas de som, os botões do Deck e os caminhos dos seus arquivos. Mande só para quem você confia.
 ## Como apagar
 Os dados ficam no computador até você apagar. “Redefinir tudo” volta os ajustes ao padrão, mas não apaga contas nem histórico.
-- Twitch: fora da live, abra Configurações > Perfil e aperte “Sair de” com o nome da sua conta. O app apaga a autorização, a chave e a foto do canal, e pede à Twitch para cancelar. Para conferir, ou se você trocou a chave na mão, abra Configurações > Conexões no site da Twitch.
+- Twitch: fora da live, abra Configurações > Perfil e aperte “Sair de” com o nome da sua conta. O app apaga a autorização, a chave e a foto do canal, e pede à Twitch para cancelar. Se você colar a chave de outra conta, ele também sai da conta de antes e faz esse pedido; ao vivo, espera a live acabar. Para conferir, ou se “Sair de” não aparecer porque você só autorizou o título, o jogo ou o bot, abra Configurações > Conexões no site da Twitch.
 - Chat da Twitch: o nome do canal continua salvo, e o app segue lendo o chat público dele. Para parar, apague o nome no campo do canal.
 - YouTube e LivePix: no painel da live, abra “Conectar contas”, apague a chave no campo dela e aperte Pronto. Para que ela pare de valer, apague também no Google Cloud ou no LivePix. Apagar no app não apaga nada no site de cada um.
 - Histórico das lives: sair das contas não apaga o que já foi guardado. Feche o app e apague a pasta “lives”, dentro da pasta do app.
-- Tudo: saia da Twitch, feche o app e apague a pasta %APPDATA%\Belero Stream. Na versão da Microsoft Store, basta desinstalar o app. Gravações e clipes você apaga na pasta deles.
+- Tudo: saia da Twitch, feche o app e apague a pasta %APPDATA%\Belero Stream. Se você baixou a IA da Simone, apague também a pasta %LOCALAPPDATA%\Belero Stream; ao desinstalar, o app pergunta se você quer apagar essa parte. Na versão da Microsoft Store, basta desinstalar o app. Gravações e clipes você apaga na pasta deles.
 ## Seus direitos
-A Lei Geral de Proteção de Dados (LGPD) garante, entre outros, o direito de saber quais dados uma empresa tem sobre você e com quem ela os compartilhou, corrigir, apagar, levar para outro serviço e retirar uma autorização que você deu. Como a FYW não recebe os dados do app, quem consulta e apaga é você, no seu computador. Para dados guardados pelas plataformas, fale com cada uma. Se você escrever para a FYW, seu contato será usado só para responder, e você pode pedir para apagar a conversa. Você também pode reclamar à Agência Nacional de Proteção de Dados (ANPD).
+A Lei Geral de Proteção de Dados (LGPD) garante, entre outros, o direito de saber quais dados uma empresa tem sobre você e com quem ela os compartilhou, corrigir, apagar, levar para outro serviço e retirar uma autorização que você deu. Como a Fyw não recebe os dados do app, quem consulta e apaga é você, no seu computador. Para dados guardados pelas plataformas, fale com cada uma. Se você escrever para a Fyw, seu contato será usado só para responder, e você pode pedir para apagar a conversa. Você também pode reclamar à Agência Nacional de Proteção de Dados (ANPD).
 ## Crianças e adolescentes
 O app não pede idade e não é feito para crianças. Cada plataforma tem uma idade mínima, e o VDO.Ninja pede 16 anos ou mais. Quem tem menos de 18 anos deve usar o app com a autorização de um responsável.
 ## Mudanças

@@ -737,7 +737,7 @@
 737|Fil sparad. Den innehåller adresserna till dina aviseringar: skicka den bara till folk du litar på.
 738|Det gick inte att spara där. Finns det redan en fil med det namnet?
 739|Belero Streams studio
-740|Studio tillagd. Deck-knappar som öppnar program togs inte med, för säkerhets skull.
+740|Studio tillagd. Alla genvägar och de Deck-knappar som öppnar program togs inte med, för säkerhets skull.
 741|Den här filen är ingen studio.
 742|Sparar paneler, scener, tema, typsnitt, Deck och inställningar. Det sparas i ditt Windows-konto, utan dina sändningsnycklar.
 743|Öppen
@@ -1483,3 +1483,5 @@
 1483|Svara härifrån
 1484|Twitch höll kvar meddelandet.
 1485|Öppna chatten i din egen kanal för att ändra detta.
+1486|Min studio
+1487|Sändningsnyckeln hör till ett annat konto. Byt konto i webbläsaren och försök igen.

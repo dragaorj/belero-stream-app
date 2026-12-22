@@ -243,7 +243,9 @@ static void GuestTalk()
 	const std::vector<int> v = GuestIds();
 	if (v.empty()) { Say(L"Chame alguém primeiro.", true); SetFocus(edits[E_GUEST]); return; }
 	const Item *f = ItemOf(v[0]);
-	const std::wstring r = GuestArg(*f, L"r"), u = L"https://vdo.ninja/#room=" + r + L"&push=host" + r.substr(3, 16) + L"&webcam&videodevice=0&view&label=" + UrlText(cfg.channel.empty() ? std::wstring(L"Live") : cfg.channel) + L"&ln=" + GuestLang() + L"&p=" + GuestArg(*f, L"p");
+	const std::wstring r = GuestArg(*f, L"r");
+	if (r.size() < 10) { GuestRenew(); return; } // endereço estragado: sala nova
+	const std::wstring u = L"https://vdo.ninja/#room=" + r + L"&push=host" + r.substr(3, 16) + L"&webcam&videodevice=0&view&label=" + UrlText(cfg.channel.empty() ? std::wstring(L"Live") : cfg.channel) + L"&ln=" + GuestLang() + L"&p=" + GuestArg(*f, L"p");
 	if (!testing) ShellExecuteW(wnd, L"open", u.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 	Say(L"Libere o microfone na aba que abriu e deixe ela aberta.");
 }

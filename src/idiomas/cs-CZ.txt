@@ -737,7 +737,7 @@
 737|Soubor uložen. Obsahuje adresy tvých upozornění: posílej ho jen lidem, kterým věříš.
 738|Sem se nepodařilo uložit. Neexistuje už soubor s tímto názvem?
 739|Studio Belero Stream
-740|Studio přidáno. Tlačítka Decku, která otevírají programy, byla z bezpečnostních důvodů vynechána.
+740|Studio přidáno. Všechny zkratky a tlačítka Decku, která otevírají programy, byly z bezpečnostních důvodů vynechány.
 741|Tento soubor není studio.
 742|Obsahuje panely, scény, motiv, písmo, Deck a nastavení. Ukládá se do tvého účtu Windows, bez klíčů k vysílání.
 743|Otevřené
@@ -1483,3 +1483,5 @@
 1483|Odpovědět odsud
 1484|Twitch tuhle zprávu zadržel.
 1485|Pokud to chceš změnit, otevři chat svého kanálu.
+1486|Moje studio
+1487|Klíč vysílání patří k jinému účtu. Přepni účet v prohlížeči a zkus to znovu.

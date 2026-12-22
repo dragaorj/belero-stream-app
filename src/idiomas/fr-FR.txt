@@ -737,7 +737,7 @@
 737|Fichier enregistré. Il contient les adresses de tes alertes : envoie-le seulement à des gens de confiance.
 738|Impossible d'enregistrer ici. Un fichier porte déjà ce nom ?
 739|Studio de Belero Stream
-740|Studio ajouté. Les boutons du Deck qui ouvrent des programmes ont été écartés, par sécurité.
+740|Studio ajouté. Tous les raccourcis et les boutons du Deck qui ouvrent des programmes ont été écartés, par sécurité.
 741|Ce fichier n'est pas un studio.
 742|Garde les panneaux, scènes, thème, police, Deck et réglages. C'est enregistré dans ta session Windows, sans les clés de tes directs.
 743|Ouvert
@@ -1483,3 +1483,5 @@
 1483|Répondre d'ici
 1484|Twitch a retenu ce message.
 1485|Ouvre le chat de ta chaîne pour changer ça.
+1486|Mon studio
+1487|La clé du direct appartient à un autre compte. Change de compte dans le navigateur et réessaie.

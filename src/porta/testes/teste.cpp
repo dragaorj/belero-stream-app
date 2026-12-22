@@ -383,6 +383,10 @@ static void Http(int port, int tls)
 	OK(Req(1, L"GET", L"/", nullptr, L"", o) == 0 && GetLastError() == 12029);
 	OK(Req(port, L"GET", L"/", nullptr, L"", o, 0, L"nao.existe.invalid") == 0 && GetLastError() == 12007);
 	OK(Req(tls, L"GET", L"/eco", nullptr, L"", o, WINHTTP_FLAG_SECURE) == 0 && GetLastError() == 12175); // certificado que ninguém assina
+	static std::atomic<bool> nao{false};
+	const std::string pt = std::to_string(tls), pa = std::to_string(port);
+	OK(!PxTls("127.0.0.1", pt.c_str(), nao)); // o chat também não aceita
+	OK(!PxTls("127.0.0.1", pa.c_str(), nao)); // nem um servidor sem criptografia
 	// O mesmo certificado, agora aceito só aqui: a conversa segura inteira funciona, e o nome continua sendo conferido.
 	static int (*real)(void *);
 	static std::string ca;
@@ -392,6 +396,39 @@ static void Http(int port, int tls)
 	b = "{}";
 	OK(Req(tls, L"PATCH", L"/eco", &b, L"", o, WINHTTP_FLAG_SECURE) == 200 && o.find("PATCH /eco\n") == 0);
 	OK(Req(tls, L"GET", L"/eco", nullptr, L"", o, WINHTTP_FLAG_SECURE, L"localhost") == 0 && GetLastError() == 12175);
+	OK(!PxTls("localhost", pt.c_str(), nao));
+	for (int k : {1, 70000}) { // o caminho do chat: lê tudo, em pedaços de qualquer tamanho, e avisa quando ainda não há nada
+		void *w = PxTls("127.0.0.1", pt.c_str(), nao);
+		OK(w);
+		if (!w) break;
+		std::vector<char> q(k);
+		int early = 0; // as primeiras podem voltar antes: o servidor ainda manda avisos dele depois de conectar
+		for (; early < 5; early++) {
+			const ULONGLONG t = GetTickCount64();
+			if (PxTlsGet(w, q.data(), k, 200) != -1) early = 9;
+			else if (GetTickCount64() - t >= 150) break;
+		}
+		OK(early < 5);
+		const std::string ask = k > 1 ? "GET /grande HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n" : "GET /eco HTTP/1.1\r\nHost: a\r\nConnection: close\r\n\r\n";
+		OK(PxTlsPut(w, ask.data(), (int)ask.size()));
+		std::string a;
+		int n, none = 0;
+		while ((n = PxTlsGet(w, q.data(), k, 200)) != 0 && none < 20) if (n > 0) a.append(q.data(), n); else none++;
+		OK(n == 0 && a.find("HTTP/1.1 200") == 0 && (k > 1 ? a.size() > 1000000 && a.substr(a.size() - 1000000) == std::string(1000000, 'g') : a.find("GET /eco\n") != a.npos));
+		PxTlsEnd(w);
+	}
+	{ // pedir para parar no meio da conexão com alguém que nunca responde
+		SOCKET s = socket(AF_INET, SOCK_STREAM, 0);
+		sockaddr_in at{};
+		at.sin_family = AF_INET; at.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+		socklen_t z = sizeof at;
+		OK(!bind(s, (sockaddr *)&at, sizeof at) && !listen(s, 1) && !getsockname(s, (sockaddr *)&at, &z));
+		std::thread t([] { Sleep(300); nao = true; });
+		const ULONGLONG q = GetTickCount64();
+		OK(!PxTls("127.0.0.1", std::to_string(ntohs(at.sin_port)).c_str(), nao) && GetTickCount64() - q < 3000);
+		t.join();
+		closesocket(s);
+	}
 	C().perform = real;
 	HINTERNET s = WinHttpOpen(L"x", 4, nullptr, nullptr, 0);
 	OK(s && !WinHttpConnect(s, L"a.com/b", 80, 0) && !WinHttpOpenRequest(s, L"GET", L"/", nullptr, nullptr, nullptr, 0) && WinHttpCloseHandle(s) && !WinHttpCloseHandle(nullptr));

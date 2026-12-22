@@ -737,7 +737,7 @@
 737|Dosya kaydedildi. Uyarılarının adreslerini içerir: sadece güvendiğin kişilere gönder.
 738|Buraya kaydedilemedi. Bu adda bir dosya zaten var mı?
 739|Belero Stream Stüdyosu
-740|Stüdyo eklendi. Program açan Deck düğmeleri güvenlik için alınmadı.
+740|Stüdyo eklendi. Tüm kısayollar ve program açan Deck düğmeleri güvenlik için alınmadı.
 741|Bu dosya bir stüdyo değil.
 742|Panelleri, sahneleri, temayı, yazı tipini, Deck'i ve ayarları saklar. Windows hesabına kaydedilir, yayın anahtarları eklenmez.
 743|Açık
@@ -1483,3 +1483,5 @@
 1483|Buradan yanıtla
 1484|Twitch bu mesajı beklemeye aldı.
 1485|Bunu değiştirmek için kendi kanalının sohbetini aç.
+1486|Stüdyom
+1487|Yayın anahtarı başka bir hesaba ait. Tarayıcıda hesap değiştir ve tekrar dene.

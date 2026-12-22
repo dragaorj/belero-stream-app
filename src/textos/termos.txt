@@ -1,12 +1,12 @@
 # Termos de uso
 Última atualização: 22 de dezembro de 2026
-Estes termos valem para o Belero Stream, programa de live para Windows feito pela FYW. Ao usar o app, você concorda com eles.
+Estes termos valem para o Belero Stream, programa de live para Windows feito pela Fyw. Ao usar o app, você concorda com eles.
 ## O que o app faz
 Ele monta a sua cena, transmite para as plataformas que você escolher, grava e faz clipes no seu computador. O instalador do Windows já leva o motor do OBS. No Linux, o sistema instala o OBS Studio junto.
 ## Preço
 O app é grátis, até em live que dá dinheiro. Serviços de outras empresas podem ter preço próprio, e a sua internet é por sua conta.
 ## Licença
-O Belero Stream usa o motor do OBS e é um programa livre, sob a licença GNU GPL, versão 3. Você pode usar, estudar, mudar e compartilhar o app seguindo essa licença. Se algo nestes termos for diferente da GPL sobre o programa ou o código dele, vale a GPL. Estes termos não tiram nenhum direito que ela dá a você. O nome e a logo Belero Stream são da FYW e não fazem parte dessa permissão.
+O Belero Stream usa o motor do OBS e é um programa livre, sob a licença GNU GPL, versão 3. Você pode usar, estudar, mudar e compartilhar o app seguindo essa licença. Se algo nestes termos for diferente da GPL sobre o programa ou o código dele, vale a GPL. Estes termos não tiram nenhum direito que ela dá a você. O nome e a logo Belero Stream são da Fyw e não fazem parte dessa permissão.
 ## Suas contas e chaves
 - Use só contas e canais que são seus ou que você tem permissão para usar.
 - Cuide das chaves das lives, dos links de alertas e dos links de convidados. Quem tem a sua chave pode transmitir no seu canal.
@@ -20,19 +20,19 @@ O conteúdo é seu, e a responsabilidade por ele também.
 ## Bot do chat
 O bot escreve e apaga mensagens com a sua conta, seguindo as regras que você criou. Ele pode errar. Confira as regras e acompanhe o chat.
 ## Serviços de outras empresas
-Twitch, YouTube, LivePix, VDO.Ninja, as outras plataformas e as páginas que você adiciona têm termos próprios. Eles podem mudar, falhar ou acabar, e a FYW não controla isso. Os plugins do OBS seguem a licença de quem os criou.
+Twitch, YouTube, LivePix, VDO.Ninja, as outras plataformas e as páginas que você adiciona têm termos próprios. Eles podem mudar, falhar ou acabar, e a Fyw não controla isso. Os plugins do OBS seguem a licença de quem os criou.
 O painel usa os Serviços de API do YouTube. Ao usar a parte do YouTube no app, você concorda com os Termos de Serviço do YouTube.
 @ Termos do YouTube|https://www.youtube.com/t/terms
 @ Política de Privacidade do Google|https://policies.google.com/privacy
 O Belero Stream não é feito, patrocinado nem aprovado por essas empresas, nem pelo projeto OBS. As marcas são dos donos delas.
 ## Sem garantia de funcionar sempre
 O app é entregue como está. Lives podem cair, gravações podem falhar e erros podem acontecer. Antes de algo importante, faça um teste e guarde cópias dos seus arquivos.
-Até onde a lei permite, a FYW não responde por perdas causadas pelo uso do app, como uma live interrompida ou uma gravação perdida. Isso não tira os direitos que a lei dá a você, como os do Código de Defesa do Consumidor.
+Até onde a lei permite, a Fyw não responde por perdas causadas pelo uso do app, como uma live interrompida ou uma gravação perdida. Isso não tira os direitos que a lei dá a você, como os do Código de Defesa do Consumidor.
 ## Parar de usar
 Você pode parar quando quiser. Para apagar seus dados, siga a parte “Como apagar” da política de privacidade.
 ## Mudanças
 Estes termos podem mudar. A data no começo mostra a versão mais recente.
 ## Lei
-Valem as leis do Brasil. Se houver um problema, fale com a FYW primeiro. Se não der para resolver, vale a Justiça da cidade onde você mora, quando a lei garantir isso.
+Valem as leis do Brasil. Se houver um problema, fale com a Fyw primeiro. Se não der para resolver, vale a Justiça da cidade onde você mora, quando a lei garantir isso.
 ## Contato
 {CONTATO}

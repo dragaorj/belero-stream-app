@@ -126,7 +126,11 @@ static void StudioOpen(const std::wstring &id)
 	SetFocus(wnd);
 	if (framing) FrameEnd();
 	UndoWatch();
-	StudioKeep();
+	// O outro entra por cima do que está aberto. Quem ainda não tem um estúdio com nome ganha um agora: sem ele, as cenas da pessoa sumiriam.
+	if (!StudioKeep()) {
+		if (StudioNew(Tr(L"Meu estúdio")).empty()) { Say(L"Não deu para salvar o estúdio.", true); return; }
+		PastNow(false); // o desfazer volta para ele
+	}
 	if (paused) SetPause(false);
 	StartFade();
 	if (presentOk) { undo.push_back(present); redo.clear(); }
@@ -163,7 +167,7 @@ static void StudioOut(const StudioInfo &s)
 	if (dir.empty()) return;
 	std::wstring n = s.name;
 	for (auto &c : n) if (wcschr(L"\\/:*?\"<>|", c) || c < 32) c = L'-';
-	bool ok = CopyFileW(StudioFile(s.id).c_str(), (dir + L"\\" + n + L".belero").c_str(), TRUE) != 0;
+	bool ok = StudioCopy(s.id, dir + L"\\" + n + L".belero");
 	Say(ok ? L"Arquivo salvo. Ele leva os endereços dos seus alertas: mande só para quem você confia." : L"Não deu para salvar aí. Já existe um arquivo com esse nome?", !ok);
 }
 // O estúdio aberto vira um arquivo. Quem ainda não criou nenhum dá um nome primeiro.
@@ -182,7 +186,7 @@ static void StudioIn()
 	if (f.empty()) return;
 	bool ok = StudioImport(f);
 	studioOld = true;
-	Say(ok ? L"Estúdio adicionado. Os botões do Deck que abrem programas ficaram de fora, por segurança." : L"Esse arquivo não é um estúdio.", !ok);
+	Say(ok ? L"Estúdio adicionado. Todos os atalhos e os botões do Deck que abrem programas ficaram de fora, por segurança." : L"Esse arquivo não é um estúdio.", !ok);
 }
 static void StudioPage(float x, float y, float w, float end)
 {

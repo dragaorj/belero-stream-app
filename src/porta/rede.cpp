@@ -10,6 +10,7 @@
 #include <dlfcn.h>
 #include <ifaddrs.h>
 #include <net/if.h>
+#include <poll.h>
 #ifdef __APPLE__
 #include <net/if_dl.h>
 #endif
@@ -23,10 +24,10 @@
 // ---------- libcurl ----------
 // Os números são os do curl.h, que nunca mudam. Assim o app compila e abre mesmo num PC sem ela.
 namespace {
-enum { C_WRITEDATA = 10001, C_URL = 10002, C_ERRORBUFFER = 10010, C_POSTFIELDS = 10015, C_USERAGENT = 10018, C_HTTPHEADER = 10023, C_CUSTOMREQUEST = 10036, C_NOPROXY = 10177,
+enum { C_WRITEDATA = 10001, C_URL = 10002, C_XFERDATA = 10057, C_XFERINFO = 20219, C_NOPROGRESS = 43, C_CONNECT_ONLY = 141, C_ALPN = 226, C_ERRORBUFFER = 10010, C_POSTFIELDS = 10015, C_USERAGENT = 10018, C_HTTPHEADER = 10023, C_CUSTOMREQUEST = 10036, C_NOPROXY = 10177,
 	C_PROTOCOLS_STR = 10318, C_REDIR_STR = 10319, C_WRITEFUNCTION = 20011, C_BIGPOSTSIZE = 30120, C_LOWLIMIT = 19, C_LOWTIME = 20, C_NOBODY = 44, C_POST = 47, C_FOLLOW = 52,
 	C_VERIFYPEER = 64, C_MAXREDIRS = 68, C_HTTPGET = 80, C_VERIFYHOST = 81, C_NOSIGNAL = 99, C_CONNECTMS = 156, C_PROTOCOLS = 181, C_REDIR = 182, C_PATHASIS = 234,
-	I_CODE = 0x200002 };
+	I_CODE = 0x200002, I_SOCKET = 0x50002C };
 struct Curl {
 	int (*global)(long) = nullptr;
 	void *(*init)() = nullptr;
@@ -36,6 +37,8 @@ struct Curl {
 	void (*clean)(void *) = nullptr;
 	void *(*add)(void *, const char *) = nullptr;
 	void (*drop)(void *) = nullptr;
+	int (*send)(void *, const void *, size_t, size_t *) = nullptr;
+	int (*recv)(void *, void *, size_t, size_t *) = nullptr;
 	bool ok = false;
 	Curl()
 	{
@@ -50,6 +53,7 @@ struct Curl {
 		auto g = [&](auto &p, const char *n) { p = d ? (std::decay_t<decltype(p)>)dlsym(d, n) : nullptr; if (!p) ok = false; };
 		g(global, "curl_global_init"); g(init, "curl_easy_init"); g(set, "curl_easy_setopt"); g(perform, "curl_easy_perform");
 		g(info, "curl_easy_getinfo"); g(clean, "curl_easy_cleanup"); g(add, "curl_slist_append"); g(drop, "curl_slist_free_all");
+		g(send, "curl_easy_send"); g(recv, "curl_easy_recv");
 		if (ok) ok = !global(3);
 		if (!ok) fprintf(stderr, "Belero: falta a libcurl neste sistema; entrar nas contas e trocar o titulo da live nao funcionam sem ela\n");
 	}
@@ -224,6 +228,52 @@ BOOL WinHttpCloseHandle(HINTERNET h)
 	delete p;
 	return TRUE;
 }
+
+// ---------- chat ----------
+// A libcurl abre a conexão cifrada, confere o certificado e o nome, e entrega os bytes sem mexer neles.
+static int Para(void *q, long long, long long, long long, long long) { return *(const std::atomic<bool> *)q; }
+void *PxTls(const char *host, const char *port, const std::atomic<bool> &stop)
+{
+	Curl &c = C();
+	void *e = c.ok ? c.init() : nullptr;
+	if (!e) return nullptr;
+	const std::string url = std::string("https://") + host + ":" + port + "/";
+	int r = c.set(e, C_URL, url.c_str()) | c.set(e, C_CONNECT_ONLY, 1L) | c.set(e, C_VERIFYPEER, 1L) | c.set(e, C_VERIFYHOST, 2L);
+	c.set(e, C_NOSIGNAL, 1L); c.set(e, C_CONNECTMS, 10000L); c.set(e, C_ALPN, 0L);
+	c.set(e, C_XFERINFO, Para); c.set(e, C_XFERDATA, &stop); c.set(e, C_NOPROGRESS, 0L); // para na hora quando o app pede; na busca do nome, só depois que ela acaba
+	if (!r) r = c.perform(e);
+	if (!r) return e;
+	if (!stop) fprintf(stderr, "Belero: o chat nao conectou (erro %d da libcurl)\n", r);
+	c.clean(e);
+	return nullptr;
+}
+int PxTlsGet(void *e, char *b, int n, int ms)
+{
+	for (bool again = false;; again = true) {
+		size_t k = 0;
+		const int r = C().recv(e, b, (size_t)n, &k);
+		if (!r) return (int)k;
+		if (r != 81) return 0; // 81: ainda não chegou nada
+		int s = -1;
+		if (again) return -1;
+		if (C().info(e, I_SOCKET, &s) || s < 0) return 0;
+		pollfd p{s, POLLIN, 0};
+		poll(&p, 1, ms);
+	}
+}
+bool PxTlsPut(void *e, const char *b, int n)
+{
+	for (int go = 0; n > 0 && go < 50;) {
+		size_t k = 0;
+		const int r = C().send(e, b, (size_t)n, &k);
+		if (r && r != 81) return false;
+		b += k; n -= (int)k;
+		int s = -1;
+		if (r) { go++; if (C().info(e, I_SOCKET, &s) || s < 0) return false; pollfd p{s, POLLOUT, 0}; poll(&p, 1, 100); }
+	}
+	return n <= 0;
+}
+void PxTlsEnd(void *e) { C().clean(e); }
 
 // ---------- sockets ----------
 int WSAStartup(WORD ver, WSADATA *d)

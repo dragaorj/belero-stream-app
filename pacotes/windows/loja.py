@@ -1,5 +1,5 @@
 # Monta o pacote (.msix) do Belero Stream para a Microsoft Store. Quem assina é a Microsoft, depois do envio.
-# Uso: python loja.py <pasta feita pelo junta.py> <pasta de saída, nova> [--nome X --editor "CN=..." --mostra "FYW"] [--so-pasta]
+# Uso: python loja.py <pasta feita pelo junta.py> <pasta de saída, nova> [--nome X --editor "CN=..." --mostra "Fyw"] [--so-pasta]
 # Os três dados da conta vêm do Partner Center: Produto > Gerenciamento do produto > Identidade do produto.
 # Sem eles sai um pacote de teste. Com --so-pasta ele para antes de comprimir (serve para registrar e testar neste PC).
 import argparse, pathlib, re, shutil, subprocess, sys
@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape, quoteattr
 from PIL import Image
 AQUI = pathlib.Path(__file__).resolve().parent; RAIZ = AQUI.parents[1]
 a = argparse.ArgumentParser(); a.add_argument('junto', type=pathlib.Path); a.add_argument('sai', type=pathlib.Path)
-a.add_argument('--nome', default='FYW.BeleroStream.Teste'); a.add_argument('--editor', default='CN=FYW Teste'); a.add_argument('--mostra', default='FYW')
+a.add_argument('--nome', default='FYW.BeleroStream.Teste'); a.add_argument('--editor', default='CN=FYW Teste'); a.add_argument('--mostra', default='Fyw')
 a.add_argument('--so-pasta', action='store_true'); o = a.parse_args()
 if o.sai.exists(): sys.exit(f'{o.sai} já existe: escolha uma pasta nova')
 if not (o.junto / 'motor/bin/64bit/obs.dll').exists(): sys.exit('a primeira pasta não foi feita pelo junta.py')

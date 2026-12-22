@@ -475,6 +475,7 @@ static bool working, stopAll;
 static int pct;
 static EditDone say;
 static bool idle = true;
+static const wchar_t *PART = L".parte.mp4"; // o vídeo enquanto ainda não ficou pronto
 
 int EditPercent() { std::lock_guard<std::mutex> g(mx); return working ? pct : -1; }
 int EditLeft() { std::lock_guard<std::mutex> g(mx); return (int)jobs.size(); }
@@ -506,7 +507,7 @@ static void Run()
 		}
 		wchar_t me[MAX_PATH];
 		GetModuleFileNameW(nullptr, me, MAX_PATH);
-		std::wstring part = j.out + L".parte.mp4";
+		std::wstring part = j.out + PART;
 		std::wstring cmd = L"\"" + std::wstring(me) + L"\" /editar " + std::to_wstring(GetCurrentProcessId()) + L" " + evName + L" \"" + j.in + L"\" \"" + part + L"\" " + std::to_wstring(j.mode) + L" " + std::to_wstring(j.ms);
 		SECURITY_ATTRIBUTES sa{sizeof sa, nullptr, TRUE};
 		HANDLE rd = nullptr, wr = nullptr;
@@ -559,7 +560,8 @@ void EditAdd(const std::wstring &file, int mode, int ms, EditDone done)
 	size_t dot = file.rfind(L'.');
 	std::wstring base = file.substr(0, dot) + L" editado", out = base + L".mp4";
 	std::lock_guard<std::mutex> g(mx);
-	auto taken = [&] { for (auto &j : jobs) if (j.out == out) return true; return GetFileAttributesW(out.c_str()) != INVALID_FILE_ATTRIBUTES; };
+	auto there = [](const std::wstring &f) { return GetFileAttributesW(f.c_str()) != INVALID_FILE_ATTRIBUTES; };
+	auto taken = [&] { for (auto &j : jobs) if (j.out == out) return true; return there(out) || there(out + PART); }; // nenhum arquivo que já existe é coberto nem apagado
 	for (int i = 2; taken(); i++) out = base + L" " + std::to_wstring(i) + L".mp4";
 	say = done;
 	if (!evt) {

@@ -32,6 +32,7 @@ jobs:
           set -euo pipefail
           # Só vale uma rodada do fluxo "Mac" iniciada à mão, no main deste repositório.
           test "$(gh run view "$RODADA" --json event,headBranch,workflowName,conclusion -q '[.event,.headBranch,.workflowName,.conclusion]|join(" ")')" = "workflow_dispatch main Mac success"
+          python3 .github/pagina/notas.py > /dev/null # sem as novidades desta versão, nada sai
           versao=$(sed -n 's/^#define VERSAO "\(.*\)"/\1/p' src/versao.h)
           cd prontos
           cat Belero-Stream-*-Windows.exe.parte* > "Belero-Stream-$versao-Windows.exe"
@@ -41,5 +42,6 @@ jobs:
           sed 's# .*/# #' mac/*.sha256 > mac.txt
           sha256sum --strict -c mac.txt
           sha256sum "Belero-Stream-$versao-Windows.exe" ./*.dmg ./*.deb | sed 's# \./# #' > SHA256.txt
-          gh release create "v$versao" --prerelease --target "$GITHUB_SHA" --title "Belero Stream $versao" --notes-file ../.github/pagina/lancamento.md \
+          python3 ../.github/pagina/notas.py > notas.md
+          gh release create "v$versao" --prerelease --target "$GITHUB_SHA" --title "Belero Stream $versao" --notes-file notas.md \
             "Belero-Stream-$versao-Windows.exe" ./*.dmg ./*.deb SHA256.txt

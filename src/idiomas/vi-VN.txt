@@ -737,7 +737,7 @@
 737|Đã lưu tệp. Tệp chứa địa chỉ thông báo của bạn: chỉ gửi cho người bạn tin tưởng.
 738|Không lưu được ở đó. Đã có tệp trùng tên chăng?
 739|Studio của Belero Stream
-740|Đã thêm studio. Để an toàn, các nút Deck mở chương trình đã bị bỏ ra.
+740|Đã thêm studio. Để an toàn, mọi phím tắt và các nút Deck mở chương trình đã bị bỏ ra.
 741|Tệp này không phải là studio.
 742|Lưu bảng, cảnh, giao diện, phông chữ, Deck và cài đặt. Được lưu trong tài khoản Windows của bạn, không kèm khóa live.
 743|Đang mở
@@ -1483,3 +1483,5 @@
 1483|Trả lời từ đây
 1484|Twitch đã giữ lại tin nhắn này.
 1485|Mở chat của kênh bạn để thay đổi mục này.
+1486|Studio của tôi
+1487|Khóa live thuộc về tài khoản khác. Hãy đổi tài khoản trong trình duyệt rồi thử lại.
