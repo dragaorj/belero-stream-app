@@ -36,6 +36,23 @@ Sim, sem pagar nada, inclusive em live que dá dinheiro.
 | Montserrat, © 2011 The Montserrat Project Authors | letra | SIL OFL 1.1 |
 | Chakra Petch, © 2018 The Chakra Petch Project Authors | letra do nome do app | SIL OFL 1.1 |
 
+## O que vai junto no instalador (pasta "motor")
+
+O instalador leva o motor do OBS Studio 33.0.3 sem nenhuma mudança, para ninguém precisar instalar o OBS à parte.
+
+| Peça | Para quê | Licença | Código-fonte |
+|---|---|---|---|
+| OBS Studio 33.0.3 (libobs e plugins) | cenas, live e gravação | GPL 2 ou posterior | https://github.com/obsproject/obs-studio |
+| FFmpeg | vídeo e som | LGPL 2.1 / GPL 2 ou posterior | https://ffmpeg.org |
+| x264 | codificação de vídeo no processador | GPL 2 ou posterior | https://www.videolan.org/developers/x264.html |
+| Qt 6 | janelas das fontes de navegador | LGPL 3 | https://code.qt.io |
+| CEF e Chromium | fonte de navegador | BSD 3 cláusulas | https://github.com/chromiumembedded/cef |
+| libcurl | rede | licença curl (tipo MIT) | https://curl.se |
+| SRT | envio de vídeo | MPL 2.0 | https://github.com/Haivision/srt |
+| librist | envio de vídeo | BSD 2 cláusulas | https://code.videolan.org/rist/librist |
+| zlib | compressão | zlib | https://zlib.net |
+| Visual C++ Runtime, da Microsoft | base do Windows para o app abrir | redistribuição permitida pela Microsoft | não se aplica |
+
 ## Página na internet
 
 - **GSAP 3.15.1 e ScrollTrigger**, da GreenSock/Webflow: animações da página. Licença padrão gratuita da GSAP (https://gsap.com/standard-license), que permite uso comercial em sites. Não entra no app.
