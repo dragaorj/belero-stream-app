@@ -2,11 +2,6 @@
 name: Mac
 on:
   workflow_dispatch:
-    inputs:
-      maquinas:
-        description: Para quais processadores (a Apple Silicon sozinha gasta metade dos minutos)
-        type: choice
-        options: [Apple Silicon, os dois]
 permissions:
   contents: read
 jobs:
@@ -15,7 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(inputs.maquinas == 'os dois' && '[{"nome":"Apple Silicon","maquina":"macos-15"},{"nome":"Intel","maquina":"macos-15-intel"}]' || '[{"nome":"Apple Silicon","maquina":"macos-15"}]') }}
+        # Sem Intel (macos-15-intel): o Homebrew não entrega mais as bibliotecas prontas para ele, e compilar todas não cabe no tempo.
+        include: [{nome: Apple Silicon, maquina: macos-15}]
     runs-on: ${{ matrix.maquina }}
     timeout-minutes: 40
     steps:

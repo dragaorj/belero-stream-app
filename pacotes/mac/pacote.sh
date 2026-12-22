@@ -1,6 +1,6 @@
 #!/bin/bash
 # Compila o Belero Stream e monta o "Belero Stream.app" e o .dmg. Só roda em Mac.
-# NÃO TESTADO: escrito sem um Mac. A primeira rodada de verdade é a do .github/workflows/mac.yml.
+# Testado só no Apple Silicon, pelo .github/workflows/mac.yml. No Intel o Homebrew compila tudo do zero (LLVM e Rust junto) e leva horas.
 # Uso: bash pacotes/mac/pacote.sh [pasta de trabalho] [pasta de saída]
 # Precisa do Xcode e de: brew install cmake ninja pkgconf sdl3 cairo freetype fontconfig harfbuzz librsvg webp simde
 # Não apaga nada: cada rodada monta o app numa pasta nova (dmg.XXXXXX) dentro da pasta de trabalho.

@@ -103,7 +103,7 @@ case "video":
 				}
 				CVPixelBufferUnlockBaseAddress(im, .readOnly)
 			}
-			print("vídeo: \(Int(s.width))x\(Int(s.height)), \(String(format: "%.1f", d)) s, \(n) quadros lidos, \(sons.count) som, \(cores.count) cores" + (r.status == .completed && n > 0 ? "" : " FALHOU: não deu para ler até o fim") + (cores.count > 20 ? "" : " FALHOU: imagem vazia"))
+			print("vídeo: \(Int(s.width))x\(Int(s.height)), \(String(format: "%.1f", d)) s, \(n) quadros lidos, \(sons.count) som, \(cores.count) cores" + (r.status == .completed && n > 0 ? "" : " FALHOU: não deu para ler até o fim") + (cores.count < (a.count > 3 ? Int(a[3])! : 20) ? " FALHOU: imagem vazia" : ""))
 			print(grade)
 			if r.status != .completed || n == 0 || cores.count < (a.count > 3 ? Int(a[3])! : 20) { exit(1) }
 		} catch { print("FALHOU: \(error)") }
