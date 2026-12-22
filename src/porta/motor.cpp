@@ -17,6 +17,8 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <chrono>
+#include <thread>
 #include <set>
 #include <sys/stat.h>
 #include <unistd.h>
