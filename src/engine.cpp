@@ -3191,6 +3191,9 @@ bool EngineStart(HWND notify)
 	vi.graphics_module = PxGraficos();
 #endif
 	vi.fps_num = 60;
+#ifndef _WIN32
+	if (const char *q = getenv("BELERO_QUADROS")) vi.fps_num = min(60, max(5, atoi(q))); // máquina de teste sem placa de vídeo
+#endif
 	vi.fps_den = 1;
 	vi.base_width = vi.output_width = BW;
 	vi.base_height = vi.output_height = BH;

@@ -55,17 +55,28 @@ case "video":
 			let d = try await v.load(.duration).seconds, vs = try await v.loadTracks(withMediaType: .video), sons = try await v.loadTracks(withMediaType: .audio)
 			guard let t = vs.first else { sai("sem imagem no vídeo") }
 			let s = try await t.load(.naturalSize), r = try AVAssetReader(asset: v), o = AVAssetReaderTrackOutput(track: t, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
-			r.add(o); r.startReading(); var n = 0; var cores = Set<UInt32>()
+			r.add(o); r.startReading(); var n = 0; var cores = Set<UInt32>(), grade = ""
 			while let q = o.copyNextSampleBuffer() {
 				n += 1
-				if n % 60 != 0 { continue }
+				if n % 20 != 0 { continue }
 				guard let im = CMSampleBufferGetImageBuffer(q) else { continue }
 				CVPixelBufferLockBaseAddress(im, .readOnly)
 				let b = CVPixelBufferGetBaseAddress(im)!, l = CVPixelBufferGetBytesPerRow(im)
 				for y in stride(from: 8, to: CVPixelBufferGetHeight(im), by: 24) { for x in stride(from: 8, to: CVPixelBufferGetWidth(im), by: 24) { cores.insert(b.load(fromByteOffset: y * l + x * 4, as: UInt32.self) & 0xF8F8F8) } }
+				let W = CVPixelBufferGetWidth(im), H = CVPixelBufferGetHeight(im)
+				grade = ""
+				for y in 0..<9 {
+					for x in 0..<16 {
+						let py = (y * 2 + 1) * H / 18, px = (x * 2 + 1) * W / 32
+						let cor: UInt32 = b.load(fromByteOffset: py * l + px * 4, as: UInt32.self)
+						grade += String(format: "%06x ", cor & 0xFFFFFF)
+					}
+					grade += "\n"
+				}
 				CVPixelBufferUnlockBaseAddress(im, .readOnly)
 			}
 			print("vídeo: \(Int(s.width))x\(Int(s.height)), \(String(format: "%.1f", d)) s, \(n) quadros lidos, \(sons.count) som, \(cores.count) cores" + (r.status == .completed && n > 0 ? "" : " FALHOU: não deu para ler até o fim") + (cores.count > 20 ? "" : " FALHOU: imagem vazia"))
+			print(grade)
 			if r.status != .completed || n == 0 || cores.count <= 20 { exit(1) }
 		} catch { print("FALHOU: \(error)") }
 		fim.signal()

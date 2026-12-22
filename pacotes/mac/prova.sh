@@ -26,24 +26,27 @@ sleep 6
 for i in 1 2 3; do "$d/prova" clica "$d/pedido$i.png" '^(Allow|OK|Permitir)$' || break; sleep 2; done # microfone
 passo 1-boas-vindas "" 6
 passo 2-pulou '^(Pular|Skip)$' 3
+passo 2-vertical '^.{0,3}Vertical$' 3
 fecha
 
 echo "# 2. Uso normal: aberto pelo terminal, que nesta máquina já pode ver a tela"
-FYW_DADOS="$d/dados" "$app/Contents/MacOS/Belero Stream" > "$d/saida.txt" 2>&1 & p=$!
-passo 3-abriu "" 14
-passo 4-so-tela '^(Só tela|Screen only)$' 3
+# A máquina não tem placa de vídeo: menos quadros e só a versão deitada, para dar tempo de desenhar. A primeira parte já abriu as duas.
+mkdir -p "$d/dados"; printf '[app]\nduas_versoes=0\ntela_leve=1\n' > "$d/dados/config.ini"
+BELERO_QUADROS=10 FYW_DADOS="$d/dados" "$app/Contents/MacOS/Belero Stream" > "$d/saida.txt" 2>&1 & p=$!
+passo 3-abriu "" 16
+passo 4-so-tela '^(Só tela|Screen only)$' 12
 "$d/prova" cores "$d/4-so-tela.png"
-passo 5-vertical '^.{0,3}Vertical$' 3
-passo 6-gravando '(Gravar|Record)$' 10
-passo 7-parou '(Parar|Stop)$' 5
+passo 5-gravando '(Gravar|Record)$' 20
+"$d/prova" cores "$d/5-gravando.png"
+passo 6-parou '(Parar|Stop)$' 5
 echo "## gravações"
 find "$d/dados" -newer "$d/prova" -type f \( -name '*.mp4' -o -name '*.mov' -o -name '*.mkv' \) 2>/dev/null | tee "$d/videos.txt"
 [ -s "$d/videos.txt" ] || { echo "FALHOU: nenhum vídeo"; ruim=1; }
 while read -r f; do ls -l "$f"; "$d/prova" video "$f" || ruim=1; done < "$d/videos.txt"
 fecha
 for q in primeira dados; do
-	echo "## diário: $q"; head -c 6000 "$d/$q/travadas.txt" 2>/dev/null
-	grep -E '\[(100|200)\]|Belero|lagged|screen|coreaudio' "$d/$q/log.txt" | head -c 12000
+	echo "## diário: $q"; head -c 2500 "$d/$q/travadas.txt" 2>/dev/null
+	grep -E '\[(100|200)\]|lagged|drawn|Tela|initialized' "$d/$q/log.txt" | head -c 12000
 done
 echo "## o que o app escreveu"; tail -40 "$d/saida.txt"
 rm -f "$d/prova"
