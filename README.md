@@ -16,8 +16,7 @@ O Belero Stream junta num programa só o que você precisa para fazer live: cena
 
 É grátis, sem plano pago e sem anúncio.
 
-> [!NOTE]
-> A versão completa é a do Windows. As de Mac e Linux estão em teste e ainda não têm a Simone, o recorte do fundo da webcam nem o volume por programa. [Veja a lista inteira](#o-que-ainda-falta-no-mac-e-no-linux).
+> **A versão completa é a do Windows.** As de Mac e Linux estão em teste e ainda não têm a Simone, o recorte do fundo da webcam nem o volume por programa. [Veja a lista inteira](#o-que-ainda-falta-no-mac-e-no-linux).
 
 ## O app por dentro
 
@@ -48,7 +47,7 @@ O Belero Stream junta num programa só o que você precisa para fazer live: cena
       <p>Quantas pessoas estão vendo, quem apoiou e se a live está saudável. Mostra o histórico das últimas 60 lives.</p>
     </td>
     <td width="50%" valign="top">
-      <img src=".github/pagina/bot.webp" width="100%" alt="Opções do bot do chat">
+      <img src=".github/pagina/bot.webp" width="100%" alt="O que o bot apaga do chat: palavrão, links, gritaria e repetição">
       <h3>Bot do chat</h3>
       <p>Cuida do chat da Twitch enquanto você joga: comandos, avisos e filtro de palavrão, link e repetição.</p>
     </td>
@@ -67,7 +66,7 @@ O Belero Stream junta num programa só o que você precisa para fazer live: cena
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src=".github/pagina/gravacao.webp" width="100%" alt="Opções de gravação, de 1080p a 4K">
+      <img src=".github/pagina/gravacao.webp" width="100%" alt="A mesma live na versão deitada e na em pé, lado a lado">
       <h3>Gravação e clipes</h3>
       <p>Até 4K no vídeo deitado. Cada gravação e cada clipe podem sair também em pé, em 1080 × 1920.</p>
     </td>
