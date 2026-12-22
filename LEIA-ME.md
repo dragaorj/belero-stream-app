@@ -129,10 +129,10 @@ Estas peças são de outros projetos e ficam fora do repositório. Sem elas, nã
 | Onde fica | O que é | De onde vem |
 |---|---|---|
 | `deps\obs-studio\libobs` | cabeçalhos do OBS | código do [OBS Studio](https://github.com/obsproject/obs-studio), da mesma versão instalada no PC |
-| `deps\lib\obs.lib` | ligação com o motor | gerado a partir do `obs.dll` instalado |
-| `deps\simone` | bibliotecas e cabeçalhos da Simone | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) v1.13.8 e [llama.cpp](https://github.com/ggml-org/llama.cpp) b13595 |
+| `deps\lib\obs.lib` | ligação com o motor | gerado a partir do `obs.dll` instalado: `dumpbin /exports obs.dll`, os nomes num `obs.def` e `lib /def:obs.def /machine:x64 /out:obs.lib` |
+| `deps\simone` | bibliotecas e cabeçalhos da Simone | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) v1.13.8 e [llama.cpp](https://github.com/ggml-org/llama.cpp) b13595. O `sherpa.h` é o `c-api.h` do sherpa-onnx, com outro nome |
 | `src\pessoa_video.onnx` | recorte da webcam, modelo de vídeo | `rvm_mobilenetv3_fp32.onnx`, do [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) v1.0.0 |
-| `src\pessoa.onnx` | recorte da webcam, modelo leve | MediaPipe Selfie Segmentation, em formato ONNX |
+| `src\pessoa.onnx` | recorte da webcam, modelo leve | já vem no repositório. MediaPipe Selfie Segmentation, do Google (Apache 2.0), convertido para ONNX com o tf2onnx 1.7.2 |
 
 Para testar sem mexer na sua configuração, abra o app com a variável `FYW_DADOS` apontando para outra pasta.
 

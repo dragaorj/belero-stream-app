@@ -5230,7 +5230,7 @@ static void ChatPanel(RectF H)
 		// A marca grande e bem apagada no fundo; com conversa por cima, mais apagada ainda.
 		const bool low = H.Height < 250; // baixo demais: ela ocupa o painel inteiro, atrás de tudo
 		const RectF z = low ? RectF(H.X, H.Y, H.Width, H.Height - 64) : msgsR;
-		const float h = min(min(z.Width * .72f, 330.f) / 1.0643f, z.Height * (low ? .84f : .74f)), a = Anim(L"chat~marca", ms.empty() ? .085f : .045f, 400);
+		const float h = min(min(z.Width * .72f, 330.f) / 1.0643f, z.Height * (low ? .84f : .74f)), a = Anim(L"chat~marca", ms.empty() ? .05f : .03f, 400);
 		if (h > 50) DrawMark(z.X + (z.Width - h * 1.0643f) / 2, z.Y + (z.Height - h) / 2, h, Fade(M().text, a));
 	}
 	if (ms.empty())

@@ -17,5 +17,5 @@ for n in '''win-capture win-dshow win-wasapi obs-x264 obs-nvenc obs-ffmpeg obs-o
             image-source obs-browser'''.split(): pasta(obs / 'core' / n, M / 'core' / n)
 pasta(obs / 'data/libobs', M / 'data/libobs')
 for n in ('msvcp140', 'msvcp140_1', 'msvcp140_2', 'vcruntime140', 'vcruntime140_1'): leva(crt / f'{n}.dll', sai / f'{n}.dll')
-for n in ('LICENCAS.md', 'assets/GPL-2.0.txt', 'assets/GPL-3.0.txt', 'assets/OFL-1.1.txt'): leva(raiz / n, sai / 'licencas' / pathlib.Path(n).name)
+for n in ('LICENCAS.md', 'assets/GPL-2.0.txt', 'assets/GPL-3.0.txt', 'assets/OFL-1.1.txt', 'assets/licencas-terceiros.txt'): leva(raiz / n, sai / 'licencas' / pathlib.Path(n).name)
 fs = [f for f in sai.rglob('*') if f.is_file()]; print(len(fs), 'arquivos,', sum(f.stat().st_size for f in fs) // 2**20, 'MB')

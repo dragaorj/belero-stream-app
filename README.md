@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-Windows.exe"><img src=".github/pagina/baixar-windows.webp" height="52" alt="Baixar para Windows"></a>&nbsp;
-  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-mac-arm64.dmg"><img src=".github/pagina/baixar-mac.webp" height="52" alt="Baixar para Mac"></a>&nbsp;
-  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/belero-stream_0.9.0_amd64.deb"><img src=".github/pagina/baixar-linux.webp" height="52" alt="Baixar para Linux"></a>
+  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-Windows.exe"><img src=".github/pagina/baixar-windows.webp" height="52" alt="Baixar para Windows"></a>&nbsp;
+  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-mac-arm64.dmg"><img src=".github/pagina/baixar-mac.webp" height="52" alt="Baixar para Mac"></a>&nbsp;
+  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/belero-stream_0.9.1_amd64.deb"><img src=".github/pagina/baixar-linux.webp" height="52" alt="Baixar para Linux"></a>
 </p>
 
 <p align="center">
-  Versão 0.9.0 · Mac e Linux em teste · <a href="#instalar">Como instalar</a> · <a href="LEIA-ME.md">Manual (Windows)</a>
+  Versão 0.9.1 · Mac e Linux em teste · <a href="#instalar">Como instalar</a> · <a href="LEIA-ME.md">Manual (Windows)</a>
 </p>
 
 O Belero Stream junta num programa só o que você precisa para fazer live: cenas, webcam, som, chat, gravação e clipes. Entra em várias plataformas ao mesmo tempo, na horizontal e na vertical, e a Simone, a assistente do app, troca de cena, clipa, grava, pausa e cuida do som por voz, em português.
@@ -96,13 +96,11 @@ Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X e LinkedIn, juntas s
 
 ## Instalar
 
-O projeto é privado: para baixar, entre no GitHub com uma conta que tenha acesso. Sem isso, o link mostra erro 404.
-
 | Sistema | Arquivo | Precisa de | Situação |
 |---|---|---|---|
-| **Windows** | [instalador .exe](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-Windows.exe), 162 MB | Windows 10 ou 11, de 64 bits | a versão completa |
-| **Mac** | [.dmg](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/Belero-Stream-0.9.0-mac-arm64.dmg), 53 MB | chip Apple (M1 ou mais novo) e macOS 15 ou mais novo | em teste. [Veja como abrir](#abrir-no-mac-pela-primeira-vez) |
-| **Linux** | [.deb](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.0/belero-stream_0.9.0_amd64.deb), 2,5 MB | Ubuntu 26.04 ou mais novo, de 64 bits (Intel ou AMD) | em teste |
+| **Windows** | [instalador .exe](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-Windows.exe), 162 MB | Windows 10 ou 11, de 64 bits | a versão completa |
+| **Mac** | [.dmg](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-mac-arm64.dmg), 53 MB | chip Apple (M1 ou mais novo) e macOS 15 ou mais novo | em teste. [Veja como abrir](#abrir-no-mac-pela-primeira-vez) |
+| **Linux** | [.deb](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/belero-stream_0.9.1_amd64.deb), 2,5 MB | Ubuntu 26.04 ou mais novo, de 64 bits (Intel ou AMD) | em teste |
 
 <details>
 <summary><b>Instalar no Linux</b></summary>
@@ -111,7 +109,7 @@ O projeto é privado: para baixar, entre no GitHub com uma conta que tenha acess
 Na pasta do arquivo, rode:
 
 ```bash
-sudo apt install ./belero-stream_0.9.0_amd64.deb
+sudo apt install ./belero-stream_0.9.1_amd64.deb
 ```
 
 O apt baixa o que faltar, inclusive o OBS Studio, que é o motor do app.
@@ -181,9 +179,11 @@ Para compilar no Windows, siga o [manual](LEIA-ME.md#como-compilar-de-novo): ele
 
 ## Licença
 
+Copyright (C) 2026 FYW. O Belero Stream é software livre, sob a [GNU GPL versão 3](LICENSE). O nome e a logo Belero Stream não fazem parte dessa permissão.
+
 O motor do OBS e o recorte da webcam são GPL. Por isso, quem distribuir o Belero Stream precisa oferecer também o código-fonte, pela GPL 3. As peças usadas e as licenças de cada uma estão em [LICENCAS.md](LICENCAS.md).
 
-OBS Studio, Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X e LinkedIn são marcas dos seus donos, que não têm ligação com este projeto. A pessoa e o jogo das imagens foram criados por computador.
+OBS Studio, Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X, LinkedIn, Windows e Mac são marcas dos seus donos, que não têm ligação com este projeto. A pessoa e o jogo das imagens foram criados por computador.
 
 <p align="center">
   <br>

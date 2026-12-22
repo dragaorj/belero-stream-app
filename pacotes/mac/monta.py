@@ -111,7 +111,7 @@ def main():
         roda('iconutil', '-c', 'icns', '-o', C / 'Resources/belero.icns', icones)
     for d in AQUI.glob('*.lproj'): shutil.copytree(d, C / 'Resources' / d.name)
     lic = C / 'Resources/licencas'
-    for n in ('LICENCAS.md', 'assets/GPL-2.0.txt', 'assets/GPL-3.0.txt', 'assets/OFL-1.1.txt', 'assets/icones/LICENSE-phosphor.txt'): shutil.copy(RAIZ / n, lic)
+    for n in ('LICENCAS.md', 'assets/GPL-2.0.txt', 'assets/GPL-3.0.txt', 'assets/OFL-1.1.txt', 'assets/licencas-terceiros.txt', 'assets/icones/LICENSE-phosphor.txt'): shutil.copy(RAIZ / n, lic)
     for p in sorted(casas):
         fs = [f for f in p.iterdir() if f.is_file() and re.match(r'(LICEN[SC]E|COPYING|COPYRIGHT|NOTICE)', f.name, re.I)]
         if not fs and p.parent.name == 'glib': # LGPL 2.1, mas o Homebrew não guarda o texto; o do Cairo é o mesmo

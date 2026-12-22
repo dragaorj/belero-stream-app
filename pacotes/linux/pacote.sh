@@ -27,7 +27,7 @@ done
 install -Dm644 "$raiz/pacotes/icones/belero.svg" "$p/usr/share/icons/hicolor/scalable/apps/com.belero.stream.svg"
 doc=$p/usr/share/doc/belero-stream
 install -Dm644 "$aqui/copyright" "$doc/copyright"
-install -m644 "$raiz/LICENCAS.md" "$raiz/assets/OFL-1.1.txt" "$raiz/assets/GPL-2.0.txt" "$raiz/assets/GPL-3.0.txt" "$raiz/assets/icones/LICENSE-phosphor.txt" "$doc/"
+install -m644 "$raiz/LICENCAS.md" "$raiz/assets/OFL-1.1.txt" "$raiz/assets/GPL-2.0.txt" "$raiz/assets/GPL-3.0.txt" "$raiz/assets/licencas-terceiros.txt" "$raiz/assets/icones/LICENSE-phosphor.txt" "$doc/"
 
 deps=$(python3 "$aqui/dependencias.py" "$p/usr/bin/belero-stream")
 mkdir "$p/DEBIAN"

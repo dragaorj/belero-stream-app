@@ -24,6 +24,8 @@ jobs:
       - name: Conferir e trocar
         run: |
           set -euo pipefail
+          # Só vale uma rodada do fluxo "Mac" iniciada à mão, no main deste repositório.
+          test "$(gh run view "$RODADA" --json event,headBranch,workflowName,conclusion -q '[.event,.headBranch,.workflowName,.conclusion]|join(" ")')" = "workflow_dispatch main Mac success"
           versao=$(sed -n 's/^#define VERSAO "\(.*\)"/\1/p' src/versao.h)
           mkdir troca && cd troca
           gh run download "$RODADA" -n Belero-Stream-macos-15 -D .

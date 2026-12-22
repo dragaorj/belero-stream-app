@@ -21,6 +21,7 @@ build-*/
 /scripts/
 /src/*.js
 *.onnx
+!/src/pessoa.onnx
 *.gguf
 *.png
 /.claude/

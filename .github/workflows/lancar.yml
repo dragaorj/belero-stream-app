@@ -30,6 +30,8 @@ jobs:
       - name: Juntar, conferir e publicar
         run: |
           set -euo pipefail
+          # Só vale uma rodada do fluxo "Mac" iniciada à mão, no main deste repositório.
+          test "$(gh run view "$RODADA" --json event,headBranch,workflowName,conclusion -q '[.event,.headBranch,.workflowName,.conclusion]|join(" ")')" = "workflow_dispatch main Mac success"
           versao=$(sed -n 's/^#define VERSAO "\(.*\)"/\1/p' src/versao.h)
           cd prontos
           cat Belero-Stream-*-Windows.exe.parte* > "Belero-Stream-$versao-Windows.exe"

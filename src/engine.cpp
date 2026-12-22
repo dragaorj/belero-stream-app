@@ -4652,13 +4652,82 @@ void StudioKeep()
 	std::wstring n = StudioTitle(cfg.studio);
 	if (!n.empty()) StudioWrite(cfg.studio, n);
 }
+// Um caminho de rede num arquivo de outra pessoa faria o Windows se identificar para o computador dela.
+static bool FarPath(std::wstring s)
+{
+	size_t a = 0;
+	while (a < s.size() && (s[a] <= L' ' || s[a] == L'"' || s[a] == L'\'')) a++;
+	s.erase(0, a);
+	for (auto &c : s) c = c == L'\\' ? L'/' : (wchar_t)towlower(c);
+	const bool file = s.rfind(L"file:", 0) == 0;
+	if (file) s.erase(0, 5);
+	size_t n = 0;
+	while (n < s.size() && s[n] == L'/') n++;
+	if (n && n + 1 < s.size() && iswalpha(s[n]) && s[n + 1] == L':' && (file || n == 1)) return false; // file:///C:/...
+	if (s.rfind(L"//./display", 0) == 0) return false;
+	if (s.rfind(L"//?/", 0) == 0) { // o nome de um aparelho deste PC: \\?\usb#...
+		size_t k = 4;
+		while (k < s.size() && iswalpha(s[k])) k++;
+		if (k > 4 && k < s.size() && s[k] == L'#') return false;
+	}
+	return file || n > 1 || s.rfind(L"/??/", 0) == 0;
+}
+static bool FarText(const std::wstring &s) // também quando o caminho vem depois de outro texto, como em "a|b"
+{
+	for (size_t i = 0; i < s.size(); i++) {
+		const bool first = !i || wcschr(L"|;,\n\t\"'<>=(", s[i - 1]);
+		if (first && FarPath(s.substr(i, 24))) return true;
+	}
+	return false;
+}
+static void FarDrop(obs_data_t *d, int deep = 0)
+{
+	std::vector<std::string> gone;
+	for (obs_data_item_t *i = obs_data_first(d); i; obs_data_item_next(&i)) {
+		const auto t = obs_data_item_gettype(i);
+		if (t == OBS_DATA_STRING && FarText(W(obs_data_item_get_string(i)))) gone.push_back(obs_data_item_get_name(i));
+		else if (t == OBS_DATA_OBJECT || t == OBS_DATA_ARRAY) {
+			if (deep > 20) { gone.push_back(obs_data_item_get_name(i)); continue; }
+			if (t == OBS_DATA_OBJECT) {
+				if (obs_data_t *o = obs_data_item_get_obj(i)) { FarDrop(o, deep + 1); obs_data_release(o); }
+			} else if (obs_data_array_t *a = obs_data_item_get_array(i)) {
+				for (size_t k = obs_data_array_count(a); k-- > 0;) {
+					obs_data_t *o = obs_data_array_item(a, k);
+					// O filtro VST carrega um programa do disco: só entra o que a própria pessoa escolher.
+					if (strstr(obs_data_get_string(o, "id"), "vst")) obs_data_array_erase(a, k);
+					else FarDrop(o, deep + 1);
+					obs_data_release(o);
+				}
+				obs_data_array_release(a);
+			}
+		}
+	}
+	for (auto &k : gone) obs_data_erase(d, k.c_str());
+}
+// Estúdio que veio de um arquivo: nada de botão que abre programa ou aperta teclas, nem de caminho de rede.
+// Confere depois de ler, com os valores que o app vai mesmo usar. Quando a pessoa guarda o estúdio, a marca some.
+static void StudioClean(Cfg &c)
+{
+	auto prog = [](int a) { return a == DK_OPEN || a == DK_CLOSE || a == DK_KEYS; };
+	for (auto *v : {&c.deck, &c.keys}) for (auto &k : *v) {
+		if (prog(k.act)) { k.arg.clear(); k.vk = 0; }
+		else if (FarText(k.arg)) k.arg.clear();
+	}
+	for (auto &k : c.keys) if (k.act == DK_SITE) k.vk = 0;
+	for (auto &t : c.items) if (t.type != IT_TEXT && FarText(t.data)) t.data.clear();
+}
 bool StudioRead(const std::wstring &id, Past &p)
 {
 	if (!GoodId(id)) return false;
 	obs_data_t *d = StudioData(StudioFile(id));
 	if (!d) return false;
 	obs_data_t *a = obs_data_get_obj(d, "ajustes"), *f = obs_data_get_obj(d, "filtros");
-	if (f) { p.fx = obs_data_get_json(f); obs_data_release(f); }
+	const bool other = *obs_data_get_string(d, "importado") != 0;
+	if (f) {
+		if (other) FarDrop(f);
+		p.fx = obs_data_get_json(f);
+		obs_data_release(f);
+	}
 	else p.fx = "{}";
 	std::map<std::wstring, std::map<std::wstring, std::wstring>> sec;
 	if (a) {
@@ -4695,6 +4764,7 @@ bool StudioRead(const std::wstring &id, Past &p)
 	}
 	DeleteFileW(tmp.c_str());
 	Cfg &n = p.c;
+	if (other) StudioClean(n);
 	for (int i = 0; i < P_COUNT; i++) { n.key[i] = cfg.key[i]; n.server[i] = cfg.server[i]; }
 	n.monName = cfg.monName; n.lang = cfg.lang; n.recDir = cfg.recDir; n.channel = cfg.channel; n.twUser = cfg.twUser; n.twPass = cfg.twPass; for (int i = 0; i < 4; i++) n.link[i] = cfg.link[i];
 	n.one = cfg.one; n.oneX = cfg.oneX; n.oneY = cfg.oneY; n.oneW = cfg.oneW; n.me = cfg.me; n.oneBlock = cfg.oneBlock; n.barDock = cfg.barDock; n.dockX = cfg.dockX; n.dockT = cfg.dockT; n.barRes = cfg.barRes; n.blkX = cfg.blkX; n.blkY = cfg.blkY; n.blkS = cfg.blkS; n.tray = cfg.tray;
@@ -4723,19 +4793,8 @@ bool StudioImport(const std::wstring &file)
 	obs_data_t *a = obs_data_get_obj(d, "ajustes");
 	bool ok = false;
 	if (a) {
-		// Arquivo de outra pessoa: nada de botão que abre programa ou aperta teclas, e os aparelhos são os deste PC.
-		for (int i = 0; i < DECK_MAX; i++) {
-			std::string s = "deck" + std::to_string(i) + "|";
-			int act = atoi(obs_data_get_string(a, (s + "faz").c_str()));
-			if (act != DK_OPEN && act != DK_CLOSE && act != DK_KEYS) continue;
-			obs_data_set_string(a, (s + "alvo").c_str(), "");
-			obs_data_set_string(a, (s + "tecla").c_str(), "0");
-		}
-		for (int i = 0; i < KEY_MAX; i++) {
-			std::string s = "atalho" + std::to_string(i) + "|";
-			int act = atoi(obs_data_get_string(a, (s + "faz").c_str()));
-			if (act == DK_OPEN || act == DK_CLOSE || act == DK_KEYS || act == DK_SITE) obs_data_set_string(a, (s + "tecla").c_str(), "0");
-		}
+		// Arquivo de outra pessoa: StudioClean tira o que é perigoso ao abrir. Os aparelhos são os deste PC.
+		obs_data_set_string(d, "importado", "1");
 		obs_data_set_string(a, "app|camera", U8(cfg.camId).c_str());
 		obs_data_set_string(a, "app|microfone", U8(cfg.micId).c_str());
 		obs_data_set_string(a, "app|saida_som", U8(cfg.deskId).c_str());
