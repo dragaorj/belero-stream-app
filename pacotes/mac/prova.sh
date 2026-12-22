@@ -34,7 +34,7 @@ echo "# 2. Uso normal: aberto pelo terminal, que nesta máquina já pode ver a t
 mkdir -p "$d/dados"; printf '[app]\nduas_versoes=0\ntela_leve=1\n' > "$d/dados/config.ini"
 BELERO_DIAG=1 BELERO_QUADROS=10 FYW_DADOS="$d/dados" "$app/Contents/MacOS/Belero Stream" > "$d/saida.txt" 2>&1 & p=$!
 passo 3-abriu "" 16
-"$d/prova" fluxo bgra; "$d/prova" fluxo l10r
+"$d/prova" fluxo bgra; "$d/prova" fluxo meio
 sample $p 3 -file "$d/amostra.txt" > /dev/null 2>&1; echo "## a linha da imagem"; grep -A60 "graphics thread" "$d/amostra.txt" | head -70 | cut -c1-170
 passo 4-so-tela '^(Só tela|Screen only)$' 12
 "$d/prova" cores "$d/4-so-tela.png"

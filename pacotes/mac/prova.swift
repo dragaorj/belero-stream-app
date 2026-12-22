@@ -30,7 +30,7 @@ final class Conta: NSObject, SCStreamOutput {
 		cheios += 1
 		CVPixelBufferLockBaseAddress(im, .readOnly)
 		let p = CVPixelBufferGetBaseAddress(im)!, l = CVPixelBufferGetBytesPerRow(im)
-		for y in stride(from: 4, to: CVPixelBufferGetHeight(im), by: 16) { for x in stride(from: 4, to: CVPixelBufferGetWidth(im), by: 16) { cores.insert(p.load(fromByteOffset: y * l + x * 4, as: UInt32.self)) } }
+		for y in stride(from: 4, to: CVPixelBufferGetHeight(im), by: 16) { for x in stride(from: 4, to: CVPixelBufferGetWidth(im), by: 16) { cores.insert(p.load(fromByteOffset: y * l + x * (l / CVPixelBufferGetWidth(im) >= 8 ? 8 : 4), as: UInt32.self)) } }
 		CVPixelBufferUnlockBaseAddress(im, .readOnly)
 	}
 }
@@ -59,7 +59,7 @@ case "fluxo": // o mesmo caminho do motor, sem o motor: a máquina entrega a tel
 		do {
 			let k = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
 			guard let d = k.displays.first else { sai("sem monitor") }
-			let g = SCStreamConfiguration(); g.width = 1024; g.height = 768; g.pixelFormat = a[2] == "l10r" ? kCVPixelFormatType_ARGB2101010LEPacked : kCVPixelFormatType_32BGRA
+			let g = SCStreamConfiguration(); g.width = 1024; g.height = 768; g.pixelFormat = a[2] == "meio" ? kCVPixelFormatType_64RGBAHalf : kCVPixelFormatType_32BGRA
 			let s = SCStream(filter: SCContentFilter(display: d, excludingWindows: []), configuration: g, delegate: nil)
 			try s.addStreamOutput(c, type: .screen, sampleHandlerQueue: DispatchQueue(label: "f"))
 			try await s.startCapture(); try await Task.sleep(nanoseconds: 4_000_000_000); try await s.stopCapture()

@@ -985,14 +985,18 @@ obs_source_t *PxCria(const char *id, const char *name, obs_data_t *d, obs_data_t
 					// [3]: uma imagem do sistema (IOSurface) pintada por nos, sem captura nenhuma. Vazia aqui = a maquina nao sabe desenhar nenhuma delas.
 					gs_texture_t *mine4s[2] = {}, *&mine4 = mine4s[0];
 					for (int q = 0; q < 2; q++) {
-						int w4 = 256, h4 = 192, b4 = 4; uint32_t f4 = q ? 'l10r' : 'BGRA';
+						int w4 = 256, h4 = 192, b4 = q ? 8 : 4; uint32_t f4 = q ? 'RGhA' : 'BGRA';
 						CFNumberRef n[4] = {CFNumberCreate(nullptr, kCFNumberIntType, &w4), CFNumberCreate(nullptr, kCFNumberIntType, &h4), CFNumberCreate(nullptr, kCFNumberIntType, &b4), CFNumberCreate(nullptr, kCFNumberSInt32Type, &f4)};
 						const void *ks[4] = {kIOSurfaceWidth, kIOSurfaceHeight, kIOSurfaceBytesPerElement, kIOSurfacePixelFormat};
 						CFDictionaryRef dd = CFDictionaryCreate(nullptr, ks, (const void **)n, 4, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
 						IOSurfaceRef io = IOSurfaceCreate(dd);
 						if (io) {
 							IOSurfaceLock(io, 0, nullptr);
-							for (int y = 0; y < h4; y++) for (int x = 0; x < w4; x++) ((uint32_t *)((uint8_t *)IOSurfaceGetBaseAddress(io) + y * IOSurfaceGetBytesPerRow(io)))[x] = q ? 0xC0000000u | 200u << 20 | 600u << 10 | 1000u : 0xFF1060F0u;
+							for (int y = 0; y < h4; y++) for (int x = 0; x < w4; x++) {
+								uint8_t *ln4 = (uint8_t *)IOSurfaceGetBaseAddress(io) + y * IOSurfaceGetBytesPerRow(io);
+								if (q) ((uint64_t *)ln4)[x] = 0x3C00380034003A00ull; // meio-real: 0,75 0,25 0,5 1
+								else ((uint32_t *)ln4)[x] = 0xFF1060F0u;
+							}
 							IOSurfaceUnlock(io, 0, nullptr);
 							mine4s[q] = gs_texture_create_from_iosurface(io);
 						}
@@ -1026,7 +1030,7 @@ obs_source_t *PxCria(const char *id, const char *name, obs_data_t *d, obs_data_t
 					}
 					gs_stagesurface_destroy(st);
 					gs_texrender_destroy(r);
-					if (mine4s[1]) gs_texture_destroy(mine4s[1]); else say += " sem l10r";
+					if (mine4s[1]) gs_texture_destroy(mine4s[1]); else say += " sem RGhA";
 					if (mine4) gs_texture_destroy(mine4); else say += " sem IOSurface";
 					obs_leave_graphics();
 					blog(LOG_WARNING, "diag: imagem%s", say.c_str());
