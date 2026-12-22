@@ -962,6 +962,23 @@ obs_source_t *PxCria(const char *id, const char *name, obs_data_t *d, obs_data_t
 #endif
 	const char *mine = Pair(id);
 	if (!mine) { blog(LOG_WARNING, "Belero: %s nao tem par aqui", id); return nullptr; }
+#ifdef __APPLE__
+	static bool diag; // TEMPORARIO: so para a maquina de teste
+	if (!diag && getenv("BELERO_DIAG")) {
+		diag = true;
+		std::thread([] {
+			for (int i = 0; i < 25; i++) {
+				std::this_thread::sleep_for(std::chrono::seconds(3));
+				if (!obs_initialized()) return;
+				obs_source_t *t = obs_get_source_by_name("Tela");
+				obs_data_t *c = t ? obs_source_get_settings(t) : nullptr;
+				blog(LOG_WARNING, "diag: Tela %ux%u ativa %d mostrando %d fps %.1f quadro %.0f ms atrasos %u ajustes %s", t ? obs_source_get_width(t) : 0, t ? obs_source_get_height(t) : 0, t ? obs_source_active(t) : -1, t ? obs_source_showing(t) : -1, obs_get_active_fps(), obs_get_average_frame_time_ns() / 1e6, obs_get_lagged_frames(), c ? obs_data_get_json(c) : "-");
+				obs_data_release(c);
+				obs_source_release(t);
+			}
+		}).detach();
+	}
+#endif
 	if (!Has(mine)) {
 		Why(Missing(id));
 		blog(LOG_WARNING, "Belero: %s (%s) nao existe nesta instalacao", id, mine);

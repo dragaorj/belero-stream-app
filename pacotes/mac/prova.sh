@@ -32,12 +32,15 @@ fecha
 echo "# 2. Uso normal: aberto pelo terminal, que nesta máquina já pode ver a tela"
 # A máquina não tem placa de vídeo: menos quadros e só a versão deitada, para dar tempo de desenhar. A primeira parte já abriu as duas.
 mkdir -p "$d/dados"; printf '[app]\nduas_versoes=0\ntela_leve=1\n' > "$d/dados/config.ini"
-BELERO_QUADROS=10 FYW_DADOS="$d/dados" "$app/Contents/MacOS/Belero Stream" > "$d/saida.txt" 2>&1 & p=$!
+BELERO_DIAG=1 BELERO_QUADROS=10 FYW_DADOS="$d/dados" "$app/Contents/MacOS/Belero Stream" > "$d/saida.txt" 2>&1 & p=$!
 passo 3-abriu "" 16
+"$d/prova" fluxo x
+sample $p 3 -file "$d/amostra.txt" > /dev/null 2>&1; echo "## a linha da imagem"; grep -A60 "graphics thread" "$d/amostra.txt" | head -70 | cut -c1-170
 passo 4-so-tela '^(Só tela|Screen only)$' 12
 "$d/prova" cores "$d/4-so-tela.png"
 passo 5-gravando '(Gravar|Record)$' 20
 "$d/prova" cores "$d/5-gravando.png"
+"$d/prova" clica "$d/antes.png" '^(Pausa|Break)$'; sleep 12; "$d/prova" ve "$d/5-pausa.png"; "$d/prova" cores "$d/5-pausa.png"
 passo 6-parou '(Parar|Stop)$' 5
 echo "## gravações"
 find "$d/dados" -newer "$d/prova" -type f \( -name '*.mp4' -o -name '*.mov' -o -name '*.mkv' \) 2>/dev/null | tee "$d/videos.txt"
@@ -45,7 +48,7 @@ find "$d/dados" -newer "$d/prova" -type f \( -name '*.mp4' -o -name '*.mov' -o -
 while read -r f; do ls -l "$f"; "$d/prova" video "$f" || ruim=1; done < "$d/videos.txt"
 fecha
 for q in primeira dados; do
-	echo "## diário: $q"; head -c 2500 "$d/$q/travadas.txt" 2>/dev/null
+	echo "## diário: $q"; head -c 300 "$d/$q/travadas.txt" 2>/dev/null
 	grep -E '\[(100|200)\]|lagged|drawn|Tela|initialized' "$d/$q/log.txt" | head -c 12000
 done
 echo "## o que o app escreveu"; tail -40 "$d/saida.txt"

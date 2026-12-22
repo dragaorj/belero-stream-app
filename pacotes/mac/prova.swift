@@ -5,6 +5,7 @@
 //   prova video <arquivo>          duração, tamanho e se dá para ler os quadros
 import AppKit
 import AVFoundation
+import ScreenCaptureKit
 import Vision
 let a = CommandLine.arguments
 func sai(_ t: String) -> Never { print("FALHOU: " + t); exit(1) }
@@ -21,6 +22,10 @@ func le(_ foto: String) -> [Achado] {
 		return Achado(t: c.string, p: CGPoint(x: o.boundingBox.midX * b.width, y: (1 - o.boundingBox.midY) * b.height))
 	}
 }
+final class Conta: NSObject, SCStreamOutput {
+	var n = 0, cheios = 0
+	func stream(_ s: SCStream, didOutputSampleBuffer b: CMSampleBuffer, of t: SCStreamOutputType) { n += 1; if CMSampleBufferGetImageBuffer(b) != nil { cheios += 1 } }
+}
 switch a.count > 2 ? a[1] : "" {
 case "ve":
 	for w in CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? [] {
@@ -34,12 +39,27 @@ case "cores":
 	let k = Double(b.pixelsWide) / CGDisplayBounds(CGMainDisplayID()).width
 	let ws = (CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []).filter { ($0[kCGWindowOwnerName as String] as? String) == "Belero Stream" }
 	guard let l = ws.compactMap({ $0[kCGWindowBounds as String] as? [String: Double] }).max(by: { $0["Width"]! < $1["Width"]! }) else { sai("sem janela") }
-	for y in 0..<12 {
-		print((0..<16).map { x in
-			let c = b.colorAt(x: Int((l["X"]! + (Double(x) + 0.5) / 16 * l["Width"]!) * k), y: Int((l["Y"]! + (Double(y) + 0.5) / 12 * l["Height"]!) * k))
-			return c.map { String(format: "%02x%02x%02x", Int($0.redComponent * 255), Int($0.greenComponent * 255), Int($0.blueComponent * 255)) } ?? "fora"
+	for y in 0..<24 {
+		print((0..<32).map { x in
+			let c = b.colorAt(x: Int((l["X"]! + (Double(x) + 0.5) / 32 * l["Width"]!) * k), y: Int((l["Y"]! + (Double(y) + 0.5) / 24 * l["Height"]!) * k))
+			return c.map { String(format: "%x%x%x", Int($0.redComponent * 15), Int($0.greenComponent * 15), Int($0.blueComponent * 15)) } ?? "xxx"
 		}.joined(separator: " "))
 	}
+case "fluxo": // o mesmo caminho do motor, sem o motor: a máquina entrega a tela?
+	let fim = DispatchSemaphore(value: 0), c = Conta()
+	Task {
+		do {
+			let k = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+			guard let d = k.displays.first else { sai("sem monitor") }
+			let g = SCStreamConfiguration(); g.width = 1024; g.height = 768; g.pixelFormat = kCVPixelFormatType_32BGRA
+			let s = SCStream(filter: SCContentFilter(display: d, excludingWindows: []), configuration: g, delegate: nil)
+			try s.addStreamOutput(c, type: .screen, sampleHandlerQueue: DispatchQueue(label: "f"))
+			try await s.startCapture(); try await Task.sleep(nanoseconds: 4_000_000_000); try await s.stopCapture()
+			print("a máquina entregou \(c.n) avisos e \(c.cheios) imagens em 4 s")
+		} catch { print("FALHOU: \(error)") }
+		fim.signal()
+	}
+	fim.wait()
 case "clica":
 	let v = le(a[2])
 	guard let q = v.first(where: { $0.t.range(of: a[3], options: [.regularExpression, .caseInsensitive]) != nil }) else { sai("não achei \(a[3]) na tela") }
