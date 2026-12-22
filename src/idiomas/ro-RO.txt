@@ -1,0 +1,1441 @@
+1|Întunecat
+2|Luminos
+3|Roz
+4|Roz pal
+5|Gri
+6|Mov
+7|Sticlă clară
+8|Sticlă închisă
+9|Lime
+10|Albastru
+11|Violet
+12|Coral
+13|Roz suav
+14|Fără culoare
+15|Culoarea ta
+16|Studio
+17|Transmite
+18|Opțiuni
+19|Cameră web
+20|Sunet
+21|Pauză
+22|Clipuri
+23|Teme
+24|Totul e gata.
+25|Inter SemiBold
+26|Cheie Twitch
+27|Cheie YouTube
+28|Cheie Kick
+29|Cheie TikTok
+30|Server Kick
+31|Server TikTok
+32|Numele canalului
+33|Anunțul tău
+34|Scrie titlul
+35|Scrie textul
+36|Lipește adresa
+37|Dă un nume
+38|Pauză activă: spectatorii văd anunțul tău.
+39|Te-ai întors.
+40|Oprești testul acum?
+41|Oprești live-ul acum?
+42|Oprește
+43|Se oprește live-ul…
+44|Se conectează…
+45|Se înregistrează.
+46|Se salvează clipul…
+47|Clipurile încă pornesc. Încearcă din nou într-o clipă.
+48|Clipuri pornite. La următoarea atingere salvez ultimele secunde.
+49|Comandă vocală oprită.
+50|Comandă vocală pornită. Spune “clipa isso”.
+51|Alt program folosește deja această scurtătură.
+52|Camera web pornită.
+53|Camera web ascunsă.
+54|Test
+55|Live
+56|Se conectează
+57|Se reconectează
+58|Lipsește cheia
+59|Gata
+60|Microfon
+61|Sunet PC
+62|Mut
+63|A ieșit doar din panou; sunetul rămâne. Pentru a-l readuce, folosește + de la Sunet.
+64|Cadru salvat.
+65|Trage imaginea în previzualizare. Rotița mouse-ului mărește și micșorează.
+66|Gata
+67|Normal
+68|Întreg
+69|Umple
+70|Trage imaginea. Rotița mărește.
+71|Trage imaginea
+72|Preview
+73|Orizontal
+74|Vertical
+75|Complet
+76|Niciun sunet aici. Folosește + pentru a arăta sau adăuga.
+77|Ușor
+78|Echilibrat
+79|Medie
+80|Maximă
+81|Personalizat
+82|Alege rezoluția și bitrate-ul cum vrei.
+83|Ecran și cameră
+84|Doar camera
+85|Doar ecranul
+86|Pauză
+87|Amândouă
+88|Cameră mare
+89|Fără cameră
+90|Revin imediat
+91|Scenă schimbată.
+92|Poți avea până la șase scene proprii. Șterge una ca să creezi alta.
+93|Scenă creată cu ce e pe ecran. Scrie numele și apasă Enter.
+94|Scenă ștearsă.
+95|Belero Stream nu mai apare în live și în înregistrare.
+96|Belero Stream apare din nou în live.
+97|Pagină web
+98|Alerte, obiective și widgeturi
+99|Imagine sau GIF
+100|Logo, ramă, abțibild
+101|Video sau muzică
+102|Se repetă
+103|Text
+104|O frază în live
+105|Fereastră sau joc
+106|Încă o fereastră
+107|Alt monitor
+108|Încă un ecran
+109|Altă cameră web
+110|Încă o cameră
+111|Captură de joc
+112|Jocul pe tot ecranul
+113|Prezentare
+114|Un dosar cu imagini
+115|Culoare
+116|Un fundal dintr-o culoare
+117|Muzică
+118|Alt microfon
+119|Sunet dintr-o aplicație
+120|Altă ieșire audio
+121|Gata, schimbat.
+122|Se deschide pagina…
+123|Nu s-a putut adăuga. Vezi log.txt.
+124|Sunet adăugat. Volumul e în panoul Sunet.
+125|A intrat în live. Trage în previzualizare și trage de un colț pentru a schimba mărimea.
+126|Filtru salvat în Filtrele mele.
+127|Numele scenei a fost salvat.
+128|Lipește mai întâi adresa paginii.
+129|Scrie mai întâi textul.
+130|Imagini
+131|Muzică și efecte
+132|Videoclipuri și muzică
+133|Joc
+134|Adaugă la scenă
+135|Muzică, microfon sau aplicație
+136|Adaugă
+137|Salvează
+138|Lipește adresa unei alerte, a unui obiectiv sau widget. Merge cu orice site, ca LivePix, StreamElements și Streamlabs.
+139|Textul apare în live. Apoi doar îl tragi în previzualizare.
+140|Nimic găsit acum.
+141|Înapoi
+142|Ce să arate
+143|Care cameră web
+144|Monitoare
+145|Ferestre deschise
+146|Filtre
+147|Formă și mărime
+148|Cameră web schimbată.
+149|Se arată monitorul.
+150|Se arată doar această fereastră.
+151|Mod un monitor
+152|Ascunde această aplicație
+153|Scene
+154|Titlul live-ului
+155|Încotro merge
+156|Chat
+157|Scenă proprie
+158|Nouă
+159|Scenă nouă
+160|Live acum
+161|În scenă
+162|Ecran
+163|Fereastră
+164|Monitor
+165|Adaugă alt ecran
+166|Adaugă altă fereastră
+167|Încadrează ecranul
+168|Umple fără benzi
+169|Arată mouse-ul
+170|Filtre ecran
+171|Înregistrează pe PC
+172|Adaugă încă una
+173|Oglindește
+174|Chat în live
+175|Scrie canalul Twitch în Chat ca mesajele să apară în live.
+176|Contor live
+177|Vertical
+178|Orizontal
+179|Scade sunetul PC când vorbesc
+180|Scade când vorbesc
+181|Scade la vorbire
+182|Arată în live
+183|Calitate
+184|Schimbă titlul pe site
+185|Schimbă pe site
+186|Pe site, dă clic pe copiază cheia. Intră aici singură.
+187|Pe site, copiază serverul, apoi cheia. Intră aici singure.
+188|sk_[A-Za-z0-9_-]+
+189|Server salvat. Acum copiază cheia.
+190|Oprește live-ul pentru a schimba platformele.
+191|Oprește live-ul pentru a schimba asta.
+192|Trimite live-ul aici
+193|Aștept să copiezi
+194|Ia cheia mea
+195|Testează fără să apari
+196|Test pornit: doar Twitch primește și nimeni nu vede.
+197|Test oprit: următorul live e pe bune.
+198|Se înregistrează
+199|Înregistrare pe PC
+200|Înregistrează
+201|Chat Twitch
+202|Conectat
+203|Niciun mesaj încă. Apar aici.
+204|Scrie mai jos numele canalului și apasă Enter ca să vezi chatul.
+205|Rezoluție
+206|Cadre pe sec.
+207|Bitrate video
+208|Bitrate audio
+209|Codificator
+210|Automat
+211|Placă video
+212|Procesor
+213|Controlul ratei
+214|CBR, fix
+215|VBR, variabil
+216|Keyframe
+217|Presetare
+218|Profil
+219|Cadre B
+220|Filtru de scalare
+221|Bicubic
+222|Încearcă reconectarea
+223|Nu
+224|De 10 ori
+225|De 20 de ori
+226|De 50 de ori
+227|Pentru a schimba, oprește live-ul, înregistrarea și clipurile.
+228|Dacă nu ești sigur, las-o așa. P1 e mai ușor, P7 e mai frumos.
+229|Din live
+230|Înaltă
+231|Foarte înaltă
+232|Bitrate
+233|Format video
+234|Fișier
+235|La final
+236|Deschide dosarul
+237|Nu deschide
+238|Dosarul înregistrărilor
+239|Schimbă
+240|Următoarele înregistrări merg în acest dosar.
+241|HEVC și AV1 fac fișierul mai mic la aceeași calitate, dar unele programe nu le deschid. MKV nu se pierde dacă PC-ul se oprește pe parcurs. 4K iese mai clar când monitorul sau jocul trece de 1080p.
+242|Platforme
+243|Pornește câte vrei. Toate primesc live-ul în același timp.
+244|Principal
+245|Live avansat
+246|Înregistrare
+247|Calitatea live-ului
+248|Twitch cere până la 6.000 kbps. Peste asta poate refuza.
+249|720p, 30 fps, 3.000 kbps. Pentru internet slab.
+250|720p, 60 fps, 4.500 kbps. Bună pentru majoritate.
+251|1080p, 60 fps, 6.000 kbps. Cere internet bun.
+252|Calitatea înregistrării
+253|Ca live-ul
+254|Folosește aceeași calitate ca live-ul.
+255|Întârzierea live-ului
+256|Fără
+257|Contra ghosting: spectatorii văd jocul cu întârziere.
+258|Orizontal
+259|Unde găsesc cheia?
+260|Twitch: Panou creator > Setări > Transmisie.\nYouTube: Studio > Creează > Transmite live.\nCelelalte arată și adresa serverului.\nCheia rămâne doar pe acest PC. Nu o arăta nimănui.
+261|Nimic găsit. Conectează-te și deschide din nou acest ecran.
+262|Setări
+263|General
+264|Transmisie
+265|Audio
+266|Video
+267|Scurtături
+268|Panouri și meniu
+269|Avansat
+270|La închidere, lasă în bara de sistem
+271|Aplicația rămâne pornită, lângă ceas.
+272|Cameră web mereu gata
+273|Apare pe loc. Lumina camerei rămâne aprinsă.
+274|Ascunde Belero Stream
+275|Această fereastră nu apare în live și nici în înregistrare.
+276|La minimizare rămân doar camera și bara mică.
+277|Cameră web plutitoare
+278|Miniatură live
+279|Teme și culori
+280|Resetează tot
+281|Mărimea și calitatea live-ului
+282|Chei și servere
+283|Elimină zgomotul din microfon
+284|Microfon mut în pauză
+285|Adaugă sunet
+286|Filtre microfon
+287|Umple ecranul, fără benzi negre
+288|Tasta clipului
+289|Pauză și revenire cu F8
+290|Clip prin voce
+291|Spune: clipa isso.
+292|Unde e meniul
+293|Stânga
+294|Dreapta
+295|Sus
+296|Trage un panou peste altul
+297|Jos
+298|Restrânge
+299|Foarte aproape
+300|Înapoi la normal
+301|Sus, stânga
+302|Sus, centru
+303|Sus, dreapta
+304|Mijloc, stânga
+305|Chiar în centru
+306|Mijloc, dreapta
+307|Jos, stânga
+308|Jos, centru
+309|Jos, dreapta
+310|Natural
+311|Cald
+312|Rece
+313|Vibrant
+314|Alb-negru
+315|Cinema
+316|Retro
+317|Apus
+318|Moale
+319|Cameră obscură
+320|Lumină
+321|Contrast
+322|Rece sau cald
+323|Claritate
+324|Oglindește camera
+325|Elimină fundalul verde
+326|Gata făcute și ale mele
+327|Ajustează
+328|Filtrele mele
+329|Filtru aplicat.
+330|Ștergi acest filtru?
+331|Șterge
+332|Filtru șters.
+333|Salvează filtrul actual
+334|Adaugă LUT
+335|LUT de culoare
+336|LUT pe cameră.
+337|Filtre OBS
+338|Altul
+339|Alege
+340|Alege fișier
+341|Fișiere
+342|Adaugă filtru
+343|Niciun filtru încă. Sunt aceleași ca în OBS: culoare, LUT, tăiere, chroma key, claritate, câștig, compresor și altele.
+344|Filtru eliminat.
+345|Filtrul nu s-a deschis. Vezi log.txt.
+346|Acest filtru nu are setări.
+347|Revino la standard
+348|Formă
+349|Cameră
+350|Apare pe loc. Lumina camerei rămâne aprinsă cât aplicația e deschisă, dar imaginea ajunge în live doar dacă o arăți.
+351|Rotundă
+352|Rotunjită
+353|Pătrată
+354|Hexagon
+355|Trage camera web oriunde în previzualizare. Trage de un colț pentru mărime sau folosește clic dreapta.
+356|Mărime în live vertical
+357|Mărime
+358|Locul camerei
+359|Filtre sunet PC
+360|Reduce ventilatorul, tastatura și zgomotul de fundal.
+361|Care microfon
+362|Mod pauză
+363|Arată anunțul tău cu ecranul derulând în spate. Camera web e ascunsă.
+364|Acoperă live-ul cu anunțul tău. Ecranul și camera web sunt ascunse.
+365|M-am întors
+366|Pauză acum
+367|Scrie fraza ta sau alege una gata făcută
+368|Am ieșit la toaletă, revin imediat!
+369|Am ieșit după apă, revin imediat!
+370|Revin în 5 minute
+371|Revin imediat!
+372|Ecran derulând în spate
+373|Fundal simplu
+374|Pornește și oprește cu F8
+375|Comandă vocală
+376|Spune “modo pausa”, “voltei pra live” sau “clipa isso”.
+377|Păstrează ultimele secunde
+378|Înregistrează în memorie. Când se întâmplă ceva tare, salvezi.
+379|Clipuri pornite.
+380|Clipuri oprite.
+381|Mărimea clipului
+382|Tasta pentru clip
+383|Clip acum
+384|Videoclipuri
+385|Salvează tot live-ul în MP4. Merge și fără să fii live.
+386|Deschide dosarul înregistrărilor
+387|Deschide dosarul clipurilor
+388|Spune “clipa isso”, “iniciar clipe” sau “terminar clipe”.
+389|Standard
+390|Culoare accent
+391|Un monitor
+392|Oprește testul
+393|Oprește live-ul
+394|Testează live-ul
+395|Intră live
+396|Oprește
+397|Pauză
+398|Anulează
+399|Mai mare
+400|Mai mic
+401|Mută
+402|Sus
+403|Jos
+404|La stânga
+405|La dreapta
+406|La centru
+407|Poziție
+408|Adu în față
+409|Trimite în spate
+410|Blochează
+411|Blocat pe loc.
+412|Deblocat pentru mutare.
+413|Ascunde
+414|Arată
+415|Schimbă adresa
+416|Schimbă imaginea
+417|Schimbă fișierul
+418|Schimbă textul
+419|Schimbă fereastra
+420|Schimbă monitorul
+421|Schimbă camera
+422|Caută din nou jocul
+423|Schimbă dosarul
+424|Schimbă culoarea
+425|Redeschide pagina
+426|Elimină din scenă
+427|Eliminat din scenă.
+428|Ajustează cum vreau
+429|Schimbă camera
+430|Înapoi la joc
+431|Cameră web pe tot ecranul
+432|Ascunde camera web
+433|Arată camera web
+434|Mai multe setări
+435|Arată un monitor
+436|Arată o fereastră
+437|Vezi toate
+438|Ascunde Belero Stream din live
+439|Ascunde ecranul
+440|Arată ecranul
+441|Pornit
+442|Schimbă microfonul
+443|Elimină zgomotul
+444|Ascunde din panou
+445|Configurează
+446|Calitate și întârziere
+447|Oprește înregistrarea
+448|Deschide dosarul video
+449|Înregistrare în 4K.
+450|Rezoluția înregistrării schimbată.
+451|Arată această scenă
+452|Redenumește
+453|Elimină scena
+454|Ecranul meu derulând în spate
+455|Ecranul tău apare în spatele frazei.
+456|Fundal simplu, fără ecranul meu
+457|Ecranul tău nu apare în scenele de așteptare.
+458|Microfon mut
+459|Scrie fraza
+460|Alege ecranul
+461|Alege camera web
+462|Muzică sau efect
+463|Elimină
+464|Sunet eliminat.
+465|Arată titlul în live
+466|Ajustează calitatea
+467|Configurează platformele
+468|Arată chatul în live
+469|Schimbă locul cu
+470|Mărime normală aici
+471|Schimbă tema
+472|Panouri foarte aproape
+473|Panouri înapoi la normal
+474|Ieși din Belero Stream
+475|Totul a revenit la standard. Conturile, scenele și filtrele salvate rămân aici.
+476|Oprește mai întâi live-ul și înregistrarea.
+477|Readuci toate opțiunile la standard?
+478|Editare
+479|Vizualizare
+480|Surse
+481|Instrumente
+482|Ajutor
+483|Meniu în stânga
+484|Meniu în dreapta
+485|Meniu sus
+486|Personalizează panourile
+487|Rezoluția înregistrării
+488|Arată înregistrările
+489|Ieșire
+490|Umple ecranul
+491|Revino la cadru
+492|Blochează camera web
+493|Poziția camerei web
+494|De la camera web
+495|De la ecran
+496|De la microfon
+497|De la sunetul PC
+498|Previzualizare orizontală
+499|Previzualizare verticală
+500|Previzualizare completă
+501|Panouri
+502|Restrânge stânga
+503|Restrânge rândul de jos
+504|Restrânge dreapta
+505|Elimină această scenă
+506|Captură de ecran
+507|Captură de fereastră
+508|Cameră web sau placă de captură
+509|Browser
+510|Imagine
+511|Prezentare de imagini
+512|Sursă audio
+513|Microfon pornit
+514|Sunet PC pornit
+515|Scade sunetul când vorbesc
+516|Schimbă microfonul
+517|Setările clipurilor
+518|Revino din pauză
+519|Pune live-ul în pauză
+520|Anunț de pauză
+521|Ascunde această aplicație din live
+522|Vezi jurnalul aplicației
+523|Deschide dosarul aplicației
+524|Belero Stream: live
+525|Belero Stream: înregistrează
+526|Belero Stream rămâne deschis
+527|La închidere, aplicația rămâne în bara de sistem, lângă ceas.
+528|La închidere, aplicația se oprește complet.
+529|Dă clic pe această pictogramă, lângă ceas, ca să deschizi din nou. Pentru a ieși, folosește clic dreapta.
+530|Deschide Belero Stream
+531|Oprește live-ul
+532|Pornit. Dă clic pe Un monitor sau minimizează aplicația.
+533|Modul un monitor oprit.
+534|Arată bara mică
+535|Restrânge bara mică
+536|Cameră web în colțul de jos
+537|Ieși și deschide Belero Stream
+538|Oprește modul un monitor
+539|Ascunde miniatura
+540|Vezi live-ul
+541|Microfon mut. Dă clic ca să pornești.
+542|În live, orizontal
+543|În live
+544|Test activ: Twitch primește, dar nimeni nu vede.
+545|Clip salvat în dosarul clipurilor.
+546|Înregistrare salvată. Dosarul s-a deschis.
+547|Înregistrare salvată. Dosarul mic arată fișierul.
+548|Ești live. Ieșirea oprește live-ul.
+549|Oprește și ieși
+550|Belero Stream are nevoie de OBS Studio instalat. Instalează de pe site-ul oficial, obsproject.com.
+551|Nu s-a putut porni motorul video. Fișierul log.txt arată motivul.
+552|Alege cel puțin o platformă la Transmite.
+553|Înregistrarea nu a pornit. Vezi log.txt.
+554|Clipurile nu au pornit. Vezi log.txt.
+555|Windows a blocat microfonul. Permite în Confidențialitate > Microfon.
+556|Windows nu a pornit comanda vocală în portugheză.
+557|Plasează {} aici
+558|Cheie salvată: {}. Acum copiază serverul.
+559|Cheie salvată: {}.
+560|Internetul tău trebuie să trimită {} în total.
+561|{}, 60 fps. Până la circa {} GB pe oră.
+562|{}. În Avansat poți schimba fiecare.
+563|Filtre cameră web
+564|Filtre pentru {}
+565|{}, în pauză
+566|Se înregistrează de {}
+567|Test de {}
+568|Live de {}
+569|În pauză de {}
+570|{} platformă, {}
+571|{} platforme, {}
+572|TEST  {}
+573|LIVE  {}
+574|Scena {}
+575|Filtrul meu {}
+576|{} pornit.
+577|{} mut.
+578|{} primește live-ul vertical.
+579|{} primește live-ul orizontal.
+580|Microfon la {}. Dă clic pentru mut, derulează pentru volum.
+581|Ascunde titlul
+582|Ascunde contorul
+583|Ascunde chatul
+584|Arată titlul
+585|Arată contorul
+586|Arată chatul
+587|Arată microfonul
+588|Arată sunetul PC
+589|Arată {}
+590|Ești live: {}.
+591|{}: conexiunea a căzut. Încerc să revin…
+592|{}: conexiunea a revenit.
+593|{}: live încheiat.
+594|{} a refuzat cheia. Verifică în Transmite.
+595|{}: nu s-a conectat. Verifică internetul și adresa.
+596|{}: conexiunea a căzut și nu a revenit.
+597|{}: nu mai e spațiu pe disc.
+598|{} s-a oprit din cauza unei erori ({}). Vezi log.txt.
+599|Lipsește cheia: {}. Lipește-o în Transmite.
+600|Lipsește adresa serverului: {}.
+601|Nu a pornit: {}.
+602|Limbă
+603|Limbă schimbată.
+604|Sunet PC la {}. Clic pentru mut, rotița pentru volum.
+605|Sunetul PC este oprit. Clic pentru pornire.
+606|Sursa sunetului PC
+607|Lasă aici
+608|Lasă peste alt panou ca să le schimbi.
+609|Salvează și pe verticală
+610|Fiecare înregistrare și clip devine două fișiere.
+611|Arată Belero Stream în live
+612|Belero Stream nu apare în live.
+613|Belero Stream apare în live.
+614|Plugin OBS
+615|Windows nu a putut deschide imaginea.
+616|Blochează scena
+617|Încadrează camera
+618|Trage camera
+619|Îmbunătățește la 4K
+620|Pluginuri
+621|Pluginurile din OBS apar aici singure.
+622|Doar în OBS
+623|Fundal
+624|Estompat
+625|Decupat
+626|Tu clar, restul estompat.
+627|Doar tu, fără ecran verde.
+628|Estompare
+629|Deck
+630|Trage camera sau ecranul
+631|Trage linia din mijloc ca să împarți cum vrei.
+632|Camera web liberă peste ecran.
+633|Cameră liberă
+634|Cameră sus
+635|Cameră jos
+636|Nimic de anulat.
+637|Nimic de refăcut.
+638|Anulat. Ctrl+Y reface.
+639|Refăcut.
+640|Tăietură
+641|Spre negru
+642|Spre alb
+643|Împingere
+644|Urcare
+645|Acoperire
+646|Cortină
+647|Diagonală
+648|Cerc
+649|Zoom
+650|Estompare
+651|Pixeli
+652|Jaluzele
+653|Rotire
+654|Glitch
+655|Schimbă scena ca să vezi pe viu.
+656|Scena se schimbă imediat, fără efect.
+657|Durată
+658|Tranziții
+659|Studiourile mele
+660|Font
+661|Anulează (Ctrl+Z)
+662|Deschide panourile
+663|Restrânge panourile
+664|Ascuns în live
+665|Vizibil în live
+666|Încadrează
+667|Arată numele
+668|Doar pictogramele
+669|La mijloc, le schimbă între ele. La margine, împarte spațiul.
+670|Versiune verticală
+671|Deck plutitor
+672|Refă (Ctrl+Y)
+673|Creează studioul meu
+674|Vezi tot
+675|Schimbă scena
+676|Fă un clip
+677|Fundalul camerei
+678|Arată un element
+679|Redă introul
+680|Redă un sunet
+681|Deschide un program
+682|Închide un program
+683|Deschide un site
+684|Apasă taste
+685|Această scenă nu mai există.
+686|Acest element nu mai există.
+687|Nu am găsit fișierul acestui buton.
+688|Fișierul nu a putut fi redat.
+689|Programul nu a putut fi deschis.
+690|Acest program este deja închis.
+691|Scrie adresa site-ului în acest buton.
+692|Niciun buton
+693|Buton eliminat. Ctrl+Z îl readuce.
+694|Modifică acest buton
+695|Elimină acest buton
+696|Coloane
+697|Mic
+698|Mediu
+699|Mare
+700|Adaugă buton
+701|Ascunde Deck
+702|Deck ascuns. Îl readuci din pagina Deck.
+703|Folosește împreună cu Ctrl sau Alt, ca să nu te încurce când scrii.
+704|Scurtătură salvată.
+705|Deck este deja plin. Elimină un buton ca să pui altul.
+706|Adaugă mai întâi un element în scenă, în pagina Studio.
+707|Deschide mai întâi programul, ca să apară în listă.
+708|Închide
+709|Sunete
+710|Programe și fișiere
+711|Stă deasupra tuturor, unde vrei tu.
+712|Buton
+713|Nume
+714|Adresă
+715|Scurtătură de la tastatură
+716|Apasă tastele acum
+717|Alege scurtătura
+718|Scurtătură eliminată.
+719|Schimbă tastele
+720|Schimbă scena
+721|Schimbă fundalul
+722|Schimbă elementul
+723|Schimbă programul
+724|Testează
+725|Mai devreme
+726|Mai târziu
+727|Folosește o adresă care începe cu https://
+728|Buton salvat.
+729|Text salvat.
+730|Scrie și apasă Enter. Esc revine la cum era.
+731|Oprește live-ul sau înregistrarea ca să schimbi studioul.
+732|Studioul nu a putut fi deschis.
+733|Studio deschis:
+734|Poți avea până la 12 studiouri. Șterge unul ca să creezi altul.
+735|Studioul nu a putut fi salvat.
+736|Studio creat. Ce modifici acum se salvează în el.
+737|Fișier salvat. Conține adresele alertelor tale: trimite-l doar cui ai încredere.
+738|Nu s-a putut salva aici. Există deja un fișier cu acest nume?
+739|Studio Belero Stream
+740|Studio adăugat. Butoanele din Deck care deschid programe au fost omise, pentru siguranță.
+741|Acest fișier nu este un studio.
+742|Păstrează panourile, scenele, tema, fontul, Deck și setările. Se salvează în contul tău Windows, fără cheile de live.
+743|Deschis
+744|Ștergi acest studio?
+745|Studio șters.
+746|Importă din fișier
+747|Live
+748|Imagine și sunet
+749|Aspect
+750|Program
+751|Schimbă acțiunea
+752|Nume și scurtătură
+753|Fundal decupat
+754|Fundal estompat
+755|Live și înregistrare
+756|Arată sau ascunde
+757|Caută în computer
+758|Apasă pe + ca să adaugi. Clic dreapta ca să schimbi sau să elimini.
+759|Setări Deck
+760|Lipește
+761|Copiază
+762|Șterge
+763|Deschide
+764|Salvează într-un fișier
+765|Aplică
+766|Dreptunghi
+767|Editare
+768|Taie automat pauzele
+769|După înregistrare apare și o versiune tăiată. Originalul se păstrează.
+770|Înregistrează fiecare live
+771|Înregistrarea începe și se termină cu live-ul.
+772|Taie când
+773|Nu vorbește nimeni
+774|Nu există niciun sunet
+775|Liniște de la
+776|Alege un video de tăiat
+777|Se taie pauzele…
+778|Se așteaptă sfârșitul live-ului sau al înregistrării
+779|Se taie pauzele: {}
+780|Încă {} în coadă
+781|Videoul tăiat este H.264, în același folder, cu „editado” în nume. În timpul unui live sau al unei înregistrări editarea așteaptă, ca să nu încarce PC-ul.
+782|Video editat salvat: {}
+783|Nu era nicio pauză de tăiat.
+784|Acest video nu are sunet pentru tăieturi.
+785|Windows nu deschide acest format. Înregistrează în H.264.
+786|Nu este loc pe disc pentru videoul editat.
+787|Editare anulată. Originalul este încă acolo.
+788|Editarea a eșuat. Originalul este încă acolo.
+789|Versiune orizontală
+790|În ambele versiuni
+791|Conectare cu Twitch
+792|Aprobă în browser
+793|Deconectează {}
+794|Twitch conectat: {}
+795|Verifică codul {} în browser și autorizează.
+796|Twitch nu a răspuns. Încearcă din nou.
+797|Twitch nu a autorizat. Conectează-te din nou.
+798|Twitch nu a dat cheia. Lipește-o aici.
+799|Te-ai deconectat de la Twitch.
+800|Conectare anulată.
+801|Se ascultă acum
+802|Din Spotify sau YouTube
+803|Adăugat în live. Apare când pornește muzica în Spotify sau YouTube.
+804|Sursa muzicii
+805|Orice aplicație
+806|Doar Spotify
+807|Spotify și YouTube
+808|Joc sau categorie
+809|Titlu schimbat pe Twitch.
+810|Joc schimbat pe Twitch: {}
+811|Autorizează Twitch în browser ca să schimbi titlul și jocul.
+812|Niciun joc cu acest nume.
+813|Twitch nu a permis schimbarea. Încearcă din nou.
+814|Funcționează cu orice program deschis. Dă clic pe tastă ca să o schimbi.
+815|Scurtătură nouă
+816|Lista de scurtături este plină.
+817|Revii la scurtăturile implicite?
+818|Scurtături restabilite.
+819|Tasta de pauză
+820|Zoom previzualizare
+821|Vezi tot
+822|Exportă
+823|Exportă într-un fișier
+824|Dă un nume studioului, apoi apasă Exportă.
+825|Elimină decuparea
+826|Ecran complet. Apasă F11 pentru a reveni.
+827|Ecran complet (F11)
+828|Ieși din ecran complet (F11)
+829|Înregistrezi. Ieșirea oprește înregistrarea.
+830|Oprește și ieși
+831|Panou
+832|Adaugă panou
+833|Panourile din start
+834|Scoate din start
+835|Deschide pagina întreagă
+836|Panou adăugat. Trage de puncte ca să-l muți.
+837|Sunetele Windows
+838|Separă sunetul fiecărui program
+839|Fiecare program are acum volumul lui.
+840|Sunetul PC-ului iese împreună.
+841|Mod studio
+842|Tranziție
+843|În previzualizare
+844|Pornește modul studio ca să folosești tranziția.
+845|Mod studio pornit. Pregătește scena în previzualizare și apasă Tranziție.
+846|Mod studio oprit.
+847|Previzualizarea este acum live.
+848|Scenă în previzualizare. Apasă Tranziție ca să intre live.
+849|Memorie
+850|Cadre
+851|Pierdute
+852|Consumul PC-ului
+853|Arată consumul
+854|Procesor, placă video, memorie și cadre, lângă Pauză.
+855|Tot PC-ul
+856|Doar Belero Stream
+857|Grupează cu
+858|Scoate din grup
+859|Grupul {}
+860|Ascunde grupul
+861|Arată grupul
+862|Grupate. Acum se mișcă împreună.
+863|Scos din grup.
+864|Trage pentru a schimba ordinea. Sus înseamnă în față.
+865|Câtă imagine se trimite pe secundă. Mai mult arată mai bine, dar cere mai mult internet.
+866|Mai mult arată mai bine, dar fișierul ocupă mai mult spațiu.
+867|Cât sunet se trimite pe secundă. 160 e deja foarte bine.
+868|Mărimea imaginii. Mai mare e mai clară, dar mai grea.
+869|60 face mișcarea fluidă. 30 e mai ușor pentru PC și internet.
+870|Cine pregătește videoclipul. Cu placa video, jocul merge mai ușor.
+871|Constantă cer platformele. Variabila economisește când scena stă pe loc.
+872|Cât de des pleacă o imagine întreagă. Twitch și YouTube cer 2 s.
+873|P1 e mai ușor. P7 arată mai bine și e mai greu.
+874|Felul în care se comprimă videoclipul. High e bun pentru aproape toți.
+875|Imagini intermediare care cresc calitatea fără mai mult internet. 2 e obișnuit.
+876|Cum se micșorează imaginea. Lanczos e cel mai clar, Bilinear cel mai ușor.
+877|Dacă pică internetul, aplicația încearcă singură să revină în direct.
+878|H.264 se deschide oriunde. HEVC și AV1 fac fișiere mai mici.
+879|MP4 se deschide oriunde. MKV nu se pierde dacă PC-ul se oprește.
+880|Când vorbești, jocul și muzica se dau singure mai încet.
+881|Fiecare program are volumul lui. Poți scoate doar muzica din live.
+882|Mărește imaginea camerei și o face mai clară. Solicită mai mult placa video.
+883|Pentru cine are o pânză verde în spate. Verdele dispare.
+884|Face un live de test pe Twitch. Nu îl vede nimeni.
+885|Publicul vede totul cu întârziere. Ajută contra celor care te caută în joc prin live.
+886|Ușor e pentru internet slab. Echilibrat e bun pentru majoritatea. Maxim cere internet bun.
+887|O fereastră mică ce arată cum iese live-ul.
+888|Camera ta într-o fereastră mică deasupra a tot. O vezi doar tu.
+889|Pauzele mai scurte rămân în videoclip.
+890|Mod studio: pregătește scena următoare fără să schimbi ce e în direct.
+891|Trage pentru a muta bara în alt colț. Trage un buton pentru a schimba ordinea.
+892|Degrupează
+893|Grup desfăcut.
+894|Intrarea interfeței
+895|Ambele, stereo
+896|Doar intrarea 1
+897|Doar intrarea 2
+898|Unește în mono
+899|Efect de chitară
+900|Fără efect
+901|Curat cu ecou
+902|Rock ușor
+903|Distorsiune puternică
+904|Solo
+905|Partea sunetului
+906|Pe jumătate la stânga
+907|Centru
+908|Pe jumătate la dreapta
+909|Întârzie sunetul
+910|Nimic
+911|Ascultă în căști
+912|Unde este conectat?
+913|Intrarea 1
+914|Intrarea 2
+915|Chitară electrică
+916|Chitară acustică
+917|Bas
+918|Clape
+919|Tobe
+920|Alt instrument
+921|Instrument
+922|Efect de voce
+923|Voce de crainic
+924|Voce groasă
+925|Voce subțire
+926|Monstru
+927|Robot
+928|Radio vechi
+929|Peșteră
+930|Extraterestru
+931|Ascultă-mi vocea
+932|Oprește ascultarea
+933|Microfonul este oprit. Pornește-l ca să te auzi.
+934|Te auzi pe tine. Folosește căști ca să eviți ecoul.
+935|Nu te mai auzi.
+936|Internet
+937|Bun
+938|Mediu
+939|Slab
+940|Căzut
+941|Apasă aici ca să schimbi textul
+942|Ascunde tot
+943|Adu din altă scenă
+944|Elimină din toate scenele
+945|Eliminat doar din această scenă.
+946|Eliminat din toate scenele.
+947|Tot din această scenă se vede din nou.
+948|Tot ascuns, doar în această scenă.
+949|Scena a revenit la implicit.
+950|Descărcare
+951|Trimitere
+952|Împarte fișierul
+953|Începe un fișier nou din când în când. Bun pentru înregistrări lungi.
+954|1440p și 4K sunt pentru YouTube. Pe celelalte platforme, alege 1080p.
+955|Fiecare scenă e o variantă a transmisiunii. Clic pentru a schimba. Clic dreapta pentru mai multe opțiuni.
+956|Tot ce e în această scenă. Ochiul arată sau ascunde. Celelalte scene nu se schimbă.
+957|Sunetele din transmisiune. Clic pe un nume pentru filtre și efecte.
+958|Titlul și jocul văzute de public pe platformă.
+959|Unde apare transmisiunea. Poți porni mai multe platforme.
+960|Așa arată transmisiunea. Trage elementele ca să le muți.
+961|Butoane mari care fac totul dintr-un clic: schimbă scena, redă un sunet, înregistrează.
+962|Câte secunde din urmă intră în clip.
+963|Titlul apare scris peste imagine.
+964|Reglaje pentru o voce mai curată: mai puțin zgomot, volum egal.
+965|Aceleași reglaje, pentru sunetul jocului, muzicii și programelor.
+966|Îți schimbă vocea: groasă, subțire, robot, monstru și altele.
+967|Te auzi în timp ce reglezi. Folosește căști ca să eviți ecoul.
+968|Adaugă un sunet: muzică, alt microfon, un instrument sau un program.
+969|Ascunde sau arată tot în această scenă. Celelalte nu se schimbă.
+970|Un fișier de culoare gata făcut, care schimbă atmosfera.
+971|Aceleași filtre din OBS: decupare, claritate, culoare, chroma key și altele.
+972|Reglaje de culoare salvate. Clic pentru a le folosi din nou.
+973|Elimină ventilatorul, tastatura și zgomotul de fundal.
+974|Taie sunetul când nu vorbești.
+975|Egalizează volumul: scade ce e prea tare.
+976|Nu lasă sunetul să distorsioneze.
+977|Scade și mai mult zgomotele slabe dintre fraze.
+978|Ridică ce e prea încet.
+979|Crește sau scade volumul.
+980|Reglează joasele, mediile și înaltele.
+981|Folosește un efect audio instalat pe PC.
+982|Schimbă luminozitatea, contrastul și culoarea.
+983|Taie marginile imaginii.
+984|Elimină fundalul verde sau albastru.
+985|Elimină culoarea aleasă.
+986|Elimină părțile cele mai închise sau deschise.
+987|Folosește altă imagine pentru decupare sau amestec.
+988|Face imaginea mai clară.
+989|Derulează imaginea fără oprire.
+990|Schimbă mărimea sau proporția.
+991|Întârzie puțin, ca imaginea și sunetul să se potrivească.
+992|Inversează unda sunetului. Ajută când două microfoane se anulează.
+993|Corectează culorile unei imagini HDR.
+994|Negru total
+995|Ocean
+996|Pădure
+997|Vin
+998|Neon
+999|Cafea
+1000|Cer
+1001|Mentă
+1002|Piersică
+1003|Nisip
+1004|Anulează
+1005|Ecran complet
+1006|Ascunde din panou. Sunetul rămâne în live.
+1007|Dezactivează sunetul
+1008|Activează sunetul
+1009|Sunete ascunse. Clic pentru a le readuce.
+1010|Arată toate
+1011|A ieșit doar din panou; sunetul continuă. Pentru a-l readuce, clic pe ochiul tăiat din partea de sus a Sunetului.
+1012|Micșorează
+1013|Mărește
+1014|Clic pe nume pentru filtre, efecte și alte setări.
+1015|Trimite titlul în live
+1016|Simone, asistent vocal
+1017|Spune numele și cererea, în portugheză: “Simone, clipa isso”.
+1018|Răspunde cu voce
+1019|În live sau la înregistrare, răspunsul apare doar pe ecran.
+1020|Extinde
+1021|Ieși din ecran complet
+1022|Se întâmplă acum
+1023|Ce s-a întâmplat în live
+1024|Acum
+1025|Trage pe grafic ca să vezi doar o perioadă.
+1026|Cheile sunt criptate pe acest PC. Celelalte platforme nu arată încă cifre aici.
+1027|Bara de jos
+1028|Blocuri
+1029|Bună seara
+1030|Bună ziua
+1031|Bună dimineața
+1032|Canal negăsit
+1033|Cel mai agitat chat
+1034|Cheie Google
+1035|Cheie refuzată
+1036|Dă clic pe un bloc și alege culoarea.
+1037|Cum se face
+1038|Conectat, fără live acum
+1039|Conectează
+1040|Conectează conturi
+1041|Culoarea blocului
+1042|Culoarea temei
+1043|Creează cheia
+1044|Creează o aplicație în zona pentru dezvoltatori LivePix și lipește aici ID-ul și secretul.
+1045|Degrade
+1046|Intră cu Twitch ca să numeri oamenii.
+1047|Livrat
+1048|Alege culoarea
+1049|Acest live nu are numărul salvat.
+1050|Au vorbit în live
+1051|Neconectat
+1052|Nu ești live
+1053|Fundalul aplicației
+1054|ID LivePix
+1055|Pornește
+1056|Tot live-ul
+1057|Live-uri trecute
+1058|Mesaje
+1059|Amestecate
+1060|Moderatori în chat
+1061|Media de oameni
+1062|Cifre
+1063|Graficul începe când intri live.
+1064|Cifrele nu au ajuns încă. Poate dura câteva minute.
+1065|Panoul live-ului
+1066|Oameni
+1067|Oameni acum
+1068|Oameni live și urmăritori.
+1069|Oameni în live
+1070|Oameni în chat
+1071|Vârf
+1072|Vârf de oameni
+1073|Pe minut
+1074|Pagini
+1075|Rețea
+1076|A reînnoit sub-ul
+1077|Sănătatea live-ului
+1078|Secret LivePix
+1079|Urmăritori
+1080|Fără live acum
+1081|Fără răspuns
+1082|Canalul tău, gen @nume
+1083|Soare
+1084|Sub nou
+1085|Sub-uri cadou
+1086|Sub-urile, cadourile, raidurile, biții, LivePix și Super Chat apar aici imediat.
+1087|Super Chat, membri și oameni. Cheia e gratuită, pe site-ul Google.
+1088|Scoate culorile blocurilor
+1089|A devenit membru
+1090|Webcam oprit
+1091|oameni
+1092|Minim
+1093|Trage pentru a muta bara.
+1094|Bara principală
+1095|Cu nume
+1096|Poziția barei
+1097|La mijloc
+1098|Eliberează unde vrei.
+1099|Dimensiunea barei
+1100|Butoanele barei
+1101|Deblochează
+1102|Mod liber
+1103|Mod liber oprit. Aranjamentul a fost salvat.
+1104|Mod liber: trage orice bloc și de marginile lui.
+1105|Scoate din bară
+1106|Blochează
+1107|Copiază jocul și deschide site-ul
+1108|Copiază titlul și deschide site-ul
+1109|Joc copiat. Lipește-l pe site-ul deschis.
+1110|Jocul general a fost salvat. Twitch îl păstrează pe al lui.
+1111|Copierea nu a reușit. Încearcă din nou.
+1112|Globul e valabil pentru toate. Apasă pe o platformă ca să aibă titlul și jocul ei.
+1113|Caută jocul pe Twitch
+1114|Titlu copiat. Lipește-l pe site-ul deschis.
+1115|Titlu și joc
+1116|Titlul general a fost salvat. Twitch îl păstrează pe al lui.
+1117|Valabil pentru toate platformele
+1118|Deck în bară
+1119|Deck în bară. Trage de puncte ca să plutească din nou.
+1120|Plutind deasupra tuturor
+1121|Locul Deckului
+1122|În bara principală
+1123|Pe ecranul principal
+1124|Trage ca Deckul să plutească din nou.
+1125|Bloc plutitor în locul barei
+1126|Bară la margine
+1127|Bloc plutitor
+1128|Bloc la dimensiunea normală
+1129|Arată blocul
+1130|Restrânge blocul
+1131|Treci la bară
+1132|Treci la blocul plutitor
+1133|Sunetul PC-ului. Trage pentru volum, clic pentru a opri sunetul.
+1134|Microfon. Trage pentru volum, clic pentru a opri sunetul.
+1135|Invitați
+1136|Invitat
+1137|Numele invitatului
+1138|Creează link
+1139|Copiază linkul
+1140|Locul în live
+1141|Liber
+1142|Grilă
+1143|Evidențiat
+1144|Lateral
+1145|În evidență
+1146|Sunet în live
+1147|Auzi în căștile tale
+1148|Reconectează
+1149|Elimină invitatul
+1150|Vorbește cu invitații
+1151|Schimbă toate linkurile
+1152|Așteaptă să intre
+1153|În afara live-ului
+1154|În live, fără sunet
+1155|Vorbește
+1156|A intrat un invitat.
+1157|A ieșit un invitat.
+1158|Toți la aceeași mărime.
+1159|Invită mai întâi pe cineva.
+1160|Link copiat. Trimite-l doar acestei persoane.
+1161|Invitat eliminat. Linkul lui nu mai intră în live.
+1162|Linkuri schimbate. Copiază-le și trimite-le din nou fiecăruia.
+1163|Permite microfonul în fila deschisă și las-o deschisă.
+1164|Acest live are deja numărul maxim de elemente. Scoate unul ca să inviți mai mulți.
+1165|Nimeni încă. Scrie un nume și creează primul link.
+1166|Fiecare primește linkul lui și intră din browser, fără să instaleze nimic.
+1167|Conexiunea merge direct de la calculatorul lui la al tău, prin VDO.Ninja, un serviciu gratuit. Folosește căști ca să eviți ecoul.
+1168|Nume în chat
+1169|Scrie numele acestei persoane din chatul Twitch.
+1170|Gata. Mesajele ei ies în evidență în chat.
+1171|Nu mai iese în evidență în chat.
+1172|Dimensiunea blocului
+1173|Dimensiunea interfeței
+1174|Foarte mic
+1175|Locul barei
+1176|Bara pe lateral
+1177|Bara sus
+1178|Bara jos
+1179|Bara lângă Start
+1180|Rezervă spațiu pentru ea
+1181|Lipește de Start
+1182|Duo
+1183|Alege fotografia
+1184|Fotografie schimbată.
+1185|Fotografii
+1186|Schimbă numele
+1187|Fotografia nu a putut fi deschisă.
+1188|Ceață
+1189|Salut pe pagina principală
+1190|Numele tău
+1191|Numele tău și cifrele transmisiunilor, deasupra panourilor.
+1192|Fotografia și numele tău rămân doar pe acest PC.
+1193|Elimină fotografia
+1194|Original
+1195|Simplu
+1196|Interfață
+1197|Accesibilitate
+1198|Culori pentru daltonism
+1199|Atenție
+1200|Normale
+1201|Protanopie
+1202|Deuteranopie
+1203|Tritanopie
+1204|Dimensiunea textului
+1205|Mult mai mare
+1206|Cursorul mouse-ului
+1207|Uriaș
+1208|Din Windows
+1209|Contrast ridicat
+1210|Litere mai groase
+1211|Fără transparență
+1212|Mai puține animații
+1213|Contur mai puternic
+1214|Citește cu voce tare
+1215|Tastatură virtuală
+1216|Lupa Windows
+1217|Protanopie și deuteranopie: roșul și verdele se confundă. Tritanopie: albastrul și galbenul.
+1218|Evidențiază bine butonul ales când te miști cu tasta Tab.
+1219|Citește ce se află sub mouse. Vocea iese prin sunetul PC-ului și se poate auzi în live.
+1220|Se deschide când dai clic ca să scrii. Nu apare niciodată în live.
+1221|Scoate din listă
+1222|Adaugă platformă
+1223|Păstrează microfonul clar
+1224|Pornește camera web pentru a alege.
+1225|Trage cadrul peste microfon sau peste ce ai în față. Tot ce e în el rămâne clar.
+1226|Aranjează
+1227|Mai multe
+1228|Mai puține butoane pe ecran
+1229|Mută în sus
+1230|Mută în jos
+1231|Nu am înțeles. Mai spune o dată.
+1232|Am înțeles.
+1233|Te ascult…
+1234|Gata. Poți vorbi.
+1235|Windows a oprit ascultarea. Repornire…
+1236|Numărul de pe Twitch
+1237|Intră cu Twitch pentru a afișa urmăritorii.
+1238|Vezi turul de bun venit
+1239|Încheie transmisia și înregistrarea pentru a vedea turul.
+1240|Sari peste
+1241|Înainte
+1242|Bun venit în Belero Stream
+1243|Este gata de folosit și îl poți face pe gustul tău. Îți arăt fiecare parte într-un minut.
+1244|Scenele tale
+1245|Fiecare scenă e un mod de a apărea în direct. Clic pentru a schimba, trage pentru a ordona.
+1246|Cum arată transmisia
+1247|Ce vezi aici vede și publicul. Trage camera web și elementele unde vrei.
+1248|Sunetul tău
+1249|Mărește sau micșorează volumul microfonului și al computerului. Clic pe nume pentru a reduce zgomotul sau a schimba vocea.
+1250|Unde transmiți
+1251|Intră cu Twitch sau lipește cheia celorlalte. Scoate din listă ce nu folosești.
+1252|Restul este aici
+1253|Cameră web, sunet, opțiuni și, în Mai multe, clipuri, Deck și invitați.
+1254|Când vrei să începi
+1255|Acest buton pornește transmisia. Ca să încerci întâi fără public, activează „Testează fără să apari”.
+1256|Începe
+1257|urmăritori
+1258|Cheie Instagram
+1259|Server Instagram
+1260|Pe Instagram, apasă pe Creează, apoi pe Video live. După aceea copiază serverul și cheia.
+1261|Instagram primește transmisia. Acum apasă pe Transmite live pe site-ul lui.
+1262|Cheie Facebook
+1263|Cheie Kwai
+1264|Cheie X
+1265|Cheie LinkedIn
+1266|Server Facebook
+1267|Server Kwai
+1268|Server X
+1269|Server LinkedIn
+1270|Cheia transmisiei
+1271|Serverul transmisiei
+1272|Deschide site-ul
+1273|Mai trebuie să pornești transmisia pe site
+1274|Pe site, copiază serverul și cheia. Apoi lipește-le pe amândouă aici.
+1275|Portocaliu
+1276|Ce îți trebuie ca să transmiți live
+1277|Twitch poate cere verificarea în doi pași a contului.
+1278|Să ai 16 ani și canalul verificat prin telefon. Prima dată, activarea poate dura.
+1279|Să ai 18 ani, circa 1.000 de urmăritori și cheia activată de TikTok. Cheia se schimbă la fiecare live.
+1280|Cont public cu cel puțin 1.000 de urmăritori. Cheia este pe site, de pe computer.
+1281|Cont de cel puțin 60 de zile. Pagină sau profil profesional cu cel puțin 100 de urmăritori.
+1282|Cel puțin 500 de urmăritori și permisiunea de live cerută la Kwai.
+1283|X poate cere abonamentul Premium.
+1284|Peste 150 de urmăritori sau conexiuni și acces aprobat la LinkedIn Live.
+1285|Platforma poate schimba aceste reguli.
+1286|Live încheiat
+1287|Vezi panoul live-ului
+1288|Nu a mers
+1289|De ce nu a mers
+1290|Platforma a refuzat cheia. Poate s-a schimbat sau contul tău încă nu poate transmite live. Ia cheia din nou.
+1291|Internetul a căzut în timpul transmisiei și nu a revenit. Verifică conexiunea și intră din nou live.
+1292|Aplicația nu a ajuns la platformă. Verifică dacă internetul merge și dacă serverul este corect.
+1293|Transmisia s-a oprit din cauza unei erori. Intră din nou live. Dacă se repetă, vezi mai jos ce cere platforma.
+1294|Conectează-te cu Twitch sau lipește cheia. Apoi apasă Intră live.
+1295|Apasă Ia cheia mea și copiază cheia de pe site. Aplicația o salvează singură.
+1296|Apasă Ia cheia mea și copiază de pe site serverul și cheia. Aplicația le salvează singură.
+1297|Copiază serverul și cheia de pe site-ul platformei și lipește-le aici.
+1298|Kick poate cere verificarea în doi pași a contului.
+1299|Scoate spațiile dintre blocuri, ca să încapă mai mult.
+1300|Păstrează ultimele secunde într-un clip scurt, cu un clic, o scurtătură sau vocea ta.
+1301|Înregistrările și clipurile tale, gata de văzut și editat.
+1302|Trage fiecare bloc unde vrei și schimbă-i mărimea.
+1303|Ce apare în live cât timp lipsești puțin.
+1304|Nimeni nu te aude cât timp pauza este pe ecran.
+1305|Aplicația devine o bară mică, ca să te joci și să ții live-ul pe un singur ecran.
+1306|Întoarce imaginea, ca într-o oglindă.
+1307|Cât de neclar devine fundalul din spatele tău.
+1308|Mărește sau micșorează tot în aplicație. Live-ul nu se schimbă.
+1309|Culoarea butoanelor principale și a ce este ales.
+1310|Schimbă culorile aplicației. Live-ul nu se schimbă.
+1311|Microfonul care duce vocea ta în live.
+1312|Bot de chat
+1313|Răspunde la comenzi, trimite anunțuri și are grijă de chatul Twitch.
+1314|Mai trebuie permisiunea de a scrie în chatul tău.
+1315|Chatul deschis este al altui canal.
+1316|Twitch a reținut ultimul mesaj al botului.
+1317|Gata. Vorbește din contul tău.
+1318|Permite pe Twitch
+1319|Deschide chatul canalului meu
+1320|Autorizează Twitch în browser ca botul să scrie în chat.
+1321|Bot pornit.
+1322|Bot oprit.
+1323|Twitch nu a permis botul. Permite din nou.
+1324|Grija pentru chat
+1325|Șterge înjurăturile
+1326|Include o listă în portugheză, engleză și spaniolă.
+1327|Alte cuvinte interzise
+1328|Cuvinte separate prin virgule
+1329|Șterge linkurile
+1330|Tu, moderatorii și VIP-urile puteți în continuare.
+1331|Șterge strigătele și repetările
+1332|Totul cu majuscule sau același mesaj de mai multe ori.
+1333|Anunță în chat când șterge
+1334|Comenzi
+1335|Comandă nouă
+1336|Atinge pentru a scrie răspunsul
+1337|Scrie răspunsul
+1338|Scrie comanda și răspunsul.
+1339|Comanda există deja.
+1340|În răspuns, {nome}, {jogo} și {tempo} devin numele, jocul și timpul de atunci.
+1341|Anunțuri automate
+1342|Anunț nou
+1343|Scrie anunțul
+1344|Doar în direct și când lumea vorbește.
+1345|La fiecare
+1346|Prima dată pe canal
+1347|Bun venit
+1348|Bun venit, {nome}! Simte-te ca acasă.
+1349|Comenzi: {comandos}
+1350|Sunt în direct de {tempo}.
+1351|Transmisia nu a început încă.
+1352|Acum joc: {jogo}
+1353|Îți place? Urmărește canalul ca să nu pierzi următorul live.
+1354|{nome}, fără înjurături aici, te rog.
+1355|{nome}, linkuri doar cu permisiune.
+1356|{nome}, fără strigăte și repetări, te rog.
+1357|Dosar
+1358|Trage aici
+1359|Pune în dosar
+1360|Dosar nou
+1361|Ce este înăuntru
+1362|Dosar creat. Scrie numele și apasă Enter.
+1363|În dosar. Acum se mișcă împreună.
+1364|În afara dosarului.
+1365|Ascunde această scenă
+1366|Scene incluse
+1367|Scenă ascunsă. Clic dreapta pe orice scenă o aduce înapoi.
+1368|Scena a revenit în listă.
+1369|Creează mai întâi o scenă a ta, ca să ai unde merge.
+1370|Schimbă scena înainte de a o ascunde pe aceasta.
+1371|Scene ascunse. Dă clic pentru a le aduce înapoi.
+1372|Stilul muzicii
+1373|Bară
+1374|Disc care se rotește
+1375|Disc cu titlu
+1376|Doar coperta
+1377|Copertă cu titlu
+1378|Doar titlul
+1379|Copertă rotundă cu timp
+1380|Adăugat în live. Clic dreapta schimbă stilul muzicii.
+1381|Fotografia de profil în bară
+1382|În pauză
+1383|Lată
+1384|Compactă
+1385|Confidențialitate și termeni
+1386|Confidențialitate
+1387|Termeni de utilizare
+1388|Licențe
+1389|Acest text este în portugheză.
+1390|Începe clipul
+1391|Termină clipul
+1392|Clip în curs. Pentru a termina, spune “terminar clipe”.
+1393|Niciun clip început. Spune “iniciar clipe”.
+1394|Clip în curs: {}
+1395|Clipul nu a pornit. Vezi log.txt.
+1396|Clip în curs.
+1397|Muzica în afara VOD-ului
+1398|Live fără muzică
+1399|Acest sunet este muzică
+1400|Muzica se aude în live și nu rămâne în VOD-ul Twitch.
+1401|Muzica rămâne din nou în VOD.
+1402|YouTube păstrează live-ul așa cum a fost difuzat. De aceea muzica nu ajunge acolo, dar tu o auzi în continuare.
+1403|Muzica merge din nou pe YouTube.
+1404|Acest sunet rămâne în afara VOD-ului și a YouTube când opțiunea este activă în Platforme.
+1405|Acest sunet nu mai este considerat muzică.
+1406|Fără separarea programelor, tot sunetul PC-ului rămâne pe dinafară.
+1407|Se deschide Simone…
+1408|Mă gândesc…
+1409|Simone e gata. Poți s-o chemi.
+1410|Să te înțeleagă în felul tău, cu IA
+1411|Vorbești cum vrei și ea înțelege. Folosește 4 GB de memorie cât timp e pornită.
+1412|Descarcă IA lui Simone
+1413|Se descarcă IA lui Simone
+1414|Se verifică fișierele. Durează un minut…
+1415|Cu IA ceri în felul tău, în portugheză: “Simone, muda o jogo para Valorant”. Are 3,6 GB, gratuit. Totul rulează pe PC-ul tău: vocea ta nu ajunge pe internet.
+1416|Descarci 3,6 GB? E gratuit.
+1417|Descarcă
+1418|M-am oprit. Ce s-a descărcat deja rămâne salvat.
+1419|Șterge IA de pe PC
+1420|Ștergi IA lui Simone de pe acest PC?
+1421|IA a fost ștearsă. O poți descărca din nou oricând vrei.
+1422|IA lui Simone e gata.
+1423|Acest PC are prea puțină memorie pentru IA. Frazele predefinite funcționează în continuare.
+1424|Nu e destul spațiu pe disc. IA lui Simone are nevoie de 6 GB liberi.
+1425|A căzut internetul. Atinge descarcă pentru a continua de unde ai rămas.
+1426|Fișierul a venit cu probleme și a fost șters. Încearcă să-l descarci din nou.
+1427|Descărcarea s-a oprit. Atinge descarcă pentru a continua de unde ai rămas.
+1428|Simone nu s-a deschis. Încearcă din nou.
+1429|Simone nu a găsit microfonul. Va încerca din nou singură.
+1430|IA lui Simone nu s-a deschis. Deocamdată merg frazele predefinite.
+1431|Vrei să intri în direct acum? Spune “sim” sau “não”.
+1432|Sigur vrei să închei live-ul? Spune “sim” sau “não”.
+1433|Bine, am lăsat cum era.
+1434|Ești deja în direct.
+1435|Nu ești în direct.
+1436|Caut jocul pe Twitch…
+1437|Titlul live-ului: 
+1438|Jocul live-ului: 
+1439|Scena: 
+1440|Asta nu știu să fac.
+1441|Versiune

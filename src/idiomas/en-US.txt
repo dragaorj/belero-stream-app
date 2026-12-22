@@ -1,0 +1,1441 @@
+1|Dark
+2|Light
+3|Pink
+4|Light pink
+5|Gray
+6|Purple
+7|Light glass
+8|Dark glass
+9|Lime
+10|Blue
+11|Violet
+12|Coral
+13|Soft pink
+14|No color
+15|Your color
+16|Studio
+17|Stream
+18|Options
+19|Webcam
+20|Audio
+21|Break
+22|Clips
+23|Themes
+24|All set.
+25|Inter SemiBold
+26|Twitch key
+27|YouTube key
+28|Kick key
+29|TikTok key
+30|Kick server
+31|TikTok server
+32|Channel name
+33|Your message
+34|Type the title
+35|Type the text
+36|Paste the URL
+37|Give it a name
+38|Break on: viewers see your message.
+39|You're back.
+40|End the test now?
+41|End the stream now?
+42|End
+43|Ending the stream…
+44|Connecting…
+45|Recording.
+46|Saving the clip…
+47|Clips are still starting. Try again in a moment.
+48|Clips on. Next press saves the last seconds.
+49|Voice command off.
+50|Voice command on. Say “clipa isso”.
+51|Another program already uses this hotkey.
+52|Webcam on.
+53|Webcam hidden.
+54|Testing
+55|Live
+56|Connecting
+57|Reconnecting
+58|Key missing
+59|Ready
+60|Mic
+61|PC audio
+62|Muted
+63|Removed from the panel only; the audio keeps playing. To bring it back, use the + in Audio.
+64|Framing saved.
+65|Drag the screen in the preview. The mouse wheel zooms in and out.
+66|Done
+67|Normal
+68|Fit
+69|Fill
+70|Drag the screen. Wheel zooms.
+71|Drag the screen
+72|Preview
+73|Horizontal
+74|Vertical
+75|Full
+76|No audio here. Use + to show or add.
+77|Light
+78|Balanced
+79|Medium
+80|Max
+81|Custom
+82|Choose the resolution and bitrate your way.
+83|Screen + webcam
+84|Webcam only
+85|Screen only
+86|Break
+87|Both together
+88|Big webcam
+89|No webcam
+90|BRB
+91|Scene switched.
+92|You can have up to six scenes of your own. Remove one to create another.
+93|Scene created from what's on screen. Type the name and press Enter.
+94|Scene removed.
+95|Belero Stream no longer shows in the stream or recording.
+96|Belero Stream shows in the stream again.
+97|Web page
+98|Alerts, goals and widgets
+99|Image or GIF
+100|Logo, frame, sticker
+101|Video or music
+102|Plays on loop
+103|Text
+104|A line on the stream
+105|Window or game
+106|One more window
+107|Another monitor
+108|One more screen
+109|Another webcam
+110|One more camera
+111|Game capture
+112|The game in full screen
+113|Slideshow
+114|A folder of images
+115|Color
+116|A solid color background
+117|Music
+118|Another mic
+119|App audio
+120|Another audio output
+121|Done, switched.
+122|Opening the page…
+123|Couldn't add it. Check log.txt.
+124|Audio added. Volume is in the Audio panel.
+125|It's on the stream. Drag it in the preview and pull a corner to resize.
+126|Filter saved in My filters.
+127|Scene name saved.
+128|Paste the page URL first.
+129|Type the text first.
+130|Images
+131|Music and effects
+132|Videos and music
+133|Game
+134|Add to scene
+135|Music, mic or app
+136|Add
+137|Save
+138|Paste the URL of an alert, goal or widget. Any site works, like LivePix, StreamElements and Streamlabs.
+139|The text shows on the stream. Then just drag it in the preview.
+140|Nothing found right now.
+141|Back
+142|What to show
+143|Which webcam
+144|Monitors
+145|Open windows
+146|Filters
+147|Shape and size
+148|Webcam switched.
+149|Showing the monitor.
+150|Showing only this window.
+151|One-monitor mode
+152|Hide this app
+153|Scenes
+154|Stream title
+155|Where it goes
+156|Chat
+157|Your scene
+158|New
+159|New scene
+160|On air now
+161|In this scene
+162|Screen
+163|Window
+164|Monitor
+165|Add another screen
+166|Add another window
+167|Frame the screen
+168|Fill, no bars
+169|Show the mouse
+170|Screen filters
+171|Record to PC
+172|Add another
+173|Mirror
+174|Chat on stream
+175|Type your Twitch channel in Chat so messages show on the stream.
+176|Live counter
+177|Portrait
+178|Landscape
+179|Lower PC audio when I talk
+180|Lower when I talk
+181|Duck on talk
+182|Show on stream
+183|Quality
+184|Change title on the site
+185|Edit on site
+186|On the site, click copy key. It fills in here by itself.
+187|On the site, copy the server and then the key. They fill in here by themselves.
+188|sk_[A-Za-z0-9_-]+
+189|Server saved. Now copy the key.
+190|End the stream to change platforms.
+191|End the stream to change this.
+192|Send the stream here
+193|Waiting for you to copy
+194|Get my key
+195|Test without going live
+196|Test on: only Twitch receives it, and nobody sees it.
+197|Test off: the next stream is for real.
+198|Recording
+199|Record to PC
+200|Record
+201|Twitch chat
+202|Connected
+203|No messages yet. They show up here.
+204|Type the channel name below and press Enter to see the chat.
+205|Resolution
+206|Frames per sec.
+207|Video bitrate
+208|Audio bitrate
+209|Encoder
+210|Automatic
+211|Graphics card
+212|Processor
+213|Rate control
+214|CBR, fixed
+215|VBR, variable
+216|Keyframe
+217|Preset
+218|Profile
+219|B-frames
+220|Scale filter
+221|Bicubic
+222|Try to reconnect
+223|No
+224|10 times
+225|20 times
+226|50 times
+227|To change this, end the stream, recording and clips.
+228|If unsure, leave it as is. P1 is lighter, P7 looks better.
+229|Same as stream
+230|High
+231|Very high
+232|Bitrate
+233|Video format
+234|File
+235|When done
+236|Open the folder
+237|Don't open
+238|Recordings folder
+239|Change
+240|Next recordings go to this folder.
+241|HEVC and AV1 make the file smaller at the same quality, but some programs can't open them. MKV isn't lost if the PC shuts down mid-recording. 4K looks sharper when the monitor or game is above 1080p.
+242|Platforms
+243|Turn on as many as you want. All get the stream at the same time.
+244|Main
+245|Advanced stream
+246|Recording
+247|Stream quality
+248|Twitch asks for up to 6,000 kbps. Above that, it may refuse.
+249|720p, 30 fps, 3,000 kbps. For weak internet.
+250|720p, 60 fps, 4,500 kbps. Good for most.
+251|1080p, 60 fps, 6,000 kbps. Needs good internet.
+252|Recording quality
+253|Same as stream
+254|Uses the same quality as the stream.
+255|Stream delay
+256|None
+257|Anti-ghost: viewers see the game delayed.
+258|Landscape
+259|Where do I get the key?
+260|Twitch: Creator Dashboard > Settings > Stream.\nYouTube: Studio > Create > Go live.\nThe others also show the server address.\nThe key stays only on this PC. Don't show it to anyone.
+261|Nothing found. Connect and open this screen again.
+262|Settings
+263|General
+264|Stream
+265|Audio
+266|Video
+267|Hotkeys
+268|Panels and menu
+269|Advanced
+270|On close, keep in tray
+271|The app keeps running, next to the clock.
+272|Webcam always ready
+273|Shows up instantly. The camera light stays on.
+274|Hide Belero Stream
+275|This window doesn't show in the stream or recording.
+276|When minimized, only the webcam and the toolbar stay.
+277|Floating webcam
+278|Stream thumbnail
+279|Themes and colors
+280|Reset everything
+281|Stream size and quality
+282|Keys and servers
+283|Remove mic noise
+284|Mute mic on break
+285|Add audio
+286|Mic filters
+287|Fill the screen, no black bars
+288|Clip key
+289|Pause and resume with F8
+290|Clip by voice
+291|Say: clipa isso.
+292|Where the menu goes
+293|Left
+294|Right
+295|Top
+296|Drag a panel onto another
+297|Bottom
+298|Collapse
+299|Tight
+300|Back to normal
+301|Top left
+302|Top center
+303|Top right
+304|Middle left
+305|Dead center
+306|Middle right
+307|Bottom left
+308|Bottom center
+309|Bottom right
+310|Natural
+311|Warm
+312|Cool
+313|Vivid
+314|Black and white
+315|Cinema
+316|Retro
+317|Sunset
+318|Soft
+319|Dark room
+320|Light
+321|Contrast
+322|Cool or warm
+323|Sharpness
+324|Mirror the webcam
+325|Remove green screen
+326|Presets and mine
+327|Adjust
+328|My filters
+329|Filter applied.
+330|Delete this filter?
+331|Delete
+332|Filter deleted.
+333|Save the current filter
+334|Add LUT
+335|Color LUT
+336|LUT on webcam.
+337|OBS filters
+338|Other
+339|Choose
+340|Choose file
+341|Files
+342|Add filter
+343|No filters yet. They're the same as OBS: color, LUT, crop, chroma key, sharpen, gain, compressor and more.
+344|Filter removed.
+345|This filter didn't open. Check log.txt.
+346|This filter has no settings.
+347|Reset to default
+348|Shape
+349|Camera
+350|Shows up instantly. The camera light stays on while the app is open, but the image only goes to the stream if you show it.
+351|Round
+352|Rounded
+353|Square
+354|Hexagon
+355|Drag the webcam anywhere in the preview. Pull a corner to resize, or use right-click.
+356|Size in portrait stream
+357|Size
+358|Camera position
+359|PC audio filters
+360|Reduces fan, keyboard and background noise.
+361|Which mic
+362|Break mode
+363|Shows your message with the screen scrolling behind. The webcam is hidden.
+364|Covers the stream with your message. Screen and webcam are hidden.
+365|I'm back
+366|Break now
+367|Type your line or pick a ready one
+368|Bathroom break, be right back!
+369|Getting water, be right back!
+370|Back in 5 minutes
+371|Be right back!
+372|Screen scrolling behind
+373|Plain background
+374|Toggle with F8
+375|Voice command
+376|Say “modo pausa”, “voltei pra live” or “clipa isso”.
+377|Keep the last seconds
+378|Keeps recording in memory. When something cool happens, you save it.
+379|Clips on.
+380|Clips off.
+381|Clip length
+382|Clip key
+383|Clip now
+384|Videos
+385|Saves the whole stream as MP4. Works without being live.
+386|Open recordings folder
+387|Open clips folder
+388|Say “clipa isso”, “iniciar clipe” or “terminar clipe”.
+389|Default
+390|Accent color
+391|One monitor
+392|End test
+393|End stream
+394|Test the stream
+395|Go live
+396|Stop
+397|Pause
+398|Cancel
+399|Bigger
+400|Smaller
+401|Move
+402|Up
+403|Down
+404|Left
+405|Right
+406|Center
+407|Position
+408|Bring to front
+409|Send to back
+410|Lock in place
+411|Locked in place.
+412|Unlocked to move.
+413|Hide
+414|Show
+415|Change the URL
+416|Change the image
+417|Change the file
+418|Edit the text
+419|Change the window
+420|Change the monitor
+421|Change the camera
+422|Find the game again
+423|Change the folder
+424|Change the color
+425|Reopen the page
+426|Remove from scene
+427|Removed from the scene.
+428|Adjust my way
+429|Switch camera
+430|Back to the game
+431|Full-screen webcam
+432|Hide the webcam
+433|Show the webcam
+434|More settings
+435|Show a monitor
+436|Show a window
+437|See all
+438|Hide Belero Stream from the stream
+439|Hide the screen
+440|Show the screen
+441|On
+442|Switch mic
+443|Remove noise
+444|Hide from panel
+445|Set up
+446|Quality and delay
+447|Stop recording
+448|Open the videos folder
+449|4K recording.
+450|Recording resolution changed.
+451|Show this scene
+452|Rename
+453|Remove the scene
+454|My screen scrolling behind
+455|Your screen shows behind the line.
+456|Plain background, no screen
+457|Your screen doesn't show in the waiting scenes.
+458|Mic muted
+459|Write the line
+460|Choose the screen
+461|Choose the webcam
+462|Music or effect
+463|Remove
+464|Audio removed.
+465|Show the title on stream
+466|Adjust the quality
+467|Set up the platforms
+468|Show the chat on stream
+469|Swap places with
+470|Normal size here
+471|Change the theme
+472|Tight panels
+473|Panels back to normal
+474|Quit Belero Stream
+475|Everything is back to default. Your accounts, scenes and saved filters are still here.
+476|End the stream and recording first.
+477|Reset all options to default?
+478|Edit
+479|View
+480|Sources
+481|Tools
+482|Help
+483|Menu on the left
+484|Menu on the right
+485|Menu on top
+486|Customize the panels
+487|Recording resolution
+488|Show the recordings
+489|Quit
+490|Fill the screen
+491|Reset the framing
+492|Lock the webcam
+493|Webcam position
+494|From the webcam
+495|From the screen
+496|From the mic
+497|From PC audio
+498|Landscape preview
+499|Portrait preview
+500|Full preview
+501|Panels
+502|Collapse the left
+503|Collapse the bottom row
+504|Collapse the right
+505|Remove this scene
+506|Screen capture
+507|Window capture
+508|Webcam or capture card
+509|Browser
+510|Image
+511|Image slideshow
+512|Audio source
+513|Mic on
+514|PC audio on
+515|Lower audio when I talk
+516|Switch the mic
+517|Clip settings
+518|End the break
+519|Pause the stream
+520|Break message
+521|Hide this app from the stream
+522|View the app log
+523|Open the app folder
+524|Belero Stream: live
+525|Belero Stream: recording
+526|Belero Stream is still open
+527|On close, the app stays in the tray, next to the clock.
+528|On close, the app quits completely.
+529|Click this icon, next to the clock, to open it again. To quit, right-click.
+530|Open Belero Stream
+531|End the stream
+532|On. Click One monitor or minimize the app.
+533|One-monitor mode off.
+534|Show the toolbar
+535|Collapse the toolbar
+536|Webcam in the bottom corner
+537|Quit and open Belero Stream
+538|Turn off one-monitor mode
+539|Hide the thumbnail
+540|View the stream
+541|Mic muted. Click to turn on.
+542|On stream, landscape
+543|On stream
+544|Test on air: Twitch receives it, but nobody sees it.
+545|Clip saved in the clips folder.
+546|Recording saved. The folder already opened.
+547|Recording saved. The little folder shows the file.
+548|You're live. Quitting ends the stream.
+549|End and quit
+550|Belero Stream needs OBS Studio installed. Install it from the official site, obsproject.com.
+551|Couldn't start the video engine. The log.txt file shows why.
+552|Pick at least one platform in Stream.
+553|Recording didn't start. Check log.txt.
+554|Clips didn't start. Check log.txt.
+555|Windows blocked the mic. Allow it in Privacy > Microphone.
+556|Windows didn't turn on voice command in Portuguese.
+557|Drop {} here
+558|Key saved: {}. Now copy the server.
+559|Key saved: {}.
+560|Your internet needs to upload {} in total.
+561|{}, 60 fps. Up to about {} GB per hour.
+562|{}. In Advanced you can change each one.
+563|Webcam filters
+564|{} filters
+565|{}, on break
+566|Recording for {}
+567|Testing for {}
+568|Live for {}
+569|On break for {}
+570|{} platform, {}
+571|{} platforms, {}
+572|TEST  {}
+573|LIVE  {}
+574|Scene {}
+575|My filter {}
+576|{} on.
+577|{} muted.
+578|{} gets the portrait stream.
+579|{} gets the landscape stream.
+580|Mic at {}. Click to mute, scroll for volume.
+581|Hide the title
+582|Hide the counter
+583|Hide the chat
+584|Show the title
+585|Show the counter
+586|Show the chat
+587|Show the mic
+588|Show PC audio
+589|Show {}
+590|You're live: {}.
+591|{}: connection dropped. Trying to reconnect…
+592|{}: connection is back.
+593|{}: stream ended.
+594|{} rejected the key. Check it in Stream.
+595|{}: couldn't connect. Check your internet and the address.
+596|{}: connection dropped and didn't come back.
+597|{}: out of disk space.
+598|{} stopped because of an error ({}). Check log.txt.
+599|Key missing: {}. Paste it in Stream.
+600|Server address missing: {}.
+601|Didn't start: {}.
+602|Language
+603|Language changed.
+604|PC audio at {}. Click to mute, scroll for volume.
+605|PC audio muted. Click to unmute.
+606|PC audio source
+607|Drop here
+608|Drop on another panel to swap them.
+609|Also save vertical
+610|Every recording and clip becomes two files.
+611|Show Belero Stream on stream
+612|Belero Stream is hidden from the stream.
+613|Belero Stream is visible on stream.
+614|OBS plugin
+615|Windows couldn't open this image.
+616|Lock scene
+617|Reframe webcam
+618|Drag the webcam
+619|Enhance to 4K
+620|Plugins
+621|Plugins you install in OBS show up here on their own.
+622|OBS only
+623|Background
+624|Blurred
+625|Removed
+626|You in focus, the rest blurred.
+627|Just you on stream. No green screen needed.
+628|Blur
+629|Deck
+630|Drag the webcam or the screen
+631|Drag the middle line to split it your way.
+632|Webcam floating over the screen.
+633|Floating webcam
+634|Webcam on top
+635|Webcam at bottom
+636|Nothing to undo.
+637|Nothing to redo.
+638|Undone. Ctrl+Y to redo.
+639|Redone.
+640|Cut
+641|Fade to black
+642|Fade to white
+643|Push
+644|Slide up
+645|Cover
+646|Wipe
+647|Diagonal
+648|Circle
+649|Zoom
+650|Blur
+651|Pixels
+652|Blinds
+653|Spin
+654|Glitch
+655|Switch scenes to see it live.
+656|Scenes switch instantly, no effect.
+657|Duration
+658|Transitions
+659|My studios
+660|Font
+661|Undo (Ctrl+Z)
+662|Open the panels
+663|Collapse the panels
+664|Hidden on stream
+665|Showing on stream
+666|Frame
+667|Show names
+668|Icons only
+669|In the middle, swaps the two. At the edge, splits the space.
+670|Portrait version
+671|Floating Deck
+672|Redo (Ctrl+Y)
+673|Create my studio
+674|See all
+675|Switch scene
+676|Clip it
+677|Webcam background
+678|Show an item
+679|Play the intro
+680|Play a sound
+681|Open program
+682|Close program
+683|Open a website
+684|Press keys
+685|This scene no longer exists.
+686|This item no longer exists.
+687|Couldn't find this button's file.
+688|Couldn't play this file.
+689|Couldn't open this program.
+690|This program is already closed.
+691|Enter the website address in this button.
+692|No buttons
+693|Button removed. Ctrl+Z brings it back.
+694|Edit this button
+695|Remove this button
+696|Columns
+697|Small
+698|Medium
+699|Large
+700|Add button
+701|Hide the Deck
+702|Deck hidden. Bring it back from the Deck page.
+703|Use it with Ctrl or Alt, so it doesn't get in the way when you type.
+704|Hotkey saved.
+705|The Deck is full. Remove a button to add another.
+706|Add an item to the scene first, on the Studio page.
+707|Open the program first, so it shows up in the list.
+708|Close
+709|Sounds
+710|Programs and files
+711|Stays on top of everything, wherever you want.
+712|Button
+713|Name
+714|Address
+715|Keyboard shortcut
+716|Press the keys now
+717|Choose hotkey
+718|Hotkey removed.
+719|Change keys
+720|Change scene
+721|Change background
+722|Change item
+723|Change program
+724|Test
+725|Earlier
+726|Later
+727|Use an address that starts with https://
+728|Button saved.
+729|Text saved.
+730|Type and press Enter. Esc undoes the change.
+731|End the stream or recording to switch studios.
+732|Couldn't open this studio.
+733|Studio opened:
+734|You can have up to 12 studios. Delete one to create another.
+735|Couldn't save the studio.
+736|Studio created. Anything you change now is saved in it.
+737|File saved. It includes your alert addresses: only send it to people you trust.
+738|Couldn't save there. Is there already a file with that name?
+739|Belero Stream studio
+740|Studio added. Deck buttons that open programs were left out, for safety.
+741|This file isn't a studio.
+742|Saves panels, scenes, theme, font, Deck and settings. It's stored in your Windows user, and your stream keys aren't included.
+743|Open
+744|Delete this studio?
+745|Studio deleted.
+746|Import from a file
+747|Stream
+748|Video and audio
+749|Appearance
+750|App
+751|Change what it does
+752|Name and shortcut
+753|Background removed
+754|Blurred background
+755|Live and recording
+756|Show or hide
+757|Browse this computer
+758|Click + to add. Right-click a button to change or remove it.
+759|Deck settings
+760|Paste
+761|Copy
+762|Clear
+763|Open
+764|Save to a file
+765|Apply
+766|Rectangle
+767|Editing
+768|Cut silences automatically
+769|When a recording ends, you also get a cut version. The original is kept.
+770|Record every live
+771|Recording starts and stops with the live.
+772|Cut when
+773|Nobody talks
+774|There is no sound
+775|Silence longer than
+776|Choose a video to cut
+777|Cutting silences…
+778|Waiting for the live or recording to end
+779|Cutting silences: {}
+780|{} more in line
+781|The cut video is saved as H.264 in the same folder, with “editado” in its name. Editing waits during a live or recording so it does not slow down your PC.
+782|Edited video saved: {}
+783|There was no silence to cut.
+784|This video has no sound to guide the cuts.
+785|Windows cannot open this format. Record in H.264.
+786|Not enough disk space for the edited video.
+787|Editing canceled. The original is still there.
+788|Editing failed. The original is still there.
+789|Landscape version
+790|In both versions
+791|Sign in with Twitch
+792|Approve in the browser
+793|Sign out of {}
+794|Twitch connected: {}
+795|Check code {} in the browser and authorize.
+796|Twitch didn't respond. Try again.
+797|Twitch didn't authorize. Sign in again.
+798|Twitch didn't share the key. Paste it here.
+799|You signed out of Twitch.
+800|Sign-in canceled.
+801|Now playing
+802|From Spotify or YouTube
+803|Added to the stream. It shows when music plays on Spotify or YouTube.
+804|Where the music comes from
+805|Any app
+806|Spotify only
+807|Spotify and YouTube
+808|Game or category
+809|Title changed on Twitch.
+810|Game changed on Twitch: {}
+811|Authorize Twitch in the browser to change the title and game.
+812|No game with that name.
+813|Twitch didn't allow the change. Try again.
+814|They work with any program open. Click a key to change it.
+815|New shortcut
+816|The shortcut list is full.
+817|Restore the default shortcuts?
+818|Shortcuts restored.
+819|Pause key
+820|Preview zoom
+821|See all
+822|Export
+823|Export to a file
+824|Name your studio, then press Export.
+825|Remove crop
+826|Full screen. Press F11 to go back.
+827|Full screen (F11)
+828|Exit full screen (F11)
+829|You're recording. Quitting stops the recording.
+830|Stop and quit
+831|Panel
+832|Add panel
+833|Home panels
+834|Remove from home
+835|Open the full page
+836|Panel added to home. Drag it by the dots to move it.
+837|Windows sounds
+838|Separate each app's sound
+839|Each app now has its own volume.
+840|PC sound goes out as one.
+841|Studio mode
+842|Transition
+843|In preview
+844|Turn on studio mode to use the transition.
+845|Studio mode on. Set up the scene in the preview and press Transition.
+846|Studio mode off.
+847|The preview is now live.
+848|Scene in preview. Press Transition to send it live.
+849|Memory
+850|Frames
+851|Dropped
+852|PC usage
+853|Show usage
+854|CPU, graphics card, memory and frames, next to Pause.
+855|Whole PC
+856|Belero Stream only
+857|Group with
+858|Remove from group
+859|Group {}
+860|Hide group
+861|Show group
+862|Grouped. They now move together.
+863|Removed from the group.
+864|Drag to change the order. Top is in front.
+865|How much picture is sent per second. Higher looks better but needs more internet.
+866|Higher looks better, but the file takes more space.
+867|How much sound is sent per second. 160 is already great.
+868|The size of the picture. Bigger is sharper but heavier.
+869|60 makes motion smooth. 30 is lighter on the PC and the internet.
+870|What prepares the video. Using the graphics card keeps the game lighter.
+871|Constant is what platforms ask for. Variable saves data when the scene is still.
+872|How often a full picture is sent. Twitch and YouTube ask for 2 s.
+873|P1 is lighter. P7 looks better and is heavier.
+874|How the video is compressed. High works for almost everyone.
+875|In-between pictures that improve quality without using more internet. 2 is common.
+876|How the picture is scaled down. Lanczos is sharpest, Bilinear is lightest.
+877|If the internet drops, the app tries to get back on air by itself.
+878|H.264 opens everywhere. HEVC and AV1 make smaller files.
+879|MP4 opens everywhere. MKV isn't lost if the PC shuts down midway.
+880|When you talk, the game and music turn down by themselves.
+881|Each program gets its own volume. You can take only the music out of the stream.
+882|Enlarges the webcam picture and makes it sharper. Heavier on the graphics card.
+883|For people with a green cloth behind them. The green disappears.
+884|Runs a test stream on Twitch. Nobody sees it.
+885|Viewers see everything late. Helps against people using your stream to find you in the game.
+886|Light is for slow internet. Balanced suits most people. Maximum needs good internet.
+887|A small window showing how the stream looks.
+888|Your webcam in a small window on top of everything. Only you see it.
+889|Pauses shorter than this stay in the video.
+890|Studio mode: build the next scene without changing what's on air.
+891|Drag to move the bar to another corner. Drag a button to change the order.
+892|Ungroup
+893|Group undone.
+894|Interface input
+895|Both, in stereo
+896|Input 1 only
+897|Input 2 only
+898|Mix to mono
+899|Guitar effect
+900|No effect
+901|Clean with echo
+902|Light rock
+903|Heavy distortion
+904|Solo
+905|Sound side
+906|Half left
+907|Center
+908|Half right
+909|Delay the sound
+910|None
+911|Hear in my headphones
+912|Where is it plugged in?
+913|Input 1
+914|Input 2
+915|Electric guitar
+916|Acoustic guitar
+917|Bass
+918|Keyboard
+919|Drums
+920|Other instrument
+921|Instrument
+922|Voice effect
+923|Announcer voice
+924|Deep voice
+925|High voice
+926|Monster
+927|Robot
+928|Old radio
+929|Cave
+930|Alien
+931|Hear my voice
+932|Stop listening
+933|The microphone is muted. Turn it on to hear yourself.
+934|You can hear yourself. Use headphones to avoid echo.
+935|You stopped hearing yourself.
+936|Internet
+937|Good
+938|Fair
+939|Poor
+940|Down
+941|Click here to change the message
+942|Hide everything
+943|Bring from another scene
+944|Remove from all scenes
+945|Removed from this scene only.
+946|Removed from all scenes.
+947|Everything in this scene is visible again.
+948|Everything hidden, in this scene only.
+949|Scene back to default.
+950|Download
+951|Upload
+952|Split file
+953|Starts a new file every so often. Good for long recordings.
+954|1440p and 4K are for YouTube. On other platforms, use 1080p.
+955|Each scene is one setup of your stream. Click to switch. Right-click for more options.
+956|Everything in this scene. The eye shows or hides it. Other scenes don't change.
+957|The sounds that go to the stream. Click a sound's name for filters and effects.
+958|The title and game viewers see on the platform.
+959|Where your stream shows up. You can turn on more than one platform.
+960|This is how your stream looks. Drag things to move them.
+961|Big buttons that do it all in one click: switch scenes, play a sound, record.
+962|How many past seconds go into the clip.
+963|The title is written on top of the picture.
+964|Settings for a cleaner voice, like noise removal and even volume.
+965|The same settings, for game, music and app sound.
+966|Changes your voice on stream: deep, high, robot, monster and more.
+967|Hear yourself while you adjust. Use headphones to avoid echo.
+968|Adds another sound to the stream: music, another mic, an instrument or an app.
+969|Hides or shows everything in this scene. The others don't change.
+970|A ready-made color file that changes the mood of the picture.
+971|The same OBS filters: crop, sharpness, color, chroma key and more.
+972|Color settings you saved. Click to use them again.
+973|Removes fans, keyboard and background noise.
+974|Cuts the sound when you're not talking.
+975|Evens out the volume: lowers what is too loud.
+976|Keeps the sound from clipping.
+977|Lowers quiet noises between your words even more.
+978|Raises what is too quiet.
+979|Raises or lowers the volume.
+980|Adjusts lows, mids and highs.
+981|Uses an audio effect installed on the PC.
+982|Changes brightness, contrast and color.
+983|Cuts the edges of the picture.
+984|Removes a green or blue background.
+985|Removes the color you choose.
+986|Removes the darkest or brightest parts.
+987|Uses another image to cut out or blend.
+988|Makes the picture sharper.
+989|Makes the picture scroll non-stop.
+990|Changes the size or the proportion.
+991|Adds a small delay so picture and sound match.
+992|Flips the sound wave. Helps when two mics cancel each other.
+993|Fixes the colors of an HDR picture.
+994|Pure black
+995|Ocean
+996|Forest
+997|Wine
+998|Neon
+999|Coffee
+1000|Sky
+1001|Mint
+1002|Peach
+1003|Sand
+1004|Undo
+1005|Full screen
+1006|Hide from the panel. The sound stays in the live.
+1007|Mute
+1008|Unmute
+1009|Hidden sounds. Click to bring them back.
+1010|Show all
+1011|Only removed from the panel; the sound stays on. To bring it back, click the crossed-out eye at the top of Sound.
+1012|Decrease
+1013|Increase
+1014|Click the name for filters, effects and other settings.
+1015|Send the title to the live
+1016|Simone, voice assistant
+1017|Say the name and the request, in Portuguese: “Simone, clipa isso”.
+1018|Answer out loud
+1019|While live or recording, the answer only shows on screen.
+1020|Expand
+1021|Exit full screen
+1022|Happening now
+1023|What happened on stream
+1024|Now
+1025|Drag on the chart to see just one period.
+1026|Keys are encrypted on this PC. The other platforms don't show numbers here yet.
+1027|Bottom bar
+1028|Blocks
+1029|Good evening
+1030|Good afternoon
+1031|Good morning
+1032|Channel not found
+1033|Busiest chat
+1034|Google key
+1035|Key refused
+1036|Click a block and pick its color.
+1037|How to
+1038|Connected, not live now
+1039|Connect
+1040|Connect accounts
+1041|Block color
+1042|Theme color
+1043|Create the key
+1044|Create an application in LivePix's developer area and paste the ID and secret here.
+1045|Gradient
+1046|Sign in with Twitch to count viewers.
+1047|Delivered
+1048|Pick the color
+1049|This stream doesn't have that number saved.
+1050|Chatted on stream
+1051|Not connected
+1052|Offline
+1053|App background
+1054|LivePix ID
+1055|Turn on
+1056|Whole stream
+1057|Past streams
+1058|Messages
+1059|Mixed
+1060|Mods in chat
+1061|Average viewers
+1062|Numbers
+1063|The chart starts when you go live.
+1064|The numbers haven't arrived yet. They can take a few minutes.
+1065|Stream dashboard
+1066|Viewers
+1067|Viewers now
+1068|Live viewers and followers.
+1069|Viewers on stream
+1070|People in chat
+1071|Peak
+1072|Peak viewers
+1073|Per minute
+1074|Pages
+1075|Network
+1076|Renewed their sub
+1077|Stream health
+1078|LivePix secret
+1079|Followers
+1080|Not live now
+1081|No answer
+1082|Your channel, like @name
+1083|Sun
+1084|New sub
+1085|Gifted subs
+1086|Subs, gifts, raids, bits, LivePix and Super Chats show up here right away.
+1087|Super Chat, members and viewers. The key is free, on Google's site.
+1088|Remove block colors
+1089|Became a member
+1090|Webcam off
+1091|people
+1092|Lowest
+1093|Drag to move the bar.
+1094|Main bar
+1095|With names
+1096|Bar position
+1097|In the middle
+1098|Drop it anywhere.
+1099|Bar size
+1100|Bar buttons
+1101|Unlock
+1102|Free mode
+1103|Free mode off. Your layout was saved.
+1104|Free mode: drag any block and pull its edges.
+1105|Remove from bar
+1106|Lock
+1107|Copy the game and open the site
+1108|Copy the title and open the site
+1109|Game copied. Paste it on the site that opened.
+1110|General game saved. Twitch keeps its own.
+1111|Couldn't copy. Try again.
+1112|The globe applies to all. Click a platform to give it its own title and game.
+1113|Find the game on Twitch
+1114|Title copied. Paste it on the site that opened.
+1115|Title and game
+1116|General title saved. Twitch keeps its own.
+1117|Applies to all platforms
+1118|Deck in the bar
+1119|Deck is in the bar. Pull the dots to float it again.
+1120|Floating on top of everything
+1121|Deck location
+1122|In the main bar
+1123|On the home screen
+1124|Pull to float the Deck again.
+1125|Floating block instead of the bar
+1126|Bar on the edge
+1127|Floating block
+1128|Block at normal size
+1129|Show the block
+1130|Collapse the block
+1131|Switch to the bar
+1132|Switch to the floating block
+1133|PC audio. Drag for volume, click to mute.
+1134|Microphone. Drag for volume, click to mute.
+1135|Guests
+1136|Guest
+1137|Guest name
+1138|Create link
+1139|Copy link
+1140|Place in the stream
+1141|Free
+1142|Grid
+1143|Spotlight
+1144|Side
+1145|In the spotlight
+1146|Sound in the stream
+1147|Hear in your headphones
+1148|Reconnect
+1149|Remove guest
+1150|Talk to guests
+1151|Change all links
+1152|Waiting to join
+1153|Not in the stream
+1154|In the stream, muted
+1155|Speaking
+1156|A guest joined.
+1157|A guest left.
+1158|Everyone at the same size.
+1159|Invite someone first.
+1160|Link copied. Send it only to that person.
+1161|Guest removed. Their link no longer enters the stream.
+1162|Links changed. Copy and send them again to each person.
+1163|Allow the microphone in the tab that opened and keep it open.
+1164|This stream already has the maximum number of items. Remove one to invite more people.
+1165|Nobody yet. Type a name and create the first link.
+1166|Each person gets their own link and joins from the browser, with nothing to install.
+1167|The connection goes straight from their computer to yours, through VDO.Ninja, a free service. Wear headphones to avoid echo.
+1168|Chat name
+1169|Type this person’s name in the Twitch chat.
+1170|Done. This person’s messages now stand out in the chat.
+1171|No longer stands out in the chat.
+1172|Block size
+1173|Interface size
+1174|Very small
+1175|Toolbar position
+1176|Toolbar on the side
+1177|Toolbar at the top
+1178|Toolbar at the bottom
+1179|Toolbar next to Start
+1180|Reserve space for it
+1181|Snap to Start
+1182|Duo
+1183|Choose photo
+1184|Photo changed.
+1185|Photos
+1186|Change name
+1187|Couldn't open that photo.
+1188|Mist
+1189|Greeting on home
+1190|Your name
+1191|Your name and stream numbers, above the panels.
+1192|Your photo and name stay on this PC only.
+1193|Remove photo
+1194|Original
+1195|Simple
+1196|Interface
+1197|Accessibility
+1198|Color blindness colors
+1199|Warning
+1200|Standard
+1201|Protanopia
+1202|Deuteranopia
+1203|Tritanopia
+1204|Text size
+1205|Much larger
+1206|Mouse cursor
+1207|Huge
+1208|Windows default
+1209|High contrast
+1210|Bolder text
+1211|No transparency
+1212|Less animation
+1213|Stronger outline
+1214|Read aloud
+1215|On-screen keyboard
+1216|Windows Magnifier
+1217|Protanopia and deuteranopia: red and green look alike. Tritanopia: blue and yellow.
+1218|Clearly highlights the selected button when you move with the Tab key.
+1219|Reads what is under the mouse. The voice plays through the PC sound and may be heard on stream.
+1220|Opens when you click to type. Never shows on stream.
+1221|Remove from list
+1222|Add platform
+1223|Keep the microphone sharp
+1224|Turn on the webcam to choose.
+1225|Drag the frame over the microphone or whatever is in front of you. Everything inside it stays sharp.
+1226|Arrange
+1227|More
+1228|Fewer buttons on screen
+1229|Move up
+1230|Move down
+1231|I didn't get that. Say it again.
+1232|Got it.
+1233|Hearing you…
+1234|Ready. Go ahead.
+1235|Windows stopped listening. Restarting…
+1236|Your Twitch number
+1237|Sign in to Twitch to show your followers.
+1238|See the welcome tour
+1239|End the stream and the recording to see the welcome tour.
+1240|Skip
+1241|Next
+1242|Welcome to Belero Stream
+1243|It comes ready to use, and you can make it your own. I'll show you each part in a minute.
+1244|Your scenes
+1245|Each scene is a way to appear on stream. Click to switch and drag to change the order.
+1246|How your stream looks
+1247|What you see here is what viewers see. Drag the webcam and other pieces wherever you like.
+1248|Your sound
+1249|Raise or lower the microphone and computer volume. Click the name to remove noise or change your voice.
+1250|Where you go live
+1251|Sign in to Twitch or paste the key for the others. Remove the ones you don't use.
+1252|Everything else is here
+1253|Webcam, sound, options and, under More, clips, Deck and guests.
+1254|When you're ready
+1255|This button starts the stream. To try it first with nobody watching, turn on “Test without going live”.
+1256|Start
+1257|followers
+1258|Instagram key
+1259|Instagram server
+1260|On Instagram, click Create, then Live video. Then copy the server and the key.
+1261|Instagram is receiving. Now click Go live on its site.
+1262|Facebook key
+1263|Kwai key
+1264|X key
+1265|LinkedIn key
+1266|Facebook server
+1267|Kwai server
+1268|X server
+1269|LinkedIn server
+1270|Stream key
+1271|Stream server
+1272|Open the site
+1273|Still need to go live on the site
+1274|On the site, copy the server and the key. Then paste both here.
+1275|Orange
+1276|What you need to go live
+1277|Twitch may ask for two-factor authentication on your account.
+1278|Be 16 or older and have a channel verified by phone. The first time, access can take a while.
+1279|Be 18 or older, have about 1,000 followers and a key enabled by TikTok. The key changes with every stream.
+1280|A public account with at least 1,000 followers. The key is on the website, on a computer.
+1281|An account at least 60 days old. A Page or professional profile with at least 100 followers.
+1282|At least 500 followers and live permission requested from Kwai.
+1283|X may require a Premium subscription.
+1284|More than 150 followers or connections and approved access to LinkedIn Live.
+1285|The platform may change these rules.
+1286|Stream ended
+1287|See the stream dashboard
+1288|Didn't work
+1289|Why it didn't work
+1290|The platform rejected the key. It may have changed, or your account can't go live yet. Get the key again.
+1291|The internet dropped during the stream and didn't come back. Check your connection and go live again.
+1292|The app couldn't reach the platform. Check that your internet is working and the server is correct.
+1293|The stream stopped because of an error. Go live again. If it repeats, check below what the platform asks for.
+1294|Sign in with Twitch or paste the key. Then press Go live.
+1295|Press Get my key and copy the key on the site. The app saves it for you.
+1296|Press Get my key and copy the server and the key on the site. The app saves both for you.
+1297|Copy the server and the key on the platform's site and paste both here.
+1298|Kick may ask for two-factor authentication on your account.
+1299|Removes the gaps between blocks, so more fits.
+1300|Saves the last few seconds as a short video, with a click, a shortcut or your voice.
+1301|Your recordings and clips, ready to watch and edit.
+1302|Drag each block anywhere and change its size.
+1303|What shows on the stream while you step away.
+1304|Nobody hears you while the break screen is on.
+1305|The app becomes a small bar, so you can play and run the stream on one screen.
+1306|Flips the image, like a mirror.
+1307|How blurred the background behind you gets.
+1308|Makes everything in the app bigger or smaller. The stream doesn't change.
+1309|The color of the main buttons and of what is selected.
+1310|They change the app's colors. The stream doesn't change.
+1311|The microphone that carries your voice to the stream.
+1312|Chat bot
+1313|Answers commands, posts notices and looks after your Twitch chat.
+1314|It still needs permission to write in your chat.
+1315|The open chat belongs to another channel.
+1316|Twitch held back the bot's last message.
+1317|Ready. It speaks from your account.
+1318|Allow on Twitch
+1319|Open my channel's chat
+1320|Authorize Twitch in the browser so the bot can write in chat.
+1321|Bot on.
+1322|Bot off.
+1323|Twitch didn't allow the bot. Allow it again.
+1324|Look after the chat
+1325|Delete swear words
+1326|Comes with a list in Portuguese, English and Spanish.
+1327|Other banned words
+1328|Words separated by commas
+1329|Delete links
+1330|You, moderators and VIPs can still post them.
+1331|Delete shouting and repetition
+1332|All in capitals, or the same message several times.
+1333|Say so in chat when deleting
+1334|Commands
+1335|New command
+1336|Tap to write the reply
+1337|Write the reply
+1338|Write the command and the reply.
+1339|That command already exists.
+1340|In the reply, {nome}, {jogo} and {tempo} become the current name, game and time.
+1341|Automatic notices
+1342|New notice
+1343|Write the notice
+1344|Only sent while live and when people are chatting.
+1345|Every
+1346|First time on the channel
+1347|Welcome
+1348|Welcome, {nome}! Make yourself at home.
+1349|Commands: {comandos}
+1350|I've been live for {tempo}.
+1351|The stream hasn't started yet.
+1352|Now playing: {jogo}
+1353|Enjoying it? Follow the channel so you don't miss the next stream.
+1354|{nome}, no swearing here, please.
+1355|{nome}, links only with permission.
+1356|{nome}, no shouting or repeating, please.
+1357|Folder
+1358|Drag here
+1359|Put in folder
+1360|New folder
+1361|What's inside
+1362|Folder created. Type a name and press Enter.
+1363|In the folder. They move together now.
+1364|Out of the folder.
+1365|Hide this scene
+1366|Built-in scenes
+1367|Scene hidden. Right-click any scene to bring it back.
+1368|Scene back in the list.
+1369|Create a scene of your own first, so there is somewhere to go.
+1370|Switch scenes before hiding this one.
+1371|Hidden scenes. Click to bring them back.
+1372|Music style
+1373|Bar
+1374|Spinning record
+1375|Record with title
+1376|Cover only
+1377|Cover with title
+1378|Title only
+1379|Round cover with time
+1380|Added to the stream. Right-click to change the music style.
+1381|Profile photo in the bar
+1382|Paused
+1383|Wide
+1384|Compact
+1385|Privacy and terms
+1386|Privacy
+1387|Terms of use
+1388|Licenses
+1389|This text is in Portuguese.
+1390|Start clip
+1391|End clip
+1392|Clipping. To finish, say “terminar clipe”.
+1393|No clip was started. Say “iniciar clipe”.
+1394|Clipping for {}
+1395|The clip didn’t start. See log.txt.
+1396|Clipping.
+1397|Keep music out of the VOD
+1398|Stream without music
+1399|This sound is music
+1400|Music plays live and stays out of the Twitch VOD.
+1401|Music goes into the VOD again.
+1402|YouTube keeps the stream exactly as it aired. So the music isn’t sent there, but you still hear it.
+1403|Music goes to YouTube again.
+1404|This sound stays out of the VOD and YouTube when that option is on in Platforms.
+1405|This sound no longer counts as music.
+1406|Without separating the programs, all PC sound is left out.
+1407|Opening Simone…
+1408|Thinking…
+1409|Simone is ready. Just call her.
+1410|Understand you your way, with AI
+1411|You talk however you like and she understands. Uses 4 GB of memory while it's on.
+1412|Download Simone's AI
+1413|Downloading Simone's AI
+1414|Checking the files. It takes a minute…
+1415|With AI you ask your own way, in Portuguese: “Simone, muda o jogo para Valorant”. It's 3.6 GB, free. Everything runs on your PC: your voice doesn't go to the internet.
+1416|Download 3.6 GB? It's free.
+1417|Download
+1418|Stopped. What's already downloaded is kept.
+1419|Delete the AI from the PC
+1420|Delete Simone's AI from this PC?
+1421|The AI was deleted. You can download it again whenever you like.
+1422|Simone's AI is ready.
+1423|This PC doesn't have enough memory for the AI. The set phrases still work.
+1424|Not enough disk space. Simone's AI needs 6 GB free.
+1425|The internet dropped. Tap download to continue where you left off.
+1426|The file came out damaged and was deleted. Try downloading again.
+1427|The download stopped. Tap download to continue where you left off.
+1428|Simone didn't open. Try again.
+1429|Simone couldn't find the microphone. She'll try again on her own.
+1430|Simone's AI didn't open. For now, the set phrases work.
+1431|Want to go live now? Say “sim” or “não”.
+1432|Do you really want to end the stream? Say “sim” or “não”.
+1433|All right, I left it as it was.
+1434|You're already live.
+1435|You're not live.
+1436|Looking for the game on Twitch…
+1437|Stream title: 
+1438|Stream game: 
+1439|Scene: 
+1440|I don't know how to do that.
+1441|Version

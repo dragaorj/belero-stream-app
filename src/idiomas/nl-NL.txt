@@ -1,0 +1,1441 @@
+1|Donker
+2|Licht
+3|Roze
+4|Lichtroze
+5|Grijs
+6|Paars
+7|Licht glas
+8|Donker glas
+9|Limoen
+10|Blauw
+11|Violet
+12|Koraal
+13|Zacht roze
+14|Geen kleur
+15|Jouw kleur
+16|Studio
+17|Streamen
+18|Opties
+19|Webcam
+20|Geluid
+21|Pauze
+22|Clips
+23|Thema's
+24|Alles klaar.
+25|Inter SemiBold
+26|Twitch-sleutel
+27|YouTube-sleutel
+28|Kick-sleutel
+29|TikTok-sleutel
+30|Kick-server
+31|TikTok-server
+32|Kanaalnaam
+33|Jouw bericht
+34|Typ de titel
+35|Typ de tekst
+36|Plak het adres
+37|Geef een naam
+38|Pauze aan: kijkers zien je bericht.
+39|Je bent terug.
+40|De test nu stoppen?
+41|De stream nu stoppen?
+42|Stoppen
+43|Stream wordt gestopt…
+44|Verbinden…
+45|Opnemen.
+46|Clip wordt opgeslagen…
+47|Clips worden nog gestart. Probeer het zo opnieuw.
+48|Clips aan. Bij de volgende tik sla ik de laatste seconden op.
+49|Spraakcommando uit.
+50|Spraakcommando aan. Zeg “clipa isso”.
+51|Een ander programma gebruikt deze sneltoets al.
+52|Webcam aan.
+53|Webcam verborgen.
+54|Testen
+55|Live
+56|Verbinden
+57|Opnieuw verbinden
+58|Sleutel ontbreekt
+59|Klaar
+60|Microfoon
+61|Pc-geluid
+62|Gedempt
+63|Alleen uit het paneel gehaald; het geluid blijft. Gebruik de + bij Geluid om terug te zetten.
+64|Uitsnede opgeslagen.
+65|Sleep het beeld in het voorbeeld. Het muiswiel zoomt in en uit.
+66|Klaar
+67|Normaal
+68|Geheel
+69|Vullen
+70|Sleep het beeld. Wiel zoomt.
+71|Sleep het beeld
+72|Voorbeeld
+73|Liggend
+74|Staand
+75|Volledig
+76|Hier geen geluid. Gebruik + om te tonen of toe te voegen.
+77|Licht
+78|Gebalanceerd
+79|Gemiddeld
+80|Maximaal
+81|Aangepast
+82|Kies zelf resolutie en bitrate.
+83|Scherm en webcam
+84|Alleen webcam
+85|Alleen scherm
+86|Pauze
+87|Beide samen
+88|Grote webcam
+89|Geen webcam
+90|Zo terug
+91|Scène gewisseld.
+92|Je kunt maximaal zes eigen scènes hebben. Verwijder er een om een nieuwe te maken.
+93|Scène gemaakt met wat op het scherm staat. Typ de naam en druk op Enter.
+94|Scène verwijderd.
+95|Belero Stream is niet meer zichtbaar in de stream of opname.
+96|Belero Stream is weer zichtbaar in de stream.
+97|Webpagina
+98|Meldingen, doelen en widgets
+99|Afbeelding of GIF
+100|Logo, lijst, sticker
+101|Video of muziek
+102|Speelt in een lus
+103|Tekst
+104|Een zin in de stream
+105|Venster of game
+106|Nog een venster erbij
+107|Andere monitor
+108|Nog een scherm erbij
+109|Andere webcam
+110|Nog een camera erbij
+111|Gamebeeld
+112|De game op volledig scherm
+113|Diavoorstelling
+114|Een map met afbeeldingen
+115|Kleur
+116|Een achtergrond van één kleur
+117|Muziek
+118|Andere microfoon
+119|Geluid van een app
+120|Andere geluidsuitvoer
+121|Klaar, gewisseld.
+122|Pagina openen…
+123|Toevoegen mislukt. Zie log.txt.
+124|Geluid toegevoegd. Het volume staat in het paneel Geluid.
+125|In de stream gezet. Sleep in het voorbeeld en trek aan een hoek om het formaat te wijzigen.
+126|Filter opgeslagen in Mijn filters.
+127|Scènenaam opgeslagen.
+128|Plak eerst het adres van de pagina.
+129|Typ eerst de tekst.
+130|Afbeeldingen
+131|Muziek en effecten
+132|Video's en muziek
+133|Game
+134|Aan scène toevoegen
+135|Muziek, microfoon of app
+136|Toevoegen
+137|Opslaan
+138|Plak het adres van een melding, doel of widget. Werkt met elke site, zoals LivePix, StreamElements en Streamlabs.
+139|De tekst verschijnt in de stream. Daarna kun je hem in het voorbeeld slepen.
+140|Nu niets gevonden.
+141|Terug
+142|Wat tonen
+143|Welke webcam
+144|Monitoren
+145|Open vensters
+146|Filters
+147|Vorm en formaat
+148|Webcam gewisseld.
+149|Monitor wordt getoond.
+150|Alleen dit venster wordt getoond.
+151|Eén-monitormodus
+152|Deze app verbergen
+153|Scènes
+154|Streamtitel
+155|Waarheen
+156|Chat
+157|Eigen scène
+158|Nieuw
+159|Nieuwe scène
+160|Nu live
+161|In deze scène
+162|Scherm
+163|Venster
+164|Monitor
+165|Nog een scherm toevoegen
+166|Nog een venster toevoegen
+167|Scherm passend maken
+168|Vullen zonder balken
+169|Muis tonen
+170|Schermfilters
+171|Opnemen op pc
+172|Nog een toevoegen
+173|Spiegelen
+174|Chat in de stream
+175|Typ je Twitch-kanaal in Chat om berichten in de stream te tonen.
+176|Live-teller
+177|Staand
+178|Liggend
+179|Pc-geluid zachter als ik praat
+180|Zachter als ik praat
+181|Zachter bij praten
+182|In de stream tonen
+183|Kwaliteit
+184|Titel op de site wijzigen
+185|Op de site
+186|Klik op de site op de sleutel kopiëren. Hij komt hier vanzelf.
+187|Kopieer op de site de server en daarna de sleutel. Ze komen hier vanzelf.
+188|sk_[A-Za-z0-9_-]+
+189|Server opgeslagen. Kopieer nu de sleutel.
+190|Stop de stream om de platforms te wijzigen.
+191|Stop de stream om dit te wijzigen.
+192|Stream hierheen sturen
+193|Wacht op kopiëren
+194|Mijn sleutel ophalen
+195|Testen zonder zichtbaar te zijn
+196|Test aan: alleen Twitch ontvangt, en niemand ziet het.
+197|Test uit: de volgende stream is echt.
+198|Opnemen
+199|Opname op pc
+200|Opnemen
+201|Twitch-chat
+202|Verbonden
+203|Nog geen berichten. Ze verschijnen hier.
+204|Typ hieronder de kanaalnaam en druk op Enter om de chat te zien.
+205|Resolutie
+206|Beelden per sec.
+207|Videobitrate
+208|Geluidsbitrate
+209|Encoder
+210|Automatisch
+211|Videokaart
+212|Processor
+213|Snelheidsregeling
+214|CBR, vast
+215|VBR, variabel
+216|Keyframe
+217|Preset
+218|Profiel
+219|B-frames
+220|Schaalfilter
+221|Bicubisch
+222|Opnieuw verbinden
+223|Nee
+224|10 keer
+225|20 keer
+226|50 keer
+227|Stop eerst de stream, de opname en de clips om te wijzigen.
+228|Weet je het niet, laat het zo. P1 is lichter, P7 ziet er mooier uit.
+229|Van de stream
+230|Hoog
+231|Zeer hoog
+232|Bitrate
+233|Videoformaat
+234|Bestand
+235|Na afloop
+236|Map openen
+237|Niet openen
+238|Map voor opnames
+239|Wijzigen
+240|Volgende opnames gaan naar deze map.
+241|HEVC en AV1 maken het bestand kleiner bij dezelfde kwaliteit, maar sommige programma's openen ze niet. MKV gaat niet verloren als de pc halverwege uitvalt. 4K is scherper als de monitor of game boven 1080p gaat.
+242|Platforms
+243|Zet er zoveel aan als je wilt. Allemaal ontvangen ze de stream tegelijk.
+244|Hoofd
+245|Geavanceerd streamen
+246|Opname
+247|Streamkwaliteit
+248|Twitch vraagt maximaal 6.000 kbps. Daarboven kan het weigeren.
+249|720p, 30 fps, 3.000 kbps. Voor trage internetverbinding.
+250|720p, 60 fps, 4.500 kbps. Goed voor de meeste mensen.
+251|1080p, 60 fps, 6.000 kbps. Vraagt goed internet.
+252|Opnamekwaliteit
+253|Gelijk aan stream
+254|Gebruikt dezelfde kwaliteit als de stream.
+255|Streamvertraging
+256|Geen
+257|Tegen ghosting: kijkers zien de game vertraagd.
+258|Liggend
+259|Waar vind ik de sleutel?
+260|Twitch: Creator Dashboard > Instellingen > Stream.\nYouTube: Studio > Maken > Live gaan.\nDe andere tonen ook het serveradres.\nDe sleutel blijft alleen op deze pc. Laat hem niemand zien.
+261|Niets gevonden. Verbind en open dit scherm opnieuw.
+262|Instellingen
+263|Algemeen
+264|Stream
+265|Audio
+266|Video
+267|Sneltoetsen
+268|Panelen en menu
+269|Geavanceerd
+270|Bij sluiten in het systeemvak laten
+271|De app blijft aan, naast de klok.
+272|Webcam altijd klaar
+273|Verschijnt direct. Het camera-lampje blijft aan.
+274|Belero Stream verbergen
+275|Dit venster verschijnt niet in de stream of opname.
+276|Bij minimaliseren blijven alleen webcam en werkbalkje.
+277|Zwevende webcam
+278|Stream-miniatuur
+279|Thema's en kleuren
+280|Alles resetten
+281|Streamformaat en kwaliteit
+282|Sleutels en servers
+283|Ruis van microfoon verwijderen
+284|Microfoon gedempt bij pauze
+285|Geluid toevoegen
+286|Microfoonfilters
+287|Scherm vullen, zonder zwarte balken
+288|Cliptoets
+289|Pauzeren en terugkomen met F8
+290|Clippen met stem
+291|Zeg: clipa isso.
+292|Waar het menu staat
+293|Links
+294|Rechts
+295|Boven
+296|Sleep een paneel op een ander
+297|Onder
+298|Inklappen
+299|Heel compact
+300|Terug naar normaal
+301|Linksboven
+302|Boven midden
+303|Rechtsboven
+304|Midden links
+305|Precies midden
+306|Midden rechts
+307|Linksonder
+308|Onder midden
+309|Rechtsonder
+310|Natuurlijk
+311|Warm
+312|Koel
+313|Levendig
+314|Zwart-wit
+315|Cinema
+316|Retro
+317|Zonsondergang
+318|Zacht
+319|Donkere kamer
+320|Licht
+321|Contrast
+322|Koel of warm
+323|Scherpte
+324|Webcam spiegelen
+325|Groene achtergrond verwijderen
+326|Kant-en-klaar en eigen
+327|Aanpassen
+328|Mijn filters
+329|Filter toegepast.
+330|Dit filter verwijderen?
+331|Verwijderen
+332|Filter verwijderd.
+333|Huidig filter opslaan
+334|LUT toevoegen
+335|Kleur-LUT
+336|LUT op webcam.
+337|OBS-filters
+338|Andere
+339|Kiezen
+340|Bestand kiezen
+341|Bestanden
+342|Filter toevoegen
+343|Nog geen filters. Het zijn dezelfde als in OBS: kleur, LUT, bijsnijden, chromakey, scherpte, versterking, compressor en meer.
+344|Filter verwijderd.
+345|Dit filter ging niet open. Zie log.txt.
+346|Dit filter heeft geen instellingen.
+347|Standaard herstellen
+348|Vorm
+349|Camera
+350|Verschijnt direct. Het camera-lampje blijft aan terwijl de app open is, maar het beeld gaat alleen de stream in als je het toont.
+351|Rond
+352|Afgerond
+353|Vierkant
+354|Zeshoek
+355|Sleep de webcam in het voorbeeld overal heen. Trek aan een hoek voor het formaat, of gebruik de rechtermuisknop.
+356|Formaat in staande stream
+357|Formaat
+358|Plek van de camera
+359|Pc-geluidsfilters
+360|Vermindert ventilator, toetsenbord en achtergrondgeluid.
+361|Welke microfoon
+362|Pauzemodus
+363|Toont je bericht met het scherm op de achtergrond. De webcam is verborgen.
+364|Bedekt de stream met je bericht. Scherm en webcam zijn verborgen.
+365|Ik ben terug
+366|Nu pauzeren
+367|Typ je zin of kies een kant-en-klare
+368|Even naar de wc, zo terug!
+369|Even water halen, zo terug!
+370|Over 5 minuten terug
+371|Zo terug!
+372|Scherm op achtergrond
+373|Effen achtergrond
+374|Aan en uit met F8
+375|Spraakcommando
+376|Zeg “modo pausa”, “voltei pra live” of “clipa isso”.
+377|De laatste seconden bewaren
+378|Neemt op in het geheugen. Gebeurt er iets gaafs, dan sla je het op.
+379|Clips aan.
+380|Clips uit.
+381|Cliplengte
+382|Toets om te clippen
+383|Nu clippen
+384|Video's
+385|Bewaart de hele stream als MP4. Werkt ook als je niet live bent.
+386|Opnamemap openen
+387|Clipmap openen
+388|Zeg “clipa isso”, “iniciar clipe” of “terminar clipe”.
+389|Standaard
+390|Accentkleur
+391|Eén monitor
+392|Test stoppen
+393|Stream stoppen
+394|Stream testen
+395|Live gaan
+396|Stop
+397|Pauze
+398|Annuleren
+399|Groter
+400|Kleiner
+401|Verplaatsen
+402|Omhoog
+403|Omlaag
+404|Naar links
+405|Naar rechts
+406|Naar het midden
+407|Positie
+408|Naar voren
+409|Naar achteren
+410|Vastzetten
+411|Vastgezet.
+412|Losgemaakt om te verplaatsen.
+413|Verbergen
+414|Tonen
+415|Adres wijzigen
+416|Afbeelding wijzigen
+417|Bestand wijzigen
+418|Tekst wijzigen
+419|Venster wijzigen
+420|Monitor wijzigen
+421|Camera wijzigen
+422|Game opnieuw zoeken
+423|Map wijzigen
+424|Kleur wijzigen
+425|Pagina opnieuw openen
+426|Uit scène verwijderen
+427|Uit scène verwijderd.
+428|Naar eigen smaak aanpassen
+429|Camera wisselen
+430|Terug naar de game
+431|Webcam op volledig scherm
+432|Webcam verbergen
+433|Webcam tonen
+434|Meer opties
+435|Een monitor tonen
+436|Een venster tonen
+437|Alles bekijken
+438|Belero Stream verbergen in stream
+439|Scherm verbergen
+440|Scherm tonen
+441|Aan
+442|Microfoon wisselen
+443|Ruis verwijderen
+444|Uit paneel verbergen
+445|Instellen
+446|Kwaliteit en vertraging
+447|Opname stoppen
+448|Videomap openen
+449|Opname in 4K.
+450|Opnameresolutie gewijzigd.
+451|Deze scène tonen
+452|Hernoemen
+453|Scène verwijderen
+454|Mijn scherm op achtergrond
+455|Je scherm verschijnt achter de zin.
+456|Effen achtergrond, zonder mijn scherm
+457|Je scherm verschijnt niet in de wachtscènes.
+458|Microfoon gedempt
+459|De zin schrijven
+460|Het scherm kiezen
+461|De webcam kiezen
+462|Muziek of effect
+463|Verwijderen
+464|Geluid verwijderd.
+465|Titel in stream tonen
+466|Kwaliteit aanpassen
+467|Platforms instellen
+468|Chat in stream tonen
+469|Wisselen met
+470|Normaal formaat hier
+471|Thema wijzigen
+472|Panelen heel compact
+473|Panelen terug naar normaal
+474|Belero Stream afsluiten
+475|Alles is terug naar standaard. Je accounts, scènes en opgeslagen filters blijven hier.
+476|Stop eerst de stream en de opname.
+477|Alle opties terugzetten naar standaard?
+478|Bewerken
+479|Weergave
+480|Bronnen
+481|Hulpmiddelen
+482|Help
+483|Menu links
+484|Menu rechts
+485|Menu boven
+486|Panelen aanpassen
+487|Opnameresolutie
+488|Opnames tonen
+489|Afsluiten
+490|Scherm vullen
+491|Uitsnede herstellen
+492|Webcam vastzetten
+493|Positie van webcam
+494|Van de webcam
+495|Van het scherm
+496|Van de microfoon
+497|Van pc-geluid
+498|Liggend voorbeeld
+499|Staand voorbeeld
+500|Volledig voorbeeld
+501|Panelen
+502|Links inklappen
+503|Onderste rij inklappen
+504|Rechts inklappen
+505|Deze scène verwijderen
+506|Schermopname
+507|Venster opnemen
+508|Webcam of capturekaart
+509|Browser
+510|Afbeelding
+511|Diavoorstelling
+512|Audiobron
+513|Microfoon aan
+514|Pc-geluid aan
+515|Geluid zachter als ik praat
+516|Microfoon wisselen
+517|Clipinstellingen
+518|Terug van pauze
+519|Stream pauzeren
+520|Pauzebericht
+521|Deze app verbergen in stream
+522|App-logboek bekijken
+523|App-map openen
+524|Belero Stream: live
+525|Belero Stream: opnemen
+526|Belero Stream blijft open
+527|Bij sluiten blijft de app in het systeemvak, naast de klok.
+528|Bij sluiten sluit de app helemaal af.
+529|Klik op dit pictogram naast de klok om te heropenen. Gebruik de rechtermuisknop om af te sluiten.
+530|Belero Stream openen
+531|Stream stoppen
+532|Aan. Klik op Eén monitor of minimaliseer de app.
+533|Eén-monitormodus uit.
+534|Werkbalkje tonen
+535|Werkbalkje inklappen
+536|Webcam in de hoek onder
+537|Afsluiten en Belero Stream openen
+538|Eén-monitormodus uitzetten
+539|Miniatuur verbergen
+540|Stream bekijken
+541|Microfoon gedempt. Klik om aan te zetten.
+542|In de stream, liggend
+543|In de stream
+544|Test live: Twitch ontvangt, maar niemand ziet het.
+545|Clip opgeslagen in de clipmap.
+546|Opname opgeslagen. De map is geopend.
+547|Opname opgeslagen. Het mapje toont het bestand.
+548|Je bent live. Afsluiten stopt de stream.
+549|Stoppen en afsluiten
+550|Belero Stream heeft OBS Studio nodig. Installeer het via de officiële site, obsproject.com.
+551|De video-engine kon niet starten. Het bestand log.txt toont waarom.
+552|Kies minstens één platform bij Streamen.
+553|De opname is niet gestart. Zie log.txt.
+554|De clips zijn niet gestart. Zie log.txt.
+555|Windows blokkeerde de microfoon. Sta toe in Privacy > Microfoon.
+556|Windows heeft het Portugese spraakcommando niet gestart.
+557|Zet {} hier neer
+558|Sleutel opgeslagen: {}. Kopieer nu de server.
+559|Sleutel opgeslagen: {}.
+560|Je internet moet in totaal {} versturen.
+561|{}, 60 fps. Tot ongeveer {} GB per uur.
+562|{}. Bij Geavanceerd kun je ze elk wijzigen.
+563|Webcamfilters
+564|Filters van {}
+565|{}, in pauze
+566|Opnemen sinds {}
+567|Testen sinds {}
+568|Live sinds {}
+569|In pauze sinds {}
+570|{} platform, {}
+571|{} platforms, {}
+572|TEST  {}
+573|LIVE  {}
+574|Scène {}
+575|Mijn filter {}
+576|{} aan.
+577|{} gedempt.
+578|{} ontvangt de staande stream.
+579|{} ontvangt de liggende stream.
+580|Microfoon op {}. Klik om te dempen, scroll voor volume.
+581|Titel verbergen
+582|Teller verbergen
+583|Chat verbergen
+584|Titel tonen
+585|Teller tonen
+586|Chat tonen
+587|Microfoon tonen
+588|Pc-geluid tonen
+589|{} tonen
+590|Je bent live: {}.
+591|{}: de verbinding viel weg. Opnieuw proberen…
+592|{}: de verbinding is terug.
+593|{}: stream gestopt.
+594|{} weigerde de sleutel. Controleer bij Streamen.
+595|{}: geen verbinding. Controleer internet en adres.
+596|{}: de verbinding viel weg en kwam niet terug.
+597|{}: onvoldoende schijfruimte.
+598|{} stopte door een fout ({}). Zie log.txt.
+599|Sleutel ontbreekt: {}. Plak hem bij Streamen.
+600|Serveradres ontbreekt: {}.
+601|Niet gestart: {}.
+602|Taal
+603|Taal gewijzigd.
+604|Pc-geluid op {}. Klik om te dempen, scrol voor volume.
+605|Pc-geluid gedempt. Klik om aan te zetten.
+606|Bron van pc-geluid
+607|Hier loslaten
+608|Laat los op een ander paneel om te wisselen.
+609|Ook verticaal opslaan
+610|Elke opname en clip wordt twee bestanden.
+611|Belero Stream tonen in de stream
+612|Belero Stream is niet te zien in de stream.
+613|Belero Stream is te zien in de stream.
+614|OBS-plug-in
+615|Windows kon deze afbeelding niet openen.
+616|Scène vergrendelen
+617|Webcam kadreren
+618|Versleep de webcam
+619|Verbeteren naar 4K
+620|Plug-ins
+621|Plug-ins uit OBS verschijnen hier vanzelf.
+622|Alleen in OBS
+623|Achtergrond
+624|Vervaagd
+625|Verwijderd
+626|Jij scherp, de rest vaag.
+627|Alleen jij, zonder green screen.
+628|Vervaging
+629|Deck
+630|Sleep de webcam of het scherm
+631|Sleep de middelste lijn om zelf te verdelen.
+632|Webcam zweeft over het scherm.
+633|Zwevende webcam
+634|Webcam boven
+635|Webcam onder
+636|Niets ongedaan te maken.
+637|Niets opnieuw te doen.
+638|Ongedaan gemaakt. Ctrl+Y doet het opnieuw.
+639|Opnieuw gedaan.
+640|Knip
+641|Naar zwart
+642|Naar wit
+643|Duwen
+644|Omhoog
+645|Bedekken
+646|Vegen
+647|Diagonaal
+648|Cirkel
+649|Zoom
+650|Vervagen
+651|Pixels
+652|Jaloezie
+653|Draaien
+654|Glitch
+655|Wissel van scène om het live te zien.
+656|De scène wisselt meteen, zonder effect.
+657|Duur
+658|Overgangen
+659|Mijn studio's
+660|Lettertype
+661|Ongedaan maken (Ctrl+Z)
+662|Panelen openen
+663|Panelen inklappen
+664|Verborgen in de stream
+665|Zichtbaar in de stream
+666|Passend maken
+667|Namen tonen
+668|Alleen pictogrammen
+669|In het midden: wissel de twee. Aan de rand: verdeel de ruimte.
+670|Staande versie
+671|Zwevend Deck
+672|Opnieuw (Ctrl+Y)
+673|Mijn studio maken
+674|Alles bekijken
+675|Scène wisselen
+676|Clippen
+677|Webcamachtergrond
+678|Item tonen
+679|Intro afspelen
+680|Geluid afspelen
+681|Programma openen
+682|Programma sluiten
+683|Website openen
+684|Toetsen indrukken
+685|Deze scène bestaat niet meer.
+686|Dit item bestaat niet meer.
+687|Bestand van deze knop niet gevonden.
+688|Kan dit bestand niet afspelen.
+689|Kan dit programma niet openen.
+690|Dit programma is al gesloten.
+691|Vul het adres van de website in bij deze knop.
+692|Geen knoppen
+693|Knop verwijderd. Ctrl+Z zet hem terug.
+694|Deze knop wijzigen
+695|Deze knop verwijderen
+696|Kolommen
+697|Klein
+698|Middel
+699|Groot
+700|Knop toevoegen
+701|Deck verbergen
+702|Deck verborgen. Je haalt het terug via de pagina Deck.
+703|Gebruik het met Ctrl of Alt, zodat het niet stoort als je typt.
+704|Sneltoets opgeslagen.
+705|Het Deck is vol. Verwijder een knop om een andere toe te voegen.
+706|Voeg eerst een item toe aan de scène, op de pagina Studio.
+707|Open eerst het programma, dan verschijnt het in de lijst.
+708|Sluiten
+709|Geluiden
+710|Programma's en bestanden
+711|Blijft overal bovenop, waar je maar wilt.
+712|Knop
+713|Naam
+714|Adres
+715|Sneltoets
+716|Druk nu op de toetsen
+717|Sneltoets kiezen
+718|Sneltoets verwijderd.
+719|Toetsen wijzigen
+720|Scène wijzigen
+721|Achtergrond wijzigen
+722|Item wijzigen
+723|Programma wijzigen
+724|Testen
+725|Eerder
+726|Later
+727|Gebruik een adres dat begint met https://
+728|Knop opgeslagen.
+729|Tekst opgeslagen.
+730|Typ en druk op Enter. Esc zet het terug.
+731|Stop de stream of opname om van studio te wisselen.
+732|Kan deze studio niet openen.
+733|Studio geopend:
+734|Je kunt tot 12 studio's hebben. Verwijder er een om een nieuwe te maken.
+735|Kan de studio niet opslaan.
+736|Studio gemaakt. Wat je nu wijzigt, wordt erin opgeslagen.
+737|Bestand opgeslagen. Het bevat de adressen van je meldingen: stuur het alleen naar mensen die je vertrouwt.
+738|Kan daar niet opslaan. Bestaat er al een bestand met die naam?
+739|Studio van Belero Stream
+740|Studio toegevoegd. Deck-knoppen die programma's openen zijn weggelaten, voor de veiligheid.
+741|Dit bestand is geen studio.
+742|Bewaart panelen, scènes, thema, lettertype, Deck en instellingen. Staat in je Windows-account, zonder je streamsleutels.
+743|Geopend
+744|Deze studio verwijderen?
+745|Studio verwijderd.
+746|Uit bestand importeren
+747|Stream
+748|Beeld en geluid
+749|Weergave
+750|Programma
+751|Functie wijzigen
+752|Naam en sneltoets
+753|Achtergrond weg
+754|Achtergrond vervaagd
+755|Live en opname
+756|Tonen of verbergen
+757|Zoeken op computer
+758|Klik op + om toe te voegen. Klik rechts om te wijzigen of te verwijderen.
+759|Deck-instellingen
+760|Plakken
+761|Kopiëren
+762|Wissen
+763|Openen
+764|Opslaan in bestand
+765|Toepassen
+766|Rechthoek
+767|Montage
+768|Stiltes automatisch knippen
+769|Na de opname krijg je ook een geknipte versie. Het origineel blijft bewaard.
+770|Elke live opnemen
+771|De opname start en stopt met de live.
+772|Knippen als
+773|Niemand praat
+774|Er geen geluid is
+775|Stilte vanaf
+776|Kies een video om te knippen
+777|Stiltes knippen…
+778|Wachten tot live of opname stopt
+779|Stiltes knippen: {}
+780|Nog {} in de wachtrij
+781|De geknipte video is H.264, in dezelfde map, met “editado” in de naam. Tijdens een live of opname wacht de montage om je pc niet te belasten.
+782|Geknipte video opgeslagen: {}
+783|Er was geen stilte om te knippen.
+784|Deze video heeft geen geluid om op te knippen.
+785|Windows opent dit formaat niet. Neem op in H.264.
+786|Te weinig schijfruimte voor de geknipte video.
+787|Montage geannuleerd. Het origineel staat er nog.
+788|Montage mislukt. Het origineel staat er nog.
+789|Liggende versie
+790|In beide versies
+791|Inloggen met Twitch
+792|Keur goed in de browser
+793|{} uitloggen
+794|Twitch verbonden: {}
+795|Controleer code {} in de browser en geef toestemming.
+796|Twitch reageerde niet. Probeer het opnieuw.
+797|Twitch gaf geen toestemming. Log opnieuw in.
+798|Twitch gaf de sleutel niet. Plak hem hier.
+799|Je bent uitgelogd bij Twitch.
+800|Inloggen geannuleerd.
+801|Speelt nu
+802|Van Spotify of YouTube
+803|Toegevoegd aan de live. Verschijnt zodra er muziek speelt op Spotify of YouTube.
+804|Bron van de muziek
+805|Elke app
+806|Alleen Spotify
+807|Spotify en YouTube
+808|Game of categorie
+809|Titel op Twitch gewijzigd.
+810|Game op Twitch gewijzigd: {}
+811|Geef Twitch toestemming in de browser om titel en game te wijzigen.
+812|Geen game met die naam.
+813|Twitch stond de wijziging niet toe. Probeer opnieuw.
+814|Werken in elk geopend programma. Klik op de toets om hem te wijzigen.
+815|Nieuwe sneltoets
+816|De lijst met sneltoetsen is vol.
+817|Standaardsneltoetsen herstellen?
+818|Sneltoetsen hersteld.
+819|Pauzetoets
+820|Zoom van voorbeeld
+821|Alles zien
+822|Exporteren
+823|Exporteren naar een bestand
+824|Geef je studio een naam en klik op Exporteren.
+825|Bijsnijden ongedaan maken
+826|Volledig scherm. Druk op F11 om terug te gaan.
+827|Volledig scherm (F11)
+828|Volledig scherm sluiten (F11)
+829|Je bent aan het opnemen. Afsluiten stopt de opname.
+830|Stoppen en afsluiten
+831|Paneel
+832|Paneel toevoegen
+833|Panelen op start
+834|Van start verwijderen
+835|Hele pagina openen
+836|Paneel toegevoegd. Sleep aan de stippen om het te verplaatsen.
+837|Windows-geluiden
+838|Geluid per programma scheiden
+839|Elk programma heeft nu een eigen volume.
+840|Het pc-geluid gaat samen uit.
+841|Studiomodus
+842|Overgang
+843|In voorbeeld
+844|Zet de studiomodus aan om de overgang te gebruiken.
+845|Studiomodus aan. Maak de scène klaar in het voorbeeld en druk op Overgang.
+846|Studiomodus uit.
+847|Het voorbeeld is nu live.
+848|Scène in voorbeeld. Druk op Overgang om live te gaan.
+849|Geheugen
+850|Beelden
+851|Verloren
+852|Pc-gebruik
+853|Gebruik tonen
+854|CPU, videokaart, geheugen en beelden, naast Pauze.
+855|Hele pc
+856|Alleen Belero Stream
+857|Groeperen met
+858|Uit groep halen
+859|Groep {}
+860|Groep verbergen
+861|Groep tonen
+862|Gegroepeerd. Ze bewegen nu samen.
+863|Uit de groep gehaald.
+864|Sleep om de volgorde te wijzigen. Boven ligt vooraan.
+865|Hoeveel beeld per seconde wordt verstuurd. Hoger is mooier, maar vraagt meer internet.
+866|Hoger is mooier, maar het bestand wordt groter.
+867|Hoeveel geluid per seconde wordt verstuurd. 160 klinkt al prima.
+868|De grootte van het beeld. Groter is scherper, maar zwaarder.
+869|60 maakt beweging vloeiend. 30 is lichter voor pc en internet.
+870|Wat de video voorbereidt. Met de videokaart blijft de game lichter.
+871|Constant is wat platforms vragen. Variabel bespaart als het beeld stilstaat.
+872|Hoe vaak een volledig beeld wordt verstuurd. Twitch en YouTube vragen 2 s.
+873|P1 is lichter. P7 is mooier en zwaarder.
+874|Hoe de video wordt gecomprimeerd. High past bij bijna iedereen.
+875|Tussenbeelden die de kwaliteit verbeteren zonder meer internet. 2 is gebruikelijk.
+876|Hoe het beeld wordt verkleind. Lanczos is het scherpst, Bilinear het lichtst.
+877|Valt internet weg, dan probeert de app zelf terug te keren.
+878|H.264 opent overal. HEVC en AV1 maken kleinere bestanden.
+879|MP4 opent overal. MKV gaat niet verloren als de pc uitvalt.
+880|Als je praat, gaan game en muziek vanzelf zachter.
+881|Elk programma krijgt een eigen volume. Zo haal je alleen de muziek uit de stream.
+882|Vergroot het webcambeeld en maakt het scherper. Zwaarder voor de videokaart.
+883|Voor wie een groen doek achter zich heeft. Het groen verdwijnt.
+884|Start een teststream op Twitch. Niemand ziet het.
+885|Kijkers zien alles later. Helpt tegen mensen die je via je stream in de game zoeken.
+886|Licht is voor traag internet. Gebalanceerd past bij de meesten. Maximaal vraagt goed internet.
+887|Een klein venster dat toont hoe de stream eruitziet.
+888|Je webcam in een klein venster boven alles. Alleen jij ziet het.
+889|Kortere pauzes blijven in de video.
+890|Studiomodus: maak de volgende scène zonder de uitzending te veranderen.
+891|Sleep om de balk naar een andere hoek te verplaatsen. Sleep een knop om de volgorde te wijzigen.
+892|Groep opheffen
+893|Groep opgeheven.
+894|Ingang van de interface
+895|Beide, in stereo
+896|Alleen ingang 1
+897|Alleen ingang 2
+898|Samenvoegen tot mono
+899|Gitaareffect
+900|Geen effect
+901|Clean met echo
+902|Lichte rock
+903|Zware vervorming
+904|Solo
+905|Kant van het geluid
+906|Half links
+907|Midden
+908|Half rechts
+909|Geluid vertragen
+910|Geen
+911|Horen in mijn koptelefoon
+912|Waar is het aangesloten?
+913|Ingang 1
+914|Ingang 2
+915|Elektrische gitaar
+916|Akoestische gitaar
+917|Bas
+918|Keyboard
+919|Drums
+920|Ander instrument
+921|Instrument
+922|Stemeffect
+923|Omroepstem
+924|Lage stem
+925|Hoge stem
+926|Monster
+927|Robot
+928|Oude radio
+929|Grot
+930|Alien
+931|Mijn stem horen
+932|Stoppen met luisteren
+933|De microfoon is gedempt. Zet hem aan om jezelf te horen.
+934|Je hoort jezelf. Gebruik een koptelefoon tegen echo.
+935|Je hoort jezelf niet meer.
+936|Internet
+937|Goed
+938|Matig
+939|Slecht
+940|Offline
+941|Klik hier om de tekst te wijzigen
+942|Alles verbergen
+943|Uit andere scène halen
+944|Uit alle scènes verwijderen
+945|Alleen uit deze scène verwijderd.
+946|Uit alle scènes verwijderd.
+947|Alles in deze scène is weer zichtbaar.
+948|Alles verborgen, alleen in deze scène.
+949|Scène terug naar standaard.
+950|Download
+951|Upload
+952|Bestand splitsen
+953|Begint af en toe een nieuw bestand. Handig bij lange opnames.
+954|1440p en 4K zijn voor YouTube. Gebruik elders liever 1080p.
+955|Elke scène is een opstelling van je stream. Klik om te wisselen. Rechtsklik voor meer opties.
+956|Alles in deze scène. Het oog toont of verbergt. Andere scènes veranderen niet.
+957|De geluiden in je stream. Klik op een naam voor filters en effecten.
+958|De titel en game die kijkers op het platform zien.
+959|Waar je stream verschijnt. Je kunt meer platforms aanzetten.
+960|Zo ziet je stream eruit. Sleep onderdelen om ze te verplaatsen.
+961|Grote knoppen die alles met één klik doen: scène wisselen, geluid afspelen, opnemen.
+962|Hoeveel seconden terug in de clip komen.
+963|De titel staat over het beeld heen.
+964|Voor een schonere stem, zoals minder ruis en gelijk volume.
+965|Dezelfde instellingen, voor game, muziek en programma’s.
+966|Verandert je stem in de stream: laag, hoog, robot, monster en meer.
+967|Je hoort jezelf tijdens het instellen. Gebruik een koptelefoon tegen echo.
+968|Voegt een geluid toe aan de stream: muziek, microfoon, instrument of programma.
+969|Verbergt of toont alles in deze scène. De andere veranderen niet.
+970|Een kant-en-klaar kleurbestand dat de sfeer verandert.
+971|Dezelfde OBS-filters: bijsnijden, scherpte, kleur, chromakey en meer.
+972|Kleurinstellingen die je hebt bewaard. Klik om ze weer te gebruiken.
+973|Haalt ventilator, toetsenbord en achtergrondgeluid weg.
+974|Zet het geluid uit als je niet praat.
+975|Maakt het volume gelijker: te hard wordt zachter.
+976|Voorkomt dat het geluid vervormt.
+977|Maakt zachte geluiden tussen zinnen nog zachter.
+978|Haalt op wat te zacht is.
+979|Zet het volume hoger of lager.
+980|Regelt lage, midden- en hoge tonen.
+981|Gebruikt een audio-effect dat op de pc staat.
+982|Verandert helderheid, contrast en kleur.
+983|Snijdt de randen van het beeld af.
+984|Haalt een groene of blauwe achtergrond weg.
+985|Haalt de gekozen kleur weg.
+986|Haalt de donkerste of lichtste delen weg.
+987|Gebruikt een ander beeld om uit te snijden of te mengen.
+988|Maakt het beeld scherper.
+989|Laat het beeld eindeloos schuiven.
+990|Verandert de grootte of verhouding.
+991|Vertraagt iets, zodat beeld en geluid gelijk lopen.
+992|Keert de geluidsgolf om. Helpt als twee microfoons elkaar opheffen.
+993|Corrigeert de kleuren van HDR-beeld.
+994|Diepzwart
+995|Oceaan
+996|Bos
+997|Wijn
+998|Neon
+999|Koffie
+1000|Lucht
+1001|Munt
+1002|Perzik
+1003|Zand
+1004|Ongedaan
+1005|Volledig scherm
+1006|Uit het paneel verbergen. Het geluid blijft in de live.
+1007|Dempen
+1008|Geluid aanzetten
+1009|Verborgen geluiden. Klik om ze terug te halen.
+1010|Alles tonen
+1011|Alleen uit het paneel gehaald; het geluid blijft. Klik op het doorgestreepte oog boven in Geluid om het terug te halen.
+1012|Verkleinen
+1013|Vergroten
+1014|Klik op de naam voor filters, effecten en andere instellingen.
+1015|Titel naar de live sturen
+1016|Simone, spraakassistent
+1017|Zeg de naam en het verzoek, in het Portugees: “Simone, clipa isso”.
+1018|Hardop antwoorden
+1019|Tijdens live of opnemen verschijnt het antwoord alleen op het scherm.
+1020|Uitklappen
+1021|Volledig scherm sluiten
+1022|Gebeurt nu
+1023|Gebeurd in de stream
+1024|Nu
+1025|Sleep over de grafiek om één periode te zien.
+1026|Sleutels staan versleuteld op deze pc. De andere platforms tonen hier nog geen cijfers.
+1027|Onderste balk
+1028|Blokken
+1029|Goedenavond
+1030|Goedemiddag
+1031|Goedemorgen
+1032|Kanaal niet gevonden
+1033|Drukste chat
+1034|Google-sleutel
+1035|Sleutel geweigerd
+1036|Klik op een blok en kies de kleur.
+1037|Hoe werkt het
+1038|Verbonden, nu geen stream
+1039|Verbinden
+1040|Accounts verbinden
+1041|Blokkleur
+1042|Themakleur
+1043|Sleutel maken
+1044|Maak een app in het ontwikkelaarsgedeelte van LivePix en plak hier de ID en het geheim.
+1045|Verloop
+1046|Log in met Twitch om kijkers te tellen.
+1047|Afgeleverd
+1048|Kleur kiezen
+1049|Deze stream heeft dat cijfer niet bewaard.
+1050|Praatten in de stream
+1051|Niet verbonden
+1052|Offline
+1053|App-achtergrond
+1054|LivePix-ID
+1055|Aanzetten
+1056|Hele stream
+1057|Eerdere streams
+1058|Berichten
+1059|Gemengd
+1060|Mods in de chat
+1061|Gemiddeld aantal kijkers
+1062|Cijfers
+1063|De grafiek begint als je live gaat.
+1064|De cijfers zijn er nog niet. Het kan een paar minuten duren.
+1065|Streamdashboard
+1066|Kijkers
+1067|Kijkers nu
+1068|Live kijkers en volgers.
+1069|Kijkers in de stream
+1070|Mensen in de chat
+1071|Piek
+1072|Piek aan kijkers
+1073|Per minuut
+1074|Pagina's
+1075|Netwerk
+1076|Sub verlengd
+1077|Gezondheid van de stream
+1078|LivePix-geheim
+1079|Volgers
+1080|Nu geen stream
+1081|Geen antwoord
+1082|Je kanaal, zoals @naam
+1083|Zon
+1084|Nieuwe sub
+1085|Cadeausubs
+1086|Subs, cadeaus, raids, bits, LivePix en Super Chats verschijnen hier meteen.
+1087|Super Chat, leden en kijkers. De sleutel is gratis, op de site van Google.
+1088|Blokkleuren verwijderen
+1089|Is lid geworden
+1090|Webcam uit
+1091|mensen
+1092|Laagste
+1093|Sleep om de balk te verplaatsen.
+1094|Hoofdbalk
+1095|Met namen
+1096|Plaats van de balk
+1097|In het midden
+1098|Laat los waar je wilt.
+1099|Grootte van de balk
+1100|Knoppen in de balk
+1101|Ontgrendelen
+1102|Vrije modus
+1103|Vrije modus uit. Je indeling is bewaard.
+1104|Vrije modus: sleep een blok en trek aan de randen.
+1105|Uit de balk halen
+1106|Vergrendelen
+1107|Game kopiëren en site openen
+1108|Titel kopiëren en site openen
+1109|Game gekopieerd. Plak hem op de geopende site.
+1110|Algemene game opgeslagen. Twitch houdt zijn eigen game.
+1111|Kopiëren is mislukt. Probeer het opnieuw.
+1112|De wereldbol geldt voor alle. Klik op een platform voor een eigen titel en game.
+1113|Game zoeken op Twitch
+1114|Titel gekopieerd. Plak hem op de geopende site.
+1115|Titel en game
+1116|Algemene titel opgeslagen. Twitch houdt zijn eigen titel.
+1117|Geldt voor alle platforms
+1118|Deck in de balk
+1119|Deck staat in de balk. Trek aan de puntjes om het weer te laten zweven.
+1120|Zwevend boven alles
+1121|Plaats van het Deck
+1122|In de hoofdbalk
+1123|Op het startscherm
+1124|Trek om het Deck weer te laten zweven.
+1125|Zwevend blok in plaats van de balk
+1126|Balk aan de rand
+1127|Zwevend blok
+1128|Blok op normale grootte
+1129|Blok tonen
+1130|Blok inklappen
+1131|Naar de balk
+1132|Naar het zwevende blok
+1133|Pc-geluid. Sleep voor het volume, klik om te dempen.
+1134|Microfoon. Sleep voor het volume, klik om te dempen.
+1135|Gasten
+1136|Gast
+1137|Naam van de gast
+1138|Link maken
+1139|Link kopiëren
+1140|Plek in de stream
+1141|Vrij
+1142|Raster
+1143|Uitgelicht
+1144|Opzij
+1145|Is uitgelicht
+1146|Geluid in de stream
+1147|In je koptelefoon horen
+1148|Opnieuw verbinden
+1149|Gast verwijderen
+1150|Met gasten praten
+1151|Alle links wijzigen
+1152|Wacht op toegang
+1153|Niet in de stream
+1154|In de stream, zonder geluid
+1155|Praat
+1156|Er is een gast bijgekomen.
+1157|Er is een gast vertrokken.
+1158|Iedereen even groot.
+1159|Nodig eerst iemand uit.
+1160|Link gekopieerd. Stuur hem alleen naar deze persoon.
+1161|Gast verwijderd. De link werkt niet meer voor de stream.
+1162|Links gewijzigd. Kopieer ze en stuur ze opnieuw naar iedereen.
+1163|Sta de microfoon toe in het geopende tabblad en laat het open.
+1164|Deze stream heeft al het maximale aantal items. Haal er een weg om meer mensen uit te nodigen.
+1165|Nog niemand. Typ een naam en maak de eerste link.
+1166|Iedereen krijgt een eigen link en doet mee via de browser, zonder iets te installeren.
+1167|De verbinding gaat rechtstreeks van hun computer naar die van jou, via VDO.Ninja, een gratis dienst. Gebruik een koptelefoon tegen echo.
+1168|Naam in de chat
+1169|Typ de naam van deze persoon in de Twitch-chat.
+1170|Klaar. De berichten van deze persoon vallen op in de chat.
+1171|Valt niet meer op in de chat.
+1172|Blokgrootte
+1173|Grootte van de interface
+1174|Heel klein
+1175|Plaats van het balkje
+1176|Balkje aan de zijkant
+1177|Balkje bovenaan
+1178|Balkje onderaan
+1179|Balkje naast Start
+1180|Ruimte ervoor vrijhouden
+1181|Aan Start vastmaken
+1182|Duo
+1183|Foto kiezen
+1184|Foto gewijzigd.
+1185|Foto's
+1186|Naam wijzigen
+1187|Die foto kon niet worden geopend.
+1188|Nevel
+1189|Begroeting op de startpagina
+1190|Je naam
+1191|Je naam en de streamcijfers, boven de panelen.
+1192|Je foto en je naam blijven alleen op deze pc.
+1193|Foto verwijderen
+1194|Origineel
+1195|Eenvoudig
+1196|Interface
+1197|Toegankelijkheid
+1198|Kleuren bij kleurenblindheid
+1199|Let op
+1200|Normaal
+1201|Protanopie
+1202|Deuteranopie
+1203|Tritanopie
+1204|Tekstgrootte
+1205|Veel groter
+1206|Muisaanwijzer
+1207|Enorm
+1208|Van Windows
+1209|Hoog contrast
+1210|Dikkere letters
+1211|Zonder transparantie
+1212|Minder animatie
+1213|Sterkere omlijning
+1214|Voorlezen
+1215|Schermtoetsenbord
+1216|Windows Vergrootglas
+1217|Protanopie en deuteranopie: rood en groen lijken op elkaar. Tritanopie: blauw en geel.
+1218|Laat de gekozen knop duidelijk zien wanneer je met de Tab-toets beweegt.
+1219|Leest voor wat onder de muis staat. De stem klinkt via het pc-geluid en kan in de stream te horen zijn.
+1220|Opent wanneer je klikt om te typen. Verschijnt nooit in de stream.
+1221|Uit de lijst halen
+1222|Platform toevoegen
+1223|Microfoon scherp houden
+1224|Zet de webcam aan om te kiezen.
+1225|Sleep het kader over de microfoon of wat er voor je staat. Alles erin blijft scherp.
+1226|Ordenen
+1227|Meer
+1228|Minder knoppen op het scherm
+1229|Omhoog
+1230|Omlaag
+1231|Dat begreep ik niet. Zeg het nog eens.
+1232|Begrepen.
+1233|Ik hoor je…
+1234|Klaar. Zeg het maar.
+1235|Windows luistert niet meer. Herstarten…
+1236|Je Twitch-aantal
+1237|Log in bij Twitch om je volgers te tonen.
+1238|Rondleiding bekijken
+1239|Stop de stream en de opname om de rondleiding te zien.
+1240|Overslaan
+1241|Volgende
+1242|Welkom bij Belero Stream
+1243|Het is direct klaar voor gebruik en je kunt alles aanpassen. Ik laat je elk deel zien in een minuut.
+1244|Je scènes
+1245|Elke scène is een manier om in beeld te komen. Klik om te wisselen en sleep om de volgorde te veranderen.
+1246|Zo ziet je stream eruit
+1247|Wat je hier ziet, zien de kijkers ook. Sleep de webcam en onderdelen waarheen je wilt.
+1248|Je geluid
+1249|Zet het volume van microfoon en computer hoger of lager. Klik op de naam om ruis te verwijderen of je stem te veranderen.
+1250|Waar je live gaat
+1251|Log in bij Twitch of plak de sleutel van de andere. Haal weg wat je niet gebruikt.
+1252|Al het andere staat hier
+1253|Webcam, geluid, opties en onder Meer clips, Deck en gasten.
+1254|Als je klaar bent
+1255|Deze knop start de stream. Wil je eerst testen zonder kijkers, zet dan “Testen zonder zichtbaar te zijn” aan.
+1256|Beginnen
+1257|volgers
+1258|Instagram-sleutel
+1259|Instagram-server
+1260|Klik op Instagram op Maken en daarna op Livevideo. Kopieer dan de server en de sleutel.
+1261|Instagram ontvangt je live. Klik nu op Live gaan op de site.
+1262|Facebook-sleutel
+1263|Kwai-sleutel
+1264|X-sleutel
+1265|LinkedIn-sleutel
+1266|Facebook-server
+1267|Kwai-server
+1268|X-server
+1269|LinkedIn-server
+1270|Streamsleutel
+1271|Streamserver
+1272|Site openen
+1273|Je moet nog live gaan op de site
+1274|Kopieer op de site de server en de sleutel. Plak ze daarna allebei hier.
+1275|Oranje
+1276|Wat je nodig hebt om live te gaan
+1277|Twitch kan tweestapsverificatie voor je account vragen.
+1278|16 jaar of ouder en een kanaal bevestigd per telefoon. De eerste keer kan het even duren.
+1279|18 jaar of ouder, ongeveer 1.000 volgers en een sleutel die TikTok heeft vrijgegeven. De sleutel verandert bij elke stream.
+1280|Openbaar account met minstens 1.000 volgers. De sleutel staat op de website, op een computer.
+1281|Account van minstens 60 dagen oud. Pagina of professioneel profiel met minstens 100 volgers.
+1282|Minstens 500 volgers en bij Kwai aangevraagde toestemming om live te gaan.
+1283|X kan een Premium-abonnement vragen.
+1284|Meer dan 150 volgers of connecties en goedgekeurde toegang tot LinkedIn Live.
+1285|Het platform kan deze regels wijzigen.
+1286|Stream beëindigd
+1287|Streamdashboard bekijken
+1288|Niet gelukt
+1289|Waarom het niet lukte
+1290|Het platform weigerde de sleutel. Die kan veranderd zijn, of je account mag nog niet live. Haal de sleutel opnieuw op.
+1291|Het internet viel weg tijdens de stream en kwam niet terug. Controleer de verbinding en ga opnieuw live.
+1292|De app kon het platform niet bereiken. Controleer of het internet werkt en de server klopt.
+1293|De stream stopte door een fout. Ga opnieuw live. Gebeurt het weer, kijk dan hieronder wat het platform vraagt.
+1294|Log in met Twitch of plak de sleutel. Druk daarna op Live gaan.
+1295|Druk op Mijn sleutel ophalen en kopieer de sleutel op de site. De app bewaart hem vanzelf.
+1296|Druk op Mijn sleutel ophalen en kopieer op de site de server en de sleutel. De app bewaart beide vanzelf.
+1297|Kopieer de server en de sleutel op de site van het platform en plak beide hier.
+1298|Kick kan tweestapsverificatie voor je account vragen.
+1299|Haalt de ruimte tussen de blokken weg, zodat er meer past.
+1300|Bewaart de laatste seconden als korte video, met een klik, sneltoets of je stem.
+1301|Je opnames en clips, klaar om te bekijken en te bewerken.
+1302|Sleep elk blok waar je wilt en verander de grootte.
+1303|Wat in de stream te zien is terwijl je even weg bent.
+1304|Niemand hoort je terwijl de pauze in beeld is.
+1305|De app wordt een klein balkje, om op één scherm te spelen en te streamen.
+1306|Draait het beeld om, als een spiegel.
+1307|Hoe wazig de achtergrond achter je wordt.
+1308|Maakt alles in de app groter of kleiner. De stream verandert niet.
+1309|De kleur van de belangrijkste knoppen en van wat gekozen is.
+1310|Ze veranderen de kleuren van de app. De stream verandert niet.
+1311|De microfoon die je stem in de stream brengt.
+1312|Chatbot
+1313|Beantwoordt opdrachten, plaatst berichten en let op je Twitch-chat.
+1314|De bot mag nog niet in je chat schrijven.
+1315|De open chat is van een ander kanaal.
+1316|Twitch hield het laatste bericht van de bot tegen.
+1317|Klaar. Hij praat via jouw account.
+1318|Toestaan op Twitch
+1319|Chat van mijn kanaal openen
+1320|Geef Twitch toestemming in de browser, zodat de bot kan chatten.
+1321|Bot aan.
+1322|Bot uit.
+1323|Twitch stond de bot niet toe. Geef opnieuw toestemming.
+1324|Op de chat letten
+1325|Scheldwoorden verwijderen
+1326|Met een lijst in het Portugees, Engels en Spaans.
+1327|Andere verboden woorden
+1328|Woorden gescheiden door komma's
+1329|Links verwijderen
+1330|Jij, moderators en VIP's mogen het nog wel.
+1331|Schreeuwen en herhalen verwijderen
+1332|Alles in hoofdletters, of meermaals hetzelfde bericht.
+1333|Melden in de chat bij verwijderen
+1334|Opdrachten
+1335|Nieuwe opdracht
+1336|Tik om het antwoord te schrijven
+1337|Schrijf het antwoord
+1338|Schrijf de opdracht en het antwoord.
+1339|Die opdracht bestaat al.
+1340|In het antwoord worden {nome}, {jogo} en {tempo} de naam, game en tijd van dat moment.
+1341|Automatische berichten
+1342|Nieuw bericht
+1343|Schrijf het bericht
+1344|Alleen live en als er gechat wordt.
+1345|Elke
+1346|Eerste keer op het kanaal
+1347|Welkom
+1348|Welkom, {nome}! Doe alsof je thuis bent.
+1349|Opdrachten: {comandos}
+1350|Ik ben al {tempo} live.
+1351|De stream is nog niet begonnen.
+1352|Nu aan het spelen: {jogo}
+1353|Vind je het leuk? Volg het kanaal en mis de volgende stream niet.
+1354|{nome}, niet schelden hier, alsjeblieft.
+1355|{nome}, links alleen met toestemming.
+1356|{nome}, niet schreeuwen of herhalen, alsjeblieft.
+1357|Map
+1358|Sleep hierheen
+1359|In map zetten
+1360|Nieuwe map
+1361|Wat erin zit
+1362|Map gemaakt. Typ de naam en druk op Enter.
+1363|In de map. Ze bewegen nu samen.
+1364|Uit de map.
+1365|Deze scène verbergen
+1366|Kant-en-klare scènes
+1367|Scène verborgen. Klik met rechts op een scène om hem terug te halen.
+1368|Scène terug in de lijst.
+1369|Maak eerst een eigen scène om naartoe te gaan.
+1370|Wissel van scène voordat je deze verbergt.
+1371|Verborgen scènes. Klik om ze terug te halen.
+1372|Muziekweergave
+1373|Balk
+1374|Draaiende plaat
+1375|Plaat met titel
+1376|Alleen hoes
+1377|Hoes met titel
+1378|Alleen titel
+1379|Ronde hoes met tijd
+1380|Toegevoegd aan de stream. Klik met rechts om de muziekweergave te wijzigen.
+1381|Profielfoto in de balk
+1382|Gepauzeerd
+1383|Breed
+1384|Compact
+1385|Privacy en voorwaarden
+1386|Privacy
+1387|Gebruiksvoorwaarden
+1388|Licenties
+1389|Deze tekst is in het Portugees.
+1390|Clip starten
+1391|Clip stoppen
+1392|Clip loopt. Zeg “terminar clipe” om te stoppen.
+1393|Er is geen clip gestart. Zeg “iniciar clipe”.
+1394|Clip loopt: {}
+1395|De clip is niet gestart. Zie log.txt.
+1396|Clip loopt.
+1397|Muziek niet in de VOD
+1398|Stream zonder muziek
+1399|Dit geluid is muziek
+1400|De muziek speelt live en blijft niet in de Twitch-VOD.
+1401|De muziek komt weer in de VOD.
+1402|YouTube bewaart de stream zoals die is uitgezonden. Daarom gaat de muziek daar niet heen, maar jij hoort haar nog wel.
+1403|De muziek gaat weer naar YouTube.
+1404|Dit geluid blijft uit de VOD en YouTube als die optie aanstaat bij Platforms.
+1405|Dit geluid telt niet meer als muziek.
+1406|Zonder de programma’s te scheiden blijft al het pc-geluid erbuiten.
+1407|Simone wordt geopend…
+1408|Even denken…
+1409|Simone is klaar. Roep haar maar.
+1410|Je op jouw manier begrijpen, met AI
+1411|Je praat zoals je wilt en ze begrijpt het. Gebruikt 4 GB geheugen zolang ze aanstaat.
+1412|De AI van Simone downloaden
+1413|De AI van Simone wordt gedownload
+1414|Bestanden controleren. Dit duurt een minuut…
+1415|Met de AI vraag je het op jouw manier, in het Portugees: “Simone, muda o jogo para Valorant”. 3,6 GB, gratis. Alles draait op je pc: je stem gaat niet het internet op.
+1416|3,6 GB downloaden? Het is gratis.
+1417|Downloaden
+1418|Gestopt. Wat al gedownload is, blijft bewaard.
+1419|AI van de pc verwijderen
+1420|De AI van Simone van deze pc verwijderen?
+1421|De AI is verwijderd. Je kunt hem altijd opnieuw downloaden.
+1422|De AI van Simone is klaar.
+1423|Deze pc heeft te weinig geheugen voor de AI. De vaste zinnen blijven werken.
+1424|Niet genoeg schijfruimte. De AI van Simone heeft 6 GB vrij nodig.
+1425|Het internet viel weg. Klik op Downloaden om verder te gaan waar je was.
+1426|Het bestand was beschadigd en is verwijderd. Probeer het opnieuw te downloaden.
+1427|De download is gestopt. Klik op Downloaden om verder te gaan waar je was.
+1428|Simone ging niet open. Probeer het opnieuw.
+1429|Simone vond de microfoon niet. Ze probeert het zelf opnieuw.
+1430|De AI van Simone ging niet open. Voorlopig gelden de vaste zinnen.
+1431|Wil je nu live gaan? Zeg “sim” of “não”.
+1432|Wil je de live echt stoppen? Zeg “sim” of “não”.
+1433|Goed, ik heb het zo gelaten.
+1434|Je bent al live.
+1435|Je bent niet live.
+1436|Game zoeken op Twitch…
+1437|Titel van de live: 
+1438|Game van de live: 
+1439|Scène: 
+1440|Dat kan ik niet.
+1441|Versie

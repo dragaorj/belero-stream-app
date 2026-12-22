@@ -1,0 +1,26 @@
+node_modules/
+.wrangler/
+.dev.vars
+
+# Repositório do Belero Stream: só o código do app
+*.env
+build/
+build-*/
+/deps/
+/site/
+/video-capa/
+/video-funcoes/
+/logo Belero/
+/desenhos/
+/mascote/
+/public/
+/migrations/
+/package.json
+/package-lock.json
+/wrangler.jsonc
+/scripts/
+/src/*.js
+*.onnx
+*.gguf
+*.png
+/.claude/

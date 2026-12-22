@@ -1,0 +1,1441 @@
+1|Sötét
+2|Világos
+3|Rózsaszín
+4|Pasztellrózsa
+5|Szürke
+6|Lila
+7|Világos üveg
+8|Sötét üveg
+9|Lime
+10|Kék
+11|Ibolya
+12|Korall
+13|Halvány rózsa
+14|Nincs szín
+15|Saját szín
+16|Stúdió
+17|Közvetítés
+18|Opciók
+19|Webkamera
+20|Hang
+21|Szünet
+22|Klipek
+23|Témák
+24|Minden kész.
+25|Inter SemiBold
+26|Twitch-kulcs
+27|YouTube-kulcs
+28|Kick-kulcs
+29|TikTok-kulcs
+30|Kick-szerver
+31|TikTok-szerver
+32|Csatorna neve
+33|Saját üzenet
+34|Írd be a címet
+35|Írd be a szöveget
+36|Illeszd be a címet
+37|Adj nevet
+38|Szünet bekapcsolva: a nézők látják az üzeneted.
+39|Visszatértél.
+40|Leállítod most a tesztet?
+41|Leállítod most az élőt?
+42|Leállítás
+43|Az élő leállítása…
+44|Csatlakozás…
+45|Felvétel.
+46|Klip mentése…
+47|A klipek még indulnak. Próbáld újra egy pillanat múlva.
+48|Klipek bekapcsolva. A következő koppintásra mentem az utolsó másodperceket.
+49|Hangparancs kikapcsolva.
+50|Hangparancs bekapcsolva. Mondd: “clipa isso”.
+51|Ezt a gyorsbillentyűt már használja egy másik program.
+52|Webkamera bekapcsolva.
+53|Webkamera elrejtve.
+54|Teszt
+55|Élő
+56|Csatlakozás
+57|Újracsatlakozás
+58|Hiányzik a kulcs
+59|Kész
+60|Mikrofon
+61|PC hang
+62|Némítva
+63|Csak a panelről került le; a hang megmarad. A visszahozáshoz használd a Hang + gombját.
+64|Kivágás mentve.
+65|Húzd a képet az előnézetben. Az egérgörgő nagyít és kicsinyít.
+66|Kész
+67|Normál
+68|Teljes
+69|Kitöltés
+70|Húzd a képet. A görgő nagyít.
+71|Húzd a képet
+72|Előnézet
+73|Fekvő
+74|Álló
+75|Teljes
+76|Itt nincs hang. A + gombbal megjelenítheted vagy hozzáadhatod.
+77|Könnyű
+78|Kiegyensúlyozott
+79|Közepes
+80|Maximális
+81|Egyéni
+82|Válaszd ki a felbontást és a bitrate-et.
+83|Kép + kamera
+84|Csak webkamera
+85|Csak képernyő
+86|Szünet
+87|Mindkettő együtt
+88|Nagy webkamera
+89|Webkamera nélkül
+90|Mindjárt jövök
+91|Jelenet váltva.
+92|Legfeljebb hat saját jeleneted lehet. Törölj egyet újhoz.
+93|Jelenet létrehozva a képernyőn látottakból. Írd be a nevet és nyomj Entert.
+94|Jelenet törölve.
+95|A Belero Stream már nem látszik az élőben és a felvételen.
+96|A Belero Stream újra látszik az élőben.
+97|Weboldal
+98|Értesítések, célok és widgetek
+99|Kép vagy GIF
+100|Logó, keret, matrica
+101|Videó vagy zene
+102|Ismétlve játszik
+103|Szöveg
+104|Egy mondat az élőben
+105|Ablak vagy játék
+106|Még egy ablak
+107|Másik monitor
+108|Még egy képernyő
+109|Másik webkamera
+110|Még egy kamera
+111|Játékrögzítés
+112|A játék teljes képernyőn
+113|Diavetítés
+114|Egy mappa képekkel
+115|Szín
+116|Egyszínű háttér
+117|Zene
+118|Másik mikrofon
+119|Egy app hangja
+120|Másik hangkimenet
+121|Kész, átváltva.
+122|Oldal megnyitása…
+123|Nem sikerült hozzáadni. Nézd a log.txt-t.
+124|Hang hozzáadva. A hangerő a Hang panelen van.
+125|Bekerült az élőbe. Húzd az előnézetben, és egy sarkot húzva átméretezheted.
+126|Szűrő elmentve a Saját szűrők közé.
+127|Jelenet neve elmentve.
+128|Előbb illeszd be az oldal címét.
+129|Előbb írd be a szöveget.
+130|Képek
+131|Zenék és effektek
+132|Videók és zenék
+133|Játék
+134|Hozzáadás
+135|Zene, mikrofon vagy app
+136|Hozzáad
+137|Mentés
+138|Illeszd be egy értesítés, cél vagy widget címét. Bármelyik oldalé jó, pl. LivePix, StreamElements és Streamlabs.
+139|A szöveg megjelenik az élőben. Utána csak húzd az előnézetben.
+140|Most nincs találat.
+141|Vissza
+142|Mit mutasson
+143|Melyik webkamera
+144|Monitorok
+145|Nyitott ablakok
+146|Szűrők
+147|Forma és méret
+148|Webkamera átváltva.
+149|A monitor látszik.
+150|Csak ez az ablak látszik.
+151|Egymonitoros mód
+152|App elrejtése
+153|Jelenetek
+154|Az élő címe
+155|Hová megy
+156|Chat
+157|Saját jelenet
+158|Új
+159|Új jelenet
+160|Most élő
+161|A jelenet
+162|Képernyő
+163|Ablak
+164|Monitor
+165|Másik képernyő hozzáadása
+166|Másik ablak hozzáadása
+167|Képernyő igazítása
+168|Kitöltés csíkok nélkül
+169|Egér mutatása
+170|Képernyőszűrők
+171|Felvétel a PC-re
+172|Másik hozzáadása
+173|Tükrözés
+174|Chat az élőben
+175|Írd be a Twitch-csatornád a Chatben, hogy az üzenetek megjelenjenek az élőben.
+176|Élő számláló
+177|Álló
+178|Fekvő
+179|PC hang halkítása, ha beszélek
+180|Halkít, ha beszélek
+181|Halkít beszédkor
+182|Mutatás az élőben
+183|Minőség
+184|Cím módosítása az oldalon
+185|Az oldalon
+186|Az oldalon kattints a kulcs másolására. Magától ide kerül.
+187|Az oldalon másold ki a szervert, majd a kulcsot. Maguktól ide kerülnek.
+188|sk_[A-Za-z0-9_-]+
+189|Szerver elmentve. Most másold ki a kulcsot.
+190|A platformok módosításához állítsd le az élőt.
+191|Ennek módosításához állítsd le az élőt.
+192|Élő küldése ide
+193|Várom a másolást
+194|Kulcs lekérése
+195|Teszt, látható nélkül
+196|Teszt bekapcsolva: csak a Twitch kapja, és senki sem látja.
+197|Teszt kikapcsolva: a következő élő valódi.
+198|Felvétel
+199|Felvétel a PC-n
+200|Felvétel
+201|Twitch-chat
+202|Csatlakozva
+203|Még nincs üzenet. Itt jelennek meg.
+204|Írd be lent a csatorna nevét és nyomj Entert a chat megtekintéséhez.
+205|Felbontás
+206|Képkocka/mp
+207|Videó bitrate
+208|Hang bitrate
+209|Kódoló
+210|Automatikus
+211|Videokártya
+212|Processzor
+213|Sebességvezérlés
+214|CBR, fix
+215|VBR, változó
+216|Keyframe
+217|Előbeállítás
+218|Profil
+219|B-képkockák
+220|Skálázási szűrő
+221|Bikubikus
+222|Újracsatlakozás kísérlete
+223|Nem
+224|10-szer
+225|20-szor
+226|50-szer
+227|A módosításhoz állítsd le az élőt, a felvételt és a klipeket.
+228|Ha bizonytalan vagy, hagyd így. A P1 könnyebb, a P7 szebb.
+229|Az élőből
+230|Magas
+231|Nagyon magas
+232|Bitrate
+233|Videóformátum
+234|Fájl
+235|Befejezéskor
+236|Mappa megnyitása
+237|Ne nyissa meg
+238|Felvételek mappája
+239|Módosít
+240|A következő felvételek ebbe a mappába kerülnek.
+241|A HEVC és az AV1 kisebb fájlt ad azonos minőség mellett, de néhány program nem nyitja meg. Az MKV nem vész el, ha menet közben leáll a PC. A 4K élesebb, ha a monitor vagy a játék 1080p fölé megy.
+242|Platformok
+243|Kapcsolj be, amennyit akarsz. Mind egyszerre kapja az élőt.
+244|Fő
+245|Haladó közvetítés
+246|Felvétel
+247|Élő minősége
+248|A Twitch legfeljebb 6 000 kbps-t kér. Fölötte elutasíthatja.
+249|720p, 30 fps, 3 000 kbps. Gyenge internethez.
+250|720p, 60 fps, 4 500 kbps. A legtöbbeknek jó.
+251|1080p, 60 fps, 6 000 kbps. Jó internet kell hozzá.
+252|Felvétel minősége
+253|Mint az élő
+254|Az élővel azonos minőséget használ.
+255|Élő késleltetése
+256|Nincs
+257|Ghosting ellen: a nézők késve látják a játékot.
+258|Fekvő
+259|Hol találom a kulcsot?
+260|Twitch: Alkotói irányítópult > Beállítások > Közvetítés.\nYouTube: Studio > Létrehozás > Élő közvetítés.\nA többi a szerver címét is mutatja.\nA kulcs csak ezen a PC-n marad. Ne mutasd meg senkinek.
+261|Nincs találat. Csatlakozz, és nyisd meg újra ezt a képernyőt.
+262|Beállítások
+263|Általános
+264|Közvetítés
+265|Hang
+266|Videó
+267|Gyorsbillentyűk
+268|Panelek és menü
+269|Haladó
+270|Bezáráskor maradjon a tálcán
+271|Az app tovább fut, az óra mellett.
+272|Webkamera mindig kész
+273|Azonnal megjelenik. A kamera lámpája világít.
+274|Belero Stream elrejtése
+275|Ez az ablak nem látszik az élőben és a felvételen.
+276|Kicsinyítéskor csak a webkamera és a sáv marad.
+277|Lebegő webkamera
+278|Élő miniatűr
+279|Témák és színek
+280|Mindent visszaállít
+281|Az élő mérete és minősége
+282|Kulcsok és szerverek
+283|Mikrofonzaj eltávolítása
+284|Mikrofon némítva szünetben
+285|Hang hozzáadása
+286|Mikrofonszűrők
+287|Képernyő kitöltése, fekete csík nélkül
+288|Klip gomb
+289|Szünet és visszatérés F8-cal
+290|Klip hanggal
+291|Mondd: clipa isso.
+292|Hol legyen a menü
+293|Bal
+294|Jobb
+295|Fent
+296|Húzz egy panelt egy másikra
+297|Lent
+298|Összecsuk
+299|Szorosan
+300|Vissza normálra
+301|Fent, balra
+302|Fent, középen
+303|Fent, jobbra
+304|Középen, balra
+305|Pont középen
+306|Középen, jobbra
+307|Lent, balra
+308|Lent, középen
+309|Lent, jobbra
+310|Természetes
+311|Meleg
+312|Hideg
+313|Élénk
+314|Fekete-fehér
+315|Mozi
+316|Retró
+317|Naplemente
+318|Lágy
+319|Sötétkamra
+320|Fény
+321|Kontraszt
+322|Hideg vagy meleg
+323|Élesség
+324|Webkamera tükrözése
+325|Zöld háttér eltávolítása
+326|Kész és saját
+327|Beállít
+328|Saját szűrők
+329|Szűrő alkalmazva.
+330|Törlöd ezt a szűrőt?
+331|Törlés
+332|Szűrő törölve.
+333|Jelenlegi szűrő mentése
+334|LUT hozzáadása
+335|Szín-LUT
+336|LUT a webkamerán.
+337|OBS-szűrők
+338|Másik
+339|Választ
+340|Fájl választása
+341|Fájlok
+342|Szűrő hozzáadása
+343|Még nincs szűrő. Ugyanazok, mint az OBS-ben: szín, LUT, vágás, chroma key, élesség, erősítés, kompresszor és más.
+344|Szűrő eltávolítva.
+345|Ez a szűrő nem nyílt meg. Nézd a log.txt-t.
+346|Ennek a szűrőnek nincs beállítása.
+347|Alapértelmezett
+348|Forma
+349|Kamera
+350|Azonnal megjelenik. A kamera lámpája világít, amíg az app nyitva van, de a kép csak akkor kerül az élőbe, ha megmutatod.
+351|Kerek
+352|Lekerekített
+353|Négyzet
+354|Hatszög
+355|Húzd a webkamerát bárhová az előnézetben. Egy sarkot húzva átméretezheted, vagy használd a jobb gombot.
+356|Méret az álló élőben
+357|Méret
+358|Kamera helye
+359|PC hang szűrői
+360|Csökkenti a ventilátor, a billentyűzet és a háttérzaj hangját.
+361|Melyik mikrofon
+362|Szünet mód
+363|Megmutatja az üzeneted, mögötte a képernyő görög. A webkamera el van rejtve.
+364|Letakarja az élőt az üzeneteddel. A képernyő és a webkamera el van rejtve.
+365|Visszajöttem
+366|Szünet most
+367|Írd be a mondatod vagy válassz egy kész
+368|Kimentem a mosdóba, mindjárt jövök!
+369|Vízért mentem, mindjárt jövök!
+370|5 perc múlva jövök
+371|Mindjárt jövök!
+372|Képernyő görög mögötte
+373|Sima háttér
+374|Be- és kikapcsolás F8-cal
+375|Hangparancs
+376|Mondd: “modo pausa”, “voltei pra live” vagy “clipa isso”.
+377|Utolsó másodpercek megőrzése
+378|A memóriában rögzít. Ha valami jó történik, elmented.
+379|Klipek bekapcsolva.
+380|Klipek kikapcsolva.
+381|Klip hossza
+382|Klip gombja
+383|Klip most
+384|Videók
+385|Az egész élőt MP4-ben menti. Élő nélkül is működik.
+386|Felvételek mappájának megnyitása
+387|Klipek mappájának megnyitása
+388|Mondd: “clipa isso”, “iniciar clipe” vagy “terminar clipe”.
+389|Alap
+390|Kiemelőszín
+391|Egy monitor
+392|Teszt leállítása
+393|Élő leállítása
+394|Élő tesztelése
+395|Élőbe lépés
+396|Leállít
+397|Szünet
+398|Mégse
+399|Nagyobb
+400|Kisebb
+401|Mozgat
+402|Fel
+403|Le
+404|Balra
+405|Jobbra
+406|Középre
+407|Pozíció
+408|Előre hozás
+409|Hátra küldés
+410|Rögzítés
+411|Rögzítve.
+412|Mozgatáshoz felengedve.
+413|Elrejt
+414|Mutat
+415|Cím módosítása
+416|Kép cseréje
+417|Fájl cseréje
+418|Szöveg módosítása
+419|Ablak cseréje
+420|Monitor cseréje
+421|Kamera cseréje
+422|Játék újrakeresése
+423|Mappa cseréje
+424|Szín cseréje
+425|Oldal újranyitása
+426|Eltávolítás a jelenetből
+427|Eltávolítva a jelenetből.
+428|Beállítás saját ízlés szerint
+429|Kamera váltása
+430|Vissza a játékhoz
+431|Webkamera teljes képernyőn
+432|Webkamera elrejtése
+433|Webkamera mutatása
+434|További beállítások
+435|Egy monitor mutatása
+436|Egy ablak mutatása
+437|Mind megtekintése
+438|Belero Stream elrejtése az élőből
+439|Képernyő elrejtése
+440|Képernyő mutatása
+441|Be
+442|Mikrofon váltása
+443|Zaj eltávolítása
+444|Elrejtés a panelről
+445|Beállítás
+446|Minőség és késleltetés
+447|Felvétel leállítása
+448|Videók mappájának megnyitása
+449|Felvétel 4K-ban.
+450|Felvétel felbontása módosítva.
+451|Jelenet mutatása
+452|Átnevezés
+453|Jelenet törlése
+454|Képernyőm görög mögötte
+455|A képernyőd a mondat mögött látszik.
+456|Sima háttér, a képernyőm nélkül
+457|A képernyőd nem látszik a várakozó jeleneteken.
+458|Mikrofon némítva
+459|Mondat megírása
+460|Képernyő választása
+461|Webkamera választása
+462|Zene vagy effekt
+463|Eltávolít
+464|Hang eltávolítva.
+465|Cím mutatása az élőben
+466|Minőség beállítása
+467|Platformok beállítása
+468|Chat mutatása az élőben
+469|Helycsere ezzel:
+470|Normál méret itt
+471|Téma váltása
+472|Panelek szorosan
+473|Panelek vissza normálra
+474|Kilépés a Belero Streamből
+475|Minden visszaállt alapértelmezettre. A fiókjaid, jeleneteid és mentett szűrőid megmaradnak.
+476|Előbb állítsd le az élőt és a felvételt.
+477|Visszaállítod az összes opciót alapértelmezettre?
+478|Szerkesztés
+479|Nézet
+480|Források
+481|Eszközök
+482|Súgó
+483|Menü balra
+484|Menü jobbra
+485|Menü felül
+486|Panelek testreszabása
+487|Felvétel felbontása
+488|Felvételek mutatása
+489|Kilépés
+490|Képernyő kitöltése
+491|Kivágás visszaállítása
+492|Webkamera rögzítése
+493|Webkamera pozíciója
+494|A webkamerából
+495|A képernyőből
+496|A mikrofonból
+497|A PC hangból
+498|Fekvő előnézet
+499|Álló előnézet
+500|Teljes előnézet
+501|Panelek
+502|Bal összecsukása
+503|Alsó sor összecsukása
+504|Jobb összecsukása
+505|Jelenet törlése
+506|Képernyőrögzítés
+507|Ablakrögzítés
+508|Webkamera vagy rögzítőkártya
+509|Böngésző
+510|Kép
+511|Képek diavetítése
+512|Hangforrás
+513|Mikrofon be
+514|PC hang be
+515|Hang halkítása, ha beszélek
+516|Mikrofon váltása
+517|Klipek beállításai
+518|Vissza a szünetből
+519|Élő szüneteltetése
+520|Szünet üzenete
+521|App elrejtése az élőből
+522|Az app naplójának megnézése
+523|Az app mappájának megnyitása
+524|Belero Stream: élő
+525|Belero Stream: felvétel
+526|A Belero Stream nyitva marad
+527|Bezáráskor az app a tálcán marad, az óra mellett.
+528|Bezáráskor az app teljesen kilép.
+529|Kattints erre az ikonra az óra mellett az újranyitáshoz. Kilépéshez használd a jobb gombot.
+530|Belero Stream megnyitása
+531|Élő leállítása
+532|Bekapcsolva. Kattints az Egy monitorra, vagy kicsinyítsd az appot.
+533|Egymonitoros mód kikapcsolva.
+534|Sáv mutatása
+535|Sáv összecsukása
+536|Webkamera az alsó sarokban
+537|Kilépés és Belero Stream megnyitása
+538|Egymonitoros mód kikapcsolása
+539|Miniatűr elrejtése
+540|Élő megtekintése
+541|Mikrofon némítva. Kattints a bekapcsoláshoz.
+542|Az élőben, fekvő
+543|Az élőben
+544|Teszt fut: a Twitch kapja, de senki sem látja.
+545|Klip mentve a klipek mappájába.
+546|Felvétel mentve. A mappa megnyílt.
+547|Felvétel mentve. A mappa ikonja mutatja a fájlt.
+548|Élőben vagy. A kilépés leállítja az élőt.
+549|Leállítás és kilépés
+550|A Belero Streamnek telepített OBS Studio kell. Telepítsd a hivatalos oldalról, obsproject.com.
+551|A videómotor nem indult el. A log.txt fájl mutatja az okot.
+552|Válassz legalább egy platformot a Közvetítésben.
+553|A felvétel nem indult el. Nézd a log.txt-t.
+554|A klipek nem indultak el. Nézd a log.txt-t.
+555|A Windows letiltotta a mikrofont. Engedélyezd: Adatvédelem > Mikrofon.
+556|A Windows nem kapcsolta be a portugál hangparancsot.
+557|Ejtsd ide: {}
+558|Kulcs elmentve: {}. Most másold ki a szervert.
+559|Kulcs elmentve: {}.
+560|Az internetednek összesen {} küldést kell bírnia.
+561|{}, 60 fps. Óránként legfeljebb kb. {} GB.
+562|{}. A Haladóban mindegyiket módosíthatod.
+563|Webkamera szűrői
+564|{} szűrői
+565|{}, szünetben
+566|Felvétel {} óta
+567|Teszt {} óta
+568|Élő {} óta
+569|Szünetben {} óta
+570|{} platform, {}
+571|{} platform, {}
+572|TESZT  {}
+573|ÉLŐ  {}
+574|{}. jelenet
+575|Saját szűrő {}
+576|{} bekapcsolva.
+577|{} némítva.
+578|{} kapja az álló élőt.
+579|{} kapja a fekvő élőt.
+580|Mikrofon: {}. Kattints a némításhoz, görgess a hangerőhöz.
+581|Cím elrejtése
+582|Számláló elrejtése
+583|Chat elrejtése
+584|Cím mutatása
+585|Számláló mutatása
+586|Chat mutatása
+587|Mikrofon mutatása
+588|PC hang mutatása
+589|{} mutatása
+590|Élőben vagy: {}.
+591|{}: megszakadt a kapcsolat. Próbálom visszaállítani…
+592|{}: a kapcsolat visszatért.
+593|{}: élő leállítva.
+594|{} elutasította a kulcsot. Nézd meg a Közvetítésben.
+595|{}: nem sikerült csatlakozni. Ellenőrizd az internetet és a címet.
+596|{}: megszakadt a kapcsolat, és nem tért vissza.
+597|{}: elfogyott a lemezhely.
+598|{} hiba miatt leállt ({}). Nézd a log.txt-t.
+599|Hiányzik a kulcs: {}. Illeszd be a Közvetítésben.
+600|Hiányzik a szerver címe: {}.
+601|Nem indult el: {}.
+602|Nyelv
+603|Nyelv módosítva.
+604|PC hangja: {}. Kattints a némításhoz, görgess a hangerőhöz.
+605|A PC hangja némítva. Kattints a bekapcsoláshoz.
+606|PC hangjának forrása
+607|Engedd el itt
+608|Engedd egy másik panelre a cseréhez.
+609|Mentés állóban is
+610|Minden felvétel és klip két fájl lesz.
+611|Belero Stream mutatása az adásban
+612|A Belero Stream nem látszik az adásban.
+613|A Belero Stream látszik az adásban.
+614|OBS-bővítmény
+615|A Windows nem tudta megnyitni a képet.
+616|Jelenet zárolása
+617|Webkamera keretezése
+618|Húzd a webkamerát
+619|Javítás 4K-ra
+620|Bővítmények
+621|Az OBS-be telepített bővítmények maguktól megjelennek.
+622|Csak OBS-ben
+623|Háttér
+624|Elmosott
+625|Kivágott
+626|Te élesen, a többi elmosva.
+627|Csak te, zöld háttér nélkül.
+628|Elmosás
+629|Deck
+630|Húzd a webkamerát vagy a képet
+631|Húzd a középső vonalat, és oszd fel, ahogy szeretnéd.
+632|A webkamera szabadon a kép felett.
+633|Lebegő kamera
+634|Kamera felül
+635|Kamera alul
+636|Nincs mit visszavonni.
+637|Nincs mit újra végrehajtani.
+638|Visszavonva. Ctrl+Y: újra.
+639|Újra végrehajtva.
+640|Vágás
+641|Feketébe
+642|Fehérbe
+643|Tolás
+644|Felfelé
+645|Takarás
+646|Függöny
+647|Átlós
+648|Kör
+649|Zoom
+650|Elmosás
+651|Pixelek
+652|Reluxa
+653|Forgás
+654|Glitch
+655|Válts jelenetet, hogy élőben lásd.
+656|A jelenet azonnal vált, effekt nélkül.
+657|Időtartam
+658|Átmenetek
+659|Stúdióim
+660|Betűtípus
+661|Visszavonás (Ctrl+Z)
+662|Panelek kinyitása
+663|Panelek összecsukása
+664|Rejtve az élőben
+665|Látszik az élőben
+666|Képkivágás
+667|Nevek mutatása
+668|Csak ikonok
+669|Középen helyet cserélnek. A szélén megosztják a helyet.
+670|Álló változat
+671|Lebegő Deck
+672|Újra (Ctrl+Y)
+673|Saját stúdió
+674|Összes
+675|Jelenet váltása
+676|Klip készítése
+677|Webkamera háttere
+678|Elem mutatása
+679|Intró lejátszása
+680|Hang lejátszása
+681|Program megnyitása
+682|Program bezárása
+683|Webhely megnyitása
+684|Billentyűk lenyomása
+685|Ez a jelenet már nem létezik.
+686|Ez az elem már nem létezik.
+687|Nem található a gomb fájlja.
+688|Nem sikerült lejátszani ezt a fájlt.
+689|Nem sikerült megnyitni ezt a programot.
+690|Ez a program már be van zárva.
+691|Írd be a webhely címét ennél a gombnál.
+692|Nincsenek gombok
+693|Gomb eltávolítva. Ctrl+Z visszahozza.
+694|Gomb szerkesztése
+695|Gomb eltávolítása
+696|Oszlopok
+697|Kicsi
+698|Közepes
+699|Nagy
+700|Gomb hozzáadása
+701|Deck elrejtése
+702|Deck elrejtve. A Deck oldalon hozhatod vissza.
+703|Használd Ctrl vagy Alt billentyűvel, hogy ne zavarjon gépelés közben.
+704|Gyorsbillentyű mentve.
+705|A Deck már tele van. Távolíts el egy gombot, hogy újat tegyél be.
+706|Előbb adj hozzá egy elemet a jelenethez a Stúdió oldalon.
+707|Előbb nyisd meg a programot, hogy megjelenjen a listában.
+708|Bezárás
+709|Hangok
+710|Programok és fájlok
+711|Minden felett marad, ahol csak szeretnéd.
+712|Gomb
+713|Név
+714|Cím
+715|Gyorsbillentyű
+716|Nyomd le a billentyűket
+717|Billentyű választása
+718|Gyorsbillentyű eltávolítva.
+719|Billentyűk cseréje
+720|Jelenet cseréje
+721|Háttér cseréje
+722|Elem cseréje
+723|Program cseréje
+724|Teszt
+725|Előrébb
+726|Hátrébb
+727|Olyan címet adj meg, ami így kezdődik: https://
+728|Gomb mentve.
+729|Szöveg mentve.
+730|Írj, majd nyomj Entert. Az Esc visszaállítja.
+731|Stúdióváltáshoz állítsd le az élőt vagy a felvételt.
+732|Nem sikerült megnyitni ezt a stúdiót.
+733|Megnyitott stúdió:
+734|Legfeljebb 12 stúdiód lehet. Törölj egyet, hogy újat hozz létre.
+735|Nem sikerült menteni a stúdiót.
+736|Stúdió létrehozva. Amit most módosítasz, abba mentődik.
+737|Fájl mentve. Benne vannak az értesítéseid címei: csak olyannak küldd el, akiben megbízol.
+738|Ide nem sikerült menteni. Van már ilyen nevű fájl?
+739|Belero Stream stúdió
+740|Stúdió hozzáadva. A Deck programokat megnyitó gombjai biztonsági okból kimaradtak.
+741|Ez a fájl nem stúdió.
+742|Tartalmazza a paneleket, jeleneteket, témát, betűtípust, Decket és beállításokat. A Windows-fiókodba mentődik, az élők kulcsai nélkül.
+743|Nyitva
+744|Törlöd ezt a stúdiót?
+745|Stúdió törölve.
+746|Importálás fájlból
+747|Stream
+748|Kép és hang
+749|Megjelenés
+750|Program
+751|Művelet módosítása
+752|Név és gyorsbillentyű
+753|Kivágott háttér
+754|Elmosott háttér
+755|Élő és felvétel
+756|Megjelenítés vagy elrejtés
+757|Tallózás a gépen
+758|Kattints a + jelre a hozzáadáshoz. Jobb kattintás: módosítás vagy eltávolítás.
+759|Deck beállításai
+760|Beillesztés
+761|Másolás
+762|Törlés
+763|Megnyitás
+764|Mentés fájlba
+765|Alkalmazás
+766|Téglalap
+767|Vágás
+768|Csendek automatikus kivágása
+769|A felvétel végén készül egy vágott változat is. Az eredeti megmarad.
+770|Minden élő felvétele
+771|A felvétel az élővel együtt indul és áll le.
+772|Vágjon, ha
+773|Senki sem beszél
+774|Nincs semmi hang
+775|Csend ettől
+776|Videó kiválasztása vágáshoz
+777|Csendek kivágása…
+778|Várakozás az élő vagy a felvétel végére
+779|Csendek kivágása: {}
+780|Még {} a sorban
+781|A vágott videó H.264, ugyanabban a mappában, „editado” a nevében. Élő vagy felvétel közben a vágás vár, hogy ne terhelje a gépet.
+782|Vágott videó mentve: {}
+783|Nem volt kivágható csend.
+784|Ebben a videóban nincs hang a vágáshoz.
+785|A Windows nem nyitja meg ezt a formátumot. Használj H.264-et.
+786|Nincs elég hely a vágott videónak.
+787|Vágás megszakítva. Az eredeti megvan.
+788|A vágás nem sikerült. Az eredeti megvan.
+789|Fekvő változat
+790|Mindkét változatban
+791|Belépés Twitch-fiókkal
+792|Hagyd jóvá a böngészőben
+793|{} kiléptetése
+794|Twitch csatlakoztatva: {}
+795|Ellenőrizd a(z) {} kódot a böngészőben, és engedélyezd.
+796|A Twitch nem válaszolt. Próbáld újra.
+797|A Twitch nem engedélyezte. Lépj be újra.
+798|A Twitch nem adta ki a kulcsot. Illeszd be ide.
+799|Kiléptél a Twitchből.
+800|Belépés megszakítva.
+801|Most szól
+802|Spotify vagy YouTube
+803|Bekerült az élőbe. Akkor látszik, ha zene szól a Spotifyon vagy a YouTube-on.
+804|Zene forrása
+805|Bármely app
+806|Csak Spotify
+807|Spotify és YouTube
+808|Játék vagy kategória
+809|A cím megváltozott a Twitchen.
+810|Játék megváltoztatva a Twitchen: {}
+811|Engedélyezd a Twitchet a böngészőben a cím és a játék módosításához.
+812|Nincs ilyen nevű játék.
+813|A Twitch nem engedte a módosítást. Próbáld újra.
+814|Bármely megnyitott programban működnek. Kattints a billentyűre a cseréhez.
+815|Új gyorsbillentyű
+816|A gyorsbillentyűk listája megtelt.
+817|Visszaállítod az alap gyorsbillentyűket?
+818|Gyorsbillentyűk visszaállítva.
+819|Szünet billentyűje
+820|Előnézet nagyítása
+821|Teljes kép
+822|Exportálás
+823|Exportálás fájlba
+824|Nevezd el a stúdiódat, majd kattints az Exportálás gombra.
+825|Vágás törlése
+826|Teljes képernyő. Vissza: F11.
+827|Teljes képernyő (F11)
+828|Kilépés a teljes képernyőből (F11)
+829|Felvétel folyik. A kilépés leállítja a felvételt.
+830|Leállítás és kilépés
+831|Panel
+832|Panel hozzáadása
+833|Kezdőlap paneljei
+834|Levétel a kezdőlapról
+835|Teljes oldal megnyitása
+836|Panel hozzáadva. A pontoknál húzva mozgatható.
+837|Windows-hangok
+838|Programok hangjának szétválasztása
+839|Most minden programnak saját hangereje van.
+840|A gép hangja együtt szól.
+841|Stúdió mód
+842|Átmenet
+843|Előnézetben
+844|Az átmenethez kapcsold be a stúdió módot.
+845|Stúdió mód bekapcsolva. Állítsd be a jelenetet az előnézetben, majd nyomd meg az Átmenet gombot.
+846|Stúdió mód kikapcsolva.
+847|Az előnézet most élőben megy.
+848|A jelenet az előnézetben van. Az Átmenet gombbal élőbe kerül.
+849|Memória
+850|Képkockák
+851|Elveszett
+852|PC-terhelés
+853|Terhelés mutatása
+854|CPU, videokártya, memória és képkockák a Szünet mellett.
+855|Teljes PC
+856|Csak a Belero Stream
+857|Csoportosítás ezzel
+858|Kivétel a csoportból
+859|{}. csoport
+860|Csoport elrejtése
+861|Csoport mutatása
+862|Csoportosítva. Mostantól együtt mozognak.
+863|Kivéve a csoportból.
+864|Húzással módosítható a sorrend. A felső van elöl.
+865|Mennyi kép megy másodpercenként. A több szebb, de gyorsabb internet kell.
+866|A több szebb, de nagyobb lesz a fájl.
+867|Mennyi hang megy másodpercenként. A 160 már nagyon jó.
+868|A kép mérete. A nagyobb élesebb, de nehezebb.
+869|A 60 folyamatos mozgást ad. A 30 kíméli a PC-t és az internetet.
+870|Ami a videót előkészíti. A videókártyával könnyebben fut a játék.
+871|Állandót kérnek a platformok. A változó spórol, ha áll a kép.
+872|Milyen gyakran megy teljes kép. A Twitch és a YouTube 2 mp-et kér.
+873|A P1 könnyebb. A P7 szebb és nehezebb.
+874|A videó tömörítésének módja. A High szinte mindenkinek jó.
+875|Köztes képek, amelyek több internet nélkül javítják a minőséget. A 2 a szokásos.
+876|Hogyan kicsinyül a kép. A Lanczos a legélesebb, a Bilinear a legkönnyebb.
+877|Ha megszakad az internet, az app magától próbál visszatérni.
+878|A H.264 mindenhol megnyílik. A HEVC és az AV1 kisebb fájlt ad.
+879|Az MP4 mindenhol megnyílik. Az MKV nem vész el, ha kikapcsol a PC.
+880|Amikor beszélsz, a játék és a zene magától lehalkul.
+881|Minden program saját hangerőt kap. Kiveheted csak a zenét az adásból.
+882|Megnöveli és élesebbé teszi a webkamera képét. Jobban terheli a videókártyát.
+883|Akinek zöld vászon van mögötte. A zöld eltűnik.
+884|Tesztadást indít a Twitchen. Senki sem látja.
+885|A nézők mindent késve látnak. Segít azok ellen, akik az adásodból keresnek a játékban.
+886|A könnyű lassú internethez való. A kiegyensúlyozott a legtöbbeknek jó. A maximális jó internetet kér.
+887|Kis ablak, amely mutatja, milyen az adás.
+888|A webkamerád egy kis ablakban minden felett. Csak te látod.
+889|A rövidebb szünetek a videóban maradnak.
+890|Stúdió mód: készítsd elő a következő jelenetet az adás módosítása nélkül.
+891|Húzd a sávot másik sarokba. Húzz egy gombot a sorrend módosításához.
+892|Csoport bontása
+893|Csoport felbontva.
+894|Az interfész bemenete
+895|Mindkettő, sztereóban
+896|Csak az 1. bemenet
+897|Csak a 2. bemenet
+898|Keverés monóba
+899|Gitáreffekt
+900|Nincs effekt
+901|Tiszta visszhanggal
+902|Könnyű rock
+903|Erős torzítás
+904|Szóló
+905|A hang oldala
+906|Félig balra
+907|Közép
+908|Félig jobbra
+909|Hang késleltetése
+910|Nincs
+911|Hallgatás fejhallgatón
+912|Hová van csatlakoztatva?
+913|1. bemenet
+914|2. bemenet
+915|Elektromos gitár
+916|Akusztikus gitár
+917|Basszusgitár
+918|Billentyűs
+919|Dob
+920|Más hangszer
+921|Hangszer
+922|Hangeffekt
+923|Bemondó hang
+924|Mély hang
+925|Magas hang
+926|Szörny
+927|Robot
+928|Régi rádió
+929|Barlang
+930|Földönkívüli
+931|Saját hangom hallgatása
+932|Hallgatás leállítása
+933|A mikrofon néma. Kapcsold be, hogy halld magad.
+934|Hallod magad. Használj fejhallgatót a visszhang ellen.
+935|Már nem hallod magad.
+936|Internet
+937|Jó
+938|Közepes
+939|Gyenge
+940|Nincs
+941|Kattints ide a szöveg módosításához
+942|Minden elrejtése
+943|Átvétel másik jelenetből
+944|Eltávolítás minden jelenetből
+945|Csak ebből a jelenetből eltávolítva.
+946|Minden jelenetből eltávolítva.
+947|Ebben a jelenetben újra minden látszik.
+948|Minden elrejtve, csak ebben a jelenetben.
+949|A jelenet visszaállt az alapra.
+950|Letöltés
+951|Feltöltés
+952|Fájl darabolása
+953|Időnként új fájlt kezd. Hosszú felvételekhez jó.
+954|Az 1440p és a 4K a YouTube-hoz való. Máshol inkább 1080p.
+955|Minden jelenet az adás egy elrendezése. Kattints a váltáshoz. Jobb gomb: további lehetőségek.
+956|Minden, ami ebben a jelenetben van. A szem mutat vagy elrejt. A többi jelenet nem változik.
+957|Az adásba menő hangok. Kattints egy névre a szűrőkért és effektekért.
+958|A cím és a játék, amit a nézők a platformon látnak.
+959|Ahol az adásod megjelenik. Több platformot is bekapcsolhatsz.
+960|Így néz ki az adásod. Húzással áthelyezheted az elemeket.
+961|Nagy gombok, egy kattintással: jelenetváltás, hang lejátszása, felvétel.
+962|Hány korábbi másodperc kerüljön a klipbe.
+963|A cím a képre írva jelenik meg.
+964|Beállítások a tisztább hanghoz: kevesebb zaj, egyenletes hangerő.
+965|Ugyanezek a játék, a zene és a programok hangjához.
+966|Megváltoztatja a hangod: mély, magas, robot, szörny és mások.
+967|Hallod magad beállítás közben. Fülhallgatóval nincs visszhang.
+968|Új hangot ad az adáshoz: zene, mikrofon, hangszer vagy program.
+969|Mindent elrejt vagy mutat ebben a jelenetben. A többi nem változik.
+970|Kész színfájl, amely megváltoztatja a kép hangulatát.
+971|Ugyanazok az OBS-szűrők: vágás, élesség, szín, chroma key és mások.
+972|Mentett színbeállítások. Kattints az újbóli használathoz.
+973|Eltünteti a ventilátort, a billentyűzetet és a háttérzajt.
+974|Elnémítja a hangot, amikor nem beszélsz.
+975|Kiegyenlíti a hangerőt: halkítja, ami túl hangos.
+976|Nem engedi torzulni a hangot.
+977|Még jobban lehalkítja a mondatok közti apró zajokat.
+978|Felerősíti, ami túl halk.
+979|Növeli vagy csökkenti a hangerőt.
+980|A mély, közép és magas hangokat állítja.
+981|A PC-re telepített hangeffektet használ.
+982|A fényerőt, kontrasztot és színt módosítja.
+983|Levágja a kép széleit.
+984|Eltünteti a zöld vagy kék hátteret.
+985|Eltünteti a kiválasztott színt.
+986|Eltünteti a legsötétebb vagy legvilágosabb részeket.
+987|Másik képpel vág ki vagy kever.
+988|Élesebbé teszi a képet.
+989|Folyamatosan görgeti a képet.
+990|A méretet vagy az arányt változtatja.
+991|Kicsit késleltet, hogy a kép és a hang egyezzen.
+992|Megfordítja a hanghullámot. Segít, ha két mikrofon kioltja egymást.
+993|Kijavítja a HDR-kép színeit.
+994|Mélyfekete
+995|Óceán
+996|Erdő
+997|Bor
+998|Neon
+999|Kávé
+1000|Ég
+1001|Menta
+1002|Barack
+1003|Homok
+1004|Visszavonás
+1005|Teljes képernyő
+1006|Elrejtés a panelről. A hang az élőben marad.
+1007|Némítás
+1008|Hang bekapcsolása
+1009|Rejtett hangok. Kattints a visszahozáshoz.
+1010|Összes megjelenítése
+1011|Csak a panelről tűnt el; a hang megmarad. Visszahozáshoz kattints az áthúzott szemre a Hang tetején.
+1012|Kicsinyítés
+1013|Nagyítás
+1014|Kattints a névre a szűrőkhöz, effektekhez és más beállításokhoz.
+1015|Cím küldése az élőbe
+1016|Simone, hangasszisztens
+1017|Mondd a nevet és a kérést portugálul: “Simone, clipa isso”.
+1018|Válasz hangosan
+1019|Élőben vagy felvétel közben a válasz csak a képernyőn jelenik meg.
+1020|Kibontás
+1021|Kilépés a teljes képernyőből
+1022|Most történik
+1023|Ez történt az élőben
+1024|Most
+1025|Húzz a grafikonon, hogy csak egy időszakot láss.
+1026|A kulcsok titkosítva vannak ezen a gépen. A többi platform itt még nem mutat számokat.
+1027|Alsó sáv
+1028|Blokkok
+1029|Jó estét
+1030|Jó napot
+1031|Jó reggelt
+1032|A csatorna nem található
+1033|Legpörgősebb chat
+1034|Google-kulcs
+1035|Kulcs elutasítva
+1036|Kattints egy blokkra, és válassz színt.
+1037|Hogyan kell
+1038|Csatlakozva, most nincs élő
+1039|Csatlakozás
+1040|Fiókok csatlakoztatása
+1041|Blokk színe
+1042|Téma színe
+1043|Kulcs létrehozása
+1044|Hozz létre egy alkalmazást a LivePix fejlesztői felületén, és illeszd be ide az azonosítót és a titkot.
+1045|Színátmenet
+1046|Lépj be a Twitch-csel a nézők számlálásához.
+1047|Átment
+1048|Szín választása
+1049|Ehhez az élőhöz nincs elmentve ez a szám.
+1050|Írtak az élőben
+1051|Nincs csatlakoztatva
+1052|Nincs adásban
+1053|Az app háttere
+1054|LivePix-azonosító
+1055|Bekapcsolás
+1056|Teljes élő
+1057|Korábbi élők
+1058|Üzenetek
+1059|Kevert
+1060|Modok a chatben
+1061|Átlagos nézőszám
+1062|Számok
+1063|A grafikon akkor indul, amikor élőbe lépsz.
+1064|A számok még nem érkeztek meg. Pár percig is tarthat.
+1065|Élő irányítópult
+1066|Nézők
+1067|Nézők most
+1068|Élő nézők és követők.
+1069|Nézők az élőben
+1070|Emberek a chatben
+1071|Csúcs
+1072|Nézőcsúcs
+1073|Percenként
+1074|Oldalak
+1075|Háló
+1076|Megújította a subot
+1077|Az élő állapota
+1078|LivePix-titok
+1079|Követők
+1080|Most nincs élő
+1081|Nincs válasz
+1082|A csatornád, pl. @nev
+1083|Nap
+1084|Új sub
+1085|Ajándék subok
+1086|A subok, ajándékok, raidek, bitek, LivePix és Super Chatek azonnal megjelennek itt.
+1087|Super Chat, tagok és nézők. A kulcs ingyenes, a Google oldalán.
+1088|Blokkszínek törlése
+1089|Tag lett
+1090|Webkamera kikapcsolva
+1091|ember
+1092|Legkisebb
+1093|Húzd a sáv áthelyezéséhez.
+1094|Fő sáv
+1095|Nevekkel
+1096|A sáv helye
+1097|Középen
+1098|Engedd el, ahol szeretnéd.
+1099|A sáv mérete
+1100|A sáv gombjai
+1101|Feloldás
+1102|Szabad mód
+1103|Szabad mód kikapcsolva. Az elrendezés mentve.
+1104|Szabad mód: húzd a blokkokat, és méretezd a széleknél.
+1105|Eltávolítás a sávról
+1106|Zárolás
+1107|Játék másolása és az oldal megnyitása
+1108|Cím másolása és az oldal megnyitása
+1109|Játék másolva. Illeszd be a megnyílt oldalon.
+1110|Általános játék mentve. A Twitch megtartja a sajátját.
+1111|Nem sikerült másolni. Próbáld újra.
+1112|A földgömb mindre érvényes. Kattints egy platformra a saját címhez és játékhoz.
+1113|Játék keresése a Twitchen
+1114|Cím másolva. Illeszd be a megnyílt oldalon.
+1115|Cím és játék
+1116|Általános cím mentve. A Twitch megtartja a sajátját.
+1117|Minden platformra érvényes
+1118|Deck a sávon
+1119|A Deck a sávon van. Húzd a pöttyöket, hogy újra lebegjen.
+1120|Minden fölött lebeg
+1121|A Deck helye
+1122|A fő sávon
+1123|A kezdőlapon
+1124|Húzd, hogy a Deck újra lebegjen.
+1125|Lebegő blokk a sáv helyett
+1126|Sáv a szélen
+1127|Lebegő blokk
+1128|Blokk normál méretben
+1129|Blokk megjelenítése
+1130|Blokk összecsukása
+1131|Váltás a sávra
+1132|Váltás a lebegő blokkra
+1133|PC-hang. Húzd a hangerőhöz, kattints a némításhoz.
+1134|Mikrofon. Húzd a hangerőhöz, kattints a némításhoz.
+1135|Vendégek
+1136|Vendég
+1137|A vendég neve
+1138|Link készítése
+1139|Link másolása
+1140|Hely az adásban
+1141|Szabad
+1142|Rács
+1143|Kiemelés
+1144|Oldalt
+1145|Kiemelve
+1146|Hang az adásban
+1147|Hallás a fejhallgatódban
+1148|Újracsatlakozás
+1149|Vendég eltávolítása
+1150|Beszélgetés a vendégekkel
+1151|Minden link cseréje
+1152|Belépésre vár
+1153|Nincs az adásban
+1154|Adásban, hang nélkül
+1155|Beszél
+1156|Belépett egy vendég.
+1157|Kilépett egy vendég.
+1158|Mindenki egyforma méretű.
+1159|Előbb hívj meg valakit.
+1160|Link másolva. Csak ennek a személynek küldd el.
+1161|Vendég eltávolítva. A linkje már nem lép be az adásba.
+1162|Linkek lecserélve. Másold ki, és küldd el újra mindenkinek.
+1163|Engedélyezd a mikrofont a megnyílt lapon, és hagyd nyitva.
+1164|Ebben az adásban már a legtöbb elem van. Vegyél ki egyet, hogy többeket hívhass.
+1165|Még senki. Írj be egy nevet, és készítsd el az első linket.
+1166|Mindenki saját linket kap, és a böngészőből lép be, telepítés nélkül.
+1167|A kapcsolat közvetlenül az ő gépéről megy a tiédre, a VDO.Ninja ingyenes szolgáltatáson át. Fejhallgatóval nincs visszhang.
+1168|Név a chaten
+1169|Írd be, mi a neve ennek a személynek a Twitch-chaten.
+1170|Kész. Az üzenetei kiemelve látszanak a chaten.
+1171|Nincs kiemelve a chaten.
+1172|Blokk mérete
+1173|Felület mérete
+1174|Nagyon kicsi
+1175|A sáv helye
+1176|Sáv oldalt
+1177|Sáv felül
+1178|Sáv alul
+1179|Sáv a Start mellett
+1180|Hely fenntartása neki
+1181|Tapadjon a Starthoz
+1182|Duó
+1183|Fotó kiválasztása
+1184|Fotó lecserélve.
+1185|Fotók
+1186|Név módosítása
+1187|Nem sikerült megnyitni ezt a fotót.
+1188|Köd
+1189|Üdvözlés a kezdőlapon
+1190|A neved
+1191|A neved és az élő adások számai a panelek fölött.
+1192|A fotód és a neved csak ezen a gépen marad.
+1193|Fotó eltávolítása
+1194|Eredeti
+1195|Egyszerű
+1196|Felület
+1197|Kisegítő lehetőségek
+1198|Színek színtévesztéshez
+1199|Figyelem
+1200|Normál
+1201|Protanópia
+1202|Deuteranópia
+1203|Tritanópia
+1204|Szövegméret
+1205|Sokkal nagyobb
+1206|Egérmutató
+1207|Óriási
+1208|A Windowsé
+1209|Nagy kontraszt
+1210|Vastagabb betű
+1211|Átlátszóság nélkül
+1212|Kevesebb animáció
+1213|Erősebb körvonal
+1214|Felolvasás
+1215|Képernyő-billentyűzet
+1216|Windows Nagyító
+1217|Protanópia és deuteranópia: a piros és a zöld összetéveszthető. Tritanópia: a kék és a sárga.
+1218|Jól kiemeli a kijelölt gombot, amikor a Tab billentyűvel lépkedsz.
+1219|Felolvassa, ami az egér alatt van. A hang a gép hangján szól, és az élő adásban is hallható lehet.
+1220|Akkor nyílik meg, amikor írni kattintasz. Az élő adásban sosem látszik.
+1221|Levétel a listáról
+1222|Platform hozzáadása
+1223|A mikrofon maradjon éles
+1224|A választáshoz kapcsold be a webkamerát.
+1225|Húzd a keretet a mikrofonra vagy arra, ami előtted van. Minden éles marad benne.
+1226|Rendezés
+1227|Több
+1228|Kevesebb gomb a képernyőn
+1229|Mozgatás fel
+1230|Mozgatás le
+1231|Nem értettem. Mondd újra.
+1232|Értem.
+1233|Hallgatlak…
+1234|Kész. Beszélhetsz.
+1235|A Windows abbahagyta a figyelést. Újraindítás…
+1236|A Twitch-számod
+1237|Jelentkezz be a Twitchre a követők megjelenítéséhez.
+1238|Bemutató megnézése
+1239|A bemutatóhoz fejezd be az élő adást és a felvételt.
+1240|Kihagyás
+1241|Következő
+1242|Üdv a Belero Streamben
+1243|Azonnal használható, és a magadévá teheted. Egy perc alatt megmutatok minden részt.
+1244|A jeleneteid
+1245|Minden jelenet más megjelenés az adásban. Kattints a váltáshoz, húzd a sorrendhez.
+1246|Így néz ki az adás
+1247|Amit itt látsz, azt látják a nézők. Húzd a webkamerát és az elemeket oda, ahova szeretnéd.
+1248|A hangod
+1249|Állítsd a mikrofon és a gép hangerejét. Kattints a névre a zajszűréshez vagy a hang módosításához.
+1250|Hol megy az adás
+1251|Jelentkezz be a Twitchre, vagy illeszd be a többi kulcsát. Vedd le, amit nem használsz.
+1252|Minden más itt van
+1253|Webkamera, hang, beállítások, a Több alatt klipek, Deck és vendégek.
+1254|Ha kezdenéd
+1255|Ez a gomb indítja az adást. Ha előbb nézők nélkül próbálnád, kapcsold be: „Teszt, látható nélkül”.
+1256|Kezdés
+1257|követő
+1258|Instagram-kulcs
+1259|Instagram-szerver
+1260|Az Instagramon kattints a Létrehozás, majd az Élő videó gombra. Utána másold ki a szervert és a kulcsot.
+1261|Az Instagram fogadja az adást. Most kattints az oldalán az élő adás indítására.
+1262|Facebook-kulcs
+1263|Kwai-kulcs
+1264|X-kulcs
+1265|LinkedIn-kulcs
+1266|Facebook-szerver
+1267|Kwai-szerver
+1268|X-szerver
+1269|LinkedIn-szerver
+1270|Adás kulcsa
+1271|Adás szervere
+1272|Oldal megnyitása
+1273|Még el kell indítani az adást az oldalon
+1274|Az oldalon másold ki a szervert és a kulcsot. Utána illeszd be ide mindkettőt.
+1275|Narancs
+1276|Mi kell az élő adáshoz
+1277|A Twitch kétlépcsős azonosítást kérhet a fiókodhoz.
+1278|16 éves kor és telefonnal igazolt csatorna. Első alkalommal az engedélyezés eltarthat egy ideig.
+1279|18 éves kor, körülbelül 1000 követő és a TikTok által engedélyezett kulcs. A kulcs minden adásnál változik.
+1280|Nyilvános fiók legalább 1000 követővel. A kulcs a webhelyen van, számítógépen.
+1281|Legalább 60 napos fiók. Oldal vagy professzionális profil legalább 100 követővel.
+1282|Legalább 500 követő és a Kwaitól kért élő engedély.
+1283|Az X Premium-előfizetést kérhet.
+1284|Több mint 150 követő vagy kapcsolat és jóváhagyott LinkedIn Live-hozzáférés.
+1285|A platform módosíthatja ezeket a szabályokat.
+1286|Az adás véget ért
+1287|Az adás paneljének megnyitása
+1288|Nem sikerült
+1289|Miért nem sikerült
+1290|A platform elutasította a kulcsot. Lehet, hogy megváltozott, vagy a fiókod még nem adhat élőben. Kérd le újra a kulcsot.
+1291|Adás közben megszakadt az internet, és nem tért vissza. Ellenőrizd a kapcsolatot, és indítsd újra az adást.
+1292|Az alkalmazás nem érte el a platformot. Ellenőrizd, hogy működik-e az internet, és jó-e a szerver.
+1293|Az adás hiba miatt leállt. Indítsd újra. Ha megismétlődik, nézd meg lent, mit kér a platform.
+1294|Lépj be a Twitch-fiókoddal, vagy illeszd be a kulcsot. Utána nyomd meg: Élőbe lépés.
+1295|Nyomd meg: Kulcs lekérése, és másold ki a kulcsot az oldalon. Az alkalmazás magától elmenti.
+1296|Nyomd meg: Kulcs lekérése, és másold ki az oldalon a szervert és a kulcsot. Az alkalmazás mindkettőt elmenti.
+1297|Másold ki a szervert és a kulcsot a platform oldalán, és illeszd be ide mindkettőt.
+1298|A Kick kétlépcsős azonosítást kérhet a fiókodhoz.
+1299|Eltünteti a blokok közti hézagokat, hogy több férjen el.
+1300|Az utolsó másodperceket rövid videóba menti kattintásra, gyorsbillentyűre vagy hangra.
+1301|A felvételeid és klipjeid, megnézésre és szerkesztésre készen.
+1302|Húzd bármelyik blokkot, ahová szeretnéd, és méretezd át.
+1303|Ez látszik az adásban, amíg kicsit elmész.
+1304|Senki sem hall, amíg a szünet látszik.
+1305|Az alkalmazás kis sávvá válik, így egy képernyőn játszhatsz és kezelheted az adást.
+1306|Megfordítja a képet, mint egy tükör.
+1307|Mennyire legyen homályos a háttér mögötted.
+1308|Mindent nagyít vagy kicsinyít az alkalmazásban. Az adás nem változik.
+1309|A fő gombok és a kiválasztott elemek színe.
+1310|Az alkalmazás színeit módosítják. Az adás nem változik.
+1311|A mikrofon, amely a hangodat az adásba viszi.
+1312|Chatbot
+1313|Válaszol a parancsokra, közleményeket küld és vigyáz a Twitch-chatre.
+1314|Még engedélyezni kell, hogy írjon a chatedbe.
+1315|A megnyitott chat egy másik csatornáé.
+1316|A Twitch visszatartotta a bot utolsó üzenetét.
+1317|Kész. A te fiókodból ír.
+1318|Engedélyezés a Twitchen
+1319|A csatornám chatjének megnyitása
+1320|Engedélyezd a Twitchet a böngészőben, hogy a bot írhasson a chatbe.
+1321|Bot bekapcsolva.
+1322|Bot kikapcsolva.
+1323|A Twitch nem engedte a botot. Engedélyezd újra.
+1324|Vigyázás a chatre
+1325|Káromkodás törlése
+1326|Portugál, angol és spanyol listát tartalmaz.
+1327|További tiltott szavak
+1328|Szavak vesszővel elválasztva
+1329|Linkek törlése
+1330|Te, a moderátorok és a VIP-ek továbbra is küldhettek.
+1331|Kiabálás és ismétlés törlése
+1332|Csupa nagybetű, vagy többször ugyanaz az üzenet.
+1333|Szóljon a chatben törléskor
+1334|Parancsok
+1335|Új parancs
+1336|Koppints a válasz megírásához
+1337|Írd meg a választ
+1338|Írd meg a parancsot és a választ.
+1339|Ez a parancs már létezik.
+1340|A válaszban a {nome}, {jogo} és {tempo} helyére az aktuális név, játék és idő kerül.
+1341|Automatikus közlemények
+1342|Új közlemény
+1343|Írd meg a közleményt
+1344|Csak élőben, és ha beszélgetnek.
+1345|Időköz:
+1346|Először a csatornán
+1347|Üdvözlés
+1348|Üdv, {nome}! Érezd otthon magad.
+1349|Parancsok: {comandos}
+1350|{tempo} óta vagyok élőben.
+1351|Az adás még nem kezdődött el.
+1352|Most játszom: {jogo}
+1353|Tetszik? Kövesd a csatornát, hogy ne maradj le a következő adásról.
+1354|{nome}, kérlek, itt ne káromkodj.
+1355|{nome}, link csak engedéllyel.
+1356|{nome}, kérlek, ne kiabálj és ne ismételj.
+1357|Mappa
+1358|Húzd ide
+1359|Mappába tesz
+1360|Új mappa
+1361|Mi van benne
+1362|Mappa létrehozva. Írd be a nevét, és nyomj Entert.
+1363|A mappában. Mostantól együtt mozognak.
+1364|A mappán kívül.
+1365|Jelenet elrejtése
+1366|Kész jelenetek
+1367|Jelenet elrejtve. Bármelyik jeleneten jobb gombbal visszahozható.
+1368|A jelenet visszakerült a listára.
+1369|Előbb hozz létre egy saját jelenetet, hogy legyen hova váltani.
+1370|Válts jelenetet, mielőtt ezt elrejted.
+1371|Rejtett jelenetek. Kattints a visszahozásukhoz.
+1372|Zene megjelenése
+1373|Sáv
+1374|Forgó lemez
+1375|Lemez címmel
+1376|Csak borító
+1377|Borító címmel
+1378|Csak cím
+1379|Kerek borító idővel
+1380|Bekerült az adásba. Jobb gombbal módosítható a zene megjelenése.
+1381|Profilkép a sávon
+1382|Szüneteltetve
+1383|Széles
+1384|Kompakt
+1385|Adatvédelem és feltételek
+1386|Adatvédelem
+1387|Felhasználási feltételek
+1388|Licencek
+1389|Ez a szöveg portugálul van.
+1390|Klip indítása
+1391|Klip vége
+1392|A klip készül. A befejezéshez mondd: “terminar clipe”.
+1393|Nem indult klip. Mondd: “iniciar clipe”.
+1394|Klip készül: {}
+1395|A klip nem indult el. Lásd: log.txt.
+1396|A klip készül.
+1397|Zene nélkül a VOD-ban
+1398|Élő adás zene nélkül
+1399|Ez a hang zene
+1400|A zene szól az élő adásban, de nem marad a Twitch VOD-ban.
+1401|A zene újra bekerül a VOD-ba.
+1402|A YouTube úgy menti az adást, ahogy elhangzott. Ezért a zene oda nem jut el, de te továbbra is hallod.
+1403|A zene újra a YouTube-ra is megy.
+1404|Ez a hang kimarad a VOD-ból és a YouTube-ból, ha ez a beállítás be van kapcsolva a Platformoknál.
+1405|Ez a hang már nem számít zenének.
+1406|A programok szétválasztása nélkül a gép teljes hangja kimarad.
+1407|Simone megnyitása…
+1408|Gondolkodom…
+1409|Simone készen áll. Szólíthatod.
+1410|A saját szavaiddal is ért, MI-vel
+1411|Úgy beszélsz, ahogy szeretnél, és ő megérti. Bekapcsolva 4 GB memóriát használ.
+1412|Simone MI letöltése
+1413|Simone MI letöltése folyamatban
+1414|Fájlok ellenőrzése. Egy percig tart…
+1415|Az MI-vel a magad módján kérhetsz, portugálul: “Simone, muda o jogo para Valorant”. 3,6 GB, ingyenes. Minden a PC-den fut: a hangod nem kerül ki az internetre.
+1416|Letöltöd a 3,6 GB-ot? Ingyenes.
+1417|Letöltés
+1418|Leállítottam. Ami már letöltődött, megmarad.
+1419|MI törlése a PC-ről
+1420|Törlöd Simone MI-jét erről a PC-ről?
+1421|Az MI törölve. Bármikor újra letöltheted.
+1422|Simone MI-je készen áll.
+1423|Ezen a PC-n kevés a memória az MI-hez. A kész mondatok továbbra is működnek.
+1424|Nincs elég hely a lemezen. Simone MI-jének 6 GB szabad hely kell.
+1425|Megszakadt az internet. Kattints a Letöltés gombra a folytatáshoz.
+1426|A fájl hibás volt, ezért törlődött. Próbáld meg újra letölteni.
+1427|A letöltés leállt. Kattints a Letöltés gombra a folytatáshoz.
+1428|Simone nem nyílt meg. Próbáld újra.
+1429|Simone nem találta a mikrofont. Magától újra megpróbálja.
+1430|Simone MI-je nem nyílt meg. Egyelőre a kész mondatok működnek.
+1431|Szeretnél most élőbe menni? Mondd: “sim” vagy “não”.
+1432|Biztosan befejezed az élőt? Mondd: “sim” vagy “não”.
+1433|Rendben, hagytam, ahogy volt.
+1434|Már élőben vagy.
+1435|Nem vagy élőben.
+1436|Játék keresése a Twitchen…
+1437|Az élő címe: 
+1438|Az élő játéka: 
+1439|Jelenet: 
+1440|Ezt nem tudom megcsinálni.
+1441|Verzió

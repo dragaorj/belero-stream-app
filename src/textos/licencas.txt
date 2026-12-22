@@ -1,0 +1,31 @@
+# Licenças
+Última atualização: 22 de dezembro de 2026
+O Belero Stream é um programa livre, sob a GNU GPL, versão 3. Estas são as peças de outras pessoas que ele usa.
+## Motor e vídeo
+- libobs, do projeto OBS: cenas, live e gravação. GPL 2 ou posterior.
+- obs-ffmpeg-mux e obs-nvenc-test, do projeto OBS: clipes, gravação e codificação. GPL 2 ou posterior.
+- Método do FidelityFX Super Resolution 1.0, © 2021 Advanced Micro Devices: nitidez da webcam. MIT.
+## Fundo da webcam
+- MediaPipe Selfie Segmentation, do Google. Apache 2.0.
+- Robust Video Matting, de Peter Lin e outros. GPL 3.
+- Parakeet TDT 0.6B v3, da NVIDIA, convertido pelo projeto sherpa-onnx: o ouvido da Simone. CC BY 4.0.
+- Qwen3.5 4B, da equipe Qwen (Alibaba Cloud), convertido pela Unsloth: o entendimento da Simone. Apache 2.0.
+- Kokoro, de hexgrad: a voz da Simone. Apache 2.0. A pronúncia vem do eSpeak NG. GPL 3.
+- Silero VAD, da equipe Silero: percebe quando alguém fala. MIT.
+- sherpa-onnx, do projeto k2-fsa. Apache 2.0.
+- llama.cpp e ggml, de Georgi Gerganov e outros. MIT.
+- ONNX Runtime, da Microsoft. MIT.
+- LLVM OpenMP, do projeto LLVM. Apache 2.0 com exceções do LLVM.
+## Letras
+- Chakra Petch, © 2018 The Chakra Petch Project Authors. SIL OFL 1.1.
+- Google Sans, © 2025 The Google Sans Project Authors. SIL OFL 1.1.
+- Inter, © 2020 The Inter Project Authors. SIL OFL 1.1.
+- Montserrat, © 2011 The Montserrat Project Authors. SIL OFL 1.1.
+## Marcas
+Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X, LinkedIn, Spotify e OBS são marcas dos donos delas. As logos aparecem só para mostrar para onde a live vai ou qual serviço está em uso.
+@ Projeto OBS|https://obsproject.com
+@ Licença GNU GPL 3|https://www.gnu.org/licenses/gpl-3.0.html
+@ Licença SIL OFL 1.1|https://openfontlicense.org
+@ Robust Video Matting|https://github.com/PeterL1n/RobustVideoMatting
+@ Parakeet TDT 0.6B v3|https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+@ Creative Commons BY 4.0|https://creativecommons.org/licenses/by/4.0/

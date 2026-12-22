@@ -1,0 +1,68 @@
+# Política de privacidade
+Última atualização: 22 de dezembro de 2026
+O Belero Stream é um programa de live para Windows, feito pela FYW. Esta página conta o que ele guarda, o que ele envia e como você apaga tudo.
+## Em resumo
+- O Belero Stream não tem servidor próprio. A FYW não recebe seus vídeos, suas chaves, seu chat nem suas estatísticas.
+- O app não tem anúncios, não mede o que você faz e não envia relatórios de erro.
+- O que você configura fica no seu computador.
+- Os dados só saem dele quando vão para um serviço que você usa, como a Twitch, para medir a sua conexão ou para o motor do OBS procurar atualizações.
+## O que fica no seu computador
+Os ajustes ficam na pasta %APPDATA%\Belero Stream. As gravações ficam em Vídeos\Belero Stream, ou na pasta que você escolher. Os clipes ficam sempre em Vídeos\Belero Stream\Clipes.
+- Contas e chaves: as chaves das lives, a autorização da Twitch, o segredo do LivePix e a chave do YouTube ficam protegidos pelo Windows e só abrem no seu usuário deste computador.
+- Ajustes sem essa proteção: seu nome, os canais, o nome da conta da Twitch, os títulos, os servidores das lives, o ID do LivePix, os aparelhos escolhidos, a janela capturada, os programas de som, os botões do Deck, os textos da cena, os nomes dos convidados e os caminhos dos arquivos que você usa.
+- Bot do chat: as palavras proibidas, os comandos e os avisos que você escreveu, também sem essa proteção.
+- Imagens da cena: cópias de algumas imagens, convertidas para aparecer na live.
+- Endereços das peças da cena: links de alertas e das salas de convidados também ficam sem essa proteção. Trate esses links como senhas.
+- Histórico das lives: título, duração, números e o que aconteceu nela, como inscrições, presentes, bits, raids e apoios, com o nome da pessoa e o valor. Nos apoios do LivePix, fica também a mensagem.
+- Perfil: a foto que você escolher e uma cópia da foto do seu canal na Twitch.
+- Registros técnicos: a última sessão do app e os travamentos. Eles podem trazer nomes de aparelhos, de peças da cena e de programas, caminhos de arquivos, o servidor da live e quais comandos de voz foram reconhecidos. Ninguém os recebe, a não ser que você envie.
+- Páginas da web na cena: elas podem guardar cookies e arquivos próprios na pasta do app.
+O chat da Twitch passa só pela memória. As mensagens comuns não são gravadas em arquivo de texto. Se você mostrar o chat na live, elas aparecem também nas gravações e nos clipes.
+## Câmera, microfone, som e tela
+- A câmera e o microfone abrem junto com o app, para você ver a prévia e os medidores.
+- Desligar o microfone no app tira o som dele da live e das gravações, mas o aparelho continua aberto.
+- “Webcam sempre pronta” já vem ligada: a câmera fica aberta, com a luz acesa, mesmo com a webcam desligada na cena. Para fechar a câmera, desligue essa opção e a webcam e espere uns 2 minutos. Fechar o app fecha os dois aparelhos.
+- Imagem e som só saem do computador quando você entra ao vivo, faz o teste de transmissão ou conversa com convidados. Eles só viram arquivo quando você grava, faz um clipe ou liga a opção de gravar junto com a live.
+- Com os clipes ligados, os últimos segundos ficam na memória e só vão para o disco quando você pede.
+- Se você mostrar um monitor inteiro, tudo o que aparecer nele pode ir para a live, até notificações.
+- O recorte de fundo é feito no seu computador. Ele só separa pessoa e fundo: não reconhece rostos nem cria dados biométricos.
+- O comando de voz vem desligado. Sem a IA, quem reconhece as frases é o Windows. Com a IA da Simone, tudo acontece dentro do seu PC: ela ouve pelo microfone enquanto está ligada, não grava o que você diz e não envia a sua voz para a internet. Em nenhum dos dois casos o app grava ou envia esse áudio. Quando você toca em baixar a IA, os arquivos vêm do GitHub e do Hugging Face, que veem o seu IP, como em qualquer download.
+- O nome e a capa da música vêm do Windows. O app não entra na sua conta do Spotify.
+## Teclado e área de transferência
+- Os atalhos avisam o app só quando você aperta as combinações escolhidas. O app não registra o que você digita.
+- O teclado virtual não guarda o que você escreve nele.
+- Depois que você clica em “Pegar minha chave”, o app olha o que você copiar por até 5 minutos, para achar a chave da live. Ele aproveita só a chave ou o servidor e limpa a área de transferência quando acha a chave. Se o histórico do Windows (tecla Windows + V) estiver ligado, apague a chave por lá também.
+## Serviços que o app usa
+Cada serviço recebe o que precisa para funcionar e também o seu endereço de internet (IP), como em qualquer site. O que ele faz com isso segue a política dele.
+- Plataformas de live: recebem o vídeo, o som e a sua chave, direto do seu computador, quando você entra ao vivo ou faz o teste de transmissão. Na Twitch e no YouTube, essa conexão não tem criptografia. Nas outras, depende do servidor: os que começam com rtmps:// têm.
+- Twitch: se você entrar com a conta, o app lê a chave da live, o título, o jogo, a foto, quantas pessoas assistem e o total de seguidores. Ele muda o título e o jogo quando você pede. Se você ligar o bot, ele também escreve no chat e apaga mensagens.
+- Chat da Twitch: é lido como visitante, por uma conexão sem criptografia. Só o nome do canal é enviado.
+- Medidor de internet: para medir o tempo de resposta, o app abre uma conexão com a Twitch a cada 5 segundos enquanto o medidor estiver na tela, mesmo sem conta. Ele já vem ligado. Nenhum conteúdo é enviado.
+- Projeto OBS: quando o app abre, o motor do OBS pode procurar atualizações no site obsproject.com, que recebe a versão do motor. Nada da sua live é enviado.
+- YouTube: os números do painel usam os Serviços de API do YouTube, com uma chave criada por você. O app envia a chave e o canal e recebe os números da live, as mensagens do chat com o nome de quem escreveu e os apoios. Das mensagens comuns, ele só conta quantas são e quantas pessoas escreveram. Ao usar essa parte, valem também os Termos do YouTube e a Política de Privacidade do Google.
+- LivePix: o app usa o ID e o segredo criados por você e recebe o nome, o valor e a mensagem de quem apoiou.
+- Convidados: a conversa usa o VDO.Ninja, um serviço de outra equipe. A conexão costuma ser direta, então cada pessoa pode ver o IP da outra. Quando ela não funciona, a imagem e o som passam por um servidor usado pelo VDO.Ninja, que pode ficar em outro país. O link leva o nome do convidado, a sala e a senha. Para você falar, o app abre uma aba no seu navegador com o microfone e o nome do seu canal. Feche essa aba no fim: fechar o app não a fecha.
+- Páginas da web que você adicionar e plugins do OBS: seguem as regras de quem os criou. O app abre sozinho os plugins compatíveis já instalados no seu OBS e não controla o que eles enviam.
+@ Termos do YouTube|https://www.youtube.com/t/terms
+@ Política de Privacidade do Google|https://policies.google.com/privacy
+@ Aviso de Privacidade da Twitch|https://www.twitch.tv/p/legal/privacy-notice/
+@ Privacidade do VDO.Ninja|https://docs.vdo.ninja/help/privacy-and-security-details/vdo.ninja-privacy-policy
+## Dados do seu público e dos convidados
+O histórico guarda nomes, valores e mensagens de quem apoiou a live. As gravações podem ter a voz e a imagem de convidados. Você decide o que fazer com esses dados: avise as pessoas e guarde só o necessário.
+## Estúdios que você exporta
+O arquivo de um estúdio não leva as chaves das lives, do LivePix nem do YouTube. Ele leva o resto: seu nome, o canal, a conta da Twitch, os títulos, os endereços dos alertas, os links das salas de convidados com a senha, os programas de som, os botões do Deck e os caminhos dos seus arquivos. Mande só para quem você confia.
+## Como apagar
+Os dados ficam no computador até você apagar. “Redefinir tudo” volta os ajustes ao padrão, mas não apaga contas nem histórico.
+- Twitch: fora da live, abra Configurações > Perfil e aperte “Sair de” com o nome da sua conta. O app apaga a autorização, a chave e a foto do canal, e pede à Twitch para cancelar. Para conferir, ou se você trocou a chave na mão, abra Configurações > Conexões no site da Twitch.
+- Chat da Twitch: o nome do canal continua salvo, e o app segue lendo o chat público dele. Para parar, apague o nome no campo do canal.
+- YouTube e LivePix: no painel da live, abra “Conectar contas”, apague a chave no campo dela e aperte Pronto. Para que ela pare de valer, apague também no Google Cloud ou no LivePix. Apagar no app não apaga nada no site de cada um.
+- Histórico das lives: sair das contas não apaga o que já foi guardado. Feche o app e apague a pasta “lives”, dentro da pasta do app.
+- Tudo: saia da Twitch, feche o app e apague a pasta %APPDATA%\Belero Stream. Gravações e clipes você apaga na pasta deles.
+## Seus direitos
+A Lei Geral de Proteção de Dados (LGPD) garante, entre outros, o direito de saber quais dados uma empresa tem sobre você e com quem ela os compartilhou, corrigir, apagar, levar para outro serviço e retirar uma autorização que você deu. Como a FYW não recebe os dados do app, quem consulta e apaga é você, no seu computador. Para dados guardados pelas plataformas, fale com cada uma. Se você escrever para a FYW, seu contato será usado só para responder, e você pode pedir para apagar a conversa. Você também pode reclamar à Agência Nacional de Proteção de Dados (ANPD).
+## Crianças e adolescentes
+O app não pede idade e não é feito para crianças. Cada plataforma tem uma idade mínima, e o VDO.Ninja pede 16 anos ou mais. Quem tem menos de 18 anos deve usar o app com a autorização de um responsável.
+## Mudanças
+Se o app passar a guardar ou enviar algo novo, esta página muda antes, com a data nova no começo.
+## Contato
+{CONTATO}

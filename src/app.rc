@@ -1,0 +1,65 @@
+1 ICON "../assets/belero1.ico"
+2 ICON "../assets/belero2.ico"
+3 ICON "../assets/belero3.ico"
+4 ICON "../assets/belero4.ico"
+5 ICON "../assets/belero5.ico"
+6 ICON "../assets/belero6.ico"
+10 RCDATA "../assets/Inter-Regular.ttf"
+11 RCDATA "../assets/Inter-SemiBold.ttf"
+12 RCDATA "../assets/Inter-Medium.ttf"
+13 RCDATA "../assets/ChakraPetch-Bold.ttf"
+14 RCDATA "../assets/GoogleSans-Regular.ttf"
+15 RCDATA "../assets/GoogleSans-SemiBold.ttf"
+16 RCDATA "../assets/Montserrat-Regular.ttf"
+17 RCDATA "../assets/Montserrat-SemiBold.ttf"
+100 RCDATA "idiomas/pt-BR.txt"
+101 RCDATA "idiomas/en-US.txt"
+102 RCDATA "idiomas/es-ES.txt"
+103 RCDATA "idiomas/pt-PT.txt"
+104 RCDATA "idiomas/fr-FR.txt"
+105 RCDATA "idiomas/de-DE.txt"
+106 RCDATA "idiomas/it-IT.txt"
+107 RCDATA "idiomas/nl-NL.txt"
+108 RCDATA "idiomas/sv-SE.txt"
+109 RCDATA "idiomas/pl-PL.txt"
+110 RCDATA "idiomas/cs-CZ.txt"
+111 RCDATA "idiomas/hu-HU.txt"
+112 RCDATA "idiomas/ro-RO.txt"
+113 RCDATA "idiomas/tr-TR.txt"
+114 RCDATA "idiomas/id-ID.txt"
+115 RCDATA "idiomas/vi-VN.txt"
+116 RCDATA "idiomas/el-GR.txt"
+117 RCDATA "idiomas/ru-RU.txt"
+118 RCDATA "idiomas/uk-UA.txt"
+119 RCDATA "idiomas/ja-JP.txt"
+120 RCDATA "idiomas/ko-KR.txt"
+121 RCDATA "idiomas/zh-CN.txt"
+122 RCDATA "idiomas/zh-TW.txt"
+123 RCDATA "idiomas/hi-IN.txt"
+124 RCDATA "idiomas/ar-SA.txt"
+200 RCDATA "pessoa.onnx"
+201 RCDATA "pessoa_video.onnx"
+300 RCDATA "textos/privacidade.txt"
+301 RCDATA "textos/termos.txt"
+302 RCDATA "textos/licencas.txt"
+303 RCDATA "textos/contato.txt"
+#include "versao.h"
+1 VERSIONINFO
+FILEVERSION VERSAO_NUM
+PRODUCTVERSION VERSAO_NUM
+BEGIN
+	BLOCK "StringFileInfo"
+	BEGIN
+		BLOCK "040904b0"
+		BEGIN
+			VALUE "FileDescription", "Belero Stream"
+			VALUE "ProductName", "Belero Stream"
+			VALUE "FileVersion", VERSAO
+			VALUE "ProductVersion", VERSAO
+		END
+	END
+	BLOCK "VarFileInfo"
+	BEGIN
+		VALUE "Translation", 0x409, 1200
+	END
+END

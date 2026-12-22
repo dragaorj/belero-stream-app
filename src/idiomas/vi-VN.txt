@@ -1,0 +1,1441 @@
+1|Tối
+2|Sáng
+3|Hồng
+4|Hồng nhạt
+5|Xám
+6|Tím
+7|Kính sáng
+8|Kính tối
+9|Chanh
+10|Xanh dương
+11|Tím violet
+12|San hô
+13|Hồng dịu
+14|Không màu
+15|Màu của bạn
+16|Studio
+17|Phát sóng
+18|Tùy chọn
+19|Webcam
+20|Tiếng
+21|Tạm nghỉ
+22|Clip
+23|Giao diện
+24|Mọi thứ sẵn sàng.
+25|Inter SemiBold
+26|Khóa Twitch
+27|Khóa YouTube
+28|Khóa Kick
+29|Khóa TikTok
+30|Máy chủ Kick
+31|Máy chủ TikTok
+32|Tên kênh
+33|Thông báo của bạn
+34|Nhập tiêu đề
+35|Nhập nội dung
+36|Dán địa chỉ
+37|Đặt tên
+38|Đang tạm nghỉ: người xem thấy thông báo của bạn.
+39|Bạn đã quay lại.
+40|Kết thúc bản thử ngay?
+41|Kết thúc buổi live ngay?
+42|Kết thúc
+43|Đang kết thúc live…
+44|Đang kết nối…
+45|Đang ghi.
+46|Đang lưu clip…
+47|Clip vẫn đang bật. Thử lại sau giây lát.
+48|Đã bật clip. Lần nhấn tới mình lưu vài giây gần nhất.
+49|Đã tắt lệnh giọng nói.
+50|Đã bật lệnh giọng nói. Hãy nói “clipa isso”.
+51|Phím tắt này đang được chương trình khác dùng.
+52|Đã bật webcam.
+53|Đã ẩn webcam.
+54|Thử live
+55|Đang live
+56|Đang kết nối
+57|Đang nối lại
+58|Thiếu khóa
+59|Sẵn sàng
+60|Micro
+61|Âm thanh PC
+62|Tắt tiếng
+63|Chỉ bỏ khỏi bảng; âm thanh vẫn chạy. Muốn lấy lại, dùng nút + ở Âm thanh.
+64|Đã lưu khung hình.
+65|Kéo màn hình trong xem trước. Con lăn chuột để thu phóng.
+66|Xong
+67|Thường
+68|Toàn bộ
+69|Lấp đầy
+70|Kéo màn hình. Con lăn để thu phóng.
+71|Kéo màn hình
+72|Xem trước
+73|Ngang
+74|Dọc
+75|Đầy đủ
+76|Chưa có âm thanh. Dùng + để hiện hoặc thêm.
+77|Nhẹ
+78|Cân bằng
+79|Vừa
+80|Tối đa
+81|Tùy chỉnh
+82|Chọn độ phân giải và bitrate theo ý bạn.
+83|Hình + webcam
+84|Chỉ webcam
+85|Chỉ màn hình
+86|Nghỉ giữa giờ
+87|Cả hai
+88|Webcam lớn
+89|Không webcam
+90|Sắp quay lại
+91|Đã đổi cảnh.
+92|Bạn có thể tạo tối đa sáu cảnh riêng. Xóa một cảnh để tạo cảnh khác.
+93|Đã tạo cảnh từ những gì đang trên màn hình. Nhập tên rồi nhấn Enter.
+94|Đã xóa cảnh.
+95|Belero Stream không còn hiện trong live và bản ghi.
+96|Belero Stream lại hiện trong live.
+97|Trang web
+98|Thông báo, mục tiêu và widget
+99|Ảnh hoặc GIF
+100|Logo, khung, sticker
+101|Video hoặc nhạc
+102|Phát lặp lại
+103|Văn bản
+104|Một câu trong live
+105|Cửa sổ hoặc game
+106|Thêm một cửa sổ
+107|Màn hình khác
+108|Thêm một màn hình
+109|Webcam khác
+110|Thêm một camera
+111|Bắt hình game
+112|Game toàn màn hình
+113|Trình chiếu
+114|Thư mục ảnh
+115|Màu
+116|Nền một màu
+117|Nhạc
+118|Micro khác
+119|Âm thanh ứng dụng
+120|Đầu ra âm thanh khác
+121|Xong, đã đổi.
+122|Đang mở trang…
+123|Không thêm được. Xem log.txt.
+124|Đã thêm âm thanh. Âm lượng ở bảng Âm thanh.
+125|Đã vào live. Kéo trong xem trước và kéo góc để đổi kích thước.
+126|Đã lưu bộ lọc vào Bộ lọc của tôi.
+127|Đã lưu tên cảnh.
+128|Hãy dán địa chỉ trang trước.
+129|Hãy nhập văn bản trước.
+130|Ảnh
+131|Nhạc và hiệu ứng
+132|Video và nhạc
+133|Game
+134|Thêm vào cảnh
+135|Nhạc, micro hoặc ứng dụng
+136|Thêm
+137|Lưu
+138|Dán địa chỉ của thông báo, mục tiêu hoặc widget. Trang nào cũng được, như LivePix, StreamElements và Streamlabs.
+139|Văn bản hiện trong live. Sau đó chỉ cần kéo trong xem trước.
+140|Hiện chưa tìm thấy gì.
+141|Quay lại
+142|Hiển thị gì
+143|Webcam nào
+144|Màn hình
+145|Cửa sổ đang mở
+146|Bộ lọc
+147|Hình dạng và kích thước
+148|Đã đổi webcam.
+149|Đang hiện màn hình.
+150|Chỉ hiện cửa sổ này.
+151|Chế độ một màn hình
+152|Ẩn ứng dụng này
+153|Cảnh
+154|Tiêu đề live
+155|Phát đến đâu
+156|Chat
+157|Cảnh riêng
+158|Mới
+159|Cảnh mới
+160|Đang phát
+161|Cảnh này
+162|Màn hình
+163|Cửa sổ
+164|Màn hình
+165|Thêm màn hình khác
+166|Thêm cửa sổ khác
+167|Căn khung màn hình
+168|Lấp đầy, không viền
+169|Hiện chuột
+170|Bộ lọc màn hình
+171|Ghi vào PC
+172|Thêm nữa
+173|Lật gương
+174|Chat trong live
+175|Nhập kênh Twitch ở Chat để tin nhắn hiện trong live.
+176|Bộ đếm live
+177|Dọc
+178|Ngang
+179|Giảm âm PC khi tôi nói
+180|Giảm khi tôi nói
+181|Hạ khi nói
+182|Hiện trong live
+183|Chất lượng
+184|Đổi tiêu đề trên web
+185|Đổi trên web
+186|Trên web, bấm sao chép khóa. Khóa tự vào đây.
+187|Trên web, sao chép máy chủ rồi đến khóa. Chúng tự vào đây.
+188|sk_[A-Za-z0-9_-]+
+189|Đã lưu máy chủ. Giờ hãy sao chép khóa.
+190|Kết thúc live để đổi nền tảng.
+191|Kết thúc live để đổi mục này.
+192|Phát live đến đây
+193|Đang chờ bạn sao chép
+194|Lấy khóa của tôi
+195|Thử live kín
+196|Đã bật thử: chỉ Twitch nhận, không ai xem được.
+197|Đã tắt thử: buổi live tới là thật.
+198|Đang ghi
+199|Ghi vào PC
+200|Ghi
+201|Chat Twitch
+202|Đã kết nối
+203|Chưa có tin nhắn. Tin nhắn sẽ hiện ở đây.
+204|Nhập tên kênh bên dưới rồi nhấn Enter để xem chat.
+205|Độ phân giải
+206|Khung/giây
+207|Bitrate video
+208|Bitrate âm thanh
+209|Bộ mã hóa
+210|Tự động
+211|Card đồ họa
+212|Bộ xử lý
+213|Kiểm soát tốc độ
+214|CBR, cố định
+215|VBR, thay đổi
+216|Keyframe
+217|Preset
+218|Hồ sơ
+219|Khung B
+220|Bộ lọc tỉ lệ
+221|Bicubic
+222|Thử kết nối lại
+223|Không
+224|10 lần
+225|20 lần
+226|50 lần
+227|Muốn đổi, hãy kết thúc live, bản ghi và clip.
+228|Nếu phân vân, cứ để nguyên. P1 nhẹ hơn, P7 đẹp hơn.
+229|Theo live
+230|Cao
+231|Rất cao
+232|Bitrate
+233|Định dạng video
+234|Tệp
+235|Khi xong
+236|Mở thư mục
+237|Không mở
+238|Thư mục bản ghi
+239|Đổi
+240|Các bản ghi sau sẽ vào thư mục này.
+241|HEVC và AV1 làm tệp nhỏ hơn với cùng chất lượng, nhưng một số chương trình không mở được. MKV không bị mất nếu PC tắt giữa chừng. 4K nét hơn khi màn hình hoặc game trên 1080p.
+242|Nền tảng
+243|Bật bao nhiêu tùy bạn. Tất cả nhận live cùng lúc.
+244|Chính
+245|Live nâng cao
+246|Bản ghi
+247|Chất lượng live
+248|Twitch yêu cầu tối đa 6.000 kbps. Cao hơn có thể bị từ chối.
+249|720p, 30 fps, 3.000 kbps. Cho mạng yếu.
+250|720p, 60 fps, 4.500 kbps. Hợp với đa số.
+251|1080p, 60 fps, 6.000 kbps. Cần mạng tốt.
+252|Chất lượng bản ghi
+253|Giống live
+254|Dùng cùng chất lượng với live.
+255|Độ trễ live
+256|Không
+257|Chống ghost: người xem thấy game bị trễ.
+258|Ngang
+259|Lấy khóa ở đâu?
+260|Twitch: Bảng điều khiển > Cài đặt > Phát trực tiếp.\nYouTube: Studio > Tạo > Phát trực tiếp.\nCác nền tảng khác cũng hiện địa chỉ máy chủ.\nKhóa chỉ lưu trên PC này. Đừng cho ai xem.
+261|Không tìm thấy gì. Hãy kết nối rồi mở lại màn hình này.
+262|Cài đặt
+263|Chung
+264|Phát sóng
+265|Âm thanh
+266|Video
+267|Phím tắt
+268|Bảng và menu
+269|Nâng cao
+270|Khi đóng, giữ ở khay hệ thống
+271|Ứng dụng vẫn chạy cạnh đồng hồ.
+272|Webcam luôn sẵn sàng
+273|Hiện ngay. Đèn camera vẫn sáng.
+274|Ẩn Belero Stream
+275|Cửa sổ này không hiện trong live và bản ghi.
+276|Khi thu nhỏ, chỉ còn webcam và thanh nhỏ.
+277|Webcam nổi
+278|Ảnh thu nhỏ live
+279|Giao diện và màu
+280|Đặt lại tất cả
+281|Kích thước và chất lượng live
+282|Khóa và máy chủ
+283|Giảm ồn micro
+284|Tắt tiếng micro khi nghỉ
+285|Thêm âm thanh
+286|Bộ lọc micro
+287|Lấp đầy màn hình, không viền đen
+288|Phím clip
+289|Nghỉ và quay lại bằng F8
+290|Clip bằng giọng nói
+291|Hãy nói: clipa isso.
+292|Vị trí menu
+293|Trái
+294|Phải
+295|Trên
+296|Kéo một bảng đè lên bảng khác
+297|Dưới
+298|Thu gọn
+299|Sát nhau
+300|Về bình thường
+301|Trên, trái
+302|Trên, giữa
+303|Trên, phải
+304|Giữa, trái
+305|Chính giữa
+306|Giữa, phải
+307|Dưới, trái
+308|Dưới, giữa
+309|Dưới, phải
+310|Tự nhiên
+311|Ấm
+312|Lạnh
+313|Rực rỡ
+314|Đen trắng
+315|Điện ảnh
+316|Cổ điển
+317|Hoàng hôn
+318|Dịu
+319|Phòng tối
+320|Ánh sáng
+321|Tương phản
+322|Lạnh hoặc ấm
+323|Độ nét
+324|Lật gương webcam
+325|Xóa phông xanh
+326|Có sẵn và của tôi
+327|Chỉnh
+328|Bộ lọc của tôi
+329|Đã áp dụng bộ lọc.
+330|Xóa bộ lọc này?
+331|Xóa
+332|Đã xóa bộ lọc.
+333|Lưu bộ lọc hiện tại
+334|Thêm LUT
+335|LUT màu
+336|LUT trên webcam.
+337|Bộ lọc OBS
+338|Khác
+339|Chọn
+340|Chọn tệp
+341|Tệp
+342|Thêm bộ lọc
+343|Chưa có bộ lọc. Giống như trong OBS: màu, LUT, cắt, chroma key, độ nét, gain, compressor và nhiều hơn.
+344|Đã gỡ bộ lọc.
+345|Bộ lọc này không mở được. Xem log.txt.
+346|Bộ lọc này không có tùy chỉnh.
+347|Về mặc định
+348|Hình dạng
+349|Camera
+350|Hiện ngay. Đèn camera sáng khi ứng dụng mở, nhưng hình chỉ vào live nếu bạn cho hiện.
+351|Tròn
+352|Bo góc
+353|Vuông
+354|Lục giác
+355|Kéo webcam trong xem trước đến bất kỳ đâu. Kéo góc để đổi kích thước, hoặc dùng chuột phải.
+356|Kích thước trong live dọc
+357|Kích thước
+358|Vị trí camera
+359|Bộ lọc âm PC
+360|Giảm tiếng quạt, bàn phím và ồn nền.
+361|Micro nào
+362|Chế độ nghỉ
+363|Hiện thông báo của bạn với màn hình chạy phía sau. Webcam bị ẩn.
+364|Phủ live bằng thông báo của bạn. Màn hình và webcam bị ẩn.
+365|Tôi về rồi
+366|Nghỉ ngay
+367|Viết câu của bạn hoặc chọn câu có sẵn
+368|Đi vệ sinh, quay lại ngay!
+369|Đi uống nước, quay lại ngay!
+370|5 phút nữa quay lại
+371|Quay lại ngay!
+372|Màn hình chạy phía sau
+373|Nền trơn
+374|Bật và tắt bằng F8
+375|Lệnh giọng nói
+376|Hãy nói “modo pausa”, “voltei pra live” hoặc “clipa isso”.
+377|Giữ vài giây gần nhất
+378|Luôn ghi trong bộ nhớ. Khi có khoảnh khắc hay, bạn lưu lại.
+379|Đã bật clip.
+380|Đã tắt clip.
+381|Độ dài clip
+382|Phím để clip
+383|Clip ngay
+384|Video
+385|Lưu cả buổi live dạng MP4. Chạy được cả khi không live.
+386|Mở thư mục bản ghi
+387|Mở thư mục clip
+388|Hãy nói “clipa isso”, “iniciar clipe” hoặc “terminar clipe”.
+389|Mặc định
+390|Màu nhấn
+391|Một màn hình
+392|Kết thúc thử
+393|Kết thúc live
+394|Thử live
+395|Lên sóng
+396|Dừng
+397|Tạm dừng
+398|Hủy
+399|Lớn hơn
+400|Nhỏ hơn
+401|Di chuyển
+402|Lên
+403|Xuống
+404|Sang trái
+405|Sang phải
+406|Vào giữa
+407|Vị trí
+408|Đưa lên trước
+409|Đưa ra sau
+410|Khóa tại chỗ
+411|Đã khóa tại chỗ.
+412|Đã mở để di chuyển.
+413|Ẩn
+414|Hiện
+415|Đổi địa chỉ
+416|Đổi ảnh
+417|Đổi tệp
+418|Sửa văn bản
+419|Đổi cửa sổ
+420|Đổi màn hình
+421|Đổi camera
+422|Tìm lại game
+423|Đổi thư mục
+424|Đổi màu
+425|Mở lại trang
+426|Xóa khỏi cảnh
+427|Đã xóa khỏi cảnh.
+428|Chỉnh theo ý tôi
+429|Đổi camera
+430|Quay lại game
+431|Webcam toàn màn hình
+432|Ẩn webcam
+433|Hiện webcam
+434|Thêm tùy chỉnh
+435|Hiện một màn hình
+436|Hiện một cửa sổ
+437|Xem tất cả
+438|Ẩn Belero Stream khỏi live
+439|Ẩn màn hình
+440|Hiện màn hình
+441|Bật
+442|Đổi micro
+443|Giảm ồn
+444|Ẩn khỏi bảng
+445|Cấu hình
+446|Chất lượng và độ trễ
+447|Dừng ghi
+448|Mở thư mục video
+449|Ghi 4K.
+450|Đã đổi độ phân giải bản ghi.
+451|Hiện cảnh này
+452|Đổi tên
+453|Xóa cảnh
+454|Màn hình tôi chạy phía sau
+455|Màn hình của bạn hiện phía sau câu chữ.
+456|Nền trơn, không có màn hình tôi
+457|Màn hình của bạn không hiện trong các cảnh chờ.
+458|Micro tắt tiếng
+459|Viết câu
+460|Chọn màn hình
+461|Chọn webcam
+462|Nhạc hoặc hiệu ứng
+463|Gỡ
+464|Đã gỡ âm thanh.
+465|Hiện tiêu đề trong live
+466|Chỉnh chất lượng
+467|Cấu hình nền tảng
+468|Hiện chat trong live
+469|Đổi chỗ với
+470|Kích thước thường ở đây
+471|Đổi giao diện
+472|Các bảng sát nhau
+473|Đưa các bảng về bình thường
+474|Thoát Belero Stream
+475|Mọi thứ đã về mặc định. Tài khoản, cảnh và bộ lọc đã lưu của bạn vẫn còn.
+476|Hãy kết thúc live và bản ghi trước.
+477|Đưa mọi tùy chọn về mặc định?
+478|Chỉnh sửa
+479|Xem
+480|Nguồn
+481|Công cụ
+482|Trợ giúp
+483|Menu bên trái
+484|Menu bên phải
+485|Menu ở trên
+486|Tùy chỉnh các bảng
+487|Độ phân giải bản ghi
+488|Hiện các bản ghi
+489|Thoát
+490|Lấp đầy màn hình
+491|Trả lại khung hình
+492|Khóa webcam
+493|Vị trí webcam
+494|Của webcam
+495|Của màn hình
+496|Của micro
+497|Của âm thanh PC
+498|Xem trước ngang
+499|Xem trước dọc
+500|Xem trước đầy đủ
+501|Các bảng
+502|Thu gọn bên trái
+503|Thu gọn hàng dưới
+504|Thu gọn bên phải
+505|Xóa cảnh này
+506|Bắt màn hình
+507|Bắt cửa sổ
+508|Webcam hoặc card capture
+509|Trình duyệt
+510|Hình ảnh
+511|Trình chiếu ảnh
+512|Nguồn âm thanh
+513|Micro đang bật
+514|Âm thanh PC đang bật
+515|Giảm âm khi tôi nói
+516|Đổi micro
+517|Cài đặt clip
+518|Thoát nghỉ
+519|Tạm nghỉ live
+520|Thông báo nghỉ
+521|Ẩn ứng dụng này khỏi live
+522|Xem nhật ký ứng dụng
+523|Mở thư mục ứng dụng
+524|Belero Stream: đang live
+525|Belero Stream: đang ghi
+526|Belero Stream vẫn mở
+527|Khi đóng, ứng dụng ở lại khay hệ thống, cạnh đồng hồ.
+528|Khi đóng, ứng dụng thoát hẳn.
+529|Bấm biểu tượng này cạnh đồng hồ để mở lại. Muốn thoát, dùng chuột phải.
+530|Mở Belero Stream
+531|Kết thúc live
+532|Đã bật. Bấm Một màn hình hoặc thu nhỏ ứng dụng.
+533|Đã tắt chế độ một màn hình.
+534|Hiện thanh nhỏ
+535|Thu gọn thanh nhỏ
+536|Webcam ở góc dưới
+537|Thoát và mở Belero Stream
+538|Tắt chế độ một màn hình
+539|Ẩn ảnh thu nhỏ
+540|Xem live
+541|Micro tắt tiếng. Bấm để bật.
+542|Trong live, ngang
+543|Trong live
+544|Đang thử live: Twitch nhận, nhưng không ai xem được.
+545|Đã lưu clip vào thư mục clip.
+546|Đã lưu bản ghi. Thư mục đã mở.
+547|Đã lưu bản ghi. Biểu tượng thư mục chỉ ra tệp.
+548|Bạn đang live. Thoát sẽ kết thúc live.
+549|Kết thúc và thoát
+550|Belero Stream cần cài OBS Studio. Hãy cài từ trang chính thức, obsproject.com.
+551|Không bật được công cụ video. Tệp log.txt cho biết lý do.
+552|Chọn ít nhất một nền tảng trong Phát sóng.
+553|Bản ghi không bắt đầu. Xem log.txt.
+554|Clip không bật. Xem log.txt.
+555|Windows đã chặn micro. Hãy cho phép ở Quyền riêng tư > Micro.
+556|Windows không bật được lệnh giọng nói tiếng Bồ Đào Nha.
+557|Thả {} vào đây
+558|Đã lưu khóa: {}. Giờ hãy sao chép máy chủ.
+559|Đã lưu khóa: {}.
+560|Mạng của bạn cần gửi tổng cộng {}.
+561|{}, 60 fps. Tối đa khoảng {} GB mỗi giờ.
+562|{}. Trong Nâng cao có thể đổi từng mục.
+563|Bộ lọc webcam
+564|Bộ lọc {}
+565|{}, đang nghỉ
+566|Đã ghi {}
+567|Đã thử {}
+568|Đã live {}
+569|Đã nghỉ {}
+570|{} nền tảng, {}
+571|{} nền tảng, {}
+572|THỬ  {}
+573|LIVE  {}
+574|Cảnh {}
+575|Bộ lọc của tôi {}
+576|{} đã bật.
+577|{} tắt tiếng.
+578|{} nhận live dọc.
+579|{} nhận live ngang.
+580|Micro ở {}. Bấm để tắt tiếng, cuộn để chỉnh âm lượng.
+581|Ẩn tiêu đề
+582|Ẩn bộ đếm
+583|Ẩn chat
+584|Hiện tiêu đề
+585|Hiện bộ đếm
+586|Hiện chat
+587|Hiện micro
+588|Hiện âm thanh PC
+589|Hiện {}
+590|Bạn đang live: {}.
+591|{}: mất kết nối. Đang thử nối lại…
+592|{}: đã nối lại.
+593|{}: live đã kết thúc.
+594|{} từ chối khóa. Kiểm tra trong Phát sóng.
+595|{}: không kết nối được. Kiểm tra mạng và địa chỉ.
+596|{}: mất kết nối và không nối lại được.
+597|{}: hết dung lượng ổ đĩa.
+598|{} dừng vì lỗi ({}). Xem log.txt.
+599|Thiếu khóa: {}. Dán vào Phát sóng.
+600|Thiếu địa chỉ máy chủ: {}.
+601|Không bắt đầu: {}.
+602|Ngôn ngữ
+603|Đã đổi ngôn ngữ.
+604|Âm thanh PC ở {}. Nhấp để tắt tiếng, cuộn để chỉnh âm lượng.
+605|Âm thanh PC đã tắt. Nhấp để bật.
+606|Nguồn âm thanh PC
+607|Thả vào đây
+608|Thả lên bảng khác để đổi chỗ.
+609|Lưu cả bản dọc
+610|Mỗi bản ghi và clip thành hai tệp.
+611|Hiện Belero Stream trên live
+612|Belero Stream không hiện trên live.
+613|Belero Stream hiện trên live.
+614|Plugin OBS
+615|Windows không mở được ảnh này.
+616|Khóa cảnh
+617|Căn khung webcam
+618|Kéo webcam
+619|Nâng lên 4K
+620|Plugin
+621|Plugin cài trong OBS tự hiện ở đây.
+622|Chỉ trong OBS
+623|Nền
+624|Làm mờ
+625|Xóa nền
+626|Bạn rõ nét, phần còn lại mờ.
+627|Chỉ có bạn, không cần phông xanh.
+628|Độ mờ
+629|Deck
+630|Kéo webcam hoặc màn hình
+631|Kéo đường ở giữa để chia theo ý bạn.
+632|Webcam nổi trên màn hình.
+633|Webcam nổi
+634|Webcam ở trên
+635|Webcam ở dưới
+636|Không có gì để hoàn tác.
+637|Không có gì để làm lại.
+638|Đã hoàn tác. Ctrl+Y để làm lại.
+639|Đã làm lại.
+640|Cắt
+641|Tối dần
+642|Sáng dần
+643|Đẩy
+644|Trượt lên
+645|Phủ
+646|Màn kéo
+647|Chéo
+648|Vòng tròn
+649|Zoom
+650|Làm mờ
+651|Pixel
+652|Rèm lá
+653|Xoay
+654|Nhiễu
+655|Đổi cảnh để xem trực tiếp.
+656|Cảnh đổi ngay, không hiệu ứng.
+657|Thời lượng
+658|Chuyển cảnh
+659|Studio của tôi
+660|Phông chữ
+661|Hoàn tác (Ctrl+Z)
+662|Mở các bảng
+663|Thu gọn các bảng
+664|Đang ẩn trong live
+665|Đang hiện trong live
+666|Căn khung
+667|Hiện tên
+668|Chỉ biểu tượng
+669|Ở giữa: đổi chỗ hai bên. Ở mép: chia không gian.
+670|Bản dọc
+671|Deck nổi
+672|Làm lại (Ctrl+Y)
+673|Tạo studio của tôi
+674|Xem tất cả
+675|Đổi cảnh
+676|Tạo clip
+677|Nền webcam
+678|Hiện một mục
+679|Phát intro
+680|Phát âm thanh
+681|Mở chương trình
+682|Đóng chương trình
+683|Mở trang web
+684|Nhấn phím
+685|Cảnh này không còn nữa.
+686|Mục này không còn nữa.
+687|Không tìm thấy tệp của nút này.
+688|Không phát được tệp này.
+689|Không mở được chương trình này.
+690|Chương trình này đã đóng rồi.
+691|Nhập địa chỉ trang web cho nút này.
+692|Không có nút
+693|Đã xóa nút. Ctrl+Z để lấy lại.
+694|Sửa nút này
+695|Xóa nút này
+696|Cột
+697|Nhỏ
+698|Vừa
+699|Lớn
+700|Thêm nút
+701|Ẩn Deck
+702|Đã ẩn Deck. Mở lại từ trang Deck.
+703|Dùng kèm Ctrl hoặc Alt để không vướng khi bạn gõ chữ.
+704|Đã lưu phím tắt.
+705|Deck đã đầy. Xóa một nút để thêm nút khác.
+706|Hãy thêm một mục vào cảnh trước, ở trang Studio.
+707|Hãy mở chương trình trước để nó hiện trong danh sách.
+708|Đóng
+709|Âm thanh
+710|Chương trình và tệp
+711|Luôn ở trên cùng, đặt đâu tùy bạn.
+712|Nút
+713|Tên
+714|Địa chỉ
+715|Phím tắt
+716|Nhấn phím ngay
+717|Chọn phím tắt
+718|Đã xóa phím tắt.
+719|Đổi phím
+720|Đổi cảnh
+721|Đổi nền
+722|Đổi mục
+723|Đổi chương trình
+724|Thử
+725|Lên trước
+726|Ra sau
+727|Dùng địa chỉ bắt đầu bằng https://
+728|Đã lưu nút.
+729|Đã lưu văn bản.
+730|Nhập rồi nhấn Enter. Esc để trở về như cũ.
+731|Kết thúc live hoặc ghi hình để đổi studio.
+732|Không mở được studio này.
+733|Studio đang mở:
+734|Tối đa 12 studio. Xóa một studio để tạo cái khác.
+735|Không lưu được studio.
+736|Đã tạo studio. Từ giờ mọi thay đổi sẽ lưu vào đây.
+737|Đã lưu tệp. Tệp chứa địa chỉ thông báo của bạn: chỉ gửi cho người bạn tin tưởng.
+738|Không lưu được ở đó. Đã có tệp trùng tên chăng?
+739|Studio của Belero Stream
+740|Đã thêm studio. Để an toàn, các nút Deck mở chương trình đã bị bỏ ra.
+741|Tệp này không phải là studio.
+742|Lưu bảng, cảnh, giao diện, phông chữ, Deck và cài đặt. Được lưu trong tài khoản Windows của bạn, không kèm khóa live.
+743|Đang mở
+744|Xóa studio này?
+745|Đã xóa studio.
+746|Nhập từ tệp
+747|Live
+748|Hình và tiếng
+749|Giao diện
+750|Ứng dụng
+751|Đổi chức năng
+752|Tên và phím tắt
+753|Xóa phông nền
+754|Làm mờ nền
+755|Live và ghi hình
+756|Hiện hoặc ẩn
+757|Tìm trong máy tính
+758|Bấm + để thêm. Bấm chuột phải để đổi hoặc xóa.
+759|Cài đặt Deck
+760|Dán
+761|Sao chép
+762|Xóa
+763|Mở
+764|Lưu vào tệp
+765|Áp dụng
+766|Chữ nhật
+767|Dựng phim
+768|Tự cắt khoảng lặng
+769|Khi ghi xong sẽ có thêm bản đã cắt. Bản gốc được giữ lại.
+770|Ghi mọi buổi live
+771|Việc ghi bắt đầu và kết thúc cùng live.
+772|Cắt khi
+773|Không ai nói
+774|Không có âm thanh
+775|Khoảng lặng từ
+776|Chọn video để cắt
+777|Đang cắt khoảng lặng…
+778|Đang chờ live hoặc bản ghi kết thúc
+779|Đang cắt khoảng lặng: {}
+780|Còn {} trong hàng đợi
+781|Video đã cắt là H.264, cùng thư mục, có “editado” trong tên. Khi đang live hoặc ghi, việc dựng sẽ chờ để không làm nặng máy.
+782|Đã lưu video: {}
+783|Không có khoảng lặng để cắt.
+784|Video này không có âm thanh để cắt theo.
+785|Windows không mở được định dạng này. Hãy ghi bằng H.264.
+786|Ổ đĩa không đủ chỗ cho video.
+787|Đã hủy dựng. Bản gốc vẫn còn.
+788|Dựng thất bại. Bản gốc vẫn còn.
+789|Bản ngang
+790|Cả hai bản
+791|Đăng nhập bằng Twitch
+792|Duyệt trong trình duyệt
+793|Đăng xuất {}
+794|Đã kết nối Twitch: {}
+795|Kiểm tra mã {} trong trình duyệt rồi cho phép.
+796|Twitch không phản hồi. Hãy thử lại.
+797|Twitch không cho phép. Hãy đăng nhập lại.
+798|Twitch không cấp khóa. Dán khóa vào đây.
+799|Bạn đã đăng xuất khỏi Twitch.
+800|Đã hủy đăng nhập.
+801|Nhạc đang phát
+802|Từ Spotify hoặc YouTube
+803|Đã thêm vào live. Hiện khi có nhạc phát trên Spotify hoặc YouTube.
+804|Nguồn nhạc
+805|Mọi ứng dụng
+806|Chỉ Spotify
+807|Spotify và YouTube
+808|Trò chơi hoặc danh mục
+809|Đã đổi tiêu đề trên Twitch.
+810|Đã đổi trò chơi trên Twitch: {}
+811|Cho phép Twitch trong trình duyệt để đổi tiêu đề và trò chơi.
+812|Không có trò chơi tên này.
+813|Twitch không cho phép thay đổi. Hãy thử lại.
+814|Hoạt động với mọi chương trình đang mở. Nhấp vào phím để đổi.
+815|Phím tắt mới
+816|Danh sách phím tắt đã đầy.
+817|Khôi phục phím tắt mặc định?
+818|Đã khôi phục phím tắt.
+819|Phím tạm dừng
+820|Thu phóng xem trước
+821|Xem tất cả
+822|Xuất
+823|Xuất ra tệp
+824|Đặt tên cho studio rồi nhấn Xuất.
+825|Bỏ cắt
+826|Toàn màn hình. Nhấn F11 để quay lại.
+827|Toàn màn hình (F11)
+828|Thoát toàn màn hình (F11)
+829|Bạn đang ghi hình. Thoát sẽ dừng ghi.
+830|Dừng và thoát
+831|Bảng
+832|Thêm bảng
+833|Các bảng ở trang chính
+834|Gỡ khỏi trang chính
+835|Mở toàn trang
+836|Đã thêm bảng. Kéo ở các chấm để di chuyển.
+837|Âm thanh Windows
+838|Tách âm thanh từng chương trình
+839|Mỗi chương trình giờ có âm lượng riêng.
+840|Âm thanh máy tính phát chung.
+841|Chế độ studio
+842|Chuyển cảnh
+843|Trong xem trước
+844|Bật chế độ studio để dùng chuyển cảnh.
+845|Đã bật chế độ studio. Chuẩn bị cảnh ở phần xem trước rồi nhấn Chuyển cảnh.
+846|Đã tắt chế độ studio.
+847|Phần xem trước đang lên sóng.
+848|Cảnh đang ở phần xem trước. Nhấn Chuyển cảnh để lên sóng.
+849|Bộ nhớ
+850|Khung hình
+851|Bị mất
+852|Mức dùng PC
+853|Hiện mức dùng
+854|CPU, card đồ họa, bộ nhớ và khung hình, cạnh nút Tạm dừng.
+855|Toàn bộ PC
+856|Chỉ Belero Stream
+857|Nhóm với
+858|Bỏ khỏi nhóm
+859|Nhóm {}
+860|Ẩn nhóm
+861|Hiện nhóm
+862|Đã nhóm. Giờ chúng di chuyển cùng nhau.
+863|Đã bỏ khỏi nhóm.
+864|Kéo để đổi thứ tự. Trên cùng là ở phía trước.
+865|Lượng hình gửi mỗi giây. Cao hơn thì đẹp hơn nhưng cần mạng nhanh hơn.
+866|Cao hơn thì đẹp hơn nhưng tệp chiếm nhiều chỗ hơn.
+867|Lượng âm thanh gửi mỗi giây. 160 đã rất tốt.
+868|Kích thước hình. Lớn hơn thì nét hơn nhưng nặng hơn.
+869|60 cho chuyển động mượt. 30 nhẹ hơn cho PC và mạng.
+870|Bộ phận xử lý video. Dùng card đồ họa giúp trò chơi nhẹ hơn.
+871|Cố định là loại các nền tảng yêu cầu. Biến đổi tiết kiệm khi cảnh đứng yên.
+872|Bao lâu gửi một hình đầy đủ. Twitch và YouTube yêu cầu 2 giây.
+873|P1 nhẹ hơn. P7 đẹp hơn và nặng hơn.
+874|Cách nén video. High hợp với hầu hết mọi người.
+875|Các hình trung gian giúp đẹp hơn mà không tốn thêm mạng. Thường là 2.
+876|Cách thu nhỏ hình. Lanczos nét nhất, Bilinear nhẹ nhất.
+877|Nếu mất mạng, ứng dụng tự thử phát lại.
+878|H.264 mở được ở mọi nơi. HEVC và AV1 cho tệp nhỏ hơn.
+879|MP4 mở được ở mọi nơi. MKV không mất nếu PC tắt giữa chừng.
+880|Khi bạn nói, trò chơi và nhạc tự nhỏ lại.
+881|Mỗi chương trình có âm lượng riêng. Có thể chỉ bỏ nhạc khỏi buổi phát.
+882|Phóng to và làm nét hình webcam. Nặng hơn cho card đồ họa.
+883|Dành cho người có phông xanh phía sau. Màu xanh sẽ biến mất.
+884|Phát thử trên Twitch. Không ai thấy.
+885|Người xem thấy mọi thứ chậm hơn. Giúp chống người dùng buổi phát để tìm bạn trong trò chơi.
+886|Nhẹ cho mạng yếu. Cân bằng hợp với đa số. Tối đa cần mạng tốt.
+887|Cửa sổ nhỏ cho thấy buổi phát trông thế nào.
+888|Webcam của bạn trong cửa sổ nhỏ trên cùng. Chỉ bạn thấy.
+889|Khoảng lặng ngắn hơn mức này vẫn ở lại trong video.
+890|Chế độ studio: dựng cảnh tiếp theo mà không đổi cảnh đang phát.
+891|Kéo để chuyển thanh sang góc khác. Kéo một nút để đổi thứ tự.
+892|Bỏ nhóm
+893|Đã bỏ nhóm.
+894|Ngõ vào của sound card
+895|Cả hai, stereo
+896|Chỉ ngõ vào 1
+897|Chỉ ngõ vào 2
+898|Trộn thành mono
+899|Hiệu ứng guitar
+900|Không hiệu ứng
+901|Sạch có tiếng vang
+902|Rock nhẹ
+903|Méo tiếng mạnh
+904|Solo
+905|Phía âm thanh
+906|Nửa trái
+907|Giữa
+908|Nửa phải
+909|Làm trễ âm thanh
+910|Không
+911|Nghe trong tai nghe
+912|Cắm vào đâu?
+913|Ngõ vào 1
+914|Ngõ vào 2
+915|Guitar điện
+916|Guitar thùng
+917|Bass
+918|Đàn phím
+919|Trống
+920|Nhạc cụ khác
+921|Nhạc cụ
+922|Hiệu ứng giọng nói
+923|Giọng phát thanh viên
+924|Giọng trầm
+925|Giọng cao
+926|Quái vật
+927|Robot
+928|Radio cũ
+929|Hang động
+930|Người ngoài hành tinh
+931|Nghe giọng của tôi
+932|Ngừng nghe
+933|Micro đang tắt tiếng. Hãy bật để nghe giọng mình.
+934|Bạn đang nghe giọng mình. Dùng tai nghe để tránh vang.
+935|Bạn đã ngừng nghe giọng mình.
+936|Internet
+937|Tốt
+938|Vừa
+939|Kém
+940|Mất
+941|Nhấp vào đây để đổi câu chữ
+942|Ẩn tất cả
+943|Lấy từ cảnh khác
+944|Xóa khỏi mọi cảnh
+945|Chỉ xóa khỏi cảnh này.
+946|Đã xóa khỏi mọi cảnh.
+947|Mọi thứ trong cảnh này đã hiện lại.
+948|Đã ẩn tất cả, chỉ trong cảnh này.
+949|Cảnh đã về mặc định.
+950|Tải xuống
+951|Gửi lên
+952|Chia tệp
+953|Cứ một lúc lại bắt đầu tệp mới. Hợp với bản ghi dài.
+954|1440p và 4K dành cho YouTube. Ở nền tảng khác, nên dùng 1080p.
+955|Mỗi cảnh là một bố cục của buổi live. Nhấp để đổi. Chuột phải có thêm tùy chọn.
+956|Mọi thứ trong cảnh này. Biểu tượng mắt để hiện hoặc ẩn. Cảnh khác không đổi.
+957|Các âm thanh vào buổi live. Nhấp tên âm thanh để xem bộ lọc và hiệu ứng.
+958|Tiêu đề và trò chơi mà người xem thấy trên nền tảng.
+959|Nơi buổi live xuất hiện. Có thể bật nhiều nền tảng.
+960|Buổi live đang trông như thế này. Kéo để di chuyển các phần.
+961|Nút lớn làm mọi việc với một lần nhấp: đổi cảnh, phát âm thanh, quay.
+962|Bao nhiêu giây trước đó được đưa vào clip.
+963|Tiêu đề hiện chữ trên hình ảnh.
+964|Chỉnh để giọng sạch hơn, như bớt ồn và đều âm lượng.
+965|Các chỉnh sửa đó, cho tiếng game, nhạc và chương trình.
+966|Đổi giọng của bạn: trầm, cao, robot, quái vật và hơn nữa.
+967|Nghe chính mình khi chỉnh. Đeo tai nghe để tránh vọng tiếng.
+968|Thêm âm thanh vào buổi live: nhạc, micro, nhạc cụ hoặc chương trình.
+969|Ẩn hoặc hiện mọi thứ trong cảnh này. Cảnh khác không đổi.
+970|Tệp màu có sẵn, đổi không khí của hình ảnh.
+971|Các bộ lọc của OBS: cắt, độ nét, màu, chroma key và hơn nữa.
+972|Thiết lập màu bạn đã lưu. Nhấp để dùng lại.
+973|Bỏ tiếng quạt, bàn phím và tiếng ồn nền.
+974|Tắt tiếng khi bạn không nói.
+975|Làm đều âm lượng: giảm chỗ quá to.
+976|Không để âm thanh bị vỡ.
+977|Giảm thêm các tiếng nhỏ giữa câu nói.
+978|Nâng chỗ quá nhỏ.
+979|Tăng hoặc giảm âm lượng.
+980|Chỉnh âm trầm, trung và cao.
+981|Dùng hiệu ứng âm thanh đã cài trên PC.
+982|Đổi độ sáng, tương phản và màu.
+983|Cắt các mép của hình.
+984|Bỏ phông xanh lá hoặc xanh dương.
+985|Bỏ màu bạn chọn khỏi hình.
+986|Bỏ những phần tối nhất hoặc sáng nhất.
+987|Dùng hình khác để cắt hoặc trộn.
+988|Làm hình nét hơn.
+989|Cho hình cuộn không ngừng.
+990|Đổi kích thước hoặc tỉ lệ.
+991|Trễ một chút để hình và tiếng khớp nhau.
+992|Đảo sóng âm. Hữu ích khi hai micro triệt tiêu nhau.
+993|Sửa màu của hình HDR.
+994|Đen tuyền
+995|Đại dương
+996|Rừng
+997|Rượu vang
+998|Neon
+999|Cà phê
+1000|Bầu trời
+1001|Bạc hà
+1002|Đào
+1003|Cát
+1004|Hoàn tác
+1005|Toàn màn hình
+1006|Ẩn khỏi bảng. Âm thanh vẫn có trong live.
+1007|Tắt tiếng
+1008|Bật tiếng
+1009|Âm thanh đang ẩn. Nhấp để đưa trở lại.
+1010|Hiện tất cả
+1011|Chỉ ẩn khỏi bảng; âm thanh vẫn chạy. Để đưa trở lại, nhấp vào con mắt gạch chéo ở đầu mục Âm thanh.
+1012|Giảm
+1013|Tăng
+1014|Nhấp vào tên để xem bộ lọc, hiệu ứng và cài đặt khác.
+1015|Gửi tiêu đề lên live
+1016|Simone, trợ lý giọng nói
+1017|Nói tên và yêu cầu bằng tiếng Bồ Đào Nha: “Simone, clipa isso”.
+1018|Trả lời bằng giọng nói
+1019|Khi live hoặc ghi hình, câu trả lời chỉ hiện trên màn hình.
+1020|Mở rộng
+1021|Thoát toàn màn hình
+1022|Đang diễn ra
+1023|Đã diễn ra trong live
+1024|Bây giờ
+1025|Kéo trên biểu đồ để chỉ xem một khoảng.
+1026|Khóa được mã hóa trên máy này. Các nền tảng khác chưa hiện số liệu ở đây.
+1027|Thanh dưới
+1028|Khối
+1029|Chào buổi tối
+1030|Chào buổi chiều
+1031|Chào buổi sáng
+1032|Không tìm thấy kênh
+1033|Chat sôi nổi nhất
+1034|Khóa Google
+1035|Khóa bị từ chối
+1036|Nhấp vào một khối rồi chọn màu.
+1037|Cách làm
+1038|Đã kết nối, hiện không live
+1039|Kết nối
+1040|Kết nối tài khoản
+1041|Màu khối
+1042|Màu giao diện
+1043|Tạo khóa
+1044|Tạo một ứng dụng trong khu vực nhà phát triển của LivePix rồi dán ID và mã bí mật vào đây.
+1045|Chuyển màu
+1046|Đăng nhập Twitch để đếm người xem.
+1047|Đã gửi tới
+1048|Chọn màu
+1049|Buổi live này không lưu số đó.
+1050|Đã chat trong live
+1051|Chưa kết nối
+1052|Không phát
+1053|Nền ứng dụng
+1054|ID LivePix
+1055|Bật
+1056|Cả buổi live
+1057|Live trước đây
+1058|Tin nhắn
+1059|Pha trộn
+1060|Mod trong chat
+1061|Người xem trung bình
+1062|Số liệu
+1063|Biểu đồ bắt đầu khi bạn lên live.
+1064|Số liệu chưa tới. Có thể mất vài phút.
+1065|Bảng điều khiển live
+1066|Người xem
+1067|Đang xem
+1068|Người xem trực tiếp và người theo dõi.
+1069|Người xem live
+1070|Người trong chat
+1071|Đỉnh
+1072|Đỉnh người xem
+1073|Mỗi phút
+1074|Trang
+1075|Mạng
+1076|Đã gia hạn sub
+1077|Tình trạng live
+1078|Mã bí mật LivePix
+1079|Người theo dõi
+1080|Hiện không live
+1081|Không trả lời
+1082|Kênh của bạn, như @ten
+1083|Mặt trời
+1084|Sub mới
+1085|Sub tặng
+1086|Sub, quà tặng, raid, bits, LivePix và Super Chat hiện ở đây ngay lập tức.
+1087|Super Chat, hội viên và người xem. Khóa miễn phí, trên trang của Google.
+1088|Bỏ màu các khối
+1089|Đã thành hội viên
+1090|Webcam đang tắt
+1091|người
+1092|Thấp nhất
+1093|Kéo để di chuyển thanh.
+1094|Thanh chính
+1095|Kèm tên
+1096|Vị trí thanh
+1097|Ở giữa
+1098|Thả ở bất kỳ đâu.
+1099|Kích thước thanh
+1100|Các nút trên thanh
+1101|Mở khóa
+1102|Chế độ tự do
+1103|Đã tắt chế độ tự do. Bố cục của bạn đã được lưu.
+1104|Chế độ tự do: kéo khối bất kỳ và kéo các cạnh.
+1105|Bỏ khỏi thanh
+1106|Khóa
+1107|Sao chép trò chơi và mở trang web
+1108|Sao chép tiêu đề và mở trang web
+1109|Đã sao chép trò chơi. Dán vào trang vừa mở.
+1110|Đã lưu trò chơi chung. Twitch giữ trò chơi riêng.
+1111|Không sao chép được. Hãy thử lại.
+1112|Quả địa cầu áp dụng cho tất cả. Nhấp vào một nền tảng để đặt tiêu đề và trò chơi riêng.
+1113|Tìm trò chơi trên Twitch
+1114|Đã sao chép tiêu đề. Dán vào trang vừa mở.
+1115|Tiêu đề và trò chơi
+1116|Đã lưu tiêu đề chung. Twitch giữ tiêu đề riêng.
+1117|Áp dụng cho mọi nền tảng
+1118|Deck trên thanh
+1119|Deck đang ở trên thanh. Kéo các chấm để nó nổi lại.
+1120|Nổi trên mọi thứ
+1121|Vị trí Deck
+1122|Trên thanh chính
+1123|Trên trang chủ
+1124|Kéo để Deck nổi lại.
+1125|Khối nổi thay cho thanh
+1126|Thanh ở mép
+1127|Khối nổi
+1128|Khối kích thước thường
+1129|Hiện khối
+1130|Thu gọn khối
+1131|Chuyển sang thanh
+1132|Chuyển sang khối nổi
+1133|Âm thanh PC. Kéo để chỉnh âm lượng, nhấp để tắt tiếng.
+1134|Micrô. Kéo để chỉnh âm lượng, nhấp để tắt tiếng.
+1135|Khách mời
+1136|Khách
+1137|Tên khách
+1138|Tạo liên kết
+1139|Sao chép liên kết
+1140|Vị trí trong live
+1141|Tự do
+1142|Lưới
+1143|Nổi bật
+1144|Bên cạnh
+1145|Đang nổi bật
+1146|Tiếng trong live
+1147|Nghe trong tai nghe của bạn
+1148|Kết nối lại
+1149|Xóa khách
+1150|Nói với khách
+1151|Đổi mọi liên kết
+1152|Đang chờ vào
+1153|Ngoài live
+1154|Trong live, không tiếng
+1155|Đang nói
+1156|Một khách đã vào.
+1157|Một khách đã rời đi.
+1158|Mọi người cùng cỡ.
+1159|Hãy mời ai đó trước.
+1160|Đã sao chép liên kết. Chỉ gửi cho người đó.
+1161|Đã xóa khách. Liên kết của họ không còn vào live.
+1162|Đã đổi liên kết. Hãy sao chép và gửi lại cho từng người.
+1163|Cho phép micro trong thẻ vừa mở và để thẻ đó mở.
+1164|Live này đã đủ số mục tối đa. Bỏ một mục để mời thêm người.
+1165|Chưa có ai. Nhập tên và tạo liên kết đầu tiên.
+1166|Mỗi người nhận một liên kết riêng và vào bằng trình duyệt, không cần cài gì.
+1167|Kết nối đi thẳng từ máy của họ đến máy bạn qua VDO.Ninja, một dịch vụ miễn phí. Hãy đeo tai nghe để tránh vọng tiếng.
+1168|Tên trong chat
+1169|Nhập tên của người này trong chat Twitch.
+1170|Xong. Tin nhắn của người này nổi bật trong chat.
+1171|Không còn nổi bật trong chat.
+1172|Kích thước khối
+1173|Kích thước giao diện
+1174|Rất nhỏ
+1175|Vị trí thanh
+1176|Thanh ở bên cạnh
+1177|Thanh ở trên
+1178|Thanh ở dưới
+1179|Thanh cạnh nút Start
+1180|Dành chỗ cho thanh
+1181|Dính vào nút Start
+1182|Song đôi
+1183|Chọn ảnh
+1184|Đã đổi ảnh.
+1185|Ảnh
+1186|Đổi tên
+1187|Không mở được ảnh này.
+1188|Sương mù
+1189|Lời chào ở trang chủ
+1190|Tên của bạn
+1191|Tên của bạn và số liệu buổi live, phía trên các bảng.
+1192|Ảnh và tên của bạn chỉ lưu trên máy tính này.
+1193|Xóa ảnh
+1194|Gốc
+1195|Đơn giản
+1196|Giao diện
+1197|Trợ năng
+1198|Màu cho người mù màu
+1199|Chú ý
+1200|Bình thường
+1201|Mù màu đỏ
+1202|Mù màu lục
+1203|Mù màu lam
+1204|Cỡ chữ
+1205|Lớn hơn nhiều
+1206|Con trỏ chuột
+1207|Khổng lồ
+1208|Của Windows
+1209|Tương phản cao
+1210|Chữ đậm hơn
+1211|Không trong suốt
+1212|Ít hiệu ứng động
+1213|Viền rõ hơn
+1214|Đọc thành tiếng
+1215|Bàn phím ảo
+1216|Kính lúp Windows
+1217|Mù màu đỏ và mù màu lục: dễ nhầm đỏ với xanh lục. Mù màu lam: dễ nhầm xanh lam với vàng.
+1218|Làm nổi rõ nút đang chọn khi bạn di chuyển bằng phím Tab.
+1219|Đọc nội dung dưới con trỏ chuột. Giọng đọc phát qua âm thanh máy tính và có thể lọt vào buổi live.
+1220|Mở ra khi bạn nhấp để viết. Không bao giờ hiện trong buổi live.
+1221|Bỏ khỏi danh sách
+1222|Thêm nền tảng
+1223|Giữ micro rõ nét
+1224|Bật webcam để chọn.
+1225|Kéo khung phủ lên micro hoặc vật trước mặt bạn. Mọi thứ bên trong vẫn rõ nét.
+1226|Sắp xếp
+1227|Thêm
+1228|Ít nút hơn trên màn hình
+1229|Chuyển lên
+1230|Chuyển xuống
+1231|Chưa hiểu. Hãy nói lại.
+1232|Đã hiểu.
+1233|Đang nghe bạn…
+1234|Sẵn sàng. Mời bạn nói.
+1235|Windows đã ngừng nghe. Đang bật lại…
+1236|Con số Twitch của bạn
+1237|Đăng nhập Twitch để hiện người theo dõi.
+1238|Xem phần chào mừng
+1239|Kết thúc live và ghi hình để xem phần chào mừng.
+1240|Bỏ qua
+1241|Tiếp
+1242|Chào mừng đến với Belero Stream
+1243|Ứng dụng đã sẵn sàng để dùng và bạn có thể chỉnh theo ý mình. Tôi sẽ giới thiệu từng phần trong một phút.
+1244|Các cảnh của bạn
+1245|Mỗi cảnh là một cách xuất hiện trên live. Nhấp để đổi và kéo để sắp thứ tự.
+1246|Live đang trông thế nào
+1247|Những gì hiện ở đây là những gì khán giả thấy. Kéo webcam và các mục đến nơi bạn muốn.
+1248|Âm thanh của bạn
+1249|Tăng giảm âm lượng micro và máy tính. Nhấp vào tên để khử ồn hoặc đổi giọng.
+1250|Nơi live xuất hiện
+1251|Đăng nhập Twitch hoặc dán khóa của nền tảng khác. Bỏ những cái bạn không dùng.
+1252|Mọi thứ khác ở đây
+1253|Webcam, âm thanh, tùy chọn và trong Thêm có clip, Deck và khách mời.
+1254|Khi bạn sẵn sàng
+1255|Nút này bắt đầu live. Để thử trước khi có người xem, hãy bật “Thử live kín”.
+1256|Bắt đầu
+1257|người theo dõi
+1258|Khóa Instagram
+1259|Máy chủ Instagram
+1260|Trên Instagram, bấm Tạo rồi bấm Video trực tiếp. Sau đó sao chép máy chủ và khóa.
+1261|Instagram đang nhận. Giờ hãy bấm Phát trực tiếp trên trang của họ.
+1262|Khóa Facebook
+1263|Khóa Kwai
+1264|Khóa X
+1265|Khóa LinkedIn
+1266|Máy chủ Facebook
+1267|Máy chủ Kwai
+1268|Máy chủ X
+1269|Máy chủ LinkedIn
+1270|Khóa buổi live
+1271|Máy chủ buổi live
+1272|Mở trang web
+1273|Còn cần bắt đầu live trên trang web
+1274|Trên trang web, sao chép máy chủ và khóa. Sau đó dán cả hai vào đây.
+1275|Cam
+1276|Cần gì để phát trực tiếp
+1277|Twitch có thể yêu cầu xác thực hai bước cho tài khoản.
+1278|Đủ 16 tuổi và kênh đã xác minh bằng điện thoại. Lần đầu có thể mất thời gian.
+1279|Đủ 18 tuổi, khoảng 1.000 người theo dõi và khóa do TikTok cấp. Khóa thay đổi sau mỗi buổi phát.
+1280|Tài khoản công khai có ít nhất 1.000 người theo dõi. Khóa nằm trên trang web, dùng máy tính.
+1281|Tài khoản từ 60 ngày trở lên. Trang hoặc hồ sơ chuyên nghiệp có ít nhất 100 người theo dõi.
+1282|Ít nhất 500 người theo dõi và quyền phát trực tiếp do Kwai cấp.
+1283|X có thể yêu cầu gói Premium.
+1284|Hơn 150 người theo dõi hoặc kết nối và được duyệt dùng LinkedIn Live.
+1285|Nền tảng có thể thay đổi các quy định này.
+1286|Đã kết thúc phát
+1287|Xem bảng số liệu buổi phát
+1288|Không thành công
+1289|Vì sao không thành công
+1290|Nền tảng từ chối khóa. Khóa có thể đã đổi, hoặc tài khoản của bạn chưa được phát trực tiếp. Hãy lấy lại khóa.
+1291|Mạng bị ngắt giữa buổi phát và không trở lại. Kiểm tra kết nối rồi phát lại.
+1292|Ứng dụng không kết nối được với nền tảng. Kiểm tra mạng và địa chỉ máy chủ.
+1293|Buổi phát dừng vì lỗi. Hãy phát lại. Nếu lặp lại, xem bên dưới nền tảng yêu cầu gì.
+1294|Đăng nhập bằng Twitch hoặc dán khóa. Sau đó nhấn Lên sóng.
+1295|Nhấn Lấy khóa của tôi và sao chép khóa trên trang web. Ứng dụng tự lưu lại.
+1296|Nhấn Lấy khóa của tôi và sao chép máy chủ và khóa trên trang web. Ứng dụng tự lưu cả hai.
+1297|Sao chép máy chủ và khóa trên trang của nền tảng rồi dán cả hai vào đây.
+1298|Kick có thể yêu cầu xác thực hai bước cho tài khoản.
+1299|Bỏ khoảng trống giữa các khối để chứa được nhiều hơn.
+1300|Lưu vài giây cuối thành video ngắn bằng một cú nhấp, phím tắt hoặc giọng nói.
+1301|Bản ghi và clip của bạn, sẵn sàng để xem và chỉnh sửa.
+1302|Kéo từng khối đến nơi bạn muốn và đổi kích thước.
+1303|Những gì hiện trên buổi phát khi bạn rời đi một lát.
+1304|Không ai nghe thấy bạn khi màn hình tạm nghỉ đang hiện.
+1305|Ứng dụng thu thành thanh nhỏ để vừa chơi vừa quản lý buổi phát trên một màn hình.
+1306|Lật hình ảnh như trong gương.
+1307|Nền phía sau bạn mờ đến mức nào.
+1308|Phóng to hoặc thu nhỏ mọi thứ trong ứng dụng. Buổi phát không đổi.
+1309|Màu của các nút chính và mục đang chọn.
+1310|Đổi màu của ứng dụng. Buổi phát không đổi.
+1311|Micrô đưa giọng của bạn vào buổi phát.
+1312|Bot trò chuyện
+1313|Trả lời lệnh, gửi thông báo và trông coi khung chat Twitch.
+1314|Cần cho phép bot viết trong chat của bạn.
+1315|Chat đang mở là của kênh khác.
+1316|Twitch đã giữ lại tin nhắn cuối của bot.
+1317|Sẵn sàng. Bot nói bằng tài khoản của bạn.
+1318|Cho phép trên Twitch
+1319|Mở chat kênh của tôi
+1320|Cấp quyền Twitch trong trình duyệt để bot viết trong chat.
+1321|Đã bật bot.
+1322|Đã tắt bot.
+1323|Twitch không cho phép bot. Hãy cấp quyền lại.
+1324|Trông coi chat
+1325|Xóa lời chửi thề
+1326|Có sẵn danh sách tiếng Bồ Đào Nha, Anh và Tây Ban Nha.
+1327|Từ cấm khác
+1328|Các từ cách nhau bằng dấu phẩy
+1329|Xóa liên kết
+1330|Bạn, người kiểm duyệt và VIP vẫn được gửi.
+1331|Xóa la hét và lặp lại
+1332|Toàn chữ hoa, hoặc một tin nhắn nhiều lần.
+1333|Báo trong chat khi xóa
+1334|Lệnh
+1335|Lệnh mới
+1336|Chạm để viết câu trả lời
+1337|Viết câu trả lời
+1338|Viết lệnh và câu trả lời.
+1339|Lệnh này đã có.
+1340|Trong câu trả lời, {nome}, {jogo} và {tempo} thành tên, trò chơi và thời gian lúc đó.
+1341|Thông báo tự động
+1342|Thông báo mới
+1343|Viết thông báo
+1344|Chỉ gửi khi đang live và có người trò chuyện.
+1345|Mỗi
+1346|Lần đầu đến kênh
+1347|Chào mừng
+1348|Chào mừng {nome}! Cứ tự nhiên nhé.
+1349|Lệnh: {comandos}
+1350|Tôi đã live được {tempo}.
+1351|Buổi live chưa bắt đầu.
+1352|Đang chơi: {jogo}
+1353|Thích chứ? Theo dõi kênh để không lỡ buổi live sau.
+1354|{nome}, vui lòng không chửi thề ở đây.
+1355|{nome}, liên kết chỉ khi được phép.
+1356|{nome}, vui lòng không la hét hay lặp lại.
+1357|Thư mục
+1358|Kéo vào đây
+1359|Đưa vào thư mục
+1360|Thư mục mới
+1361|Bên trong có gì
+1362|Đã tạo thư mục. Nhập tên rồi nhấn Enter.
+1363|Trong thư mục. Giờ chúng di chuyển cùng nhau.
+1364|Ngoài thư mục.
+1365|Ẩn cảnh này
+1366|Cảnh có sẵn
+1367|Đã ẩn cảnh. Nhấp chuột phải vào cảnh bất kỳ để đưa lại.
+1368|Cảnh đã trở lại danh sách.
+1369|Hãy tạo một cảnh của bạn trước để có chỗ chuyển sang.
+1370|Chuyển cảnh trước khi ẩn cảnh này.
+1371|Cảnh đã ẩn. Nhấp để đưa lại.
+1372|Kiểu hiển thị nhạc
+1373|Thanh
+1374|Đĩa xoay
+1375|Đĩa kèm tên
+1376|Chỉ ảnh bìa
+1377|Ảnh bìa kèm tên
+1378|Chỉ tên bài
+1379|Ảnh bìa tròn kèm thời gian
+1380|Đã vào buổi phát. Nhấp chuột phải để đổi kiểu hiển thị nhạc.
+1381|Ảnh hồ sơ trên thanh
+1382|Đã tạm dừng
+1383|Rộng
+1384|Gọn
+1385|Quyền riêng tư và điều khoản
+1386|Quyền riêng tư
+1387|Điều khoản sử dụng
+1388|Giấy phép
+1389|Văn bản này bằng tiếng Bồ Đào Nha.
+1390|Bắt đầu clip
+1391|Kết thúc clip
+1392|Đang quay clip. Để kết thúc, hãy nói “terminar clipe”.
+1393|Chưa có clip nào bắt đầu. Hãy nói “iniciar clipe”.
+1394|Đang quay clip: {}
+1395|Clip chưa bắt đầu. Xem log.txt.
+1396|Đang quay clip.
+1397|Không đưa nhạc vào VOD
+1398|Live không có nhạc
+1399|Âm thanh này là nhạc
+1400|Nhạc phát khi live và không lưu trong VOD của Twitch.
+1401|Nhạc lại được lưu trong VOD.
+1402|YouTube lưu buổi live đúng như khi phát. Vì vậy nhạc không được gửi lên đó, nhưng bạn vẫn nghe thấy.
+1403|Nhạc lại được gửi lên YouTube.
+1404|Âm thanh này không vào VOD và YouTube khi tùy chọn đó bật trong Nền tảng.
+1405|Âm thanh này không còn được tính là nhạc.
+1406|Nếu không tách các chương trình, toàn bộ âm thanh máy tính sẽ bị loại ra.
+1407|Đang mở Simone…
+1408|Đang suy nghĩ…
+1409|Simone đã sẵn sàng. Bạn cứ gọi.
+1410|Hiểu theo cách bạn nói, nhờ AI
+1411|Bạn nói thế nào cũng được, cô ấy đều hiểu. Dùng 4 GB bộ nhớ khi đang bật.
+1412|Tải AI của Simone
+1413|Đang tải AI của Simone
+1414|Đang kiểm tra tệp. Mất khoảng một phút…
+1415|Có AI, bạn có thể yêu cầu theo cách của mình bằng tiếng Bồ Đào Nha: “Simone, muda o jogo para Valorant”. Dung lượng 3,6 GB, miễn phí. Mọi thứ chạy trên PC của bạn: giọng nói của bạn không được gửi lên internet.
+1416|Tải 3,6 GB? Miễn phí.
+1417|Tải xuống
+1418|Đã dừng. Phần đã tải vẫn được giữ lại.
+1419|Xóa AI khỏi PC
+1420|Xóa AI của Simone khỏi PC này?
+1421|Đã xóa AI. Bạn có thể tải lại bất cứ lúc nào.
+1422|AI của Simone đã sẵn sàng.
+1423|PC này không đủ bộ nhớ cho AI. Các câu lệnh có sẵn vẫn hoạt động.
+1424|Không đủ dung lượng đĩa. AI của Simone cần 6 GB trống.
+1425|Mất kết nối internet. Nhấn tải xuống để tiếp tục từ chỗ đã dừng.
+1426|Tệp bị lỗi và đã được xóa. Hãy thử tải lại.
+1427|Đã dừng tải. Nhấn tải xuống để tiếp tục từ chỗ đã dừng.
+1428|Không mở được Simone. Hãy thử lại.
+1429|Simone không tìm thấy micrô. Cô ấy sẽ tự thử lại.
+1430|Không mở được AI của Simone. Tạm thời hãy dùng các câu lệnh có sẵn.
+1431|Bắt đầu live ngay bây giờ? Hãy nói “sim” hoặc “não”.
+1432|Bạn chắc chắn muốn kết thúc live? Hãy nói “sim” hoặc “não”.
+1433|Được rồi, tôi giữ nguyên như cũ.
+1434|Bạn đang live rồi.
+1435|Bạn đang không live.
+1436|Đang tìm trò chơi trên Twitch…
+1437|Tiêu đề live: 
+1438|Trò chơi trong live: 
+1439|Cảnh: 
+1440|Tôi chưa biết làm việc đó.
+1441|Phiên bản

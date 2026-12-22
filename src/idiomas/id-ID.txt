@@ -1,0 +1,1441 @@
+1|Gelap
+2|Terang
+3|Pink
+4|Pink muda
+5|Abu-abu
+6|Ungu
+7|Kaca terang
+8|Kaca gelap
+9|Lime
+10|Biru
+11|Violet
+12|Koral
+13|Pink lembut
+14|Tanpa warna
+15|Warnamu
+16|Studio
+17|Siaran
+18|Opsi
+19|Webcam
+20|Suara
+21|Jeda
+22|Klip
+23|Tema
+24|Semua siap.
+25|Inter SemiBold
+26|Kunci Twitch
+27|Kunci YouTube
+28|Kunci Kick
+29|Kunci TikTok
+30|Server Kick
+31|Server TikTok
+32|Nama kanal
+33|Pengumumanmu
+34|Tulis judulnya
+35|Tulis teksnya
+36|Tempel alamatnya
+37|Beri nama
+38|Jeda aktif: penonton melihat pengumumanmu.
+39|Kamu sudah kembali.
+40|Akhiri tes sekarang?
+41|Akhiri siaran sekarang?
+42|Akhiri
+43|Mengakhiri siaran…
+44|Menghubungkan…
+45|Merekam.
+46|Menyimpan klip…
+47|Klip masih menyala. Coba lagi sebentar.
+48|Klip aktif. Di tekan berikutnya, detik terakhir disimpan.
+49|Perintah suara mati.
+50|Perintah suara nyala. Ucapkan “clipa isso”.
+51|Pintasan itu sudah dipakai program lain.
+52|Webcam nyala.
+53|Webcam disembunyikan.
+54|Tes
+55|Live
+56|Menghubungkan
+57|Menyambung ulang
+58|Kunci kosong
+59|Siap
+60|Mikrofon
+61|Suara PC
+62|Bisu
+63|Hanya hilang dari panel; suara tetap jalan. Untuk memunculkan lagi, pakai + di Suara.
+64|Bingkai tersimpan.
+65|Seret layar di pratinjau. Roda mouse untuk zoom.
+66|Selesai
+67|Normal
+68|Utuh
+69|Isi penuh
+70|Seret layar. Roda untuk zoom.
+71|Seret layar
+72|Pratinjau
+73|Horizontal
+74|Vertikal
+75|Penuh
+76|Belum ada suara. Pakai + untuk menampilkan atau menambah.
+77|Ringan
+78|Seimbang
+79|Sedang
+80|Maksimal
+81|Kustom
+82|Pilih resolusi dan bitrate sesukamu.
+83|Layar dan webcam
+84|Webcam saja
+85|Layar saja
+86|Istirahat
+87|Keduanya
+88|Webcam besar
+89|Tanpa webcam
+90|Segera kembali
+91|Scene diganti.
+92|Bisa punya hingga enam scene sendiri. Hapus satu untuk membuat yang lain.
+93|Scene dibuat dari yang ada di layar. Tulis nama dan tekan Enter.
+94|Scene dihapus.
+95|Belero Stream tidak lagi terlihat di siaran maupun rekaman.
+96|Belero Stream terlihat lagi di siaran.
+97|Halaman web
+98|Alert, target, dan widget
+99|Gambar atau GIF
+100|Logo, bingkai, stiker
+101|Video atau musik
+102|Diputar berulang
+103|Teks
+104|Satu kalimat di siaran
+105|Jendela atau game
+106|Satu jendela lagi
+107|Monitor lain
+108|Satu layar lagi
+109|Webcam lain
+110|Satu kamera lagi
+111|Tangkap game
+112|Game layar penuh
+113|Slideshow
+114|Folder gambar
+115|Warna
+116|Latar satu warna
+117|Musik
+118|Mikrofon lain
+119|Suara aplikasi
+120|Output suara lain
+121|Beres, sudah diganti.
+122|Membuka halaman…
+123|Gagal menambahkan. Lihat log.txt.
+124|Suara ditambahkan. Volumenya ada di panel Suara.
+125|Masuk ke siaran. Seret di pratinjau dan tarik sudut untuk ubah ukuran.
+126|Filter disimpan di Filter saya.
+127|Nama scene tersimpan.
+128|Tempel alamat halaman dulu.
+129|Tulis teksnya dulu.
+130|Gambar
+131|Musik dan efek
+132|Video dan musik
+133|Game
+134|Tambah ke scene
+135|Musik, mikrofon, atau aplikasi
+136|Tambah
+137|Simpan
+138|Tempel alamat alert, target, atau widget. Situs apa pun bisa, seperti LivePix, StreamElements, dan Streamlabs.
+139|Teks muncul di siaran. Lalu tinggal seret di pratinjau.
+140|Tidak ada yang ditemukan sekarang.
+141|Kembali
+142|Apa yang ditampilkan
+143|Webcam yang mana
+144|Monitor
+145|Jendela terbuka
+146|Filter
+147|Bentuk dan ukuran
+148|Webcam diganti.
+149|Menampilkan monitor.
+150|Hanya menampilkan jendela ini.
+151|Mode satu monitor
+152|Sembunyikan aplikasi ini
+153|Scene
+154|Judul siaran
+155|Tujuan siaran
+156|Chat
+157|Scene sendiri
+158|Baru
+159|Scene baru
+160|Sedang tayang
+161|Di scene ini
+162|Layar
+163|Jendela
+164|Monitor
+165|Tambah layar lain
+166|Tambah jendela lain
+167|Bingkai layar
+168|Isi tanpa garis hitam
+169|Tampilkan mouse
+170|Filter layar
+171|Rekam di PC
+172|Tambah lagi
+173|Cermin
+174|Chat di siaran
+175|Tulis kanal Twitch di Chat agar pesan muncul di siaran.
+176|Penghitung live
+177|Berdiri
+178|Mendatar
+179|Kecilkan suara PC saat aku bicara
+180|Kecilkan saat bicara
+181|Turun saat bicara
+182|Tampilkan di siaran
+183|Kualitas
+184|Ganti judul di situs
+185|Ganti di situs
+186|Di situs, klik salin kunci. Kunci masuk ke sini sendiri.
+187|Di situs, salin server lalu kunci. Keduanya masuk ke sini sendiri.
+188|sk_[A-Za-z0-9_-]+
+189|Server tersimpan. Sekarang salin kuncinya.
+190|Akhiri siaran untuk mengganti platform.
+191|Akhiri siaran untuk mengubah ini.
+192|Kirim siaran ke sini
+193|Menunggu kamu menyalin
+194|Ambil kunciku
+195|Tes tanpa tampil
+196|Tes nyala: hanya Twitch yang menerima, tak ada yang melihat.
+197|Tes mati: siaran berikutnya sungguhan.
+198|Merekam
+199|Rekaman di PC
+200|Rekam
+201|Chat Twitch
+202|Terhubung
+203|Belum ada pesan. Pesan muncul di sini.
+204|Tulis nama kanal di bawah dan tekan Enter untuk melihat chat.
+205|Resolusi
+206|Frame/dtk
+207|Bitrate video
+208|Bitrate suara
+209|Encoder
+210|Otomatis
+211|Kartu grafis
+212|Prosesor
+213|Kontrol rate
+214|CBR, tetap
+215|VBR, variabel
+216|Keyframe
+217|Preset
+218|Profil
+219|B-frame
+220|Filter skala
+221|Bikubik
+222|Coba sambung ulang
+223|Tidak
+224|10 kali
+225|20 kali
+226|50 kali
+227|Untuk mengubah, akhiri siaran, rekaman, dan klip.
+228|Kalau ragu, biarkan saja. P1 lebih ringan, P7 lebih bagus.
+229|Dari siaran
+230|Tinggi
+231|Sangat tinggi
+232|Bitrate
+233|Format video
+234|File
+235|Setelah selesai
+236|Buka folder
+237|Jangan buka
+238|Folder rekaman
+239|Ganti
+240|Rekaman berikutnya masuk ke folder ini.
+241|HEVC dan AV1 memperkecil file dengan kualitas sama, tetapi beberapa program tak bisa membukanya. MKV tidak hilang jika PC mati di tengah jalan. 4K lebih tajam jika monitor atau game di atas 1080p.
+242|Platform
+243|Nyalakan sebanyak yang kamu mau. Semua menerima siaran bersamaan.
+244|Utama
+245|Siaran lanjutan
+246|Rekaman
+247|Kualitas siaran
+248|Twitch meminta maksimal 6.000 kbps. Di atas itu bisa ditolak.
+249|720p, 30 fps, 3.000 kbps. Untuk internet lemah.
+250|720p, 60 fps, 4.500 kbps. Cocok untuk kebanyakan orang.
+251|1080p, 60 fps, 6.000 kbps. Perlu internet bagus.
+252|Kualitas rekaman
+253|Sama
+254|Memakai kualitas yang sama dengan siaran.
+255|Jeda siaran
+256|Tanpa
+257|Lawan ghost: penonton melihat game dengan tertunda.
+258|Mendatar
+259|Di mana ambil kuncinya?
+260|Twitch: Dasbor Kreator > Pengaturan > Siaran.\nYouTube: Studio > Buat > Siaran langsung.\nYang lain juga menampilkan alamat server.\nKunci hanya tersimpan di PC ini. Jangan tunjukkan ke siapa pun.
+261|Tidak ada yang ditemukan. Hubungkan lalu buka layar ini lagi.
+262|Pengaturan
+263|Umum
+264|Siaran
+265|Audio
+266|Video
+267|Pintasan
+268|Panel dan menu
+269|Lanjutan
+270|Saat ditutup, simpan di tray
+271|Aplikasi tetap jalan di dekat jam.
+272|Webcam selalu siap
+273|Langsung muncul. Lampu kamera tetap menyala.
+274|Sembunyikan Belero Stream
+275|Jendela ini tidak terlihat di siaran maupun rekaman.
+276|Saat diminimalkan, hanya webcam dan bilah kecil yang tersisa.
+277|Webcam melayang
+278|Thumbnail siaran
+279|Tema dan warna
+280|Reset semua
+281|Ukuran dan kualitas siaran
+282|Kunci dan server
+283|Hilangkan noise mikrofon
+284|Mikrofon bisu saat jeda
+285|Tambah suara
+286|Filter mikrofon
+287|Isi layar, tanpa garis hitam
+288|Tombol klip
+289|Jeda dan kembali dengan F8
+290|Klip dengan suara
+291|Ucapkan: clipa isso.
+292|Posisi menu
+293|Kiri
+294|Kanan
+295|Atas
+296|Seret satu panel ke atas panel lain
+297|Bawah
+298|Ciutkan
+299|Rapat
+300|Kembali normal
+301|Kiri atas
+302|Tengah atas
+303|Kanan atas
+304|Kiri tengah
+305|Tepat di tengah
+306|Kanan tengah
+307|Kiri bawah
+308|Tengah bawah
+309|Kanan bawah
+310|Natural
+311|Hangat
+312|Dingin
+313|Cerah
+314|Hitam putih
+315|Sinema
+316|Retro
+317|Senja
+318|Lembut
+319|Kamar gelap
+320|Cahaya
+321|Kontras
+322|Dingin atau hangat
+323|Ketajaman
+324|Cerminkan webcam
+325|Hapus latar hijau
+326|Bawaan dan milikku
+327|Atur
+328|Filter saya
+329|Filter diterapkan.
+330|Hapus filter ini?
+331|Hapus
+332|Filter dihapus.
+333|Simpan filter saat ini
+334|Tambah LUT
+335|LUT warna
+336|LUT di webcam.
+337|Filter OBS
+338|Lainnya
+339|Pilih
+340|Pilih file
+341|File
+342|Tambah filter
+343|Belum ada filter. Sama seperti di OBS: warna, LUT, potong, chroma key, ketajaman, gain, kompresor, dan lainnya.
+344|Filter dilepas.
+345|Filter ini tidak terbuka. Lihat log.txt.
+346|Filter ini tidak punya pengaturan.
+347|Kembali ke bawaan
+348|Bentuk
+349|Kamera
+350|Langsung muncul. Lampu kamera tetap menyala saat aplikasi terbuka, tetapi gambar hanya masuk ke siaran jika kamu menampilkannya.
+351|Bulat
+352|Membulat
+353|Persegi
+354|Heksagon
+355|Seret webcam di pratinjau ke mana saja. Tarik sudut untuk ubah ukuran, atau klik kanan.
+356|Ukuran di siaran vertikal
+357|Ukuran
+358|Posisi kamera
+359|Filter suara PC
+360|Mengurangi suara kipas, keyboard, dan noise latar.
+361|Mikrofon yang mana
+362|Mode jeda
+363|Menampilkan pengumumanmu dengan layar berjalan di belakang. Webcam disembunyikan.
+364|Menutup siaran dengan pengumumanmu. Layar dan webcam disembunyikan.
+365|Aku kembali
+366|Jeda sekarang
+367|Tulis kalimatmu atau pilih yang sudah ada
+368|Ke toilet dulu, segera kembali!
+369|Ambil minum dulu, segera kembali!
+370|Kembali 5 menit lagi
+371|Segera kembali!
+372|Layar berjalan di belakang
+373|Latar polos
+374|Nyala dan mati dengan F8
+375|Perintah suara
+376|Ucapkan “modo pausa”, “voltei pra live” atau “clipa isso”.
+377|Simpan detik terakhir
+378|Merekam terus di memori. Saat ada momen seru, kamu simpan.
+379|Klip aktif.
+380|Klip mati.
+381|Panjang klip
+382|Tombol untuk klip
+383|Klip sekarang
+384|Video
+385|Menyimpan seluruh siaran dalam MP4. Berfungsi tanpa harus live.
+386|Buka folder rekaman
+387|Buka folder klip
+388|Ucapkan “clipa isso”, “iniciar clipe” atau “terminar clipe”.
+389|Bawaan
+390|Warna aksen
+391|Satu monitor
+392|Akhiri tes
+393|Akhiri live
+394|Tes siaran
+395|Mulai live
+396|Stop
+397|Jeda
+398|Batal
+399|Lebih besar
+400|Lebih kecil
+401|Pindah
+402|Ke atas
+403|Ke bawah
+404|Ke kiri
+405|Ke kanan
+406|Ke tengah
+407|Posisi
+408|Bawa ke depan
+409|Kirim ke belakang
+410|Kunci di tempat
+411|Terkunci di tempat.
+412|Dilepas untuk dipindah.
+413|Sembunyikan
+414|Tampilkan
+415|Ganti alamat
+416|Ganti gambar
+417|Ganti file
+418|Ubah teks
+419|Ganti jendela
+420|Ganti monitor
+421|Ganti kamera
+422|Cari game lagi
+423|Ganti folder
+424|Ganti warna
+425|Buka halaman lagi
+426|Hapus dari scene
+427|Dihapus dari scene.
+428|Atur sesukaku
+429|Ganti kamera
+430|Kembali ke game
+431|Webcam layar penuh
+432|Sembunyikan webcam
+433|Tampilkan webcam
+434|Pengaturan lain
+435|Tampilkan satu monitor
+436|Tampilkan satu jendela
+437|Lihat semua
+438|Sembunyikan Belero Stream dari siaran
+439|Sembunyikan layar
+440|Tampilkan layar
+441|Nyala
+442|Ganti mikrofon
+443|Hilangkan noise
+444|Sembunyikan dari panel
+445|Atur
+446|Kualitas dan jeda
+447|Hentikan rekaman
+448|Buka folder video
+449|Rekaman 4K.
+450|Resolusi rekaman diganti.
+451|Tampilkan scene ini
+452|Ganti nama
+453|Hapus scene
+454|Layarku berjalan di belakang
+455|Layarmu terlihat di belakang kalimat.
+456|Latar polos, tanpa layarku
+457|Layarmu tidak terlihat di scene tunggu.
+458|Mikrofon bisu
+459|Tulis kalimat
+460|Pilih layar
+461|Pilih webcam
+462|Musik atau efek
+463|Hapus
+464|Suara dihapus.
+465|Tampilkan judul di siaran
+466|Atur kualitas
+467|Atur platform
+468|Tampilkan chat di siaran
+469|Tukar tempat dengan
+470|Ukuran normal di sini
+471|Ganti tema
+472|Panel rapat
+473|Kembalikan panel normal
+474|Keluar dari Belero Stream
+475|Semua kembali ke bawaan. Akun, scene, dan filter tersimpanmu tetap ada.
+476|Akhiri siaran dan rekaman dulu.
+477|Kembalikan semua opsi ke bawaan?
+478|Edit
+479|Tampilan
+480|Sumber
+481|Alat
+482|Bantuan
+483|Menu di kiri
+484|Menu di kanan
+485|Menu di atas
+486|Atur panel
+487|Resolusi rekaman
+488|Tampilkan rekaman
+489|Keluar
+490|Isi layar
+491|Kembalikan bingkai
+492|Kunci webcam
+493|Posisi webcam
+494|Dari webcam
+495|Dari layar
+496|Dari mikrofon
+497|Dari suara PC
+498|Pratinjau horizontal
+499|Pratinjau vertikal
+500|Pratinjau penuh
+501|Panel
+502|Ciutkan kiri
+503|Ciutkan baris bawah
+504|Ciutkan kanan
+505|Hapus scene ini
+506|Tangkap layar
+507|Tangkap jendela
+508|Webcam atau kartu capture
+509|Browser
+510|Gambar
+511|Slideshow gambar
+512|Sumber audio
+513|Mikrofon nyala
+514|Suara PC nyala
+515|Kecilkan suara saat aku bicara
+516|Ganti mikrofon
+517|Pengaturan klip
+518|Keluar dari jeda
+519|Jeda siaran
+520|Pengumuman jeda
+521|Sembunyikan aplikasi ini dari siaran
+522|Lihat log aplikasi
+523|Buka folder aplikasi
+524|Belero Stream: live
+525|Belero Stream: merekam
+526|Belero Stream tetap terbuka
+527|Saat ditutup, aplikasi tetap di tray, di dekat jam.
+528|Saat ditutup, aplikasi keluar sepenuhnya.
+529|Klik ikon ini di dekat jam untuk membuka lagi. Untuk keluar, klik kanan.
+530|Buka Belero Stream
+531|Akhiri siaran
+532|Nyala. Klik Satu monitor atau minimalkan aplikasi.
+533|Mode satu monitor mati.
+534|Tampilkan bilah kecil
+535|Ciutkan bilah kecil
+536|Webcam di sudut bawah
+537|Keluar dan buka Belero Stream
+538|Matikan mode satu monitor
+539|Sembunyikan thumbnail
+540|Lihat siaran
+541|Mikrofon bisu. Klik untuk menyalakan.
+542|Di siaran, mendatar
+543|Di siaran
+544|Tes tayang: Twitch menerima, tapi tak ada yang melihat.
+545|Klip disimpan di folder klip.
+546|Rekaman disimpan. Folder sudah terbuka.
+547|Rekaman disimpan. Ikon folder menunjukkan filenya.
+548|Kamu sedang live. Keluar akan mengakhiri siaran.
+549|Akhiri dan keluar
+550|Belero Stream butuh OBS Studio terpasang. Pasang dari situs resmi, obsproject.com.
+551|Mesin video gagal menyala. File log.txt menunjukkan alasannya.
+552|Pilih minimal satu platform di Siaran.
+553|Rekaman tidak mulai. Lihat log.txt.
+554|Klip tidak menyala. Lihat log.txt.
+555|Windows memblokir mikrofon. Izinkan di Privasi > Mikrofon.
+556|Windows tidak menyalakan perintah suara bahasa Portugis.
+557|Letakkan {} di sini
+558|Kunci tersimpan: {}. Sekarang salin servernya.
+559|Kunci tersimpan: {}.
+560|Internetmu harus mengirim {} total.
+561|{}, 60 fps. Sampai sekitar {} GB per jam.
+562|{}. Di Lanjutan, tiap bagian bisa diubah.
+563|Filter webcam
+564|Filter {}
+565|{}, dijeda
+566|Merekam selama {}
+567|Mengetes selama {}
+568|Live selama {}
+569|Dijeda selama {}
+570|{} platform, {}
+571|{} platform, {}
+572|TES  {}
+573|LIVE  {}
+574|Scene {}
+575|Filter saya {}
+576|{} nyala.
+577|{} bisu.
+578|{} menerima siaran vertikal.
+579|{} menerima siaran mendatar.
+580|Mikrofon di {}. Klik untuk membisukan, gulir untuk volume.
+581|Sembunyikan judul
+582|Sembunyikan penghitung
+583|Sembunyikan chat
+584|Tampilkan judul
+585|Tampilkan penghitung
+586|Tampilkan chat
+587|Tampilkan mikrofon
+588|Tampilkan suara PC
+589|Tampilkan {}
+590|Kamu sedang live: {}.
+591|{}: koneksi putus. Mencoba kembali…
+592|{}: koneksi kembali.
+593|{}: siaran berakhir.
+594|{} menolak kunci. Cek di Siaran.
+595|{}: gagal terhubung. Cek internet dan alamatnya.
+596|{}: koneksi putus dan tak kembali.
+597|{}: ruang disk habis.
+598|{} berhenti karena error ({}). Lihat log.txt.
+599|Kunci kosong: {}. Tempel di Siaran.
+600|Alamat server kosong: {}.
+601|Tidak mulai: {}.
+602|Bahasa
+603|Bahasa diganti.
+604|Suara PC di {}. Klik untuk bisukan, gulir untuk volume.
+605|Suara PC bisu. Klik untuk menyalakan.
+606|Sumber suara PC
+607|Lepas di sini
+608|Lepas di panel lain untuk menukar.
+609|Simpan juga vertikal
+610|Setiap rekaman dan klip menjadi dua file.
+611|Tampilkan Belero Stream di live
+612|Belero Stream tidak tampil di live.
+613|Belero Stream tampil di live.
+614|Plugin OBS
+615|Windows tidak bisa membuka gambar ini.
+616|Kunci adegan
+617|Atur bingkai webcam
+618|Seret webcam
+619|Tingkatkan ke 4K
+620|Plugin
+621|Plugin yang dipasang di OBS muncul di sini sendiri.
+622|Hanya di OBS
+623|Latar
+624|Buram
+625|Dihapus
+626|Kamu jelas, sisanya buram.
+627|Hanya kamu, tanpa layar hijau.
+628|Keburaman
+629|Deck
+630|Seret webcam atau layar
+631|Seret garis tengah untuk membagi sesukamu.
+632|Webcam melayang di atas layar.
+633|Webcam melayang
+634|Webcam di atas
+635|Webcam di bawah
+636|Tidak ada yang bisa diurungkan.
+637|Tidak ada yang bisa diulangi.
+638|Diurungkan. Ctrl+Y untuk mengulangi.
+639|Diulangi.
+640|Potong
+641|Menggelap
+642|Memutih
+643|Dorong
+644|Naik
+645|Tutupi
+646|Tirai
+647|Diagonal
+648|Lingkaran
+649|Zoom
+650|Buram
+651|Piksel
+652|Kerai
+653|Putar
+654|Glitch
+655|Ganti scene untuk melihatnya langsung.
+656|Scene langsung berganti, tanpa efek.
+657|Durasi
+658|Transisi
+659|Studio saya
+660|Font
+661|Urungkan (Ctrl+Z)
+662|Buka panel
+663|Ciutkan panel
+664|Tersembunyi di siaran
+665|Tampil di siaran
+666|Bingkai
+667|Tampilkan nama
+668|Ikon saja
+669|Di tengah, tukar keduanya. Di tepi, bagi ruangnya.
+670|Versi vertikal
+671|Deck melayang
+672|Ulangi (Ctrl+Y)
+673|Buat studio saya
+674|Lihat semua
+675|Ganti scene
+676|Buat klip
+677|Latar webcam
+678|Tampilkan item
+679|Putar intro
+680|Putar suara
+681|Buka program
+682|Tutup program
+683|Buka situs
+684|Tekan tombol
+685|Scene ini sudah tidak ada.
+686|Item ini sudah tidak ada.
+687|File tombol ini tidak ditemukan.
+688|File ini tidak bisa diputar.
+689|Program ini tidak bisa dibuka.
+690|Program ini sudah ditutup.
+691|Tulis alamat situs di tombol ini.
+692|Tanpa tombol
+693|Tombol dihapus. Ctrl+Z untuk mengembalikan.
+694|Ubah tombol ini
+695|Hapus tombol ini
+696|Kolom
+697|Kecil
+698|Sedang
+699|Besar
+700|Tambah tombol
+701|Sembunyikan Deck
+702|Deck disembunyikan. Tampilkan lagi dari halaman Deck.
+703|Pakai bersama Ctrl atau Alt agar tidak mengganggu saat mengetik.
+704|Pintasan tersimpan.
+705|Deck sudah penuh. Hapus satu tombol untuk menambah yang lain.
+706|Tambahkan item ke scene dulu, di halaman Studio.
+707|Buka programnya dulu agar muncul di daftar.
+708|Tutup
+709|Suara
+710|Program dan file
+711|Selalu di atas semuanya, di mana pun kamu mau.
+712|Tombol
+713|Nama
+714|Alamat
+715|Pintasan keyboard
+716|Tekan tombolnya sekarang
+717|Pilih pintasan
+718|Pintasan dihapus.
+719|Ganti tombol pintasan
+720|Ganti scene
+721|Ganti latar
+722|Ganti item
+723|Ganti program
+724|Tes
+725|Majukan
+726|Mundurkan
+727|Pakai alamat yang diawali https://
+728|Tombol tersimpan.
+729|Teks tersimpan.
+730|Tulis lalu tekan Enter. Esc untuk mengembalikan.
+731|Akhiri siaran atau rekaman untuk ganti studio.
+732|Studio ini tidak bisa dibuka.
+733|Studio terbuka:
+734|Maksimal 12 studio. Hapus satu untuk membuat yang baru.
+735|Studio tidak bisa disimpan.
+736|Studio dibuat. Perubahanmu sekarang tersimpan di sini.
+737|File tersimpan. Isinya termasuk alamat alert kamu: kirim hanya ke orang yang kamu percaya.
+738|Tidak bisa disimpan di situ. Apakah sudah ada file dengan nama ini?
+739|Studio Belero Stream
+740|Studio ditambahkan. Demi keamanan, tombol Deck yang membuka program tidak disertakan.
+741|File ini bukan studio.
+742|Menyimpan panel, scene, tema, font, Deck, dan pengaturan. Tersimpan di akun Windows kamu, tanpa kunci siaran.
+743|Terbuka
+744|Hapus studio ini?
+745|Studio dihapus.
+746|Impor dari file
+747|Live
+748|Gambar dan suara
+749|Tampilan
+750|Aplikasi
+751|Ubah fungsinya
+752|Nama dan pintasan
+753|Latar dihapus
+754|Latar buram
+755|Live dan rekaman
+756|Tampilkan atau sembunyikan
+757|Cari di komputer
+758|Klik + untuk menambah. Klik kanan untuk mengubah atau menghapus.
+759|Pengaturan Deck
+760|Tempel
+761|Salin
+762|Bersihkan
+763|Buka
+764|Simpan ke file
+765|Terapkan
+766|Persegi panjang
+767|Penyuntingan
+768|Potong bagian hening otomatis
+769|Saat rekaman selesai, ada juga versi yang sudah dipotong. Yang asli disimpan.
+770|Rekam setiap live
+771|Rekaman mulai dan selesai bersama live.
+772|Potong saat
+773|Tidak ada yang bicara
+774|Tidak ada suara
+775|Hening mulai dari
+776|Pilih video untuk dipotong
+777|Memotong bagian hening…
+778|Menunggu live atau rekaman selesai
+779|Memotong bagian hening: {}
+780|{} lagi dalam antrean
+781|Video hasil potongan berformat H.264, di folder yang sama, dengan “editado” di namanya. Saat live atau merekam, penyuntingan menunggu agar PC tidak berat.
+782|Video tersimpan: {}
+783|Tidak ada bagian hening untuk dipotong.
+784|Video ini tidak punya suara untuk panduan.
+785|Windows tidak bisa membuka format ini. Rekam dengan H.264.
+786|Ruang disk tidak cukup untuk video.
+787|Penyuntingan dibatalkan. Yang asli masih ada.
+788|Penyuntingan gagal. Yang asli masih ada.
+789|Versi mendatar
+790|Di kedua versi
+791|Masuk dengan Twitch
+792|Setujui di browser
+793|Keluar dari {}
+794|Twitch terhubung: {}
+795|Periksa kode {} di browser lalu izinkan.
+796|Twitch tidak merespons. Coba lagi.
+797|Twitch tidak mengizinkan. Masuk lagi.
+798|Twitch tidak memberi kunci. Tempel di sini.
+799|Kamu keluar dari Twitch.
+800|Masuk dibatalkan.
+801|Musik diputar
+802|Dari Spotify atau YouTube
+803|Masuk ke live. Muncul saat musik diputar di Spotify atau YouTube.
+804|Sumber musik
+805|Aplikasi apa pun
+806|Hanya Spotify
+807|Spotify dan YouTube
+808|Game atau kategori
+809|Judul di Twitch diganti.
+810|Game di Twitch diganti: {}
+811|Izinkan Twitch di browser untuk mengganti judul dan game.
+812|Tidak ada game dengan nama itu.
+813|Twitch menolak perubahan. Coba lagi.
+814|Berfungsi di program apa pun yang terbuka. Klik tombol untuk mengubahnya.
+815|Pintasan baru
+816|Daftar pintasan sudah penuh.
+817|Kembali ke pintasan bawaan?
+818|Pintasan dipulihkan.
+819|Tombol jeda
+820|Zoom pratinjau
+821|Lihat semua
+822|Ekspor
+823|Ekspor ke file
+824|Beri nama studiomu, lalu tekan Ekspor.
+825|Hapus potongan
+826|Layar penuh. Tekan F11 untuk kembali.
+827|Layar penuh (F11)
+828|Keluar dari layar penuh (F11)
+829|Kamu sedang merekam. Keluar akan menghentikan rekaman.
+830|Hentikan dan keluar
+831|Panel
+832|Tambah panel
+833|Panel beranda
+834|Hapus dari beranda
+835|Buka halaman penuh
+836|Panel ditambahkan. Seret titik-titiknya untuk memindahkan.
+837|Suara Windows
+838|Pisahkan suara tiap program
+839|Kini tiap program punya volumenya sendiri.
+840|Suara PC keluar jadi satu.
+841|Mode studio
+842|Transisi
+843|Di pratinjau
+844|Nyalakan mode studio untuk memakai transisi.
+845|Mode studio nyala. Siapkan adegan di pratinjau lalu tekan Transisi.
+846|Mode studio mati.
+847|Pratinjau kini tayang.
+848|Adegan di pratinjau. Tekan Transisi untuk menayangkannya.
+849|Memori
+850|Frame
+851|Hilang
+852|Pemakaian PC
+853|Tampilkan pemakaian
+854|CPU, kartu grafis, memori, dan frame, di samping Jeda.
+855|Seluruh PC
+856|Hanya Belero Stream
+857|Kelompokkan dengan
+858|Keluarkan dari grup
+859|Grup {}
+860|Sembunyikan grup
+861|Tampilkan grup
+862|Dikelompokkan. Kini bergerak bersama.
+863|Dikeluarkan dari grup.
+864|Seret untuk mengubah urutan. Yang atas ada di depan.
+865|Banyaknya gambar yang dikirim per detik. Lebih tinggi lebih bagus, tapi butuh internet lebih cepat.
+866|Lebih tinggi lebih bagus, tapi file lebih besar.
+867|Banyaknya suara yang dikirim per detik. 160 sudah bagus.
+868|Ukuran gambar. Lebih besar lebih tajam, tapi lebih berat.
+869|60 membuat gerakan mulus. 30 lebih ringan untuk PC dan internet.
+870|Yang menyiapkan video. Memakai kartu grafis membuat gim lebih ringan.
+871|Tetap adalah yang diminta platform. Variabel menghemat saat adegan diam.
+872|Seberapa sering gambar utuh dikirim. Twitch dan YouTube minta 2 dtk.
+873|P1 lebih ringan. P7 lebih bagus dan lebih berat.
+874|Cara video dikompres. High cocok untuk hampir semua orang.
+875|Gambar perantara yang menaikkan kualitas tanpa menambah internet. Umumnya 2.
+876|Cara gambar diperkecil. Lanczos paling tajam, Bilinear paling ringan.
+877|Jika internet putus, aplikasi mencoba kembali siaran sendiri.
+878|H.264 terbuka di mana saja. HEVC dan AV1 membuat file lebih kecil.
+879|MP4 terbuka di mana saja. MKV tidak hilang jika PC mati di tengah.
+880|Saat kamu bicara, gim dan musik mengecil sendiri.
+881|Setiap program punya volumenya. Kamu bisa mengeluarkan musiknya saja dari siaran.
+882|Memperbesar dan mempertajam gambar webcam. Lebih berat untuk kartu grafis.
+883|Untuk yang punya kain hijau di belakang. Warna hijau hilang.
+884|Membuat siaran uji di Twitch. Tidak ada yang melihat.
+885|Penonton melihat semuanya terlambat. Membantu melawan orang yang mencarimu di gim lewat siaran.
+886|Ringan untuk internet lambat. Seimbang cocok untuk kebanyakan. Maksimum butuh internet bagus.
+887|Jendela kecil yang menunjukkan tampilan siaran.
+888|Webcam kamu di jendela kecil di atas segalanya. Hanya kamu yang melihat.
+889|Jeda yang lebih pendek tetap ada di video.
+890|Mode studio: siapkan adegan berikutnya tanpa mengubah yang sedang tayang.
+891|Seret untuk memindahkan bilah ke sudut lain. Seret tombol untuk mengubah urutan.
+892|Pisahkan grup
+893|Grup dibubarkan.
+894|Input interface
+895|Keduanya, stereo
+896|Hanya input 1
+897|Hanya input 2
+898|Gabung jadi mono
+899|Efek gitar
+900|Tanpa efek
+901|Bersih dengan gema
+902|Rock ringan
+903|Distorsi berat
+904|Solo
+905|Sisi suara
+906|Setengah kiri
+907|Tengah
+908|Setengah kanan
+909|Tunda suara
+910|Tidak ada
+911|Dengar di headphone
+912|Dicolok di mana?
+913|Input 1
+914|Input 2
+915|Gitar listrik
+916|Gitar akustik
+917|Bas
+918|Kibor
+919|Drum
+920|Instrumen lain
+921|Instrumen
+922|Efek suara vokal
+923|Suara penyiar
+924|Suara berat
+925|Suara tinggi
+926|Monster
+927|Robot
+928|Radio tua
+929|Gua
+930|Alien
+931|Dengar suara saya
+932|Berhenti mendengar
+933|Mikrofon bisu. Nyalakan untuk mendengar suara Anda.
+934|Anda mendengar suara sendiri. Pakai headphone agar tidak bergema.
+935|Anda berhenti mendengar suara sendiri.
+936|Internet
+937|Bagus
+938|Sedang
+939|Buruk
+940|Putus
+941|Klik di sini untuk mengubah kalimat
+942|Sembunyikan semua
+943|Ambil dari adegan lain
+944|Hapus dari semua adegan
+945|Dihapus hanya dari adegan ini.
+946|Dihapus dari semua adegan.
+947|Semua di adegan ini terlihat lagi.
+948|Semua disembunyikan, hanya di adegan ini.
+949|Adegan kembali ke bawaan.
+950|Mengunduh
+951|Mengirim
+952|Bagi berkas
+953|Memulai berkas baru secara berkala. Cocok untuk rekaman panjang.
+954|1440p dan 4K untuk YouTube. Di platform lain, pilih 1080p.
+955|Setiap adegan adalah satu susunan siaran. Klik untuk berganti. Klik kanan untuk opsi lain.
+956|Semua yang ada di adegan ini. Ikon mata menampilkan atau menyembunyikan. Adegan lain tidak berubah.
+957|Suara yang masuk ke siaran. Klik nama suara untuk filter dan efek.
+958|Judul dan game yang dilihat penonton di platform.
+959|Tempat siaranmu tampil. Bisa menyalakan lebih dari satu platform.
+960|Beginilah tampilan siaranmu. Seret elemen untuk memindahkannya.
+961|Tombol besar untuk semuanya dengan sekali klik: ganti adegan, putar suara, rekam.
+962|Berapa detik ke belakang yang masuk ke klip.
+963|Judul tertulis di atas gambar.
+964|Pengaturan agar suara lebih bersih: kurangi derau, ratakan volume.
+965|Pengaturan yang sama, untuk suara game, musik, dan program.
+966|Mengubah suaramu: berat, tinggi, robot, monster, dan lainnya.
+967|Kamu mendengar diri sendiri saat mengatur. Pakai earphone agar tidak gema.
+968|Menambah suara ke siaran: musik, mikrofon lain, alat musik, atau program.
+969|Menyembunyikan atau menampilkan semua di adegan ini. Yang lain tidak berubah.
+970|Berkas warna siap pakai yang mengubah suasana gambar.
+971|Filter yang sama dengan OBS: potong, ketajaman, warna, chroma key, dan lainnya.
+972|Pengaturan warna yang kamu simpan. Klik untuk memakainya lagi.
+973|Menghapus suara kipas, keyboard, dan latar.
+974|Memutus suara saat kamu tidak bicara.
+975|Meratakan volume: menurunkan yang terlalu keras.
+976|Mencegah suara pecah.
+977|Menurunkan lagi suara pelan di sela kalimat.
+978|Menaikkan yang terlalu pelan.
+979|Menaikkan atau menurunkan volume.
+980|Mengatur nada rendah, tengah, dan tinggi.
+981|Memakai efek suara yang terpasang di PC.
+982|Mengubah kecerahan, kontras, dan warna.
+983|Memotong tepi gambar.
+984|Menghapus latar hijau atau biru.
+985|Menghapus warna yang kamu pilih.
+986|Menghapus bagian paling gelap atau paling terang.
+987|Memakai gambar lain untuk memotong atau mencampur.
+988|Membuat gambar lebih tajam.
+989|Menggulir gambar tanpa henti.
+990|Mengubah ukuran atau proporsi.
+991|Menunda sedikit agar gambar dan suara pas.
+992|Membalik gelombang suara. Membantu saat dua mikrofon saling meniadakan.
+993|Memperbaiki warna gambar HDR.
+994|Hitam pekat
+995|Samudra
+996|Hutan
+997|Anggur
+998|Neon
+999|Kopi
+1000|Langit
+1001|Mint
+1002|Persik
+1003|Pasir
+1004|Urungkan
+1005|Layar penuh
+1006|Sembunyikan dari panel. Suara tetap ada di live.
+1007|Bisukan
+1008|Nyalakan suara
+1009|Suara tersembunyi. Klik untuk mengembalikannya.
+1010|Tampilkan semua
+1011|Hanya hilang dari panel; suara tetap jalan. Untuk mengembalikan, klik mata dicoret di atas Suara.
+1012|Perkecil
+1013|Perbesar
+1014|Klik nama untuk filter, efek, dan pengaturan lain.
+1015|Kirim judul ke live
+1016|Simone, asisten suara
+1017|Ucapkan nama dan permintaan dalam bahasa Portugis: “Simone, clipa isso”.
+1018|Jawab dengan suara
+1019|Saat live atau merekam, jawaban hanya muncul di layar.
+1020|Bentangkan
+1021|Keluar dari layar penuh
+1022|Terjadi sekarang
+1023|Yang terjadi di live
+1024|Sekarang
+1025|Seret di grafik untuk melihat satu periode saja.
+1026|Kunci dienkripsi di PC ini. Platform lain belum menampilkan angka di sini.
+1027|Bilah bawah
+1028|Blok
+1029|Selamat malam
+1030|Selamat siang
+1031|Selamat pagi
+1032|Kanal tidak ditemukan
+1033|Chat paling ramai
+1034|Kunci Google
+1035|Kunci ditolak
+1036|Klik sebuah blok lalu pilih warnanya.
+1037|Caranya
+1038|Terhubung, tidak ada live sekarang
+1039|Hubungkan
+1040|Hubungkan akun
+1041|Warna blok
+1042|Warna tema
+1043|Buat kunci
+1044|Buat aplikasi di area pengembang LivePix lalu tempel ID dan rahasianya di sini.
+1045|Gradasi
+1046|Masuk dengan Twitch untuk menghitung penonton.
+1047|Terkirim
+1048|Pilih warna
+1049|Live ini tidak menyimpan angka itu.
+1050|Bicara di live
+1051|Belum terhubung
+1052|Tidak siaran
+1053|Latar aplikasi
+1054|ID LivePix
+1055|Nyalakan
+1056|Seluruh live
+1057|Live sebelumnya
+1058|Pesan
+1059|Campuran
+1060|Mod di chat
+1061|Rata-rata penonton
+1062|Angka
+1063|Grafik dimulai saat kamu live.
+1064|Angkanya belum datang. Bisa perlu beberapa menit.
+1065|Dasbor live
+1066|Penonton
+1067|Penonton sekarang
+1068|Penonton live dan pengikut.
+1069|Penonton di live
+1070|Orang di chat
+1071|Puncak
+1072|Puncak penonton
+1073|Per menit
+1074|Halaman
+1075|Jaringan
+1076|Memperpanjang sub
+1077|Kesehatan live
+1078|Rahasia LivePix
+1079|Pengikut
+1080|Tidak ada live sekarang
+1081|Tidak ada jawaban
+1082|Kanalmu, seperti @nama
+1083|Matahari
+1084|Sub baru
+1085|Sub hadiah
+1086|Sub, hadiah, raid, bits, LivePix, dan Super Chat langsung muncul di sini.
+1087|Super Chat, anggota, dan penonton. Kuncinya gratis, di situs Google.
+1088|Hapus warna blok
+1089|Menjadi anggota
+1090|Webcam mati
+1091|orang
+1092|Terendah
+1093|Seret untuk memindahkan bilah.
+1094|Bilah utama
+1095|Dengan nama
+1096|Posisi bilah
+1097|Di tengah
+1098|Lepaskan di mana saja.
+1099|Ukuran bilah
+1100|Tombol bilah
+1101|Buka kunci
+1102|Mode bebas
+1103|Mode bebas mati. Tata letak Anda tersimpan.
+1104|Mode bebas: seret blok mana pun dan tarik tepinya.
+1105|Hapus dari bilah
+1106|Kunci
+1107|Salin game dan buka situs
+1108|Salin judul dan buka situs
+1109|Game disalin. Tempel di situs yang terbuka.
+1110|Game umum disimpan. Twitch tetap memakai game-nya sendiri.
+1111|Gagal menyalin. Coba lagi.
+1112|Globe berlaku untuk semua. Klik platform untuk memberi judul dan game sendiri.
+1113|Cari game di Twitch
+1114|Judul disalin. Tempel di situs yang terbuka.
+1115|Judul dan game
+1116|Judul umum disimpan. Twitch tetap memakai judulnya sendiri.
+1117|Berlaku untuk semua platform
+1118|Deck di bilah
+1119|Deck ada di bilah. Tarik titik-titiknya agar mengambang lagi.
+1120|Mengambang di atas semuanya
+1121|Lokasi Deck
+1122|Di bilah utama
+1123|Di beranda
+1124|Tarik agar Deck mengambang lagi.
+1125|Blok mengambang sebagai ganti bilah
+1126|Bilah di tepi
+1127|Blok mengambang
+1128|Blok ukuran normal
+1129|Tampilkan blok
+1130|Ciutkan blok
+1131|Ganti ke bilah
+1132|Ganti ke blok mengambang
+1133|Suara PC. Seret untuk volume, klik untuk membisukan.
+1134|Mikrofon. Seret untuk volume, klik untuk membisukan.
+1135|Tamu
+1136|Tamu
+1137|Nama tamu
+1138|Buat tautan
+1139|Salin tautan
+1140|Tempat di siaran
+1141|Bebas
+1142|Petak
+1143|Sorotan
+1144|Di samping
+1145|Sedang disorot
+1146|Suara di siaran
+1147|Dengar di headphone Anda
+1148|Sambungkan lagi
+1149|Hapus tamu
+1150|Bicara dengan tamu
+1151|Ganti semua tautan
+1152|Menunggu masuk
+1153|Di luar siaran
+1154|Di siaran, tanpa suara
+1155|Berbicara
+1156|Seorang tamu masuk.
+1157|Seorang tamu keluar.
+1158|Semua berukuran sama.
+1159|Undang seseorang dulu.
+1160|Tautan disalin. Kirim hanya ke orang itu.
+1161|Tamu dihapus. Tautannya tidak lagi masuk ke siaran.
+1162|Tautan diganti. Salin dan kirim lagi ke setiap orang.
+1163|Izinkan mikrofon di tab yang terbuka dan biarkan tetap terbuka.
+1164|Siaran ini sudah mencapai jumlah item maksimum. Hapus satu untuk mengundang lebih banyak orang.
+1165|Belum ada siapa pun. Tulis nama dan buat tautan pertama.
+1166|Setiap orang mendapat tautannya sendiri dan masuk lewat browser, tanpa memasang apa pun.
+1167|Koneksi langsung dari komputer mereka ke komputer Anda lewat VDO.Ninja, layanan gratis. Pakai headphone agar tidak bergema.
+1168|Nama di chat
+1169|Tulis nama orang ini di chat Twitch.
+1170|Selesai. Pesan orang ini tampil menonjol di chat.
+1171|Tidak lagi menonjol di chat.
+1172|Ukuran blok
+1173|Ukuran antarmuka
+1174|Sangat kecil
+1175|Letak bilah
+1176|Bilah di samping
+1177|Bilah di atas
+1178|Bilah di bawah
+1179|Bilah di sebelah Start
+1180|Sediakan ruang untuknya
+1181|Tempelkan ke Start
+1182|Duo
+1183|Pilih foto
+1184|Foto diganti.
+1185|Foto
+1186|Ubah nama
+1187|Foto itu tidak bisa dibuka.
+1188|Kabut
+1189|Sapaan di beranda
+1190|Nama Anda
+1191|Nama Anda dan angka live, di atas panel.
+1192|Foto dan nama Anda hanya tersimpan di PC ini.
+1193|Hapus foto
+1194|Asli
+1195|Sederhana
+1196|Antarmuka
+1197|Aksesibilitas
+1198|Warna untuk buta warna
+1199|Perhatian
+1200|Normal
+1201|Protanopia
+1202|Deuteranopia
+1203|Tritanopia
+1204|Ukuran teks
+1205|Jauh lebih besar
+1206|Kursor mouse
+1207|Sangat besar
+1208|Dari Windows
+1209|Kontras tinggi
+1210|Huruf lebih tebal
+1211|Tanpa transparansi
+1212|Kurangi animasi
+1213|Garis tepi lebih tegas
+1214|Baca dengan suara
+1215|Keyboard virtual
+1216|Kaca Pembesar Windows
+1217|Protanopia dan deuteranopia: merah dan hijau tampak mirip. Tritanopia: biru dan kuning.
+1218|Menyorot jelas tombol yang dipilih saat Anda berpindah dengan tombol Tab.
+1219|Membaca apa yang ada di bawah mouse. Suaranya keluar dari PC dan bisa terdengar di live.
+1220|Terbuka saat Anda mengeklik untuk menulis. Tidak pernah muncul di live.
+1221|Hapus dari daftar
+1222|Tambah platform
+1223|Jaga mikrofon tetap tajam
+1224|Nyalakan webcam untuk memilih.
+1225|Seret bingkai hingga menutupi mikrofon atau benda di depanmu. Semua di dalamnya tetap tajam.
+1226|Atur
+1227|Lainnya
+1228|Lebih sedikit tombol di layar
+1229|Pindah ke atas
+1230|Pindah ke bawah
+1231|Aku tidak mengerti. Ucapkan lagi.
+1232|Mengerti.
+1233|Mendengarkan…
+1234|Siap. Silakan bicara.
+1235|Windows berhenti mendengar. Memulai lagi…
+1236|Angka Twitch kamu
+1237|Masuk ke Twitch untuk menampilkan pengikut.
+1238|Lihat sambutan
+1239|Akhiri live dan rekaman untuk melihat sambutan.
+1240|Lewati
+1241|Berikutnya
+1242|Selamat datang di Belero Stream
+1243|Sudah siap dipakai, dan bisa kamu atur sesuka hati. Aku tunjukkan tiap bagian dalam semenit.
+1244|Adeganmu
+1245|Tiap adegan adalah cara tampil di live. Klik untuk ganti dan seret untuk mengubah urutan.
+1246|Tampilan live kamu
+1247|Yang tampil di sini adalah yang dilihat penonton. Seret webcam dan elemen ke mana saja.
+1248|Suaramu
+1249|Naikkan atau turunkan volume mikrofon dan komputer. Klik namanya untuk menghapus derau atau mengubah suara.
+1250|Tempat live tampil
+1251|Masuk ke Twitch atau tempel kunci yang lain. Hapus yang tidak kamu pakai.
+1252|Semua yang lain di sini
+1253|Webcam, suara, opsi, dan di Lainnya ada klip, Deck, dan tamu.
+1254|Saat kamu siap
+1255|Tombol ini memulai live. Untuk mencoba dulu tanpa penonton, nyalakan “Tes tanpa tampil”.
+1256|Mulai
+1257|pengikut
+1258|Kunci Instagram
+1259|Server Instagram
+1260|Di Instagram, klik Buat, lalu Video langsung. Setelah itu salin server dan kuncinya.
+1261|Instagram sudah menerima. Sekarang klik Mulai siaran langsung di situsnya.
+1262|Kunci Facebook
+1263|Kunci Kwai
+1264|Kunci X
+1265|Kunci LinkedIn
+1266|Server Facebook
+1267|Server Kwai
+1268|Server X
+1269|Server LinkedIn
+1270|Kunci siaran
+1271|Server siaran
+1272|Buka situs
+1273|Siaran masih perlu dimulai di situsnya
+1274|Di situsnya, salin server dan kuncinya. Lalu tempel keduanya di sini.
+1275|Oranye
+1276|Yang diperlukan untuk siaran langsung
+1277|Twitch dapat meminta verifikasi dua langkah untuk akunmu.
+1278|Berusia 16 tahun dan kanal terverifikasi lewat telepon. Pertama kali, aktivasi bisa memakan waktu.
+1279|Berusia 18 tahun, sekitar 1.000 pengikut, dan kunci yang diaktifkan TikTok. Kunci berubah di setiap siaran.
+1280|Akun publik dengan minimal 1.000 pengikut. Kunci ada di situs, lewat komputer.
+1281|Akun berumur minimal 60 hari. Halaman atau profil profesional dengan minimal 100 pengikut.
+1282|Minimal 500 pengikut dan izin siaran yang diminta ke Kwai.
+1283|X dapat meminta langganan Premium.
+1284|Lebih dari 150 pengikut atau koneksi dan akses LinkedIn Live yang disetujui.
+1285|Platform dapat mengubah aturan ini.
+1286|Siaran berakhir
+1287|Lihat dasbor siaran
+1288|Tidak berhasil
+1289|Kenapa tidak berhasil
+1290|Platform menolak kunci. Kuncinya mungkin berubah, atau akunmu belum bisa siaran langsung. Ambil kunci lagi.
+1291|Internet putus saat siaran dan tidak kembali. Periksa koneksi lalu mulai siaran lagi.
+1292|Aplikasi tidak bisa menjangkau platform. Periksa apakah internet berfungsi dan server benar.
+1293|Siaran berhenti karena kesalahan. Mulai lagi. Jika terulang, lihat di bawah apa yang diminta platform.
+1294|Masuk dengan Twitch atau tempel kunci. Lalu tekan Mulai live.
+1295|Tekan Ambil kunciku dan salin kunci di situs. Aplikasi menyimpannya sendiri.
+1296|Tekan Ambil kunciku dan salin server dan kunci di situs. Aplikasi menyimpan keduanya sendiri.
+1297|Salin server dan kunci di situs platform lalu tempel keduanya di sini.
+1298|Kick dapat meminta verifikasi dua langkah untuk akunmu.
+1299|Menghapus jarak antarblok agar lebih banyak yang muat.
+1300|Menyimpan beberapa detik terakhir jadi video pendek, dengan klik, pintasan, atau suaramu.
+1301|Rekaman dan klipmu, siap ditonton dan diedit.
+1302|Seret setiap blok ke mana saja dan ubah ukurannya.
+1303|Yang tampil di siaran saat kamu pergi sebentar.
+1304|Tidak ada yang mendengarmu saat layar jeda tampil.
+1305|Aplikasi menjadi bilah kecil, untuk bermain dan mengurus siaran di satu layar.
+1306|Membalik gambar, seperti cermin.
+1307|Seberapa buram latar di belakangmu.
+1308|Memperbesar atau memperkecil semua di aplikasi. Siaran tidak berubah.
+1309|Warna tombol utama dan yang sedang dipilih.
+1310|Mengubah warna aplikasi. Siaran tidak berubah.
+1311|Mikrofon yang membawa suaramu ke siaran.
+1312|Bot obrolan
+1313|Menjawab perintah, mengirim pengumuman, dan menjaga chat Twitch.
+1314|Bot belum diizinkan menulis di chat kamu.
+1315|Chat yang terbuka milik kanal lain.
+1316|Twitch menahan pesan terakhir bot.
+1317|Siap. Bot bicara lewat akunmu.
+1318|Izinkan di Twitch
+1319|Buka chat kanal saya
+1320|Izinkan Twitch di browser agar bot bisa menulis di chat.
+1321|Bot aktif.
+1322|Bot mati.
+1323|Twitch tidak mengizinkan bot. Izinkan lagi.
+1324|Jaga chat
+1325|Hapus kata kasar
+1326|Sudah ada daftar bahasa Portugis, Inggris, dan Spanyol.
+1327|Kata terlarang lainnya
+1328|Kata dipisahkan koma
+1329|Hapus tautan
+1330|Kamu, moderator, dan VIP tetap boleh.
+1331|Hapus teriakan dan pengulangan
+1332|Huruf besar semua, atau pesan sama berkali-kali.
+1333|Beri tahu di chat saat menghapus
+1334|Perintah
+1335|Perintah baru
+1336|Ketuk untuk menulis jawaban
+1337|Tulis jawaban
+1338|Tulis perintah dan jawabannya.
+1339|Perintah itu sudah ada.
+1340|Di jawaban, {nome}, {jogo}, dan {tempo} menjadi nama, game, dan waktu saat itu.
+1341|Pengumuman otomatis
+1342|Pengumuman baru
+1343|Tulis pengumuman
+1344|Hanya saat live dan ada yang mengobrol.
+1345|Setiap
+1346|Pertama kali di kanal
+1347|Sambutan
+1348|Selamat datang, {nome}! Anggap rumah sendiri.
+1349|Perintah: {comandos}
+1350|Saya sudah live selama {tempo}.
+1351|Live belum dimulai.
+1352|Sedang main: {jogo}
+1353|Suka? Ikuti kanal ini agar tidak ketinggalan live berikutnya.
+1354|{nome}, tolong jangan berkata kasar di sini.
+1355|{nome}, tautan hanya dengan izin.
+1356|{nome}, tolong jangan teriak atau mengulang.
+1357|Folder
+1358|Seret ke sini
+1359|Masukkan ke folder
+1360|Folder baru
+1361|Isi di dalamnya
+1362|Folder dibuat. Tulis namanya lalu tekan Enter.
+1363|Di dalam folder. Sekarang bergerak bersama.
+1364|Di luar folder.
+1365|Sembunyikan adegan ini
+1366|Adegan bawaan
+1367|Adegan disembunyikan. Klik kanan adegan mana pun untuk mengembalikannya.
+1368|Adegan kembali ke daftar.
+1369|Buat adegan sendiri dulu, agar ada tujuan pindah.
+1370|Ganti adegan sebelum menyembunyikan yang ini.
+1371|Adegan tersembunyi. Klik untuk mengembalikannya.
+1372|Gaya musik
+1373|Bilah
+1374|Piringan berputar
+1375|Piringan dengan judul
+1376|Sampul saja
+1377|Sampul dengan judul
+1378|Judul saja
+1379|Sampul bulat dengan waktu
+1380|Masuk ke siaran. Klik kanan untuk mengubah gaya musik.
+1381|Foto profil di bilah
+1382|Dijeda
+1383|Lebar
+1384|Ringkas
+1385|Privasi dan ketentuan
+1386|Privasi
+1387|Ketentuan penggunaan
+1388|Lisensi
+1389|Teks ini dalam bahasa Portugis.
+1390|Mulai klip
+1391|Akhiri klip
+1392|Sedang merekam klip. Untuk selesai, ucapkan “terminar clipe”.
+1393|Belum ada klip. Ucapkan “iniciar clipe”.
+1394|Merekam klip: {}
+1395|Klip tidak dimulai. Lihat log.txt.
+1396|Sedang merekam klip.
+1397|Musik tidak masuk VOD
+1398|Live tanpa musik
+1399|Suara ini musik
+1400|Musik diputar saat live dan tidak tersimpan di VOD Twitch.
+1401|Musik kembali tersimpan di VOD.
+1402|YouTube menyimpan live persis seperti saat tayang. Jadi musik tidak dikirim ke sana, tetapi kamu tetap mendengarnya.
+1403|Musik kembali dikirim ke YouTube.
+1404|Suara ini tidak masuk VOD dan YouTube saat opsi itu aktif di Platform.
+1405|Suara ini tidak lagi dihitung sebagai musik.
+1406|Tanpa memisahkan program, seluruh suara PC tidak disertakan.
+1407|Membuka Simone…
+1408|Berpikir…
+1409|Simone siap. Silakan panggil.
+1410|Paham gaya bicaramu, dengan AI
+1411|Bicara sesukamu dan dia akan paham. Memakai memori 4 GB selama menyala.
+1412|Unduh AI Simone
+1413|Mengunduh AI Simone
+1414|Memeriksa file. Butuh sekitar satu menit…
+1415|Dengan AI, kamu bisa meminta dengan gayamu sendiri dalam bahasa Portugis: “Simone, muda o jogo para Valorant”. Ukurannya 3,6 GB, gratis. Semua berjalan di PC-mu: suaramu tidak dikirim ke internet.
+1416|Unduh 3,6 GB? Gratis.
+1417|Unduh
+1418|Sudah dihentikan. Yang sudah terunduh tetap tersimpan.
+1419|Hapus AI dari PC
+1420|Hapus AI Simone dari PC ini?
+1421|AI sudah dihapus. Kamu bisa mengunduhnya lagi kapan saja.
+1422|AI Simone sudah siap.
+1423|Memori PC ini kurang untuk AI. Kalimat siap pakai tetap berfungsi.
+1424|Ruang disk kurang. AI Simone butuh 6 GB ruang kosong.
+1425|Internet terputus. Ketuk unduh untuk melanjutkan.
+1426|File bermasalah dan sudah dihapus. Coba unduh lagi.
+1427|Unduhan terhenti. Ketuk unduh untuk melanjutkan.
+1428|Simone tidak terbuka. Coba lagi.
+1429|Simone tidak menemukan mikrofon. Dia akan mencoba lagi sendiri.
+1430|AI Simone tidak terbuka. Untuk sementara pakai kalimat siap pakai.
+1431|Mau mulai live sekarang? Jawab “sim” atau “não”.
+1432|Yakin mau mengakhiri live? Jawab “sim” atau “não”.
+1433|Baik, tidak ada yang diubah.
+1434|Kamu sudah live.
+1435|Kamu sedang tidak live.
+1436|Mencari game di Twitch…
+1437|Judul live: 
+1438|Game live: 
+1439|Scene: 
+1440|Aku belum bisa melakukan itu.
+1441|Versi

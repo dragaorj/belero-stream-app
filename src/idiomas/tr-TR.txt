@@ -1,0 +1,1441 @@
+1|Koyu
+2|Açık
+3|Pembe
+4|Pembiş
+5|Gri
+6|Mor
+7|Açık cam
+8|Koyu cam
+9|Limon
+10|Mavi
+11|Menekşe
+12|Mercan
+13|Soft pembe
+14|Renksiz
+15|Kendi rengin
+16|Stüdyo
+17|Yayın
+18|Seçenekler
+19|Kamera
+20|Ses
+21|Mola
+22|Klipler
+23|Temalar
+24|Her şey hazır.
+25|Inter SemiBold
+26|Twitch anahtarı
+27|YouTube anahtarı
+28|Kick anahtarı
+29|TikTok anahtarı
+30|Kick sunucusu
+31|TikTok sunucusu
+32|Kanal adı
+33|Duyurun
+34|Başlığı yaz
+35|Metni yaz
+36|Adresi yapıştır
+37|Bir ad ver
+38|Mola açık: izleyenler duyurunu görüyor.
+39|Geri döndün.
+40|Test şimdi bitirilsin mi?
+41|Yayın şimdi bitirilsin mi?
+42|Bitir
+43|Yayın bitiriliyor…
+44|Bağlanıyor…
+45|Kaydediyor.
+46|Klip kaydediliyor…
+47|Klipler hâlâ açılıyor. Biraz sonra tekrar dene.
+48|Klipler açık. Bir sonraki basışta son saniyeleri kaydederim.
+49|Sesli komut kapalı.
+50|Sesli komut açık. “clipa isso” de.
+51|Bu kısayolu başka bir program kullanıyor.
+52|Kamera açık.
+53|Kamera gizli.
+54|Test
+55|Canlı
+56|Bağlanıyor
+57|Yeniden bağlanıyor
+58|Anahtar yok
+59|Hazır
+60|Mikrofon
+61|PC sesi
+62|Sessiz
+63|Sadece panelden kalktı; ses devam ediyor. Geri getirmek için Ses'teki + düğmesini kullan.
+64|Kadraj kaydedildi.
+65|Önizlemede ekranı sürükle. Fare tekerleği yakınlaştırır ve uzaklaştırır.
+66|Tamam
+67|Normal
+68|Tamamı
+69|Doldur
+70|Ekranı sürükle. Tekerlek yakınlaştırır.
+71|Ekranı sürükle
+72|Önizleme
+73|Yatay
+74|Dikey
+75|Tam
+76|Burada ses yok. Göstermek veya eklemek için + kullan.
+77|Hafif
+78|Dengeli
+79|Orta
+80|En yüksek
+81|Özel
+82|Çözünürlüğü ve bit hızını kendin seç.
+83|Ekran ve kamera
+84|Sadece kamera
+85|Sadece ekran
+86|Ara
+87|İkisi birlikte
+88|Büyük kamera
+89|Kamerasız
+90|Hemen dönerim
+91|Sahne değişti.
+92|En fazla altı kendi sahnen olabilir. Yenisi için birini kaldır.
+93|Sahne ekrandakilerle oluşturuldu. Adı yaz ve Enter'a bas.
+94|Sahne kaldırıldı.
+95|Belero Stream artık yayında ve kayıtta görünmüyor.
+96|Belero Stream yayında yine görünüyor.
+97|Web sayfası
+98|Uyarılar, hedefler ve widget'lar
+99|Resim veya GIF
+100|Logo, çerçeve, çıkartma
+101|Video veya müzik
+102|Döngüde çalar
+103|Metin
+104|Yayında bir cümle
+105|Pencere veya oyun
+106|Bir pencere daha
+107|Başka monitör
+108|Bir ekran daha
+109|Başka kamera
+110|Bir kamera daha
+111|Oyun yakalama
+112|Tam ekran oyun
+113|Slayt gösterisi
+114|Resim klasörü
+115|Renk
+116|Tek renkli arka plan
+117|Müzik
+118|Başka mikrofon
+119|Bir uygulamanın sesi
+120|Başka ses çıkışı
+121|Tamam, değişti.
+122|Sayfa açılıyor…
+123|Eklenemedi. log.txt'ye bak.
+124|Ses eklendi. Ses düzeyi Ses panelinde.
+125|Yayına girdi. Önizlemede sürükle, boyut için köşeyi çek.
+126|Filtre Filtrelerim'e kaydedildi.
+127|Sahne adı kaydedildi.
+128|Önce sayfa adresini yapıştır.
+129|Önce metni yaz.
+130|Resimler
+131|Müzik ve efektler
+132|Videolar ve müzikler
+133|Oyun
+134|Sahneye ekle
+135|Müzik, mikrofon veya uygulama
+136|Ekle
+137|Kaydet
+138|Bir uyarı, hedef veya widget adresi yapıştır. LivePix, StreamElements ve Streamlabs gibi her siteninki olur.
+139|Metin yayında görünür. Sonra önizlemede sürükle.
+140|Şu an bir şey bulunamadı.
+141|Geri
+142|Ne gösterilsin
+143|Hangi kamera
+144|Monitörler
+145|Açık pencereler
+146|Filtreler
+147|Biçim ve boyut
+148|Kamera değişti.
+149|Monitör gösteriliyor.
+150|Sadece bu pencere gösteriliyor.
+151|Tek monitör modu
+152|Bu uygulamayı gizle
+153|Sahneler
+154|Yayın başlığı
+155|Nereye gidiyor
+156|Sohbet
+157|Kendi sahnen
+158|Yeni
+159|Yeni sahne
+160|Şu an yayında
+161|Bu sahnede
+162|Ekran
+163|Pencere
+164|Monitör
+165|Başka ekran ekle
+166|Başka pencere ekle
+167|Ekranı kadrajla
+168|Şeritsiz doldur
+169|Fareyi göster
+170|Ekran filtreleri
+171|PC'ye kaydet
+172|Başka ekle
+173|Aynala
+174|Yayında sohbet
+175|Mesajlar yayında görünsün diye Sohbet'e Twitch kanalını yaz.
+176|Canlı sayaç
+177|Dikey
+178|Yatay
+179|Konuşunca PC sesini kıs
+180|Konuşunca kıs
+181|Konuşunca azalt
+182|Yayında göster
+183|Kalite
+184|Başlığı sitede değiştir
+185|Sitede değiştir
+186|Sitede anahtarı kopyala'ya tıkla. Buraya kendiliğinden gelir.
+187|Sitede önce sunucuyu, sonra anahtarı kopyala. Buraya kendiliğinden gelirler.
+188|sk_[A-Za-z0-9_-]+
+189|Sunucu kaydedildi. Şimdi anahtarı kopyala.
+190|Platformları değiştirmek için yayını bitir.
+191|Bunu değiştirmek için yayını bitir.
+192|Yayını buraya gönder
+193|Kopyalamanı bekliyor
+194|Anahtarımı al
+195|Görünmeden test et
+196|Test açık: sadece Twitch alır, kimse görmez.
+197|Test kapalı: sonraki yayın gerçek.
+198|Kaydediyor
+199|PC'ye kayıt
+200|Kaydet
+201|Twitch sohbeti
+202|Bağlı
+203|Henüz mesaj yok. Buraya gelirler.
+204|Sohbeti görmek için aşağıya kanal adını yaz ve Enter'a bas.
+205|Çözünürlük
+206|Kare/sn
+207|Video bit hızı
+208|Ses bit hızı
+209|Kodlayıcı
+210|Otomatik
+211|Ekran kartı
+212|İşlemci
+213|Hız kontrolü
+214|CBR, sabit
+215|VBR, değişken
+216|Anahtar kare
+217|Ön ayar
+218|Profil
+219|B kareleri
+220|Ölçek filtresi
+221|Bikübik
+222|Yeniden bağlanmayı dene
+223|Hayır
+224|10 kez
+225|20 kez
+226|50 kez
+227|Değiştirmek için yayını, kaydı ve klipleri bitir.
+228|Emin değilsen olduğu gibi bırak. P1 daha hafif, P7 daha güzel.
+229|Yayındaki
+230|Yüksek
+231|Çok yüksek
+232|Bit hızı
+233|Video biçimi
+234|Dosya
+235|Bitince
+236|Klasörü aç
+237|Açma
+238|Kayıt klasörü
+239|Değiştir
+240|Sonraki kayıtlar bu klasöre gider.
+241|HEVC ve AV1 aynı kalitede dosyayı küçültür ama bazı programlar açmaz. MKV, PC ortada kapanırsa kaybolmaz. 4K, monitör veya oyun 1080p'yi geçince daha net olur.
+242|Platformlar
+243|İstediğin kadarını aç. Hepsi yayını aynı anda alır.
+244|Ana
+245|Gelişmiş yayın
+246|Kayıt
+247|Yayın kalitesi
+248|Twitch 6.000 kbps'ye kadar ister. Üstünde reddedebilir.
+249|720p, 30 fps, 3.000 kbps. Zayıf internet için.
+250|720p, 60 fps, 4.500 kbps. Çoğu kişiye uygun.
+251|1080p, 60 fps, 6.000 kbps. İyi internet ister.
+252|Kayıt kalitesi
+253|Yayınla aynı
+254|Yayınla aynı kaliteyi kullanır.
+255|Yayın gecikmesi
+256|Yok
+257|Ghost'a karşı: izleyenler oyunu gecikmeli görür.
+258|Yatay
+259|Anahtarı nereden alırım?
+260|Twitch: Oluşturucu Panosu > Ayarlar > Yayın.\nYouTube: Studio > Oluştur > Canlı yayın yap.\nDiğerleri de sunucu adresini gösterir.\nAnahtar sadece bu PC'de durur. Kimseye gösterme.
+261|Bir şey bulunamadı. Bağlan ve bu ekranı yeniden aç.
+262|Ayarlar
+263|Genel
+264|Yayın
+265|Ses
+266|Video
+267|Kısayollar
+268|Paneller ve menü
+269|Gelişmiş
+270|Kapatınca tepside kalsın
+271|Uygulama saatin yanında açık kalır.
+272|Kamera hep hazır
+273|Anında görünür. Kamera ışığı yanık kalır.
+274|Belero Stream'i gizle
+275|Bu pencere yayında ve kayıtta görünmez.
+276|Küçültünce sadece kamera ve mini çubuk kalır.
+277|Yüzen kamera
+278|Yayın küçük resmi
+279|Temalar ve renkler
+280|Hepsini sıfırla
+281|Yayın boyutu ve kalitesi
+282|Anahtarlar ve sunucular
+283|Mikrofon gürültüsünü azalt
+284|Molada mikrofon sessiz
+285|Ses ekle
+286|Mikrofon filtreleri
+287|Ekranı doldur, siyah şerit olmasın
+288|Klip tuşu
+289|F8 ile mola ver ve dön
+290|Sesle klip
+291|De ki: clipa isso.
+292|Menü nerede
+293|Sol
+294|Sağ
+295|Üst
+296|Bir paneli diğerinin üstüne sürükle
+297|Alt
+298|Daralt
+299|Çok bitişik
+300|Normale dön
+301|Üst sol
+302|Üst orta
+303|Üst sağ
+304|Orta sol
+305|Tam orta
+306|Orta sağ
+307|Alt sol
+308|Alt orta
+309|Alt sağ
+310|Doğal
+311|Sıcak
+312|Soğuk
+313|Canlı
+314|Siyah beyaz
+315|Sinema
+316|Retro
+317|Gün batımı
+318|Yumuşak
+319|Karanlık oda
+320|Işık
+321|Kontrast
+322|Soğuk veya sıcak
+323|Netlik
+324|Kamerayı aynala
+325|Yeşil perdeyi kaldır
+326|Hazır ve benimkiler
+327|Ayarla
+328|Filtrelerim
+329|Filtre uygulandı.
+330|Bu filtre silinsin mi?
+331|Sil
+332|Filtre silindi.
+333|Şimdiki filtreyi kaydet
+334|LUT ekle
+335|Renk LUT'u
+336|Kamerada LUT.
+337|OBS filtreleri
+338|Başka
+339|Seç
+340|Dosya seç
+341|Dosyalar
+342|Filtre ekle
+343|Henüz filtre yok. OBS'tekilerle aynı: renk, LUT, kırpma, chroma key, netlik, kazanç, kompresör ve diğerleri.
+344|Filtre kaldırıldı.
+345|Bu filtre açılmadı. log.txt'ye bak.
+346|Bu filtrenin ayarı yok.
+347|Varsayılana dön
+348|Biçim
+349|Kamera
+350|Anında görünür. Uygulama açıkken kamera ışığı yanık kalır ama görüntü sadece sen gösterirsen yayına gider.
+351|Yuvarlak
+352|Yuvarlatılmış
+353|Kare
+354|Altıgen
+355|Kamerayı önizlemede istediğin yere sürükle. Boyut için köşeyi çek veya sağ tuşu kullan.
+356|Dikey yayında boyut
+357|Boyut
+358|Kamera yeri
+359|PC sesi filtreleri
+360|Fan, klavye ve arka plan gürültüsünü azaltır.
+361|Hangi mikrofon
+362|Mola modu
+363|Arkada ekran akarken duyurunu gösterir. Kamera gizli kalır.
+364|Yayını duyurunla kaplar. Ekran ve kamera gizli kalır.
+365|Döndüm
+366|Şimdi mola ver
+367|Cümleni yaz veya hazır birini seç
+368|Tuvalete gittim, hemen dönerim!
+369|Su içmeye gittim, hemen dönerim!
+370|5 dakikaya dönerim
+371|Hemen dönerim!
+372|Arkada ekran akar
+373|Düz arka plan
+374|F8 ile aç ve kapat
+375|Sesli komut
+376|“modo pausa”, “voltei pra live” veya “clipa isso” de.
+377|Son saniyeleri sakla
+378|Bellekte kaydeder. Güzel bir şey olunca sen kaydedersin.
+379|Klipler açık.
+380|Klipler kapalı.
+381|Klip uzunluğu
+382|Klip tuşu
+383|Şimdi klip al
+384|Videolar
+385|Tüm yayını MP4 olarak saklar. Canlı olmadan da çalışır.
+386|Kayıt klasörünü aç
+387|Klip klasörünü aç
+388|“clipa isso”, “iniciar clipe” veya “terminar clipe” de.
+389|Varsayılan
+390|Vurgu rengi
+391|Tek monitör
+392|Testi bitir
+393|Yayını bitir
+394|Yayını test et
+395|Canlıya geç
+396|Durdur
+397|Duraklat
+398|İptal
+399|Büyüt
+400|Küçült
+401|Taşı
+402|Yukarı
+403|Aşağı
+404|Sola
+405|Sağa
+406|Ortaya
+407|Konum
+408|Öne getir
+409|Arkaya gönder
+410|Yerine kilitle
+411|Yerine kilitlendi.
+412|Taşımak için serbest.
+413|Gizle
+414|Göster
+415|Adresi değiştir
+416|Resmi değiştir
+417|Dosyayı değiştir
+418|Metni değiştir
+419|Pencereyi değiştir
+420|Monitörü değiştir
+421|Kamerayı değiştir
+422|Oyunu yeniden ara
+423|Klasörü değiştir
+424|Rengi değiştir
+425|Sayfayı yeniden aç
+426|Sahneden kaldır
+427|Sahneden kaldırıldı.
+428|Kendime göre ayarla
+429|Kamera değiştir
+430|Oyuna dön
+431|Tam ekran kamera
+432|Kamerayı gizle
+433|Kamerayı göster
+434|Daha fazla ayar
+435|Bir monitörü göster
+436|Bir pencereyi göster
+437|Tümünü gör
+438|Belero Stream'i yayından gizle
+439|Ekranı gizle
+440|Ekranı göster
+441|Açık
+442|Mikrofon değiştir
+443|Gürültüyü azalt
+444|Panelden gizle
+445|Ayarla
+446|Kalite ve gecikme
+447|Kaydı durdur
+448|Video klasörünü aç
+449|4K kayıt.
+450|Kayıt çözünürlüğü değişti.
+451|Bu sahneyi göster
+452|Adı değiştir
+453|Sahneyi kaldır
+454|Ekranım arkada akar
+455|Ekranın cümlenin arkasında görünür.
+456|Düz arka plan, ekranım olmadan
+457|Ekranın bekleme sahnelerinde görünmez.
+458|Mikrofon sessiz
+459|Cümleyi yaz
+460|Ekranı seç
+461|Kamerayı seç
+462|Müzik veya efekt
+463|Kaldır
+464|Ses kaldırıldı.
+465|Başlığı yayında göster
+466|Kaliteyi ayarla
+467|Platformları ayarla
+468|Sohbeti yayında göster
+469|Şununla yer değiştir
+470|Burada normal boyut
+471|Temayı değiştir
+472|Çok bitişik paneller
+473|Panelleri normale döndür
+474|Belero Stream'den çık
+475|Her şey varsayılana döndü. Hesapların, sahnelerin ve kayıtlı filtrelerin duruyor.
+476|Önce yayını ve kaydı bitir.
+477|Tüm seçenekler varsayılana dönsün mü?
+478|Düzen
+479|Görünüm
+480|Kaynaklar
+481|Araçlar
+482|Yardım
+483|Menü solda
+484|Menü sağda
+485|Menü üstte
+486|Panelleri özelleştir
+487|Kayıt çözünürlüğü
+488|Kayıtları göster
+489|Çıkış
+490|Ekranı doldur
+491|Kadrajı geri al
+492|Kamerayı kilitle
+493|Kamera konumu
+494|Kameranın
+495|Ekranın
+496|Mikrofonun
+497|PC sesinin
+498|Yatay önizleme
+499|Dikey önizleme
+500|Tam önizleme
+501|Paneller
+502|Solu daralt
+503|Alt satırı daralt
+504|Sağı daralt
+505|Bu sahneyi kaldır
+506|Ekran yakalama
+507|Pencere yakalama
+508|Kamera veya yakalama kartı
+509|Tarayıcı
+510|Resim
+511|Resim slayt gösterisi
+512|Ses kaynağı
+513|Mikrofon açık
+514|PC sesi açık
+515|Konuşunca sesi kıs
+516|Mikrofonu değiştir
+517|Klip ayarları
+518|Moladan dön
+519|Yayına mola ver
+520|Mola duyurusu
+521|Bu uygulamayı yayından gizle
+522|Uygulama günlüğünü gör
+523|Uygulama klasörünü aç
+524|Belero Stream: canlı
+525|Belero Stream: kaydediyor
+526|Belero Stream açık kalıyor
+527|Kapatınca uygulama saatin yanında, tepside kalır.
+528|Kapatınca uygulama tamamen kapanır.
+529|Yeniden açmak için saatin yanındaki bu simgeye tıkla. Çıkmak için sağ tuşu kullan.
+530|Belero Stream'i aç
+531|Yayını bitir
+532|Açık. Tek monitör'e tıkla veya uygulamayı küçült.
+533|Tek monitör modu kapalı.
+534|Mini çubuğu göster
+535|Mini çubuğu daralt
+536|Kamera alt köşede
+537|Çık ve Belero Stream'i aç
+538|Tek monitör modunu kapat
+539|Küçük resmi gizle
+540|Yayını izle
+541|Mikrofon sessiz. Açmak için tıkla.
+542|Yayında, yatay
+543|Yayında
+544|Test yayında: Twitch alır ama kimse görmez.
+545|Klip, klip klasörüne kaydedildi.
+546|Kayıt kaydedildi. Klasör açıldı.
+547|Kayıt kaydedildi. Klasör simgesi dosyayı gösterir.
+548|Canlıdasın. Çıkmak yayını bitirir.
+549|Bitir ve çık
+550|Belero Stream için OBS Studio kurulu olmalı. Resmî siteden kur: obsproject.com.
+551|Video motoru açılamadı. Nedeni log.txt dosyasında.
+552|Yayın'da en az bir platform seç.
+553|Kayıt başlamadı. log.txt'ye bak.
+554|Klipler açılmadı. log.txt'ye bak.
+555|Windows mikrofonu engelledi. Gizlilik > Mikrofon'dan izin ver.
+556|Windows Portekizce sesli komutu açmadı.
+557|{} buraya bırak
+558|Anahtar kaydedildi: {}. Şimdi sunucuyu kopyala.
+559|Anahtar kaydedildi: {}.
+560|İnternetin toplam {} göndermeli.
+561|{}, 60 fps. Saatte yaklaşık {} GB'a kadar.
+562|{}. Gelişmiş'te her biri değiştirilebilir.
+563|Kamera filtreleri
+564|{} filtreleri
+565|{}, molada
+566|{} süredir kaydediyor
+567|{} süredir test ediyor
+568|{} süredir canlı
+569|{} süredir molada
+570|{} platform, {}
+571|{} platform, {}
+572|TEST  {}
+573|CANLI  {}
+574|Sahne {}
+575|Filtrem {}
+576|{} açık.
+577|{} sessiz.
+578|{} dikey yayını alır.
+579|{} yatay yayını alır.
+580|Mikrofon {}. Sessize almak için tıkla, ses için kaydır.
+581|Başlığı gizle
+582|Sayacı gizle
+583|Sohbeti gizle
+584|Başlığı göster
+585|Sayacı göster
+586|Sohbeti göster
+587|Mikrofonu göster
+588|PC sesini göster
+589|{} göster
+590|Canlıdasın: {}.
+591|{}: bağlantı koptu. Dönmeyi deniyorum…
+592|{}: bağlantı geri geldi.
+593|{}: yayın bitti.
+594|{} anahtarı reddetti. Yayın'dan kontrol et.
+595|{}: bağlanamadı. İnterneti ve adresi kontrol et.
+596|{}: bağlantı koptu ve dönmedi.
+597|{}: diskte yer yok.
+598|{} bir hatayla durdu ({}). log.txt'ye bak.
+599|Anahtar yok: {}. Yayın'da yapıştır.
+600|Sunucu adresi yok: {}.
+601|Başlamadı: {}.
+602|Dil
+603|Dil değişti.
+604|PC sesi {}. Kapatmak için tıkla, ses düzeyi için kaydır.
+605|PC sesi kapalı. Açmak için tıkla.
+606|PC sesinin kaynağı
+607|Buraya bırak
+608|Yer değiştirmek için başka panele bırak.
+609|Dikey olarak da kaydet
+610|Her kayıt ve klip iki dosya olur.
+611|Belero Stream yayında görünsün
+612|Belero Stream yayında görünmez.
+613|Belero Stream yayında görünür.
+614|OBS eklentisi
+615|Windows bu görüntüyü açamadı.
+616|Sahneyi kilitle
+617|Kamerayı kadrajla
+618|Kamerayı sürükleyin
+619|4K'ya iyileştir
+620|Eklentiler
+621|OBS'ye kurduğun eklentiler burada kendiliğinden görünür.
+622|Yalnızca OBS'de
+623|Arka plan
+624|Bulanık
+625|Kesilmiş
+626|Sen net, gerisi bulanık.
+627|Sadece sen, yeşil perde gerekmez.
+628|Bulanıklık
+629|Deck
+630|Kamerayı veya ekranı sürükle
+631|İstediğin gibi bölmek için ortadaki çizgiyi sürükle.
+632|Kamera ekranın üstünde serbest.
+633|Yüzen kamera
+634|Kamera üstte
+635|Kamera altta
+636|Geri alınacak bir şey yok.
+637|Yinelenecek bir şey yok.
+638|Geri alındı. Ctrl+Y yineler.
+639|Yinelendi.
+640|Kesme
+641|Karart
+642|Beyazlat
+643|İtme
+644|Yukarı
+645|Kaplama
+646|Perde
+647|Çapraz
+648|Daire
+649|Zoom
+650|Bulanık
+651|Piksel
+652|Jaluzi
+653|Dönüş
+654|Glitch
+655|Canlı görmek için sahne değiştir.
+656|Sahne efektsiz, anında değişir.
+657|Süre
+658|Geçişler
+659|Stüdyolarım
+660|Yazı tipi
+661|Geri al (Ctrl+Z)
+662|Panelleri aç
+663|Panelleri daralt
+664|Yayında gizli
+665|Yayında görünüyor
+666|Kadrajla
+667|Adları göster
+668|Sadece simgeler
+669|Ortada ikisi yer değiştirir. Kenarda alanı böler.
+670|Dikey sürüm
+671|Yüzen Deck
+672|Yinele (Ctrl+Y)
+673|Stüdyomu oluştur
+674|Tümünü gör
+675|Sahne değiştir
+676|Klip al
+677|Kamera arka planı
+678|Bir öğe göster
+679|İntroyu oynat
+680|Ses çal
+681|Program aç
+682|Program kapat
+683|Site aç
+684|Tuşlara bas
+685|Bu sahne artık yok.
+686|Bu öğe artık yok.
+687|Bu düğmenin dosyası bulunamadı.
+688|Bu dosya çalınamadı.
+689|Bu program açılamadı.
+690|Bu program zaten kapalı.
+691|Bu düğmeye site adresini yaz.
+692|Düğme yok
+693|Düğme kaldırıldı. Ctrl+Z geri getirir.
+694|Bu düğmeyi değiştir
+695|Bu düğmeyi kaldır
+696|Sütunlar
+697|Küçük
+698|Orta
+699|Büyük
+700|Düğme ekle
+701|Deck'i gizle
+702|Deck gizlendi. Deck sayfasından geri getirebilirsin.
+703|Yazı yazarken engel olmaması için Ctrl veya Alt ile kullan.
+704|Kısayol kaydedildi.
+705|Deck zaten dolu. Yenisini eklemek için bir düğme kaldır.
+706|Önce Stüdyo sayfasında sahneye bir öğe ekle.
+707|Listede görünmesi için önce programı aç.
+708|Kapat
+709|Sesler
+710|Programlar ve dosyalar
+711|Her şeyin üstünde, istediğin yerde durur.
+712|Düğme
+713|Ad
+714|Adres
+715|Klavye kısayolu
+716|Şimdi tuşlara bas
+717|Kısayol seç
+718|Kısayol kaldırıldı.
+719|Tuşları değiştir
+720|Sahneyi değiştir
+721|Arka planı değiştir
+722|Öğeyi değiştir
+723|Programı değiştir
+724|Dene
+725|Öne
+726|Arkaya
+727|https:// ile başlayan bir adres kullan
+728|Düğme kaydedildi.
+729|Metin kaydedildi.
+730|Yaz ve Enter'a bas. Esc eski haline döndürür.
+731|Stüdyo değiştirmek için yayını veya kaydı bitir.
+732|Bu stüdyo açılamadı.
+733|Açık stüdyo:
+734|En fazla 12 stüdyon olabilir. Yenisini oluşturmak için birini sil.
+735|Stüdyo kaydedilemedi.
+736|Stüdyo oluşturuldu. Artık yaptığın değişiklikler ona kaydedilir.
+737|Dosya kaydedildi. Uyarılarının adreslerini içerir: sadece güvendiğin kişilere gönder.
+738|Buraya kaydedilemedi. Bu adda bir dosya zaten var mı?
+739|Belero Stream Stüdyosu
+740|Stüdyo eklendi. Program açan Deck düğmeleri güvenlik için alınmadı.
+741|Bu dosya bir stüdyo değil.
+742|Panelleri, sahneleri, temayı, yazı tipini, Deck'i ve ayarları saklar. Windows hesabına kaydedilir, yayın anahtarları eklenmez.
+743|Açık
+744|Bu stüdyo silinsin mi?
+745|Stüdyo silindi.
+746|Dosyadan içe aktar
+747|Yayın
+748|Görüntü ve ses
+749|Görünüm
+750|Program
+751|İşlevini değiştir
+752|Ad ve kısayol
+753|Arka plan silinmiş
+754|Bulanık arka plan
+755|Yayın ve kayıt
+756|Göster veya gizle
+757|Bilgisayarda ara
+758|Eklemek için + işaretine tıkla. Değiştirmek veya kaldırmak için sağ tıkla.
+759|Deck ayarları
+760|Yapıştır
+761|Kopyala
+762|Temizle
+763|Aç
+764|Dosyaya kaydet
+765|Uygula
+766|Dikdörtgen
+767|Kurgu
+768|Sessizlikleri otomatik kes
+769|Kayıt bitince kesilmiş bir sürüm de çıkar. Orijinal saklanır.
+770|Her yayını kaydet
+771|Kayıt yayınla birlikte başlar ve biter.
+772|Şu durumda kes
+773|Kimse konuşmuyorsa
+774|Hiç ses yoksa
+775|Sessizlik süresi
+776|Kesilecek video seç
+777|Sessizlikler kesiliyor…
+778|Yayının veya kaydın bitmesi bekleniyor
+779|Sessizlikler kesiliyor: {}
+780|Sırada {} tane daha
+781|Kesilen video H.264 olarak aynı klasöre, adında “editado” ile kaydedilir. Yayın veya kayıt sırasında kurgu bekler, PC’yi yormaz.
+782|Kurgulanan video kaydedildi: {}
+783|Kesilecek sessizlik yoktu.
+784|Bu videoda kesim için ses yok.
+785|Windows bu biçimi açamıyor. H.264 ile kaydet.
+786|Kurgulanan video için diskte yer yok.
+787|Kurgu iptal edildi. Orijinal duruyor.
+788|Kurgu başarısız oldu. Orijinal duruyor.
+789|Yatay sürüm
+790|Her iki sürümde
+791|Twitch ile giriş yap
+792|Tarayıcıda onayla
+793|{} çıkış yap
+794|Twitch bağlandı: {}
+795|Tarayıcıda {} kodunu kontrol et ve izin ver.
+796|Twitch yanıt vermedi. Tekrar dene.
+797|Twitch izin vermedi. Tekrar giriş yap.
+798|Twitch anahtarı vermedi. Buraya yapıştır.
+799|Twitch hesabından çıktın.
+800|Giriş iptal edildi.
+801|Çalan müzik
+802|Spotify veya YouTube’dan
+803|Yayına eklendi. Spotify veya YouTube’da müzik çalınca görünür.
+804|Müziğin kaynağı
+805|Herhangi bir uygulama
+806|Yalnızca Spotify
+807|Spotify ve YouTube
+808|Oyun veya kategori
+809|Twitch’te başlık değişti.
+810|Twitch’te oyun değişti: {}
+811|Başlığı ve oyunu değiştirmek için tarayıcıda Twitch’e izin ver.
+812|Bu adda oyun yok.
+813|Twitch değişikliğe izin vermedi. Tekrar dene.
+814|Açık olan her programda çalışır. Değiştirmek için tuşa tıkla.
+815|Yeni kısayol
+816|Kısayol listesi dolu.
+817|Varsayılan kısayollara dönülsün mü?
+818|Kısayollar geri yüklendi.
+819|Duraklatma tuşu
+820|Önizleme yakınlaştırma
+821|Tümünü gör
+822|Dışa aktar
+823|Dosyaya aktar
+824|Stüdyona bir ad ver, sonra Dışa aktar'a bas.
+825|Kırpmayı kaldır
+826|Tam ekran. Dönmek için F11'e bas.
+827|Tam ekran (F11)
+828|Tam ekrandan çık (F11)
+829|Kayıt yapıyorsun. Çıkarsan kayıt durur.
+830|Durdur ve çık
+831|Panel
+832|Panel ekle
+833|Ana ekran panelleri
+834|Ana ekrandan kaldır
+835|Tam sayfayı aç
+836|Panel eklendi. Taşımak için noktalardan sürükle.
+837|Windows sesleri
+838|Her programın sesini ayır
+839|Artık her programın kendi ses düzeyi var.
+840|Bilgisayar sesi birlikte çıkıyor.
+841|Stüdyo modu
+842|Geçiş
+843|Önizlemede
+844|Geçişi kullanmak için stüdyo modunu aç.
+845|Stüdyo modu açık. Sahneyi önizlemede hazırla ve Geçiş'e bas.
+846|Stüdyo modu kapalı.
+847|Önizleme artık canlı yayında.
+848|Sahne önizlemede. Yayına almak için Geçiş'e bas.
+849|Bellek
+850|Kareler
+851|Kayıp
+852|PC kullanımı
+853|Kullanımı göster
+854|İşlemci, ekran kartı, bellek ve kareler, Duraklat'ın yanında.
+855|Tüm PC
+856|Yalnızca Belero Stream
+857|Şununla grupla
+858|Gruptan çıkar
+859|Grup {}
+860|Grubu gizle
+861|Grubu göster
+862|Gruplandı. Artık birlikte hareket ederler.
+863|Gruptan çıkarıldı.
+864|Sırayı değiştirmek için sürükle. Üstteki önde durur.
+865|Saniyede gönderilen görüntü miktarı. Yüksek daha güzel ama daha hızlı internet ister.
+866|Yüksek daha güzel ama dosya daha çok yer kaplar.
+867|Saniyede gönderilen ses miktarı. 160 gayet iyidir.
+868|Görüntünün boyutu. Büyük daha net ama daha ağırdır.
+869|60 hareketi akıcı yapar. 30 PC'yi ve interneti daha az yorar.
+870|Videoyu hazırlayan parça. Ekran kartı kullanmak oyunu rahatlatır.
+871|Platformlar sabit ister. Değişken, sahne dururken tasarruf eder.
+872|Tam görüntünün ne sıklıkta gittiği. Twitch ve YouTube 2 sn ister.
+873|P1 daha hafif. P7 daha güzel ve daha ağır.
+874|Videonun sıkıştırılma biçimi. High neredeyse herkese uyar.
+875|Daha fazla internet harcamadan kaliteyi artıran ara görüntüler. Genelde 2.
+876|Görüntünün nasıl küçültüldüğü. Lanczos en net, Bilinear en hafif.
+877|İnternet koparsa uygulama yayına kendisi dönmeye çalışır.
+878|H.264 her yerde açılır. HEVC ve AV1 daha küçük dosya yapar.
+879|MP4 her yerde açılır. MKV, PC kapanırsa kaybolmaz.
+880|Sen konuşunca oyun ve müzik kendiliğinden kısılır.
+881|Her programın kendi sesi olur. Yayından yalnızca müziği çıkarabilirsin.
+882|Web kamerası görüntüsünü büyütür ve netleştirir. Ekran kartını daha çok yorar.
+883|Arkasında yeşil perde olanlar için. Yeşil kaybolur.
+884|Twitch'te deneme yayını yapar. Kimse görmez.
+885|İzleyenler her şeyi geç görür. Yayınından seni oyunda bulmaya çalışanlara karşı işe yarar.
+886|Hafif yavaş internet içindir. Dengeli çoğu kişiye uyar. Maksimum iyi internet ister.
+887|Yayının nasıl göründüğünü gösteren küçük pencere.
+888|Web kameran her şeyin üstünde küçük bir pencerede. Yalnızca sen görürsün.
+889|Bundan kısa duraklamalar videoda kalır.
+890|Stüdyo modu: yayındakini değiştirmeden sonraki sahneyi hazırla.
+891|Çubuğu başka köşeye taşımak için sürükle. Sırayı değiştirmek için bir düğmeyi sürükle.
+892|Grubu çöz
+893|Grup çözüldü.
+894|Ses kartı girişi
+895|İkisi de, stereo
+896|Yalnızca giriş 1
+897|Yalnızca giriş 2
+898|Monoya karıştır
+899|Gitar efekti
+900|Efekt yok
+901|Yankılı temiz
+902|Hafif rock
+903|Ağır distorsiyon
+904|Solo
+905|Sesin yönü
+906|Yarım sol
+907|Orta
+908|Yarım sağ
+909|Sesi geciktir
+910|Yok
+911|Kulaklığımda duy
+912|Nereye takılı?
+913|Giriş 1
+914|Giriş 2
+915|Elektro gitar
+916|Akustik gitar
+917|Bas
+918|Klavye
+919|Davul
+920|Başka enstrüman
+921|Enstrüman
+922|Ses efekti
+923|Spiker sesi
+924|Kalın ses
+925|İnce ses
+926|Canavar
+927|Robot
+928|Eski radyo
+929|Mağara
+930|Uzaylı
+931|Sesimi duy
+932|Dinlemeyi bırak
+933|Mikrofon sessizde. Kendini duymak için aç.
+934|Kendini duyuyorsun. Yankı olmasın diye kulaklık kullan.
+935|Artık kendini duymuyorsun.
+936|İnternet
+937|İyi
+938|Orta
+939|Kötü
+940|Kesik
+941|Metni değiştirmek için buraya tıkla
+942|Hepsini gizle
+943|Başka sahneden getir
+944|Tüm sahnelerden kaldır
+945|Yalnızca bu sahneden kaldırıldı.
+946|Tüm sahnelerden kaldırıldı.
+947|Bu sahnedeki her şey yeniden görünüyor.
+948|Her şey gizlendi, yalnızca bu sahnede.
+949|Sahne varsayılana döndü.
+950|İndirme
+951|Gönderme
+952|Dosyayı böl
+953|Belirli aralıklarla yeni dosya başlatır. Uzun kayıtlar için iyidir.
+954|1440p ve 4K YouTube içindir. Diğer platformlarda 1080p seç.
+955|Her sahne yayınının bir düzenidir. Değiştirmek için tıkla. Sağ tık daha fazla seçenek gösterir.
+956|Bu sahnedeki her şey. Göz gösterir veya gizler. Diğer sahneler değişmez.
+957|Yayına giden sesler. Filtre ve efektler için bir sesin adına tıkla.
+958|İzleyenlerin platformda gördüğü başlık ve oyun.
+959|Yayınının göründüğü yer. Birden çok platform açabilirsin.
+960|Yayının böyle görünüyor. Öğeleri taşımak için sürükle.
+961|Her şeyi tek tıkla yapan büyük düğmeler: sahne değiştir, ses çal, kaydet.
+962|Klibe geriye doğru kaç saniye girer.
+963|Başlık görüntünün üzerine yazılır.
+964|Daha temiz ses için ayarlar: gürültüyü azalt, sesi eşitle.
+965|Aynı ayarlar; oyun, müzik ve program sesi için.
+966|Yayındaki sesini değiştirir: kalın, ince, robot, canavar ve dahası.
+967|Ayarlarken kendini duyarsın. Yankı olmasın diye kulaklık tak.
+968|Yayına bir ses ekler: müzik, başka mikrofon, enstrüman veya program.
+969|Bu sahnedeki her şeyi gizler veya gösterir. Diğerleri değişmez.
+970|Görüntünün havasını değiştiren hazır renk dosyası.
+971|OBS filtrelerinin aynısı: kırpma, keskinlik, renk, chroma key ve dahası.
+972|Kaydettiğin renk ayarları. Yeniden kullanmak için tıkla.
+973|Fan, klavye ve arka plan gürültüsünü siler.
+974|Konuşmadığında sesi keser.
+975|Sesi dengeler: çok yüksek olanı kısar.
+976|Sesin patlamasını önler.
+977|Cümle aralarındaki hafif sesleri daha da kısar.
+978|Çok kısık olanı yükseltir.
+979|Sesi açar veya kısar.
+980|Bas, orta ve tiz sesleri ayarlar.
+981|PC'de kurulu bir ses efektini kullanır.
+982|Parlaklık, kontrast ve rengi değiştirir.
+983|Görüntünün kenarlarını keser.
+984|Yeşil veya mavi arka planı siler.
+985|Seçtiğin rengi siler.
+986|En koyu veya en açık kısımları siler.
+987|Kesmek veya karıştırmak için başka bir resim kullanır.
+988|Görüntüyü keskinleştirir.
+989|Görüntüyü durmadan kaydırır.
+990|Boyutu veya oranı değiştirir.
+991|Görüntü ve ses uyuşsun diye biraz geciktirir.
+992|Ses dalgasını ters çevirir. İki mikrofon birbirini yok ederse işe yarar.
+993|HDR görüntünün renklerini düzeltir.
+994|Tam siyah
+995|Okyanus
+996|Orman
+997|Şarap
+998|Neon
+999|Kahve
+1000|Gökyüzü
+1001|Nane
+1002|Şeftali
+1003|Kum
+1004|Geri al
+1005|Tam ekran
+1006|Panelden gizle. Ses yayında kalır.
+1007|Sesi kapat
+1008|Sesi aç
+1009|Gizli sesler. Geri getirmek için tıkla.
+1010|Tümünü göster
+1011|Yalnızca panelden kalktı; ses sürüyor. Geri getirmek için Ses bölümünün üstündeki çizili göze tıkla.
+1012|Küçült
+1013|Büyüt
+1014|Filtreler, efektler ve diğer ayarlar için ada tıkla.
+1015|Başlığı yayına gönder
+1016|Simone, sesli asistan
+1017|Adı ve isteği Portekizce söyle: “Simone, clipa isso”.
+1018|Sesli yanıtla
+1019|Canlı yayında veya kayıtta yanıt yalnızca ekranda görünür.
+1020|Genişlet
+1021|Tam ekrandan çık
+1022|Şu an olanlar
+1023|Yayında olanlar
+1024|Şimdi
+1025|Tek bir aralığı görmek için grafikte sürükle.
+1026|Anahtarlar bu bilgisayarda şifreli durur. Diğer platformlar burada henüz sayı göstermiyor.
+1027|Alt çubuk
+1028|Bloklar
+1029|İyi akşamlar
+1030|İyi günler
+1031|Günaydın
+1032|Kanal bulunamadı
+1033|En hareketli sohbet
+1034|Google anahtarı
+1035|Anahtar reddedildi
+1036|Bir bloğa tıkla ve rengini seç.
+1037|Nasıl yapılır
+1038|Bağlı, şu an yayın yok
+1039|Bağla
+1040|Hesapları bağla
+1041|Blok rengi
+1042|Tema rengi
+1043|Anahtar oluştur
+1044|LivePix geliştirici alanında bir uygulama oluştur, kimliği ve gizli anahtarı buraya yapıştır.
+1045|Degrade
+1046|İzleyicileri saymak için Twitch ile gir.
+1047|İletildi
+1048|Rengi seç
+1049|Bu yayında o sayı kayıtlı değil.
+1050|Yayında yazdı
+1051|Bağlı değil
+1052|Yayında değil
+1053|Uygulama arka planı
+1054|LivePix kimliği
+1055|Aç
+1056|Tüm yayın
+1057|Geçmiş yayınlar
+1058|Mesajlar
+1059|Karışık
+1060|Sohbetteki modlar
+1061|Ortalama izleyici
+1062|Sayılar
+1063|Grafik, yayına girdiğinde başlar.
+1064|Sayılar henüz gelmedi. Birkaç dakika sürebilir.
+1065|Yayın paneli
+1066|İzleyiciler
+1067|Şu an izleyen
+1068|Canlı izleyiciler ve takipçiler.
+1069|Yayındaki izleyiciler
+1070|Sohbettekiler
+1071|Zirve
+1072|İzleyici zirvesi
+1073|Dakikada
+1074|Sayfalar
+1075|Ağ
+1076|Aboneliğini yeniledi
+1077|Yayın sağlığı
+1078|LivePix gizli anahtarı
+1079|Takipçiler
+1080|Şu an yayın yok
+1081|Yanıt yok
+1082|Kanalın, örneğin @ad
+1083|Güneş
+1084|Yeni abone
+1085|Hediye abonelikler
+1086|Abonelikler, hediyeler, baskınlar, bitler, LivePix ve Super Chat'ler anında burada görünür.
+1087|Super Chat, üyeler ve izleyiciler. Anahtar ücretsiz, Google sitesinde.
+1088|Blok renklerini kaldır
+1089|Üye oldu
+1090|Web kamerası kapalı
+1091|kişi
+1092|En düşük
+1093|Çubuğu taşımak için sürükle.
+1094|Ana çubuk
+1095|Adlarla
+1096|Çubuğun yeri
+1097|Ortada
+1098|İstediğin yere bırak.
+1099|Çubuğun boyutu
+1100|Çubuk düğmeleri
+1101|Kilidi aç
+1102|Serbest mod
+1103|Serbest mod kapalı. Düzenin kaydedildi.
+1104|Serbest mod: blokları sürükle, kenarlarından çek.
+1105|Çubuktan kaldır
+1106|Kilitle
+1107|Oyunu kopyala ve siteyi aç
+1108|Başlığı kopyala ve siteyi aç
+1109|Oyun kopyalandı. Açılan siteye yapıştır.
+1110|Genel oyun kaydedildi. Twitch kendi oyununu koruyor.
+1111|Kopyalanamadı. Tekrar dene.
+1112|Küre hepsi için geçerli. Kendi başlığı ve oyunu olsun diye bir platforma tıkla.
+1113|Oyunu Twitch'te ara
+1114|Başlık kopyalandı. Açılan siteye yapıştır.
+1115|Başlık ve oyun
+1116|Genel başlık kaydedildi. Twitch kendi başlığını koruyor.
+1117|Tüm platformlar için geçerli
+1118|Deck çubukta
+1119|Deck çubukta. Yeniden yüzmesi için noktalardan çek.
+1120|Her şeyin üstünde yüzen
+1121|Deck’in yeri
+1122|Ana çubukta
+1123|Ana sayfada
+1124|Deck’in yeniden yüzmesi için çek.
+1125|Çubuk yerine yüzen blok
+1126|Kenarda çubuk
+1127|Yüzen blok
+1128|Blok normal boyutta
+1129|Bloğu göster
+1130|Bloğu daralt
+1131|Çubuğa geç
+1132|Yüzen bloğa geç
+1133|Bilgisayar sesi. Ses düzeyi için sürükle, kapatmak için tıkla.
+1134|Mikrofon. Ses düzeyi için sürükle, kapatmak için tıkla.
+1135|Konuklar
+1136|Konuk
+1137|Konuğun adı
+1138|Bağlantı oluştur
+1139|Bağlantıyı kopyala
+1140|Yayındaki yeri
+1141|Serbest
+1142|Izgara
+1143|Öne çıkan
+1144|Yanda
+1145|Öne çıkarıldı
+1146|Yayındaki ses
+1147|Kulaklığında duy
+1148|Yeniden bağlan
+1149|Konuğu kaldır
+1150|Konuklarla konuş
+1151|Tüm bağlantıları değiştir
+1152|Girmesi bekleniyor
+1153|Yayında değil
+1154|Yayında, sessiz
+1155|Konuşuyor
+1156|Bir konuk katıldı.
+1157|Bir konuk ayrıldı.
+1158|Herkes aynı boyutta.
+1159|Önce birini davet et.
+1160|Bağlantı kopyalandı. Yalnızca bu kişiye gönder.
+1161|Konuk kaldırıldı. Bağlantısı artık yayına girmiyor.
+1162|Bağlantılar değişti. Kopyalayıp herkese yeniden gönder.
+1163|Açılan sekmede mikrofona izin ver ve sekmeyi açık bırak.
+1164|Bu yayında öğe sayısı en üst sınırda. Daha çok kişi çağırmak için birini kaldır.
+1165|Henüz kimse yok. Bir ad yaz ve ilk bağlantıyı oluştur.
+1166|Herkes kendi bağlantısını alır ve bir şey kurmadan tarayıcıdan katılır.
+1167|Bağlantı, ücretsiz bir hizmet olan VDO.Ninja ile onların bilgisayarından doğrudan seninkine gider. Yankı olmaması için kulaklık tak.
+1168|Sohbetteki adı
+1169|Bu kişinin Twitch sohbetindeki adını yaz.
+1170|Tamam. Bu kişinin mesajları sohbette öne çıkar.
+1171|Sohbette artık öne çıkmıyor.
+1172|Blok boyutu
+1173|Arayüz boyutu
+1174|Çok küçük
+1175|Çubuğun yeri
+1176|Çubuk yanda
+1177|Çubuk üstte
+1178|Çubuk altta
+1179|Çubuk Başlat'ın yanında
+1180|Ona yer ayır
+1181|Başlat'a yapıştır
+1182|İkili
+1183|Fotoğraf seç
+1184|Fotoğraf değişti.
+1185|Fotoğraflar
+1186|Adı değiştir
+1187|Bu fotoğraf açılamadı.
+1188|Sis
+1189|Ana sayfada selamlama
+1190|Adınız
+1191|Adınız ve yayın sayıları, panellerin üstünde.
+1192|Fotoğrafınız ve adınız yalnızca bu bilgisayarda kalır.
+1193|Fotoğrafı kaldır
+1194|Özgün
+1195|Sade
+1196|Arayüz
+1197|Erişilebilirlik
+1198|Renk körlüğü renkleri
+1199|Dikkat
+1200|Normal
+1201|Protanopi
+1202|Döteranopi
+1203|Tritanopi
+1204|Metin boyutu
+1205|Çok daha büyük
+1206|Fare imleci
+1207|Dev
+1208|Windows'unki
+1209|Yüksek karşıtlık
+1210|Daha kalın yazı
+1211|Saydamlık yok
+1212|Daha az animasyon
+1213|Daha güçlü çerçeve
+1214|Sesli oku
+1215|Ekran klavyesi
+1216|Windows Büyüteç
+1217|Protanopi ve döteranopi: kırmızı ile yeşil karışır. Tritanopi: mavi ile sarı.
+1218|Tab tuşuyla gezinirken seçili düğmeyi belirgin gösterir.
+1219|Farenin altındakini okur. Ses bilgisayardan çıkar ve yayında duyulabilir.
+1220|Yazmak için tıkladığınızda açılır. Yayında asla görünmez.
+1221|Listeden çıkar
+1222|Platform ekle
+1223|Mikrofonu net tut
+1224|Seçmek için web kamerasını aç.
+1225|Çerçeveyi mikrofonun veya önünde duran şeyin üzerine sürükle. İçindeki her şey net kalır.
+1226|Düzenle
+1227|Daha fazla
+1228|Ekranda daha az düğme
+1229|Yukarı taşı
+1230|Aşağı taşı
+1231|Anlamadım. Tekrar söyle.
+1232|Anladım.
+1233|Seni duyuyorum…
+1234|Hazır. Konuşabilirsin.
+1235|Windows dinlemeyi durdurdu. Yeniden başlıyor…
+1236|Twitch sayın
+1237|Takipçileri göstermek için Twitch ile giriş yap.
+1238|Tanıtımı gör
+1239|Tanıtımı görmek için yayını ve kaydı bitir.
+1240|Atla
+1241|İleri
+1242|Belero Stream'e hoş geldin
+1243|Kullanıma hazır gelir ve istediğin gibi düzenleyebilirsin. Her bölümü bir dakikada gösteriyorum.
+1244|Sahnelerin
+1245|Her sahne yayında farklı bir görünümdür. Değiştirmek için tıkla, sıralamak için sürükle.
+1246|Yayının nasıl görünüyor
+1247|Burada gördüğün, izleyicinin gördüğüdür. Web kamerasını ve öğeleri istediğin yere sürükle.
+1248|Sesin
+1249|Mikrofonun ve bilgisayarın sesini aç veya kıs. Gürültüyü silmek ya da sesini değiştirmek için ada tıkla.
+1250|Yayın nereye gidiyor
+1251|Twitch ile giriş yap veya diğerlerinin anahtarını yapıştır. Kullanmadıklarını listeden çıkar.
+1252|Diğer her şey burada
+1253|Web kamerası, ses, seçenekler ve Daha fazla içinde klipler, Deck ve konuklar.
+1254|Hazır olduğunda
+1255|Bu düğme yayını başlatır. Önce izleyicisiz denemek için “Görünmeden test et” seçeneğini aç.
+1256|Başla
+1257|takipçi
+1258|Instagram anahtarı
+1259|Instagram sunucusu
+1260|Instagram'da Oluştur'a, sonra Canlı video'ya tıkla. Ardından sunucuyu ve anahtarı kopyala.
+1261|Instagram yayını alıyor. Şimdi sitesinde Canlı yayına geç'e tıkla.
+1262|Facebook anahtarı
+1263|Kwai anahtarı
+1264|X anahtarı
+1265|LinkedIn anahtarı
+1266|Facebook sunucusu
+1267|Kwai sunucusu
+1268|X sunucusu
+1269|LinkedIn sunucusu
+1270|Yayın anahtarı
+1271|Yayın sunucusu
+1272|Siteyi aç
+1273|Sitede yayını başlatman gerekiyor
+1274|Sitede sunucuyu ve anahtarı kopyala. Sonra ikisini de buraya yapıştır.
+1275|Turuncu
+1276|Canlı yayın için gerekenler
+1277|Twitch, hesabın için iki adımlı doğrulama isteyebilir.
+1278|16 yaşında olmak ve telefonla doğrulanmış kanal. İlk seferde etkinleştirme zaman alabilir.
+1279|18 yaşında olmak, yaklaşık 1.000 takipçi ve TikTok'un açtığı anahtar. Anahtar her yayında değişir.
+1280|En az 1.000 takipçili herkese açık hesap. Anahtar, bilgisayardan web sitesinde.
+1281|En az 60 günlük hesap. En az 100 takipçili sayfa veya profesyonel profil.
+1282|En az 500 takipçi ve Kwai'den istenen canlı yayın izni.
+1283|X, Premium abonelik isteyebilir.
+1284|150'den fazla takipçi veya bağlantı ve onaylanmış LinkedIn Live erişimi.
+1285|Platform bu kuralları değiştirebilir.
+1286|Yayın bitti
+1287|Yayın panelini gör
+1288|Olmadı
+1289|Neden olmadı
+1290|Platform anahtarı reddetti. Anahtar değişmiş olabilir ya da hesabın henüz yayın yapamıyor. Anahtarı yeniden al.
+1291|Yayın sırasında internet kesildi ve geri gelmedi. Bağlantını kontrol et ve yeniden yayına gir.
+1292|Uygulama platforma ulaşamadı. İnternetin çalıştığını ve sunucunun doğru olduğunu kontrol et.
+1293|Yayın bir hata yüzünden durdu. Yeniden yayına gir. Tekrarlarsa platformun ne istediğine aşağıdan bak.
+1294|Twitch ile giriş yap ya da anahtarı yapıştır. Sonra Canlıya geç düğmesine bas.
+1295|Anahtarımı al düğmesine bas ve sitede anahtarı kopyala. Uygulama onu kendisi kaydeder.
+1296|Anahtarımı al düğmesine bas ve sitede sunucuyu ve anahtarı kopyala. Uygulama ikisini de kendisi kaydeder.
+1297|Platformun sitesinde sunucuyu ve anahtarı kopyala, ikisini de buraya yapıştır.
+1298|Kick, hesabın için iki adımlı doğrulama isteyebilir.
+1299|Bloklar arasındaki boşlukları kaldırır, daha çok şey sığar.
+1300|Son saniyeleri tıklama, kısayol ya da sesinle kısa bir video olarak saklar.
+1301|Kayıtların ve kliplerin, izlemeye ve düzenlemeye hazır.
+1302|Her bloğu istediğin yere sürükle ve boyutunu değiştir.
+1303|Kısa süre ayrıldığında yayında görünen ekran.
+1304|Mola ekrandayken kimse seni duymaz.
+1305|Uygulama küçük bir çubuğa dönüşür; tek ekranda hem oyna hem yayını yönet.
+1306|Görüntüyü ayna gibi çevirir.
+1307|Arkandaki fonun ne kadar bulanık olacağı.
+1308|Uygulamadaki her şeyi büyütür ya da küçültür. Yayın değişmez.
+1309|Ana düğmelerin ve seçili olanın rengi.
+1310|Uygulamanın renklerini değiştirir. Yayın değişmez.
+1311|Sesini yayına taşıyan mikrofon.
+1312|Sohbet botu
+1313|Komutları yanıtlar, duyuru gönderir ve Twitch sohbetine göz kulak olur.
+1314|Sohbetine yazması için izin gerekiyor.
+1315|Açık sohbet başka bir kanala ait.
+1316|Twitch botun son mesajını tuttu.
+1317|Hazır. Senin hesabınla yazıyor.
+1318|Twitch'te izin ver
+1319|Kanalımın sohbetini aç
+1320|Botun sohbete yazması için tarayıcıda Twitch'e izin ver.
+1321|Bot açık.
+1322|Bot kapalı.
+1323|Twitch bota izin vermedi. Yeniden izin ver.
+1324|Sohbete göz kulak ol
+1325|Küfürleri sil
+1326|Portekizce, İngilizce ve İspanyolca liste hazır gelir.
+1327|Diğer yasaklı kelimeler
+1328|Virgülle ayrılmış kelimeler
+1329|Bağlantıları sil
+1330|Sen, moderatörler ve VIP'ler paylaşabilir.
+1331|Bağırma ve tekrarı sil
+1332|Tamamı büyük harf ya da aynı mesaj defalarca.
+1333|Silince sohbette bildir
+1334|Komutlar
+1335|Yeni komut
+1336|Yanıtı yazmak için dokun
+1337|Yanıtı yaz
+1338|Komutu ve yanıtı yaz.
+1339|Bu komut zaten var.
+1340|Yanıtta {nome}, {jogo} ve {tempo} o anki ad, oyun ve süreye dönüşür.
+1341|Otomatik duyurular
+1342|Yeni duyuru
+1343|Duyuruyu yaz
+1344|Yalnızca yayındayken ve sohbet varken gönderilir.
+1345|Aralık:
+1346|Kanalda ilk kez
+1347|Karşılama
+1348|Hoş geldin, {nome}! Rahatına bak.
+1349|Komutlar: {comandos}
+1350|{tempo} süredir yayındayım.
+1351|Yayın henüz başlamadı.
+1352|Şu an oynanan: {jogo}
+1353|Beğendin mi? Sonraki yayını kaçırmamak için kanalı takip et.
+1354|{nome}, burada küfür yok, lütfen.
+1355|{nome}, bağlantılar yalnızca izinle.
+1356|{nome}, bağırma ve tekrarlama, lütfen.
+1357|Klasör
+1358|Buraya sürükle
+1359|Klasöre koy
+1360|Yeni klasör
+1361|İçindekiler
+1362|Klasör oluşturuldu. Adını yaz ve Enter'a bas.
+1363|Klasörde. Artık birlikte hareket ediyorlar.
+1364|Klasörün dışında.
+1365|Bu sahneyi gizle
+1366|Hazır sahneler
+1367|Sahne gizlendi. Herhangi bir sahneye sağ tıklayarak geri getir.
+1368|Sahne listeye döndü.
+1369|Önce geçilecek kendi sahneni oluştur.
+1370|Bunu gizlemeden önce sahne değiştir.
+1371|Gizli sahneler. Geri getirmek için tıkla.
+1372|Müzik stili
+1373|Çubuk
+1374|Dönen plak
+1375|Başlıklı plak
+1376|Yalnızca kapak
+1377|Başlıklı kapak
+1378|Yalnızca başlık
+1379|Süreli yuvarlak kapak
+1380|Yayına eklendi. Müzik stilini değiştirmek için sağ tıkla.
+1381|Profil fotoğrafı çubukta
+1382|Duraklatıldı
+1383|Geniş
+1384|Kompakt
+1385|Gizlilik ve koşullar
+1386|Gizlilik
+1387|Kullanım koşulları
+1388|Lisanslar
+1389|Bu metin Portekizcedir.
+1390|Klibi başlat
+1391|Klibi bitir
+1392|Klip alınıyor. Bitirmek için “terminar clipe” de.
+1393|Başlayan klip yok. “iniciar clipe” de.
+1394|Klip alınıyor: {}
+1395|Klip başlamadı. log.txt dosyasına bak.
+1396|Klip alınıyor.
+1397|Müzik VOD’da olmasın
+1398|Müziksiz yayın
+1399|Bu ses müzik
+1400|Müzik canlı yayında çalar, Twitch VOD’unda kalmaz.
+1401|Müzik yeniden VOD’da kalır.
+1402|YouTube yayını yayınlandığı gibi saklar. Bu yüzden müzik oraya gitmez ama sen duymaya devam edersin.
+1403|Müzik yeniden YouTube’a gider.
+1404|Platformlar’da bu seçenek açıkken bu ses VOD’a ve YouTube’a girmez.
+1405|Bu ses artık müzik sayılmıyor.
+1406|Programlar ayrılmazsa bilgisayarın tüm sesi dışarıda kalır.
+1407|Simone açılıyor…
+1408|Düşünüyorum…
+1409|Simone hazır. Seslenebilirsin.
+1410|Seni kendi tarzınla anlasın, yapay zekâ ile
+1411|İstediğin gibi konuş, o anlar. Açıkken 4 GB bellek kullanır.
+1412|Simone'nin yapay zekâsını indir
+1413|Simone'nin yapay zekâsı indiriliyor
+1414|Dosyalar kontrol ediliyor. Bir dakika sürer…
+1415|Yapay zekâ ile kendi tarzınla, Portekizce istersin: “Simone, muda o jogo para Valorant”. 3,6 GB, ücretsiz. Her şey PC'nde çalışır: sesin internete gitmez.
+1416|3,6 GB indirilsin mi? Ücretsiz.
+1417|İndir
+1418|Durdurdum. İndirilen kısım saklanır.
+1419|Yapay zekâyı PC'den sil
+1420|Simone'nin yapay zekâsı bu PC'den silinsin mi?
+1421|Yapay zekâ silindi. İstediğin zaman tekrar indirebilirsin.
+1422|Simone'nin yapay zekâsı hazır.
+1423|Bu PC'nin belleği yapay zekâ için az. Hazır cümleler çalışmaya devam eder.
+1424|Diskte yer yetmiyor. Simone'nin yapay zekâsı için 6 GB boş alan gerekiyor.
+1425|İnternet kesildi. Kaldığı yerden devam etmek için İndir'e bas.
+1426|Dosya sorunlu geldi ve silindi. Tekrar indirmeyi dene.
+1427|İndirme durdu. Kaldığı yerden devam etmek için İndir'e bas.
+1428|Simone açılmadı. Tekrar dene.
+1429|Simone mikrofonu bulamadı. Kendisi tekrar deneyecek.
+1430|Simone'nin yapay zekâsı açılmadı. Şimdilik hazır cümleler geçerli.
+1431|Şimdi canlı yayına geçmek ister misin? “sim” veya “não” de.
+1432|Yayını gerçekten bitirmek istiyor musun? “sim” veya “não” de.
+1433|Tamam, olduğu gibi bıraktım.
+1434|Zaten canlı yayındasın.
+1435|Canlı yayında değilsin.
+1436|Oyun Twitch'te aranıyor…
+1437|Yayın başlığı: 
+1438|Yayın oyunu: 
+1439|Sahne: 
+1440|Bunu yapmayı bilmiyorum.
+1441|Sürüm

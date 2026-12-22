@@ -1,0 +1,1441 @@
+1|Tmavý
+2|Světlý
+3|Růžový
+4|Růžičkový
+5|Šedý
+6|Fialový
+7|Světlé sklo
+8|Tmavé sklo
+9|Limetkový
+10|Modrý
+11|Violet
+12|Korálový
+13|Jemná růžová
+14|Bez barvy
+15|Tvoje barva
+16|Studio
+17|Vysílat
+18|Možnosti
+19|Webkamera
+20|Zvuk
+21|Pauza
+22|Klipy
+23|Motivy
+24|Vše připraveno.
+25|Inter SemiBold
+26|Klíč Twitch
+27|Klíč YouTube
+28|Klíč Kick
+29|Klíč TikTok
+30|Server Kick
+31|Server TikTok
+32|Název kanálu
+33|Tvoje oznámení
+34|Napiš název
+35|Napiš text
+36|Vlož adresu
+37|Zadej název
+38|Pauza zapnuta: diváci vidí tvoje oznámení.
+39|Jsi zpět.
+40|Ukončit test?
+41|Ukončit vysílání?
+42|Ukončit
+43|Ukončuji vysílání…
+44|Připojuji…
+45|Nahrávám.
+46|Ukládám klip…
+47|Klipy se ještě zapínají. Zkus to za chvilku.
+48|Klipy zapnuty. Při dalším klepnutí uložím posledních pár sekund.
+49|Hlasový příkaz vypnut.
+50|Hlasový příkaz zapnut. Řekni “clipa isso”.
+51|Tuto zkratku už používá jiný program.
+52|Webkamera zapnuta.
+53|Webkamera skryta.
+54|Testuji
+55|Živě
+56|Připojuji
+57|Znovu se připojuji
+58|Chybí klíč
+59|Hotovo
+60|Mikrofon
+61|Zvuk PC
+62|Ztlumeno
+63|Zmizel jen z panelu; zvuk dál hraje. Pro návrat použij + ve Zvuku.
+64|Výřez uložen.
+65|Přetáhni obraz v náhledu. Kolečko myši přibližuje a oddaluje.
+66|Hotovo
+67|Normální
+68|Celý
+69|Vyplnit
+70|Přetáhni obraz. Kolečko zoomuje.
+71|Přetáhni obraz
+72|Náhled
+73|Na šířku
+74|Na výšku
+75|Plný
+76|Tady není zvuk. Přes + ho zobrazíš nebo přidáš.
+77|Lehký
+78|Vyvážený
+79|Střední
+80|Maximální
+81|Vlastní
+82|Zvol rozlišení a bitrate podle sebe.
+83|Obraz + kamera
+84|Jen webkamera
+85|Jen obrazovka
+86|Přestávka
+87|Obojí spolu
+88|Velká webkamera
+89|Bez webkamery
+90|Hned jsem zpět
+91|Scéna změněna.
+92|Můžeš mít až šest vlastních scén. Smaž jednu a vytvoř novou.
+93|Scéna vytvořena z toho, co je na obrazovce. Napiš název a stiskni Enter.
+94|Scéna odstraněna.
+95|Belero Stream se už neukazuje ve vysílání ani v nahrávce.
+96|Belero Stream se ve vysílání zase ukazuje.
+97|Webová stránka
+98|Upozornění, cíle a widgety
+99|Obrázek nebo GIF
+100|Logo, rámeček, samolepka
+101|Video nebo hudba
+102|Hraje dokola
+103|Text
+104|Věta ve vysílání
+105|Okno nebo hra
+106|Ještě jedno okno
+107|Jiný monitor
+108|Ještě jedna obrazovka
+109|Jiná webkamera
+110|Ještě jedna kamera
+111|Záznam hry
+112|Hra na celou obrazovku
+113|Prezentace
+114|Složka s obrázky
+115|Barva
+116|Pozadí jedné barvy
+117|Hudba
+118|Jiný mikrofon
+119|Zvuk z aplikace
+120|Jiný zvukový výstup
+121|Hotovo, změněno.
+122|Otevírám stránku…
+123|Nepodařilo se přidat. Mrkni do log.txt.
+124|Zvuk přidán. Hlasitost je v panelu Zvuk.
+125|Přidáno do vysílání. Přetahuj v náhledu a za roh změníš velikost.
+126|Filtr uložen do Mých filtrů.
+127|Název scény uložen.
+128|Nejdřív vlož adresu stránky.
+129|Nejdřív napiš text.
+130|Obrázky
+131|Hudba a efekty
+132|Videa a hudba
+133|Hra
+134|Přidat do scény
+135|Hudba, mikrofon nebo aplikace
+136|Přidat
+137|Uložit
+138|Vlož adresu upozornění, cíle nebo widgetu. Funguje s jakýmkoli webem, např. LivePix, StreamElements a Streamlabs.
+139|Text se objeví ve vysílání. Pak ho stačí přetáhnout v náhledu.
+140|Teď nic nenalezeno.
+141|Zpět
+142|Co ukázat
+143|Která webkamera
+144|Monitory
+145|Otevřená okna
+146|Filtry
+147|Tvar a velikost
+148|Webkamera změněna.
+149|Zobrazuji monitor.
+150|Zobrazuji jen toto okno.
+151|Režim jednoho monitoru
+152|Skrýt tuto aplikaci
+153|Scény
+154|Název vysílání
+155|Kam to jde
+156|Chat
+157|Vlastní scéna
+158|Nová
+159|Nová scéna
+160|Právě živě
+161|V této scéně
+162|Obrazovka
+163|Okno
+164|Monitor
+165|Přidat další obrazovku
+166|Přidat další okno
+167|Přizpůsobit obrazovku
+168|Vyplnit bez pruhů
+169|Zobrazit myš
+170|Filtry obrazovky
+171|Nahrávat na PC
+172|Přidat další
+173|Zrcadlit
+174|Chat ve vysílání
+175|Napiš svůj kanál Twitch do Chatu, aby se zprávy ukázaly ve vysílání.
+176|Živé počítadlo
+177|Na výšku
+178|Na šířku
+179|Ztlumit zvuk PC, když mluvím
+180|Ztlumit při mluvení
+181|Ztišit při řeči
+182|Ukázat ve vysílání
+183|Kvalita
+184|Změnit název na webu
+185|Změnit na webu
+186|Na webu klikni na zkopírovat klíč. Vloží se sem sám.
+187|Na webu zkopíruj server a pak klíč. Vloží se sem samy.
+188|sk_[A-Za-z0-9_-]+
+189|Server uložen. Teď zkopíruj klíč.
+190|Pro změnu platforem ukonči vysílání.
+191|Pro tuto změnu ukonči vysílání.
+192|Poslat vysílání sem
+193|Čekám na zkopírování
+194|Získat můj klíč
+195|Test bez diváků
+196|Test zapnut: přijímá jen Twitch a nikdo nic nevidí.
+197|Test vypnut: další vysílání je naostro.
+198|Nahrávám
+199|Nahrávání na PC
+200|Nahrát
+201|Chat Twitch
+202|Připojeno
+203|Zatím žádné zprávy. Objeví se tady.
+204|Napiš dole název kanálu a stiskni Enter, aby se zobrazil chat.
+205|Rozlišení
+206|Snímků za s
+207|Bitrate videa
+208|Bitrate zvuku
+209|Kodér
+210|Automaticky
+211|Grafická karta
+212|Procesor
+213|Řízení bitrate
+214|CBR, pevný
+215|VBR, proměnný
+216|Keyframe
+217|Předvolba
+218|Profil
+219|B-snímky
+220|Filtr změny měřítka
+221|Bikubický
+222|Zkusit znovu připojit
+223|Ne
+224|10krát
+225|20krát
+226|50krát
+227|Pro změnu ukonči vysílání, nahrávání a klipy.
+228|Když nevíš, nech to. P1 je lehčí, P7 hezčí.
+229|Z vysílání
+230|Vysoká
+231|Velmi vysoká
+232|Bitrate
+233|Formát videa
+234|Soubor
+235|Po dokončení
+236|Otevřít složku
+237|Neotvírat
+238|Složka nahrávek
+239|Změnit
+240|Další nahrávky půjdou do této složky.
+241|HEVC a AV1 zmenší soubor při stejné kvalitě, ale některé programy je neotevřou. MKV se neztratí, když se PC uprostřed vypne. 4K je ostřejší, když monitor nebo hra přesahuje 1080p.
+242|Platformy
+243|Zapni kolik chceš. Všechny dostanou vysílání najednou.
+244|Hlavní
+245|Pokročilé vysílání
+246|Nahrávání
+247|Kvalita vysílání
+248|Twitch žádá až 6 000 kb/s. Nad to může odmítnout.
+249|720p, 30 fps, 3 000 kb/s. Pro slabý internet.
+250|720p, 60 fps, 4 500 kb/s. Dobré pro většinu.
+251|1080p, 60 fps, 6 000 kb/s. Chce dobrý internet.
+252|Kvalita nahrávky
+253|Jako vysílání
+254|Použije stejnou kvalitu jako vysílání.
+255|Zpoždění vysílání
+256|Žádné
+257|Proti ghostingu: diváci vidí hru se zpožděním.
+258|Na šířku
+259|Kde vezmu klíč?
+260|Twitch: Creator Dashboard > Nastavení > Stream.\nYouTube: Studio > Vytvořit > Živé vysílání.\nOstatní ukazují i adresu serveru.\nKlíč zůstává jen na tomto PC. Nikomu ho neukazuj.
+261|Nic nenalezeno. Připoj se a otevři tuto obrazovku znovu.
+262|Nastavení
+263|Obecné
+264|Vysílání
+265|Zvuk
+266|Video
+267|Zkratky
+268|Panely a menu
+269|Pokročilé
+270|Při zavření nechat v oznamovací oblasti
+271|Aplikace běží dál, u hodin.
+272|Webkamera vždy připravená
+273|Objeví se hned. Kontrolka kamery svítí.
+274|Skrýt Belero Stream
+275|Toto okno se neukazuje ve vysílání ani v nahrávce.
+276|Po minimalizaci zůstane jen webkamera a lišta.
+277|Plovoucí webkamera
+278|Náhled vysílání
+279|Motivy a barvy
+280|Obnovit vše
+281|Velikost a kvalita vysílání
+282|Klíče a servery
+283|Odstranit šum z mikrofonu
+284|Mikrofon ztlumen při pauze
+285|Přidat zvuk
+286|Filtry mikrofonu
+287|Vyplnit obrazovku, bez černých pruhů
+288|Klávesa klipu
+289|Pauza a návrat klávesou F8
+290|Klip hlasem
+291|Řekni: clipa isso.
+292|Kde je menu
+293|Vlevo
+294|Vpravo
+295|Nahoře
+296|Přetáhni panel na jiný
+297|Dole
+298|Sbalit
+299|Těsně k sobě
+300|Zpět na normální
+301|Nahoře vlevo
+302|Nahoře uprostřed
+303|Nahoře vpravo
+304|Uprostřed vlevo
+305|Přesně uprostřed
+306|Uprostřed vpravo
+307|Dole vlevo
+308|Dole uprostřed
+309|Dole vpravo
+310|Přirozený
+311|Teplý
+312|Studený
+313|Živý
+314|Černobílý
+315|Kino
+316|Retro
+317|Západ slunce
+318|Jemný
+319|Temná komora
+320|Světlo
+321|Kontrast
+322|Studený nebo teplý
+323|Ostrost
+324|Zrcadlit webkameru
+325|Odstranit zelené pozadí
+326|Hotové a moje
+327|Upravit
+328|Moje filtry
+329|Filtr použit.
+330|Smazat tento filtr?
+331|Smazat
+332|Filtr smazán.
+333|Uložit aktuální filtr
+334|Přidat LUT
+335|Barevné LUT
+336|LUT na webkameře.
+337|Filtry OBS
+338|Jiná
+339|Vybrat
+340|Vybrat soubor
+341|Soubory
+342|Přidat filtr
+343|Zatím žádné filtry. Jsou stejné jako v OBS: barva, LUT, ořez, chroma key, ostrost, zesílení, kompresor a další.
+344|Filtr odebrán.
+345|Tento filtr se neotevřel. Mrkni do log.txt.
+346|Tento filtr nemá nastavení.
+347|Vrátit výchozí
+348|Tvar
+349|Kamera
+350|Objeví se hned. Kontrolka kamery svítí, dokud je aplikace otevřená, ale obraz jde do vysílání jen když ho zobrazíš.
+351|Kulatá
+352|Zaoblená
+353|Čtvercová
+354|Šestiúhelník
+355|Přetáhni webkameru v náhledu kamkoli. Za roh změníš velikost, nebo použij pravé tlačítko.
+356|Velikost ve vysílání na výšku
+357|Velikost
+358|Místo kamery
+359|Filtry zvuku PC
+360|Zmírní ventilátor, klávesnici a hluk na pozadí.
+361|Který mikrofon
+362|Režim pauzy
+363|Ukáže tvoje oznámení s rolující obrazovkou vzadu. Webkamera je skrytá.
+364|Překryje vysílání tvým oznámením. Obrazovka i webkamera jsou skryté.
+365|Jsem zpět
+366|Pauza teď
+367|Napiš svou větu nebo vyber hotovou
+368|Šel jsem na záchod, hned jsem zpět!
+369|Šel jsem pro vodu, hned jsem zpět!
+370|Jsem zpět za 5 minut
+371|Hned jsem zpět!
+372|Obrazovka rolující vzadu
+373|Hladké pozadí
+374|Zapnout a vypnout klávesou F8
+375|Hlasový příkaz
+376|Řekni “modo pausa”, “voltei pra live” nebo “clipa isso”.
+377|Uchovat posledních pár sekund
+378|Nahrává do paměti. Když se stane něco super, uložíš to.
+379|Klipy zapnuty.
+380|Klipy vypnuty.
+381|Délka klipu
+382|Klávesa pro klip
+383|Klipnout teď
+384|Videa
+385|Uloží celé vysílání jako MP4. Funguje i mimo vysílání.
+386|Otevřít složku nahrávek
+387|Otevřít složku klipů
+388|Řekni “clipa isso”, “iniciar clipe” nebo “terminar clipe”.
+389|Výchozí
+390|Barva zvýraznění
+391|Jeden monitor
+392|Ukončit test
+393|Ukončit vysílání
+394|Otestovat vysílání
+395|Vysílat živě
+396|Zastavit
+397|Pauza
+398|Zrušit
+399|Větší
+400|Menší
+401|Přesunout
+402|Nahoru
+403|Dolů
+404|Doleva
+405|Doprava
+406|Na střed
+407|Pozice
+408|Přenést do popředí
+409|Poslat do pozadí
+410|Zamknout na místě
+411|Zamčeno na místě.
+412|Odemčeno k přesunu.
+413|Skrýt
+414|Zobrazit
+415|Změnit adresu
+416|Změnit obrázek
+417|Změnit soubor
+418|Změnit text
+419|Změnit okno
+420|Změnit monitor
+421|Změnit kameru
+422|Najít hru znovu
+423|Změnit složku
+424|Změnit barvu
+425|Otevřít stránku znovu
+426|Odebrat ze scény
+427|Odebráno ze scény.
+428|Upravit po svém
+429|Změnit kameru
+430|Zpět do hry
+431|Webkamera na celou obrazovku
+432|Skrýt webkameru
+433|Zobrazit webkameru
+434|Další nastavení
+435|Zobrazit monitor
+436|Zobrazit okno
+437|Zobrazit vše
+438|Skrýt Belero Stream ve vysílání
+439|Skrýt obrazovku
+440|Zobrazit obrazovku
+441|Zapnuto
+442|Změnit mikrofon
+443|Odstranit šum
+444|Skrýt z panelu
+445|Nastavit
+446|Kvalita a zpoždění
+447|Zastavit nahrávání
+448|Otevřít složku videí
+449|Nahrávání ve 4K.
+450|Rozlišení nahrávání změněno.
+451|Zobrazit tuto scénu
+452|Přejmenovat
+453|Odstranit scénu
+454|Moje obrazovka rolující vzadu
+455|Tvoje obrazovka je vidět za větou.
+456|Hladké pozadí, bez mé obrazovky
+457|Tvoje obrazovka se neukazuje v čekacích scénách.
+458|Mikrofon ztlumen
+459|Napsat větu
+460|Vybrat obrazovku
+461|Vybrat webkameru
+462|Hudba nebo efekt
+463|Odebrat
+464|Zvuk odebrán.
+465|Ukázat název ve vysílání
+466|Upravit kvalitu
+467|Nastavit platformy
+468|Ukázat chat ve vysílání
+469|Prohodit s
+470|Tady normální velikost
+471|Změnit motiv
+472|Panely těsně k sobě
+473|Vrátit panely na normální
+474|Ukončit Belero Stream
+475|Vše je zpět na výchozím. Tvoje účty, scény a uložené filtry zůstávají.
+476|Nejdřív ukonči vysílání a nahrávání.
+477|Vrátit všechny možnosti na výchozí?
+478|Úpravy
+479|Zobrazení
+480|Zdroje
+481|Nástroje
+482|Nápověda
+483|Menu vlevo
+484|Menu vpravo
+485|Menu nahoře
+486|Přizpůsobit panely
+487|Rozlišení nahrávání
+488|Ukázat nahrávky
+489|Ukončit
+490|Vyplnit obrazovku
+491|Vrátit výřez
+492|Zamknout webkameru
+493|Pozice webkamery
+494|Z webkamery
+495|Z obrazovky
+496|Z mikrofonu
+497|Ze zvuku PC
+498|Náhled na šířku
+499|Náhled na výšku
+500|Plný náhled
+501|Panely
+502|Sbalit levý
+503|Sbalit spodní řadu
+504|Sbalit pravý
+505|Odstranit tuto scénu
+506|Záznam obrazovky
+507|Záznam okna
+508|Webkamera nebo záznamová karta
+509|Prohlížeč
+510|Obrázek
+511|Prezentace obrázků
+512|Zdroj zvuku
+513|Mikrofon zapnut
+514|Zvuk PC zapnut
+515|Ztlumit zvuk, když mluvím
+516|Změnit mikrofon
+517|Nastavení klipů
+518|Návrat z pauzy
+519|Pozastavit vysílání
+520|Oznámení pauzy
+521|Skrýt tuto aplikaci ve vysílání
+522|Zobrazit záznam aplikace
+523|Otevřít složku aplikace
+524|Belero Stream: živě
+525|Belero Stream: nahrává
+526|Belero Stream zůstává otevřené
+527|Při zavření aplikace zůstane v oznamovací oblasti, u hodin.
+528|Při zavření se aplikace úplně ukončí.
+529|Klikni na tuto ikonu u hodin pro opětovné otevření. Pro ukončení použij pravé tlačítko.
+530|Otevřít Belero Stream
+531|Ukončit vysílání
+532|Zapnuto. Klikni na Jeden monitor nebo minimalizuj aplikaci.
+533|Režim jednoho monitoru vypnut.
+534|Ukázat lištu
+535|Sbalit lištu
+536|Webkamera v dolním rohu
+537|Ukončit a otevřít Belero Stream
+538|Vypnout režim jednoho monitoru
+539|Skrýt náhled
+540|Zobrazit vysílání
+541|Mikrofon ztlumen. Klikni pro zapnutí.
+542|Ve vysílání, na šířku
+543|Ve vysílání
+544|Test běží: Twitch přijímá, ale nikdo nic nevidí.
+545|Klip uložen do složky klipů.
+546|Nahrávka uložena. Složka se otevřela.
+547|Nahrávka uložena. Ikonka složky ukáže soubor.
+548|Vysíláš živě. Ukončení vysílání zastaví.
+549|Ukončit a zavřít
+550|Belero Stream potřebuje nainstalované OBS Studio. Nainstaluj z oficiálního webu, obsproject.com.
+551|Nepodařilo se zapnout video engine. Soubor log.txt ukáže důvod.
+552|Vyber alespoň jednu platformu ve Vysílat.
+553|Nahrávání se nespustilo. Mrkni do log.txt.
+554|Klipy se nezapnuly. Mrkni do log.txt.
+555|Windows zablokoval mikrofon. Povol v Soukromí > Mikrofon.
+556|Windows nezapnul hlasový příkaz v portugalštině.
+557|Pusť {} sem
+558|Klíč uložen: {}. Teď zkopíruj server.
+559|Klíč uložen: {}.
+560|Tvůj internet musí odeslat celkem {}.
+561|{}, 60 fps. Až asi {} GB za hodinu.
+562|{}. V Pokročilých můžeš změnit každý zvlášť.
+563|Filtry webkamery
+564|Filtry: {}
+565|{}, v pauze
+566|Nahrává {}
+567|Testuje {}
+568|Živě {}
+569|V pauze {}
+570|{} platforma, {}
+571|{} platformy, {}
+572|TEST  {}
+573|ŽIVĚ  {}
+574|Scéna {}
+575|Můj filtr {}
+576|{} zapnuto.
+577|{} ztlumeno.
+578|{} přijímá vysílání na výšku.
+579|{} přijímá vysílání na šířku.
+580|Mikrofon na {}. Klikni pro ztlumení, kolečkem změníš hlasitost.
+581|Skrýt název
+582|Skrýt počítadlo
+583|Skrýt chat
+584|Ukázat název
+585|Ukázat počítadlo
+586|Ukázat chat
+587|Ukázat mikrofon
+588|Ukázat zvuk PC
+589|Ukázat {}
+590|Vysíláš živě: {}.
+591|{}: spojení spadlo. Zkouším obnovit…
+592|{}: spojení se obnovilo.
+593|{}: vysílání ukončeno.
+594|{} odmítl klíč. Zkontroluj ve Vysílat.
+595|{}: nepřipojilo se. Zkontroluj internet a adresu.
+596|{}: spojení spadlo a neobnovilo se.
+597|{}: došlo místo na disku.
+598|{} se zastavil kvůli chybě ({}). Mrkni do log.txt.
+599|Chybí klíč: {}. Vlož ho ve Vysílat.
+600|Chybí adresa serveru: {}.
+601|Nespustilo se: {}.
+602|Jazyk
+603|Jazyk změněn.
+604|Zvuk PC: {}. Kliknutím ztlumíš, kolečkem měníš hlasitost.
+605|Zvuk PC je ztlumený. Kliknutím zapneš.
+606|Zdroj zvuku PC
+607|Pusť sem
+608|Pusť na jiný panel a vymění si místo.
+609|Uložit i na výšku
+610|Každá nahrávka i klip budou ve dvou souborech.
+611|Zobrazit Belero Stream ve vysílání
+612|Belero Stream není ve vysílání vidět.
+613|Belero Stream je ve vysílání vidět.
+614|Plugin OBS
+615|Windows tento obrázek neotevřel.
+616|Zamknout scénu
+617|Upravit záběr kamery
+618|Přetáhněte kameru
+619|Vylepšit na 4K
+620|Pluginy
+621|Pluginy nainstalované v OBS se tu objeví samy.
+622|Jen v OBS
+623|Pozadí
+624|Rozmazané
+625|Vyříznuté
+626|Vy ostře, zbytek rozmazaně.
+627|Jen vy, bez zeleného plátna.
+628|Rozmazání
+629|Deck
+630|Přetáhni webkameru nebo obraz
+631|Přetáhni prostřední čáru a rozděl si to po svém.
+632|Webkamera volně nad obrazem.
+633|Plovoucí kamera
+634|Kamera nahoře
+635|Kamera dole
+636|Není co vrátit.
+637|Není co zopakovat.
+638|Vráceno. Ctrl+Y zopakuje.
+639|Zopakováno.
+640|Střih
+641|Do černé
+642|Do bílé
+643|Odsunutí
+644|Nahoru
+645|Překrytí
+646|Opona
+647|Diagonála
+648|Kruh
+649|Zoom
+650|Rozostření
+651|Pixely
+652|Žaluzie
+653|Otočení
+654|Glitch
+655|Přepni scénu a uvidíš to naživo.
+656|Scéna se změní hned, bez efektu.
+657|Délka
+658|Přechody
+659|Moje studia
+660|Písmo
+661|Zpět (Ctrl+Z)
+662|Rozbalit panely
+663|Sbalit panely
+664|Skryto ve vysílání
+665|Viditelné ve vysílání
+666|Oříznout
+667|Zobrazit názvy
+668|Jen ikony
+669|Uprostřed prohodí místa. U okraje rozdělí prostor.
+670|Verze na výšku
+671|Plovoucí Deck
+672|Znovu (Ctrl+Y)
+673|Vytvořit moje studio
+674|Zobrazit vše
+675|Změnit scénu
+676|Klipnout
+677|Pozadí webkamery
+678|Zobrazit položku
+679|Přehrát intro
+680|Přehrát zvuk
+681|Otevřít program
+682|Zavřít program
+683|Otevřít web
+684|Stisknout klávesy
+685|Tato scéna už neexistuje.
+686|Tato položka už neexistuje.
+687|Soubor tohoto tlačítka se nenašel.
+688|Tento soubor se nepodařilo přehrát.
+689|Tento program se nepodařilo otevřít.
+690|Tento program je už zavřený.
+691|Zadej u tohoto tlačítka adresu webu.
+692|Žádná tlačítka
+693|Tlačítko odebráno. Ctrl+Z ho vrátí.
+694|Upravit toto tlačítko
+695|Odebrat toto tlačítko
+696|Sloupce
+697|Malý
+698|Střední
+699|Velký
+700|Přidat tlačítko
+701|Skrýt Deck
+702|Deck je skrytý. Vrátíš ho na stránce Deck.
+703|Používej s Ctrl nebo Alt, ať to nepřekáží při psaní.
+704|Zkratka uložena.
+705|Deck je už plný. Odeber tlačítko, ať můžeš přidat jiné.
+706|Nejdřív přidej položku do scény na stránce Studio.
+707|Nejdřív program otevři, ať se objeví v seznamu.
+708|Zavřít
+709|Zvuky
+710|Programy a soubory
+711|Zůstává nade vším, kdekoli chceš.
+712|Tlačítko
+713|Název
+714|Adresa
+715|Klávesová zkratka
+716|Teď stiskni klávesy
+717|Vybrat zkratku
+718|Zkratka odebrána.
+719|Změnit klávesy
+720|Změnit scénu
+721|Změnit pozadí
+722|Změnit položku
+723|Změnit program
+724|Vyzkoušet
+725|Dříve
+726|Později
+727|Použij adresu, která začíná https://
+728|Tlačítko uloženo.
+729|Text uložen.
+730|Napiš text a stiskni Enter. Esc vrátí původní.
+731|Pro změnu studia ukonči vysílání nebo nahrávání.
+732|Toto studio se nepodařilo otevřít.
+733|Otevřené studio:
+734|Můžeš mít až 12 studií. Smaž jedno, ať můžeš vytvořit další.
+735|Studio se nepodařilo uložit.
+736|Studio vytvořeno. Co teď změníš, uloží se do něj.
+737|Soubor uložen. Obsahuje adresy tvých upozornění: posílej ho jen lidem, kterým věříš.
+738|Sem se nepodařilo uložit. Neexistuje už soubor s tímto názvem?
+739|Studio Belero Stream
+740|Studio přidáno. Tlačítka Decku, která otevírají programy, byla z bezpečnostních důvodů vynechána.
+741|Tento soubor není studio.
+742|Obsahuje panely, scény, motiv, písmo, Deck a nastavení. Ukládá se do tvého účtu Windows, bez klíčů k vysílání.
+743|Otevřené
+744|Smazat toto studio?
+745|Studio smazáno.
+746|Importovat ze souboru
+747|Stream
+748|Obraz a zvuk
+749|Vzhled
+750|Program
+751|Změnit funkci
+752|Název a zkratka
+753|Odstraněné pozadí
+754|Rozmazané pozadí
+755|Živě a nahrávání
+756|Zobrazit nebo skrýt
+757|Procházet počítač
+758|Kliknutím na + přidáte. Pravým tlačítkem změníte nebo odeberete.
+759|Nastavení Decku
+760|Vložit
+761|Kopírovat
+762|Vymazat
+763|Otevřít
+764|Uložit do souboru
+765|Použít
+766|Obdélník
+767|Střih
+768|Automaticky vystřihnout ticho
+769|Po nahrávání vznikne i sestříhaná verze. Originál zůstane.
+770|Nahrávat každý live
+771|Nahrávání začne a skončí s livem.
+772|Stříhat, když
+773|Nikdo nemluví
+774|Není žádný zvuk
+775|Ticho od
+776|Vybrat video ke střihu
+777|Vystřihuji ticho…
+778|Čekám na konec livu nebo nahrávání
+779|Vystřihuji ticho: {}
+780|Ve frontě ještě {}
+781|Sestříhané video je v H.264 ve stejné složce, s „editado“ v názvu. Během livu nebo nahrávání střih čeká, aby nezatěžoval PC.
+782|Sestříhané video uloženo: {}
+783|Nebylo žádné ticho k vystřižení.
+784|Toto video nemá zvuk pro střih.
+785|Windows tento formát neotevře. Nahrávejte v H.264.
+786|Na disku není místo pro sestříhané video.
+787|Střih zrušen. Originál zůstal.
+788|Střih se nezdařil. Originál zůstal.
+789|Verze na šířku
+790|V obou verzích
+791|Přihlásit se přes Twitch
+792|Potvrďte v prohlížeči
+793|Odhlásit {}
+794|Twitch připojen: {}
+795|Zkontrolujte kód {} v prohlížeči a potvrďte.
+796|Twitch neodpověděl. Zkuste to znovu.
+797|Twitch přístup nepovolil. Přihlaste se znovu.
+798|Twitch klíč nevydal. Vložte ho sem.
+799|Odhlásili jste se z Twitche.
+800|Přihlášení zrušeno.
+801|Právě hraje
+802|Ze Spotify nebo YouTube
+803|Přidáno do streamu. Ukáže se, až bude hrát hudba na Spotify nebo YouTube.
+804|Odkud je hudba
+805|Jakákoli aplikace
+806|Jen Spotify
+807|Spotify a YouTube
+808|Hra nebo kategorie
+809|Název na Twitchi změněn.
+810|Hra na Twitchi změněna: {}
+811|Povol Twitch v prohlížeči, abys mohl změnit název a hru.
+812|Žádná hra s tímto názvem.
+813|Twitch změnu nepovolil. Zkus to znovu.
+814|Fungují v každém otevřeném programu. Kliknutím klávesu změníte.
+815|Nová zkratka
+816|Seznam zkratek je plný.
+817|Obnovit výchozí zkratky?
+818|Zkratky obnoveny.
+819|Klávesa pauzy
+820|Přiblížení náhledu
+821|Zobrazit vše
+822|Exportovat
+823|Exportovat do souboru
+824|Pojmenujte studio a klikněte na Exportovat.
+825|Zrušit oříznutí
+826|Celá obrazovka. Zpět klávesou F11.
+827|Celá obrazovka (F11)
+828|Ukončit celou obrazovku (F11)
+829|Probíhá nahrávání. Ukončením se zastaví.
+830|Zastavit a ukončit
+831|Panel
+832|Přidat panel
+833|Panely na úvodu
+834|Odebrat z úvodu
+835|Otevřít celou stránku
+836|Panel přidán. Přesunete ho tažením za tečky.
+837|Zvuky Windows
+838|Oddělit zvuk každého programu
+839|Každý program má teď vlastní hlasitost.
+840|Zvuk počítače jde dohromady.
+841|Režim studia
+842|Přechod
+843|V náhledu
+844|Pro přechod zapněte režim studia.
+845|Režim studia zapnut. Připravte scénu v náhledu a stiskněte Přechod.
+846|Režim studia vypnut.
+847|Náhled je teď živě.
+848|Scéna v náhledu. Stiskněte Přechod a půjde živě.
+849|Paměť
+850|Snímky
+851|Ztracené
+852|Vytížení PC
+853|Zobrazit vytížení
+854|Procesor, grafika, paměť a snímky vedle Pauzy.
+855|Celé PC
+856|Jen Belero Stream
+857|Seskupit s
+858|Odebrat ze skupiny
+859|Skupina {}
+860|Skrýt skupinu
+861|Zobrazit skupinu
+862|Seskupeno. Teď se hýbou společně.
+863|Odebráno ze skupiny.
+864|Přetažením změníte pořadí. Nahoře je vpředu.
+865|Kolik obrazu se posílá za sekundu. Víc vypadá lépe, ale chce rychlejší internet.
+866|Víc vypadá lépe, ale soubor zabere více místa.
+867|Kolik zvuku se posílá za sekundu. 160 zní už skvěle.
+868|Velikost obrazu. Větší je ostřejší, ale náročnější.
+869|60 dává plynulý pohyb. 30 méně zatíží PC i internet.
+870|Co připravuje video. S grafickou kartou poběží hra lehčeji.
+871|Stálý chtějí platformy. Proměnlivý šetří, když se scéna nehýbe.
+872|Jak často jde celý obraz. Twitch a YouTube chtějí 2 s.
+873|P1 je lehčí. P7 vypadá lépe a je náročnější.
+874|Způsob komprese videa. High vyhoví skoro každému.
+875|Mezisnímky, které zlepší kvalitu bez většího internetu. Běžné jsou 2.
+876|Jak se obraz zmenšuje. Lanczos je nejostřejší, Bilinear nejlehčí.
+877|Když vypadne internet, aplikace se sama zkusí vrátit do vysílání.
+878|H.264 se otevře všude. HEVC a AV1 dělají menší soubor.
+879|MP4 se otevře všude. MKV se neztratí, když se PC vypne.
+880|Když mluvíš, hra a hudba se samy ztlumí.
+881|Každý program má svou hlasitost. Z vysílání jde vyřadit jen hudbu.
+882|Zvětší obraz webkamery a zaostří ho. Víc zatíží grafickou kartu.
+883|Pro toho, kdo má za sebou zelené plátno. Zelená zmizí.
+884|Spustí zkušební vysílání na Twitchi. Nikdo ho nevidí.
+885|Diváci vidí vše se zpožděním. Pomáhá proti těm, kdo tě přes vysílání hledají ve hře.
+886|Lehká je pro pomalý internet. Vyvážená vyhoví většině. Maximální chce dobrý internet.
+887|Malé okno, které ukazuje, jak vysílání vypadá.
+888|Tvoje webkamera v okénku nade vším. Vidíš ji jen ty.
+889|Kratší pauzy ve videu zůstanou.
+890|Režim studia: připrav další scénu beze změny toho, co běží živě.
+891|Přetažením přesuneš lištu do jiného rohu. Přetažením tlačítka změníš pořadí.
+892|Zrušit skupinu
+893|Skupina zrušena.
+894|Vstup rozhraní
+895|Oba, stereo
+896|Jen vstup 1
+897|Jen vstup 2
+898|Sloučit do mona
+899|Kytarový efekt
+900|Bez efektu
+901|Čistý s ozvěnou
+902|Lehký rock
+903|Silné zkreslení
+904|Sólo
+905|Strana zvuku
+906|Napůl vlevo
+907|Střed
+908|Napůl vpravo
+909|Zpozdit zvuk
+910|Nic
+911|Slyšet ve sluchátkách
+912|Kde je zapojeno?
+913|Vstup 1
+914|Vstup 2
+915|Elektrická kytara
+916|Akustická kytara
+917|Basa
+918|Klávesy
+919|Bicí
+920|Jiný nástroj
+921|Nástroj
+922|Hlasový efekt
+923|Hlas hlasatele
+924|Hluboký hlas
+925|Vysoký hlas
+926|Příšera
+927|Robot
+928|Staré rádio
+929|Jeskyně
+930|Mimozemšťan
+931|Slyšet svůj hlas
+932|Přestat poslouchat
+933|Mikrofon je ztlumený. Zapněte ho, abyste se slyšeli.
+934|Slyšíte se. Použijte sluchátka, ať nevzniká ozvěna.
+935|Už se neslyšíte.
+936|Internet
+937|Dobrý
+938|Střední
+939|Špatný
+940|Výpadek
+941|Kliknutím sem změníte text
+942|Skrýt vše
+943|Přidat z jiné scény
+944|Odebrat ze všech scén
+945|Odebráno jen z této scény.
+946|Odebráno ze všech scén.
+947|Vše v této scéně je zase vidět.
+948|Vše skryto, jen v této scéně.
+949|Scéna je zpět ve výchozím stavu.
+950|Stahování
+951|Odesílání
+952|Dělit soubor
+953|Občas začne nový soubor. Hodí se pro dlouhé nahrávky.
+954|1440p a 4K jsou pro YouTube. Jinde zvolte raději 1080p.
+955|Každá scéna je jedno rozložení vysílání. Kliknutím přepnete. Pravé tlačítko ukáže další možnosti.
+956|Vše v této scéně. Oko zobrazí nebo skryje. Ostatní scény se nemění.
+957|Zvuky ve vysílání. Kliknutím na název zobrazíte filtry a efekty.
+958|Název a hra, které diváci vidí na platformě.
+959|Kde se vysílání objeví. Můžete zapnout víc platforem.
+960|Takhle vysílání vypadá. Prvky přesunete tažením.
+961|Velká tlačítka na všechno jedním klikem: scéna, zvuk, nahrávání.
+962|Kolik sekund zpět se dostane do klipu.
+963|Název je napsaný přes obraz.
+964|Nastavení pro čistší hlas: méně šumu a vyrovnaná hlasitost.
+965|Stejná nastavení pro zvuk hry, hudby a programů.
+966|Mění váš hlas: hluboký, vysoký, robot, monstrum a další.
+967|Při nastavování se slyšíte. Sluchátka zabrání ozvěně.
+968|Přidá do vysílání zvuk: hudbu, mikrofon, nástroj nebo program.
+969|Skryje nebo zobrazí vše v této scéně. Ostatní se nemění.
+970|Hotový barevný soubor, který změní náladu obrazu.
+971|Stejné filtry jako v OBS: ořez, ostrost, barva, chroma key a další.
+972|Uložená nastavení barev. Kliknutím je znovu použijete.
+973|Odstraní větrák, klávesnici a hluk v pozadí.
+974|Vypne zvuk, když nemluvíte.
+975|Vyrovná hlasitost: ztlumí, co je moc nahlas.
+976|Zabrání přebuzení zvuku.
+977|Ještě víc ztlumí slabé zvuky mezi větami.
+978|Zesílí, co je moc potichu.
+979|Zvýší nebo sníží hlasitost.
+980|Upraví basy, středy a výšky.
+981|Použije zvukový efekt nainstalovaný v PC.
+982|Změní jas, kontrast a barvu.
+983|Ořízne okraje obrazu.
+984|Odstraní zelené nebo modré pozadí.
+985|Odstraní vybranou barvu.
+986|Odstraní nejtmavší nebo nejsvětlejší části.
+987|Použije jiný obrázek k vyříznutí nebo prolnutí.
+988|Zaostří obraz.
+989|Nechá obraz běžet stále dokola.
+990|Změní velikost nebo poměr stran.
+991|Trochu zpozdí, aby obraz a zvuk seděly.
+992|Obrátí zvukovou vlnu. Pomůže, když se dva mikrofony ruší.
+993|Opraví barvy obrazu HDR.
+994|Čistě černá
+995|Oceán
+996|Les
+997|Víno
+998|Neon
+999|Káva
+1000|Nebe
+1001|Máta
+1002|Broskev
+1003|Písek
+1004|Zpět
+1005|Celá obrazovka
+1006|Skrýt z panelu. Zvuk zůstává v živém vysílání.
+1007|Ztlumit
+1008|Zapnout zvuk
+1009|Skryté zvuky. Kliknutím je vrátíte.
+1010|Zobrazit vše
+1011|Zmizelo jen z panelu; zvuk hraje dál. Pro návrat klikněte na přeškrtnuté oko nahoře ve Zvuku.
+1012|Zmenšit
+1013|Zvětšit
+1014|Kliknutím na název otevřete filtry, efekty a další nastavení.
+1015|Odeslat název do vysílání
+1016|Simone, hlasový asistent
+1017|Řekněte jméno a prosbu portugalsky: “Simone, clipa isso”.
+1018|Odpovídat nahlas
+1019|Při vysílání nebo nahrávání se odpověď zobrazí jen na obrazovce.
+1020|Rozbalit
+1021|Ukončit celou obrazovku
+1022|Děje se teď
+1023|Co se dělo ve vysílání
+1024|Teď
+1025|Tažením po grafu zobrazíte jen jedno období.
+1026|Klíče jsou na tomto PC zašifrované. Ostatní platformy tu zatím čísla neukazují.
+1027|Spodní lišta
+1028|Bloky
+1029|Dobrý večer
+1030|Dobré odpoledne
+1031|Dobré ráno
+1032|Kanál nenalezen
+1033|Nejživější chat
+1034|Klíč Google
+1035|Klíč odmítnut
+1036|Klikněte na blok a vyberte barvu.
+1037|Jak na to
+1038|Připojeno, teď se nevysílá
+1039|Připojit
+1040|Připojit účty
+1041|Barva bloku
+1042|Barva motivu
+1043|Vytvořit klíč
+1044|Vytvořte aplikaci ve vývojářské sekci LivePix a vložte sem ID a tajný klíč.
+1045|Přechod
+1046|Přihlaste se přes Twitch, ať se počítají diváci.
+1047|Doručeno
+1048|Vybrat barvu
+1049|Toto vysílání nemá to číslo uložené.
+1050|Psali ve vysílání
+1051|Nepřipojeno
+1052|Mimo vysílání
+1053|Pozadí aplikace
+1054|LivePix ID
+1055|Zapnout
+1056|Celé vysílání
+1057|Minulá vysílání
+1058|Zprávy
+1059|Míchané
+1060|Modi v chatu
+1061|Průměr diváků
+1062|Čísla
+1063|Graf začne, až půjdete živě.
+1064|Čísla ještě nedorazila. Může to trvat pár minut.
+1065|Panel vysílání
+1066|Diváci
+1067|Diváci teď
+1068|Živí diváci a sledující.
+1069|Diváci ve vysílání
+1070|Lidé v chatu
+1071|Vrchol
+1072|Vrchol diváků
+1073|Za minutu
+1074|Stránky
+1075|Síť
+1076|Obnovil sub
+1077|Stav vysílání
+1078|Tajný klíč LivePix
+1079|Sledující
+1080|Teď se nevysílá
+1081|Bez odpovědi
+1082|Váš kanál, např. @jmeno
+1083|Slunce
+1084|Nový sub
+1085|Darované suby
+1086|Suby, dárky, raidy, bity, LivePix a Super Chaty se tu objeví hned.
+1087|Super Chat, členové a diváci. Klíč je zdarma, na webu Google.
+1088|Odebrat barvy bloků
+1089|Nový člen
+1090|Webkamera vypnutá
+1091|lidí
+1092|Minimum
+1093|Přetažením přesunete lištu.
+1094|Hlavní lišta
+1095|S názvy
+1096|Umístění lišty
+1097|Uprostřed
+1098|Pusťte, kam chcete.
+1099|Velikost lišty
+1100|Tlačítka lišty
+1101|Odemknout
+1102|Volný režim
+1103|Volný režim vypnut. Rozložení je uložené.
+1104|Volný režim: přetáhněte blok a táhněte za okraje.
+1105|Odebrat z lišty
+1106|Zamknout
+1107|Zkopírovat hru a otevřít web
+1108|Zkopírovat název a otevřít web
+1109|Hra zkopírována. Vložte ji na otevřeném webu.
+1110|Obecná hra uložena. Twitch si nechá svou.
+1111|Kopírování se nezdařilo. Zkuste to znovu.
+1112|Glóbus platí pro všechny. Kliknutím na platformu jí dáte vlastní název a hru.
+1113|Najít hru na Twitchi
+1114|Název zkopírován. Vložte ho na otevřeném webu.
+1115|Název a hra
+1116|Obecný název uložen. Twitch si nechá svůj.
+1117|Platí pro všechny platformy
+1118|Deck v liště
+1119|Deck je v liště. Zatáhněte za tečky a bude znovu plovoucí.
+1120|Plovoucí nade vším
+1121|Umístění Decku
+1122|V hlavní liště
+1123|Na domovské obrazovce
+1124|Zatáhněte a Deck bude znovu plovoucí.
+1125|Plovoucí blok místo lišty
+1126|Lišta na okraji
+1127|Plovoucí blok
+1128|Blok v normální velikosti
+1129|Zobrazit blok
+1130|Sbalit blok
+1131|Přepnout na lištu
+1132|Přepnout na plovoucí blok
+1133|Zvuk PC. Tažením změníte hlasitost, kliknutím ztlumíte.
+1134|Mikrofon. Tažením změníte hlasitost, kliknutím ztlumíte.
+1135|Hosté
+1136|Host
+1137|Jméno hosta
+1138|Vytvořit odkaz
+1139|Kopírovat odkaz
+1140|Místo ve vysílání
+1141|Volně
+1142|Mřížka
+1143|Zvýraznění
+1144|Na straně
+1145|Zvýrazněný
+1146|Zvuk ve vysílání
+1147|Slyšet ve sluchátkách
+1148|Připojit znovu
+1149|Odebrat hosta
+1150|Mluvit s hosty
+1151|Změnit všechny odkazy
+1152|Čeká na vstup
+1153|Mimo vysílání
+1154|Ve vysílání, bez zvuku
+1155|Mluví
+1156|Host se připojil.
+1157|Host odešel.
+1158|Všichni stejně velcí.
+1159|Nejdřív někoho pozvěte.
+1160|Odkaz zkopírován. Pošlete ho jen této osobě.
+1161|Host odebrán. Jeho odkaz už do vysílání nevede.
+1162|Odkazy změněny. Zkopírujte je a pošlete znovu každé osobě.
+1163|Povolte mikrofon na otevřené kartě a nechte ji otevřenou.
+1164|Toto vysílání už má maximum položek. Odeberte jednu, abyste mohli pozvat víc lidí.
+1165|Zatím nikdo. Napište jméno a vytvořte první odkaz.
+1166|Každý dostane vlastní odkaz a připojí se z prohlížeče, bez instalace.
+1167|Spojení jde přímo z jejich počítače do vašeho přes VDO.Ninja, bezplatnou službu. Sluchátka zabrání ozvěně.
+1168|Jméno v chatu
+1169|Napište jméno této osoby v chatu Twitche.
+1170|Hotovo. Zprávy této osoby jsou v chatu zvýrazněné.
+1171|Bez zvýraznění v chatu.
+1172|Velikost bloku
+1173|Velikost rozhraní
+1174|Velmi malý
+1175|Umístění lišty
+1176|Lišta na boku
+1177|Lišta nahoře
+1178|Lišta dole
+1179|Lišta vedle Startu
+1180|Vyhradit pro ni místo
+1181|Přichytit ke Startu
+1182|Duo
+1183|Vybrat fotku
+1184|Fotka změněna.
+1185|Fotky
+1186|Změnit jméno
+1187|Tuto fotku se nepodařilo otevřít.
+1188|Mlha
+1189|Pozdrav na domovské stránce
+1190|Vaše jméno
+1191|Vaše jméno a čísla vysílání nad panely.
+1192|Vaše fotka a jméno zůstávají jen v tomto počítači.
+1193|Odebrat fotku
+1194|Původní
+1195|Jednoduchý
+1196|Rozhraní
+1197|Přístupnost
+1198|Barvy pro barvoslepost
+1199|Pozor
+1200|Běžné
+1201|Protanopie
+1202|Deuteranopie
+1203|Tritanopie
+1204|Velikost textu
+1205|Mnohem větší
+1206|Kurzor myši
+1207|Obrovský
+1208|Z Windows
+1209|Vysoký kontrast
+1210|Tučnější písmo
+1211|Bez průhlednosti
+1212|Méně animací
+1213|Silnější obrys
+1214|Číst nahlas
+1215|Klávesnice na obrazovce
+1216|Lupa Windows
+1217|Protanopie a deuteranopie: červená a zelená splývají. Tritanopie: modrá a žlutá.
+1218|Výrazně zvýrazní vybrané tlačítko, když se pohybujete klávesou Tab.
+1219|Čte to, co je pod myší. Hlas jde přes zvuk počítače a může být slyšet ve vysílání.
+1220|Otevře se, když kliknete a chcete psát. Ve vysílání se nikdy neukáže.
+1221|Odebrat ze seznamu
+1222|Přidat platformu
+1223|Zachovat ostrý mikrofon
+1224|Zapněte webkameru a vyberte.
+1225|Přetáhněte rámeček přes mikrofon nebo to, co máte před sebou. Vše uvnitř zůstane ostré.
+1226|Uspořádat
+1227|Více
+1228|Méně tlačítek na obrazovce
+1229|Posunout nahoru
+1230|Posunout dolů
+1231|Nerozumím. Řekněte to znovu.
+1232|Rozumím.
+1233|Poslouchám…
+1234|Připraveno. Můžete mluvit.
+1235|Windows přestal poslouchat. Obnovuji…
+1236|Počet z vašeho Twitche
+1237|Přihlaste se k Twitchi a zobrazte sledující.
+1238|Zobrazit úvod
+1239|Ukončete vysílání i nahrávání a zobrazte úvod.
+1240|Přeskočit
+1241|Další
+1242|Vítejte v Belero Stream
+1243|Vše je připraveno k použití a můžete si to upravit. Každou část ukážu za minutu.
+1244|Vaše scény
+1245|Každá scéna je jiný způsob, jak se ukázat. Kliknutím přepnete, tažením změníte pořadí.
+1246|Jak vysílání vypadá
+1247|To, co vidíte tady, vidí i diváci. Přetáhněte webkameru a prvky, kam chcete.
+1248|Váš zvuk
+1249|Měňte hlasitost mikrofonu a počítače. Kliknutím na název odstraníte šum nebo změníte hlas.
+1250|Kam vysíláte
+1251|Přihlaste se k Twitchi nebo vložte klíč ostatních. Odeberte ty, které nepoužíváte.
+1252|Vše ostatní je tady
+1253|Webkamera, zvuk, možnosti a pod Více klipy, Deck a hosté.
+1254|Až budete chtít začít
+1255|Toto tlačítko spustí vysílání. Pro zkoušku bez diváků zapněte „Test bez diváků“.
+1256|Začít
+1257|sledujících
+1258|Klíč Instagram
+1259|Server Instagram
+1260|Na Instagramu klikni na Vytvořit a pak na Živé video. Potom zkopíruj server a klíč.
+1261|Instagram přijímá. Teď na jeho webu klikni na Vysílat živě.
+1262|Klíč Facebook
+1263|Klíč Kwai
+1264|Klíč X
+1265|Klíč LinkedIn
+1266|Server Facebook
+1267|Server Kwai
+1268|Server X
+1269|Server LinkedIn
+1270|Klíč vysílání
+1271|Server vysílání
+1272|Otevřít web
+1273|Ještě je třeba spustit vysílání na webu
+1274|Na webu zkopíruj server a klíč. Potom oboje vlož sem.
+1275|Oranžová
+1276|Co je potřeba k vysílání
+1277|Twitch může vyžadovat dvoufázové ověření účtu.
+1278|Mít 16 let a kanál ověřený telefonem. Poprvé může aktivace chvíli trvat.
+1279|Mít 18 let, asi 1 000 sledujících a klíč povolený TikTokem. Klíč se mění při každém vysílání.
+1280|Veřejný účet s nejméně 1 000 sledujícími. Klíč je na webu, na počítači.
+1281|Účet starý alespoň 60 dní. Stránka nebo profesionální profil s nejméně 100 sledujícími.
+1282|Nejméně 500 sledujících a povolení k vysílání od Kwai.
+1283|X může vyžadovat předplatné Premium.
+1284|Více než 150 sledujících nebo spojení a schválený přístup k LinkedIn Live.
+1285|Platforma může tato pravidla změnit.
+1286|Vysílání skončilo
+1287|Zobrazit panel vysílání
+1288|Nepovedlo se
+1289|Proč se to nepovedlo
+1290|Platforma klíč odmítla. Mohl se změnit, nebo váš účet ještě nemůže vysílat. Získejte klíč znovu.
+1291|Internet během vysílání vypadl a nevrátil se. Zkontrolujte připojení a začněte znovu.
+1292|Aplikace se nespojila s platformou. Zkontrolujte, zda funguje internet a zda je server správně.
+1293|Vysílání se zastavilo kvůli chybě. Začněte znovu. Pokud se to opakuje, podívejte se níže, co platforma vyžaduje.
+1294|Přihlaste se přes Twitch nebo vložte klíč. Potom stiskněte Vysílat živě.
+1295|Stiskněte Získat můj klíč a zkopírujte klíč na webu. Aplikace ho uloží sama.
+1296|Stiskněte Získat můj klíč a zkopírujte na webu server a klíč. Aplikace uloží obojí sama.
+1297|Zkopírujte server a klíč na webu platformy a vložte obojí sem.
+1298|Kick může vyžadovat dvoufázové ověření účtu.
+1299|Odstraní mezery mezi bloky, aby se vešlo víc.
+1300|Uloží poslední sekundy jako krátké video, kliknutím, zkratkou nebo hlasem.
+1301|Vaše nahrávky a klipy, připravené ke sledování a úpravám.
+1302|Přetáhněte každý blok, kam chcete, a změňte jeho velikost.
+1303|Co se ukazuje ve vysílání, když si na chvíli odskočíte.
+1304|Nikdo vás neslyší, dokud je na obrazovce pauza.
+1305|Aplikace se změní v malou lištu, abyste hráli i vysílali na jedné obrazovce.
+1306|Převrátí obraz jako v zrcadle.
+1307|Jak moc se rozmaže pozadí za vámi.
+1308|Zvětší nebo zmenší vše v aplikaci. Vysílání se nemění.
+1309|Barva hlavních tlačítek a toho, co je vybráno.
+1310|Mění barvy aplikace. Vysílání se nemění.
+1311|Mikrofon, který přenáší váš hlas do vysílání.
+1312|Chatovací bot
+1313|Odpovídá na příkazy, posílá oznámení a hlídá chat na Twitchi.
+1314|Ještě nemá povoleno psát do vašeho chatu.
+1315|Otevřený chat patří jinému kanálu.
+1316|Twitch zadržel poslední zprávu bota.
+1317|Hotovo. Píše z vašeho účtu.
+1318|Povolit na Twitchi
+1319|Otevřít chat mého kanálu
+1320|Povolte Twitch v prohlížeči, aby bot mohl psát do chatu.
+1321|Bot zapnut.
+1322|Bot vypnut.
+1323|Twitch bota nepovolil. Povolte ho znovu.
+1324|Hlídání chatu
+1325|Mazat vulgarity
+1326|Obsahuje seznam v portugalštině, angličtině a španělštině.
+1327|Další zakázaná slova
+1328|Slova oddělená čárkou
+1329|Mazat odkazy
+1330|Vy, moderátoři a VIP je posílat můžete.
+1331|Mazat křik a opakování
+1332|Samá velká písmena nebo stejná zpráva několikrát.
+1333|Dát v chatu vědět při smazání
+1334|Příkazy
+1335|Nový příkaz
+1336|Klepněte a napište odpověď
+1337|Napište odpověď
+1338|Napište příkaz a odpověď.
+1339|Tento příkaz už existuje.
+1340|V odpovědi se {nome}, {jogo} a {tempo} změní na aktuální jméno, hru a čas.
+1341|Automatická oznámení
+1342|Nové oznámení
+1343|Napište oznámení
+1344|Jen živě a když si lidé píší.
+1345|Každých
+1346|Poprvé na kanálu
+1347|Uvítání
+1348|Vítej, {nome}! Buď tu jako doma.
+1349|Příkazy: {comandos}
+1350|Vysílám už {tempo}.
+1351|Vysílání ještě nezačalo.
+1352|Právě hraju: {jogo}
+1353|Líbí se ti to? Sleduj kanál, ať ti neuteče další vysílání.
+1354|{nome}, prosím bez vulgarit.
+1355|{nome}, odkazy jen s povolením.
+1356|{nome}, prosím nekřič a neopakuj se.
+1357|Složka
+1358|Přetáhněte sem
+1359|Vložit do složky
+1360|Nová složka
+1361|Co je uvnitř
+1362|Složka vytvořena. Napište název a stiskněte Enter.
+1363|Ve složce. Teď se pohybují společně.
+1364|Mimo složku.
+1365|Skrýt tuto scénu
+1366|Hotové scény
+1367|Scéna skryta. Pravým tlačítkem na libovolné scéně ji vrátíte.
+1368|Scéna je zpět v seznamu.
+1369|Nejprve vytvořte vlastní scénu, ať je kam přejít.
+1370|Než tuto scénu skryjete, přepněte na jinou.
+1371|Skryté scény. Kliknutím je vrátíte.
+1372|Styl hudby
+1373|Lišta
+1374|Točící se deska
+1375|Deska s názvem
+1376|Jen obal
+1377|Obal s názvem
+1378|Jen název
+1379|Kulatý obal s časem
+1380|Přidáno do vysílání. Pravé tlačítko mění styl hudby.
+1381|Profilová fotka na liště
+1382|Pozastaveno
+1383|Široký
+1384|Kompaktní
+1385|Soukromí a podmínky
+1386|Soukromí
+1387|Podmínky použití
+1388|Licence
+1389|Tento text je v portugalštině.
+1390|Spustit klip
+1391|Ukončit klip
+1392|Klip běží. Pro ukončení řekni “terminar clipe”.
+1393|Žádný klip nezačal. Řekni “iniciar clipe”.
+1394|Klip běží: {}
+1395|Klip se nespustil. Viz log.txt.
+1396|Klip běží.
+1397|Hudba mimo VOD
+1398|Stream bez hudby
+1399|Tento zvuk je hudba
+1400|Hudba hraje živě a nezůstane ve VOD na Twitchi.
+1401|Hudba je znovu ve VOD.
+1402|YouTube ukládá stream tak, jak byl odvysílán. Hudba se tam proto neposílá, ale vy ji slyšíte dál.
+1403|Hudba jde znovu na YouTube.
+1404|Tento zvuk zůstane mimo VOD a YouTube, když je tato volba zapnutá v Platformách.
+1405|Tento zvuk se už nepočítá jako hudba.
+1406|Bez oddělení programů zůstane mimo celý zvuk počítače.
+1407|Otevírám Simone…
+1408|Přemýšlím…
+1409|Simone je připravená. Stačí ji zavolat.
+1410|Rozumí vám po vašem, díky AI
+1411|Mluvíte, jak chcete, a ona rozumí. Dokud je zapnutá, zabírá 4 GB paměti.
+1412|Stáhnout AI pro Simone
+1413|Stahuje se AI pro Simone
+1414|Kontrola souborů. Chvíli to potrvá…
+1415|S AI žádáte po svém, portugalsky: “Simone, muda o jogo para Valorant”. Má 3,6 GB a je zdarma. Vše běží na vašem PC: váš hlas nejde na internet.
+1416|Stáhnout 3,6 GB? Je to zdarma.
+1417|Stáhnout
+1418|Zastaveno. Co se už stáhlo, zůstává uložené.
+1419|Smazat AI z PC
+1420|Smazat AI pro Simone z tohoto PC?
+1421|AI byla smazána. Kdykoli ji můžete stáhnout znovu.
+1422|AI pro Simone je připravená.
+1423|Toto PC má pro AI málo paměti. Hotové fráze fungují dál.
+1424|Na disku není dost místa. AI pro Simone potřebuje 6 GB volných.
+1425|Vypadl internet. Klikněte na Stáhnout a pokračujte tam, kde jste skončili.
+1426|Soubor byl poškozený a byl smazán. Zkuste ho stáhnout znovu.
+1427|Stahování se zastavilo. Klikněte na Stáhnout a pokračujte tam, kde jste skončili.
+1428|Simone se neotevřela. Zkuste to znovu.
+1429|Simone nenašla mikrofon. Zkusí to sama znovu.
+1430|AI pro Simone se neotevřela. Zatím platí hotové fráze.
+1431|Chcete teď začít vysílat živě? Řekněte “sim” nebo “não”.
+1432|Opravdu chcete ukončit živé vysílání? Řekněte “sim” nebo “não”.
+1433|Dobře, nechávám to tak.
+1434|Už vysíláte živě.
+1435|Nevysíláte živě.
+1436|Hledám hru na Twitchi…
+1437|Název vysílání: 
+1438|Hra ve vysílání: 
+1439|Scéna: 
+1440|Tohle neumím.
+1441|Verze

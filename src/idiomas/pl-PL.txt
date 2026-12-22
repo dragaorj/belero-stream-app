@@ -1,0 +1,1441 @@
+1|Ciemny
+2|Jasny
+3|Różowy
+4|Różyczka
+5|Szary
+6|Fioletowy
+7|Jasne szkło
+8|Ciemne szkło
+9|Limonka
+10|Niebieski
+11|Wrzosowy
+12|Koralowy
+13|Pastelowy róż
+14|Bez koloru
+15|Twój kolor
+16|Studio
+17|Transmisja
+18|Opcje
+19|Kamerka
+20|Dźwięk
+21|Przerwa
+22|Klipy
+23|Motywy
+24|Wszystko gotowe.
+25|Inter SemiBold
+26|Klucz Twitch
+27|Klucz YouTube
+28|Klucz Kick
+29|Klucz TikTok
+30|Serwer Kick
+31|Serwer TikTok
+32|Nazwa kanału
+33|Twój komunikat
+34|Wpisz tytuł
+35|Wpisz tekst
+36|Wklej adres
+37|Podaj nazwę
+38|Przerwa włączona: widzowie widzą Twój komunikat.
+39|Wróciłeś.
+40|Zakończyć test teraz?
+41|Zakończyć transmisję teraz?
+42|Zakończ
+43|Kończenie transmisji…
+44|Łączenie…
+45|Nagrywanie.
+46|Zapisywanie klipu…
+47|Klipy się jeszcze włączają. Spróbuj za chwilę.
+48|Klipy włączone. Przy następnym kliknięciu zapiszę ostatnie sekundy.
+49|Komenda głosowa wyłączona.
+50|Komenda głosowa włączona. Powiedz “clipa isso”.
+51|Inny program już używa tego skrótu.
+52|Kamerka włączona.
+53|Kamerka ukryta.
+54|Test
+55|Na żywo
+56|Łączenie
+57|Ponowne łączenie
+58|Brak klucza
+59|Gotowe
+60|Mikrofon
+61|Dźwięk PC
+62|Wyciszony
+63|Zniknął tylko z panelu; dźwięk działa dalej. Aby wrócić, użyj + w sekcji Dźwięk.
+64|Kadr zapisany.
+65|Przeciągnij obraz w podglądzie. Kółko myszy przybliża i oddala.
+66|Gotowe
+67|Normalnie
+68|Całość
+69|Wypełnij
+70|Przeciągnij obraz. Kółko zoomuje.
+71|Przeciągnij obraz
+72|Podgląd
+73|Poziomo
+74|Pionowo
+75|Pełny
+76|Brak dźwięku. Użyj +, aby pokazać lub dodać.
+77|Lekki
+78|Zrównoważony
+79|Średnia
+80|Maks.
+81|Własny
+82|Wybierz rozdzielczość i bitrate po swojemu.
+83|Ekran i kamerka
+84|Tylko kamerka
+85|Tylko ekran
+86|Przerwa
+87|Oba razem
+88|Duża kamerka
+89|Bez kamerki
+90|Zaraz wracam
+91|Scena zmieniona.
+92|Możesz mieć do sześciu własnych scen. Usuń jedną, aby dodać nową.
+93|Scena utworzona z tego, co jest na ekranie. Wpisz nazwę i naciśnij Enter.
+94|Scena usunięta.
+95|Belero Stream nie pojawia się już w transmisji ani nagraniu.
+96|Belero Stream znów pojawia się w transmisji.
+97|Strona WWW
+98|Alerty, cele i widżety
+99|Obraz lub GIF
+100|Logo, ramka, naklejka
+101|Wideo lub muzyka
+102|Odtwarza w pętli
+103|Tekst
+104|Zdanie w transmisji
+105|Okno lub gra
+106|Jeszcze jedno okno
+107|Inny monitor
+108|Jeszcze jeden ekran
+109|Inna kamerka
+110|Jeszcze jedna kamera
+111|Przechwytywanie gry
+112|Gra na pełnym ekranie
+113|Pokaz slajdów
+114|Folder z obrazami
+115|Kolor
+116|Tło w jednym kolorze
+117|Muzyka
+118|Inny mikrofon
+119|Dźwięk z aplikacji
+120|Inne wyjście dźwięku
+121|Gotowe, zmieniono.
+122|Otwieranie strony…
+123|Nie udało się dodać. Zobacz log.txt.
+124|Dźwięk dodany. Głośność jest w panelu Dźwięk.
+125|Dodano do transmisji. Przeciągaj w podglądzie i ciągnij za róg, aby zmienić rozmiar.
+126|Filtr zapisany w Moich filtrach.
+127|Nazwa sceny zapisana.
+128|Najpierw wklej adres strony.
+129|Najpierw wpisz tekst.
+130|Obrazy
+131|Muzyka i efekty
+132|Wideo i muzyka
+133|Gra
+134|Dodaj do sceny
+135|Muzyka, mikrofon lub aplikacja
+136|Dodaj
+137|Zapisz
+138|Wklej adres alertu, celu lub widżetu. Działa z każdą stroną, np. LivePix, StreamElements i Streamlabs.
+139|Tekst pojawi się w transmisji. Potem wystarczy przeciągnąć go w podglądzie.
+140|Na razie nic nie znaleziono.
+141|Wstecz
+142|Co pokazać
+143|Która kamerka
+144|Monitory
+145|Otwarte okna
+146|Filtry
+147|Format i rozmiar
+148|Kamerka zmieniona.
+149|Pokazuję monitor.
+150|Pokazuję tylko to okno.
+151|Tryb jednego monitora
+152|Ukryj tę aplikację
+153|Sceny
+154|Tytuł transmisji
+155|Dokąd leci
+156|Czat
+157|Własna scena
+158|Nowa
+159|Nowa scena
+160|Teraz na żywo
+161|W tej scenie
+162|Ekran
+163|Okno
+164|Monitor
+165|Dodaj kolejny ekran
+166|Dodaj kolejne okno
+167|Dopasuj ekran
+168|Wypełnij bez pasów
+169|Pokaż myszkę
+170|Filtry ekranu
+171|Nagrywaj na PC
+172|Dodaj kolejną
+173|Odbij
+174|Czat w transmisji
+175|Wpisz kanał Twitch w Czacie, aby wiadomości pojawiały się w transmisji.
+176|Licznik na żywo
+177|Pionowo
+178|Poziomo
+179|Ścisz dźwięk PC, gdy mówię
+180|Ścisz, gdy mówię
+181|Ścisz przy mówieniu
+182|Pokaż w transmisji
+183|Jakość
+184|Zmień tytuł na stronie
+185|Zmień na stronie
+186|Na stronie kliknij kopiuj klucz. Wpadnie tu sam.
+187|Na stronie skopiuj serwer, a potem klucz. Wpadną tu same.
+188|sk_[A-Za-z0-9_-]+
+189|Serwer zapisany. Teraz skopiuj klucz.
+190|Zakończ transmisję, aby zmienić platformy.
+191|Zakończ transmisję, aby to zmienić.
+192|Wysyłaj transmisję tutaj
+193|Czekam na skopiowanie
+194|Pobierz mój klucz
+195|Test bez widzów
+196|Test włączony: odbiera tylko Twitch i nikt tego nie widzi.
+197|Test wyłączony: następna transmisja jest prawdziwa.
+198|Nagrywanie
+199|Nagrywanie na PC
+200|Nagrywaj
+201|Czat Twitch
+202|Połączono
+203|Brak wiadomości. Pojawią się tutaj.
+204|Wpisz poniżej nazwę kanału i naciśnij Enter, aby zobaczyć czat.
+205|Rozdzielczość
+206|Klatki na sek.
+207|Bitrate wideo
+208|Bitrate dźwięku
+209|Koder
+210|Automatyczny
+211|Karta graficzna
+212|Procesor
+213|Kontrola szybkości
+214|CBR, stała
+215|VBR, zmienna
+216|Klatka kluczowa
+217|Ustawienie
+218|Profil
+219|Klatki B
+220|Filtr skalowania
+221|Bikubiczny
+222|Próbuj połączyć ponownie
+223|Nie
+224|10 razy
+225|20 razy
+226|50 razy
+227|Aby zmienić, zakończ transmisję, nagrywanie i klipy.
+228|W razie wątpliwości zostaw jak jest. P1 jest lżejszy, P7 ładniejszy.
+229|Z transmisji
+230|Wysoka
+231|Bardzo wysoka
+232|Bitrate
+233|Format wideo
+234|Plik
+235|Na koniec
+236|Otwórz folder
+237|Nie otwieraj
+238|Folder nagrań
+239|Zmień
+240|Kolejne nagrania trafią do tego folderu.
+241|HEVC i AV1 zmniejszają plik przy tej samej jakości, ale niektóre programy ich nie otwierają. MKV nie przepadnie, jeśli PC wyłączy się w trakcie. 4K jest ostrzejsze, gdy monitor lub gra przekracza 1080p.
+242|Platformy
+243|Włącz ile chcesz. Wszystkie dostają transmisję jednocześnie.
+244|Główna
+245|Zaawansowane
+246|Nagrywanie
+247|Jakość transmisji
+248|Twitch pozwala do 6 000 kb/s. Powyżej może odrzucić.
+249|720p, 30 kl./s, 3 000 kb/s. Dla słabego internetu.
+250|720p, 60 kl./s, 4 500 kb/s. Dobra dla większości.
+251|1080p, 60 kl./s, 6 000 kb/s. Wymaga dobrego internetu.
+252|Jakość nagrania
+253|Jak transmisja
+254|Używa tej samej jakości co transmisja.
+255|Opóźnienie transmisji
+256|Brak
+257|Przeciw ghostingowi: widzowie widzą grę z opóźnieniem.
+258|Poziomo
+259|Gdzie wziąć klucz?
+260|Twitch: Panel twórcy > Ustawienia > Transmisja.\nYouTube: Studio > Utwórz > Transmisja na żywo.\nPozostałe też pokazują adres serwera.\nKlucz zostaje tylko na tym PC. Nikomu go nie pokazuj.
+261|Nic nie znaleziono. Połącz się i otwórz ten ekran ponownie.
+262|Ustawienia
+263|Ogólne
+264|Transmisja
+265|Audio
+266|Wideo
+267|Skróty
+268|Panele i menu
+269|Zaawansowane
+270|Przy zamknięciu zostaw w zasobniku
+271|Aplikacja działa dalej, przy zegarze.
+272|Kamerka zawsze gotowa
+273|Pojawia się od razu. Lampka kamery świeci.
+274|Ukryj Belero Stream
+275|To okno nie pojawia się w transmisji ani nagraniu.
+276|Po zminimalizowaniu zostają tylko kamerka i paseczek.
+277|Pływająca kamerka
+278|Miniatura transmisji
+279|Motywy i kolory
+280|Zresetuj wszystko
+281|Rozmiar i jakość transmisji
+282|Klucze i serwery
+283|Usuń szum z mikrofonu
+284|Mikrofon wyciszony w przerwie
+285|Dodaj dźwięk
+286|Filtry mikrofonu
+287|Wypełnij ekran, bez czarnych pasów
+288|Klawisz klipu
+289|Pauza i powrót klawiszem F8
+290|Klipy głosem
+291|Powiedz: clipa isso.
+292|Gdzie jest menu
+293|Lewo
+294|Prawo
+295|Góra
+296|Przeciągnij panel na inny
+297|Dół
+298|Zwiń
+299|Bardzo ciasno
+300|Wróć do normalnego
+301|Góra, lewo
+302|Góra, środek
+303|Góra, prawo
+304|Środek, lewo
+305|Dokładnie środek
+306|Środek, prawo
+307|Dół, lewo
+308|Dół, środek
+309|Dół, prawo
+310|Naturalny
+311|Ciepły
+312|Zimny
+313|Żywy
+314|Czarno-biały
+315|Kino
+316|Retro
+317|Zachód słońca
+318|Delikatny
+319|Ciemnia
+320|Światło
+321|Kontrast
+322|Zimny lub ciepły
+323|Ostrość
+324|Odbij kamerkę
+325|Usuń zielone tło
+326|Gotowe i moje
+327|Dostosuj
+328|Moje filtry
+329|Filtr zastosowany.
+330|Usunąć ten filtr?
+331|Usuń
+332|Filtr usunięty.
+333|Zapisz obecny filtr
+334|Dodaj LUT
+335|Kolorowy LUT
+336|LUT na kamerce.
+337|Filtry OBS
+338|Inny
+339|Wybierz
+340|Wybierz plik
+341|Pliki
+342|Dodaj filtr
+343|Brak filtrów. Są te same co w OBS: kolor, LUT, kadrowanie, chroma key, ostrość, wzmocnienie, kompresor i inne.
+344|Filtr usunięty.
+345|Ten filtr się nie otworzył. Zobacz log.txt.
+346|Ten filtr nie ma ustawień.
+347|Przywróć domyślne
+348|Kształt
+349|Kamera
+350|Pojawia się od razu. Lampka kamery świeci przy otwartej aplikacji, ale obraz trafia do transmisji tylko po pokazaniu.
+351|Okrągła
+352|Zaokrąglona
+353|Kwadratowa
+354|Sześciokąt
+355|Przeciągnij kamerkę w podglądzie, gdzie chcesz. Ciągnij za róg, aby zmienić rozmiar, albo użyj prawego przycisku.
+356|Rozmiar w transmisji pionowej
+357|Rozmiar
+358|Miejsce kamery
+359|Filtry dźwięku PC
+360|Zmniejsza szum wentylatora, klawiatury i tła.
+361|Który mikrofon
+362|Tryb przerwy
+363|Pokazuje komunikat z przewijającym się ekranem w tle. Kamerka jest ukryta.
+364|Zakrywa transmisję komunikatem. Ekran i kamerka są ukryte.
+365|Wróciłem
+366|Zrób przerwę
+367|Wpisz swoje zdanie lub wybierz gotowe
+368|Poszedłem do toalety, zaraz wracam!
+369|Poszedłem po wodę, zaraz wracam!
+370|Wracam za 5 minut
+371|Zaraz wracam!
+372|Ekran przewija się w tle
+373|Gładkie tło
+374|Włącz i wyłącz klawiszem F8
+375|Komenda głosowa
+376|Powiedz “modo pausa”, “voltei pra live” lub “clipa isso”.
+377|Zapisuj ostatnie sekundy
+378|Nagrywa w pamięci. Gdy dzieje się coś fajnego, zapisujesz.
+379|Klipy włączone.
+380|Klipy wyłączone.
+381|Długość klipu
+382|Klawisz klipu
+383|Klipuj teraz
+384|Wideo
+385|Zapisuje całą transmisję jako MP4. Działa też bez transmisji.
+386|Otwórz folder nagrań
+387|Otwórz folder klipów
+388|Powiedz “clipa isso”, “iniciar clipe” lub “terminar clipe”.
+389|Domyślny
+390|Kolor akcentu
+391|Jeden monitor
+392|Zakończ test
+393|Zakończ transmisję
+394|Testuj transmisję
+395|Wejdź na żywo
+396|Stop
+397|Przerwa
+398|Anuluj
+399|Większe
+400|Mniejsze
+401|Przesuń
+402|W górę
+403|W dół
+404|W lewo
+405|W prawo
+406|Na środek
+407|Pozycja
+408|Przesuń na wierzch
+409|Wyślij na spód
+410|Zablokuj
+411|Zablokowano.
+412|Odblokowano do przesuwania.
+413|Ukryj
+414|Pokaż
+415|Zmień adres
+416|Zmień obraz
+417|Zmień plik
+418|Zmień tekst
+419|Zmień okno
+420|Zmień monitor
+421|Zmień kamerę
+422|Znajdź grę ponownie
+423|Zmień folder
+424|Zmień kolor
+425|Otwórz stronę ponownie
+426|Usuń ze sceny
+427|Usunięto ze sceny.
+428|Dopasuj po swojemu
+429|Zmień kamerę
+430|Wróć do gry
+431|Kamerka na pełnym ekranie
+432|Ukryj kamerkę
+433|Pokaż kamerkę
+434|Więcej ustawień
+435|Pokaż monitor
+436|Pokaż okno
+437|Zobacz wszystkie
+438|Ukryj Belero Stream w transmisji
+439|Ukryj ekran
+440|Pokaż ekran
+441|Włączony
+442|Zmień mikrofon
+443|Usuń szum
+444|Ukryj z panelu
+445|Ustaw
+446|Jakość i opóźnienie
+447|Zatrzymaj nagrywanie
+448|Otwórz folder z wideo
+449|Nagrywanie w 4K.
+450|Rozdzielczość nagrania zmieniona.
+451|Pokaż tę scenę
+452|Zmień nazwę
+453|Usuń scenę
+454|Mój ekran przewija się w tle
+455|Twój ekran widać za zdaniem.
+456|Gładkie tło, bez mojego ekranu
+457|Twój ekran nie pojawia się w scenach oczekiwania.
+458|Mikrofon wyciszony
+459|Napisz zdanie
+460|Wybierz ekran
+461|Wybierz kamerkę
+462|Muzyka lub efekt
+463|Usuń
+464|Dźwięk usunięty.
+465|Pokaż tytuł w transmisji
+466|Dostosuj jakość
+467|Ustaw platformy
+468|Pokaż czat w transmisji
+469|Zamień miejscami z
+470|Normalny rozmiar tutaj
+471|Zmień motyw
+472|Panele bardzo ciasno
+473|Przywróć normalne panele
+474|Zamknij Belero Stream
+475|Wszystko wróciło do domyślnych. Twoje konta, sceny i zapisane filtry zostają tutaj.
+476|Najpierw zakończ transmisję i nagrywanie.
+477|Przywrócić wszystkie opcje do domyślnych?
+478|Edycja
+479|Widok
+480|Źródła
+481|Narzędzia
+482|Pomoc
+483|Menu po lewej
+484|Menu po prawej
+485|Menu na górze
+486|Dostosuj panele
+487|Rozdzielczość nagrania
+488|Pokaż nagrania
+489|Zamknij
+490|Wypełnij ekran
+491|Przywróć kadr
+492|Zablokuj kamerkę
+493|Pozycja kamerki
+494|Z kamerki
+495|Z ekranu
+496|Z mikrofonu
+497|Z dźwięku PC
+498|Podgląd poziomy
+499|Podgląd pionowy
+500|Podgląd pełny
+501|Panele
+502|Zwiń lewy
+503|Zwiń dolny rząd
+504|Zwiń prawy
+505|Usuń tę scenę
+506|Przechwytywanie ekranu
+507|Przechwytywanie okna
+508|Kamerka lub karta przechwytująca
+509|Przeglądarka
+510|Obraz
+511|Pokaz slajdów
+512|Źródło audio
+513|Mikrofon włączony
+514|Dźwięk PC włączony
+515|Ścisz dźwięk, gdy mówię
+516|Zmień mikrofon
+517|Ustawienia klipów
+518|Wróć z przerwy
+519|Wstrzymaj transmisję
+520|Komunikat przerwy
+521|Ukryj tę aplikację w transmisji
+522|Zobacz dziennik aplikacji
+523|Otwórz folder aplikacji
+524|Belero Stream: na żywo
+525|Belero Stream: nagrywanie
+526|Belero Stream nadal jest otwarte
+527|Po zamknięciu aplikacja zostaje w zasobniku, przy zegarze.
+528|Po zamknięciu aplikacja wyłącza się całkiem.
+529|Kliknij tę ikonę przy zegarze, aby otworzyć ponownie. Aby wyjść, użyj prawego przycisku.
+530|Otwórz Belero Stream
+531|Zakończ transmisję
+532|Włączony. Kliknij Jeden monitor lub zminimalizuj aplikację.
+533|Tryb jednego monitora wyłączony.
+534|Pokaż paseczek
+535|Zwiń paseczek
+536|Kamerka w dolnym rogu
+537|Wyjdź i otwórz Belero Stream
+538|Wyłącz tryb jednego monitora
+539|Ukryj miniaturę
+540|Zobacz transmisję
+541|Mikrofon wyciszony. Kliknij, aby włączyć.
+542|W transmisji, poziomo
+543|W transmisji
+544|Test trwa: Twitch odbiera, ale nikt tego nie widzi.
+545|Klip zapisany w folderze klipów.
+546|Nagranie zapisane. Folder już się otworzył.
+547|Nagranie zapisane. Ikona folderu pokazuje plik.
+548|Jesteś na żywo. Wyjście kończy transmisję.
+549|Zakończ i wyjdź
+550|Belero Stream wymaga zainstalowanego OBS Studio. Zainstaluj ze strony oficjalnej, obsproject.com.
+551|Nie udało się uruchomić silnika wideo. Plik log.txt pokazuje powód.
+552|Wybierz co najmniej jedną platformę w Transmisji.
+553|Nagrywanie się nie rozpoczęło. Zobacz log.txt.
+554|Klipy się nie włączyły. Zobacz log.txt.
+555|Windows zablokował mikrofon. Zezwól w Prywatność > Mikrofon.
+556|Windows nie włączył komendy głosowej po portugalsku.
+557|Upuść {} tutaj
+558|Klucz zapisany: {}. Teraz skopiuj serwer.
+559|Klucz zapisany: {}.
+560|Twój internet musi wysłać łącznie {}.
+561|{}, 60 kl./s. Do około {} GB na godzinę.
+562|{}. W Zaawansowanych możesz zmienić każdy z osobna.
+563|Filtry kamerki
+564|Filtry: {}
+565|{}, w przerwie
+566|Nagrywanie od {}
+567|Test od {}
+568|Na żywo od {}
+569|W przerwie od {}
+570|{} platforma, {}
+571|{} platformy, {}
+572|TEST  {}
+573|NA ŻYWO  {}
+574|Scena {}
+575|Mój filtr {}
+576|{} włączony.
+577|{} wyciszony.
+578|{} odbiera transmisję pionową.
+579|{} odbiera transmisję poziomą.
+580|Mikrofon na {}. Kliknij, aby wyciszyć, przewiń dla głośności.
+581|Ukryj tytuł
+582|Ukryj licznik
+583|Ukryj czat
+584|Pokaż tytuł
+585|Pokaż licznik
+586|Pokaż czat
+587|Pokaż mikrofon
+588|Pokaż dźwięk PC
+589|Pokaż {}
+590|Jesteś na żywo: {}.
+591|{}: połączenie zerwane. Próbuję wrócić…
+592|{}: połączenie wróciło.
+593|{}: transmisja zakończona.
+594|{} odrzucił klucz. Sprawdź w Transmisji.
+595|{}: brak połączenia. Sprawdź internet i adres.
+596|{}: połączenie zerwane i nie wróciło.
+597|{}: brak miejsca na dysku.
+598|{} zatrzymał się z powodu błędu ({}). Zobacz log.txt.
+599|Brak klucza: {}. Wklej go w Transmisji.
+600|Brak adresu serwera: {}.
+601|Nie uruchomiono: {}.
+602|Język
+603|Język zmieniony.
+604|Dźwięk PC: {}. Kliknij, aby wyciszyć, przewiń, aby zmienić głośność.
+605|Dźwięk PC wyciszony. Kliknij, aby włączyć.
+606|Źródło dźwięku PC
+607|Upuść tutaj
+608|Upuść na inny panel, aby zamienić miejscami.
+609|Zapisuj też w pionie
+610|Każde nagranie i klip to dwa pliki.
+611|Pokaż Belero Stream na żywo
+612|Belero Stream nie widać na żywo.
+613|Belero Stream widać na żywo.
+614|Wtyczka OBS
+615|Windows nie otworzył tego obrazu.
+616|Zablokuj scenę
+617|Wykadruj kamerę
+618|Przeciągnij kamerę
+619|Popraw do 4K
+620|Wtyczki
+621|Wtyczki z OBS pojawiają się tu same.
+622|Tylko w OBS
+623|Tło
+624|Rozmyte
+625|Wycięte
+626|Ty ostro, reszta rozmyta.
+627|Tylko ty, bez zielonego tła.
+628|Rozmycie
+629|Deck
+630|Przeciągnij kamerkę lub ekran
+631|Przeciągnij środkową linię, aby podzielić po swojemu.
+632|Kamerka swobodnie nad ekranem.
+633|Pływająca kamerka
+634|Kamerka u góry
+635|Kamerka na dole
+636|Nie ma czego cofnąć.
+637|Nie ma czego ponowić.
+638|Cofnięto. Ctrl+Y ponawia.
+639|Ponowiono.
+640|Cięcie
+641|Do czerni
+642|Do bieli
+643|Wypchnięcie
+644|W górę
+645|Zakrycie
+646|Kurtyna
+647|Ukośne
+648|Koło
+649|Zoom
+650|Rozmycie
+651|Piksele
+652|Żaluzja
+653|Obrót
+654|Glitch
+655|Zmień scenę, aby zobaczyć na żywo.
+656|Scena zmienia się od razu, bez efektu.
+657|Czas trwania
+658|Przejścia
+659|Moje studia
+660|Czcionka
+661|Cofnij (Ctrl+Z)
+662|Rozwiń panele
+663|Zwiń panele
+664|Ukryte w transmisji
+665|Widoczne w transmisji
+666|Kadruj
+667|Pokaż nazwy
+668|Tylko ikony
+669|Na środku zamienia miejscami. Przy krawędzi dzieli miejsce.
+670|Wersja pionowa
+671|Pływający Deck
+672|Ponów (Ctrl+Y)
+673|Utwórz moje studio
+674|Pokaż wszystkie
+675|Zmień scenę
+676|Zrób klip
+677|Tło kamerki
+678|Pokaż element
+679|Odtwórz intro
+680|Odtwórz dźwięk
+681|Otwórz program
+682|Zamknij program
+683|Otwórz stronę
+684|Naciśnij klawisze
+685|Ta scena już nie istnieje.
+686|Ten element już nie istnieje.
+687|Nie znaleziono pliku tego przycisku.
+688|Nie udało się odtworzyć tego pliku.
+689|Nie udało się otworzyć tego programu.
+690|Ten program jest już zamknięty.
+691|Wpisz adres strony w tym przycisku.
+692|Brak przycisków
+693|Przycisk usunięty. Ctrl+Z go przywraca.
+694|Edytuj ten przycisk
+695|Usuń ten przycisk
+696|Kolumny
+697|Mały
+698|Średni
+699|Duży
+700|Dodaj przycisk
+701|Ukryj Deck
+702|Deck ukryty. Przywrócisz go na stronie Deck.
+703|Używaj z Ctrl lub Alt, żeby nie przeszkadzało przy pisaniu.
+704|Skrót zapisany.
+705|Deck jest już pełny. Usuń przycisk, aby dodać inny.
+706|Najpierw dodaj element do sceny na stronie Studio.
+707|Najpierw otwórz program, aby pojawił się na liście.
+708|Zamknij
+709|Dźwięki
+710|Programy i pliki
+711|Zawsze na wierzchu, gdzie tylko chcesz.
+712|Przycisk
+713|Nazwa
+714|Adres
+715|Skrót klawiszowy
+716|Naciśnij teraz klawisze
+717|Wybierz skrót
+718|Skrót usunięty.
+719|Zmień klawisze
+720|Zmień scenę
+721|Zmień tło
+722|Zmień element
+723|Zmień program
+724|Testuj
+725|Wcześniej
+726|Później
+727|Użyj adresu zaczynającego się od https://
+728|Przycisk zapisany.
+729|Tekst zapisany.
+730|Wpisz tekst i naciśnij Enter. Esc przywraca poprzedni.
+731|Zakończ transmisję lub nagrywanie, aby zmienić studio.
+732|Nie udało się otworzyć tego studia.
+733|Otwarte studio:
+734|Możesz mieć do 12 studiów. Usuń jedno, aby utworzyć nowe.
+735|Nie udało się zapisać studia.
+736|Studio utworzone. Zmiany będą teraz zapisywane w nim.
+737|Plik zapisany. Zawiera adresy twoich alertów: wysyłaj go tylko zaufanym osobom.
+738|Nie udało się tu zapisać. Może istnieje już plik o tej nazwie?
+739|Studio Belero Stream
+740|Studio dodane. Przyciski Deck otwierające programy pominięto ze względów bezpieczeństwa.
+741|Ten plik nie jest studiem.
+742|Zawiera panele, sceny, motyw, czcionkę, Deck i ustawienia. Zapisuje się na twoim koncie Windows, bez kluczy transmisji.
+743|Otwarte
+744|Usunąć to studio?
+745|Studio usunięte.
+746|Importuj z pliku
+747|Stream
+748|Obraz i dźwięk
+749|Wygląd
+750|Program
+751|Zmień działanie
+752|Nazwa i skrót
+753|Tło wycięte
+754|Tło rozmyte
+755|Live i nagrywanie
+756|Pokaż lub ukryj
+757|Szukaj na komputerze
+758|Kliknij +, aby dodać. Kliknij prawym, aby zmienić lub usunąć.
+759|Ustawienia Decka
+760|Wklej
+761|Kopiuj
+762|Wyczyść
+763|Otwórz
+764|Zapisz do pliku
+765|Zastosuj
+766|Prostokąt
+767|Montaż
+768|Wycinaj ciszę automatycznie
+769|Po nagraniu powstaje też pocięta wersja. Oryginał zostaje.
+770|Nagrywaj każdy live
+771|Nagrywanie zaczyna się i kończy razem z live.
+772|Tnij, gdy
+773|Nikt nie mówi
+774|Nie ma dźwięku
+775|Cisza od
+776|Wybierz film do pocięcia
+777|Wycinanie ciszy…
+778|Czekam na koniec live lub nagrania
+779|Wycinanie ciszy: {}
+780|Jeszcze {} w kolejce
+781|Pocięty film jest w H.264, w tym samym folderze, z „editado” w nazwie. Podczas live lub nagrania montaż czeka, by nie obciążać komputera.
+782|Zapisano pocięty film: {}
+783|Nie było ciszy do wycięcia.
+784|Ten film nie ma dźwięku do cięcia.
+785|Windows nie otwiera tego formatu. Nagrywaj w H.264.
+786|Za mało miejsca na dysku na pocięty film.
+787|Montaż anulowany. Oryginał został.
+788|Montaż nie powiódł się. Oryginał został.
+789|Wersja pozioma
+790|W obu wersjach
+791|Zaloguj się przez Twitch
+792|Zatwierdź w przeglądarce
+793|Wyloguj {}
+794|Połączono z Twitch: {}
+795|Sprawdź kod {} w przeglądarce i zatwierdź.
+796|Twitch nie odpowiedział. Spróbuj ponownie.
+797|Twitch nie dał zgody. Zaloguj się ponownie.
+798|Twitch nie udostępnił klucza. Wklej go tutaj.
+799|Wylogowano z Twitch.
+800|Logowanie anulowane.
+801|Teraz gra
+802|Ze Spotify lub YouTube
+803|Dodano do transmisji. Pojawi się, gdy muzyka zagra w Spotify lub YouTube.
+804|Skąd muzyka
+805|Dowolna aplikacja
+806|Tylko Spotify
+807|Spotify i YouTube
+808|Gra lub kategoria
+809|Zmieniono tytuł na Twitchu.
+810|Zmieniono grę na Twitchu: {}
+811|Zezwól Twitchowi w przeglądarce, aby zmienić tytuł i grę.
+812|Brak gry o tej nazwie.
+813|Twitch nie pozwolił na zmianę. Spróbuj ponownie.
+814|Działają w każdym otwartym programie. Kliknij klawisz, aby go zmienić.
+815|Nowy skrót
+816|Lista skrótów jest pełna.
+817|Przywrócić domyślne skróty?
+818|Przywrócono skróty.
+819|Klawisz pauzy
+820|Powiększenie podglądu
+821|Pokaż całość
+822|Eksportuj
+823|Eksportuj do pliku
+824|Nazwij swoje studio, a potem kliknij Eksportuj.
+825|Usuń przycięcie
+826|Pełny ekran. Naciśnij F11, aby wrócić.
+827|Pełny ekran (F11)
+828|Wyjdź z pełnego ekranu (F11)
+829|Trwa nagrywanie. Wyjście je zatrzyma.
+830|Zatrzymaj i wyjdź
+831|Panel
+832|Dodaj panel
+833|Panele na starcie
+834|Usuń ze startu
+835|Otwórz całą stronę
+836|Panel dodany. Przeciągnij za kropki, aby go przenieść.
+837|Dźwięki Windows
+838|Rozdziel dźwięk każdego programu
+839|Każdy program ma teraz własną głośność.
+840|Dźwięk komputera idzie razem.
+841|Tryb studia
+842|Przejście
+843|W podglądzie
+844|Włącz tryb studia, aby użyć przejścia.
+845|Tryb studia włączony. Przygotuj scenę w podglądzie i naciśnij Przejście.
+846|Tryb studia wyłączony.
+847|Podgląd jest teraz na żywo.
+848|Scena w podglądzie. Naciśnij Przejście, aby ją pokazać.
+849|Pamięć
+850|Klatki
+851|Utracone
+852|Użycie komputera
+853|Pokaż użycie
+854|Procesor, karta graficzna, pamięć i klatki, obok Pauzy.
+855|Cały komputer
+856|Tylko Belero Stream
+857|Grupuj z
+858|Usuń z grupy
+859|Grupa {}
+860|Ukryj grupę
+861|Pokaż grupę
+862|Zgrupowano. Teraz poruszają się razem.
+863|Usunięto z grupy.
+864|Przeciągnij, aby zmienić kolejność. Góra jest z przodu.
+865|Ile obrazu jest wysyłane na sekundę. Więcej wygląda lepiej, ale wymaga szybszego internetu.
+866|Więcej wygląda lepiej, ale plik zajmuje więcej miejsca.
+867|Ile dźwięku jest wysyłane na sekundę. 160 brzmi już świetnie.
+868|Rozmiar obrazu. Większy jest ostrzejszy, ale cięższy.
+869|60 daje płynny ruch. 30 mniej obciąża komputer i internet.
+870|Co przygotowuje wideo. Karta graficzna sprawia, że gra działa lżej.
+871|Stałej wymagają platformy. Zmienna oszczędza, gdy scena stoi.
+872|Jak często idzie pełny obraz. Twitch i YouTube chcą 2 s.
+873|P1 jest lżejszy. P7 wygląda lepiej i jest cięższy.
+874|Sposób kompresji wideo. High pasuje prawie każdemu.
+875|Obrazy pośrednie, które poprawiają jakość bez większego zużycia internetu. Zwykle 2.
+876|Jak zmniejszany jest obraz. Lanczos jest najostrzejszy, Bilinear najlżejszy.
+877|Gdy internet padnie, aplikacja sama spróbuje wrócić na żywo.
+878|H.264 otwiera się wszędzie. HEVC i AV1 dają mniejszy plik.
+879|MP4 otwiera się wszędzie. MKV nie przepadnie, gdy komputer się wyłączy.
+880|Gdy mówisz, gra i muzyka same się ściszają.
+881|Każdy program ma swoją głośność. Możesz usunąć z transmisji samą muzykę.
+882|Powiększa obraz z kamerki i wyostrza go. Bardziej obciąża kartę graficzną.
+883|Dla osób z zielonym tłem za plecami. Zieleń znika.
+884|Robi transmisję testową na Twitchu. Nikt jej nie widzi.
+885|Widzowie widzą wszystko z opóźnieniem. Pomaga przeciw osobom, które szukają cię w grze przez transmisję.
+886|Lekka jest na wolny internet. Zrównoważona pasuje większości. Maksymalna wymaga dobrego internetu.
+887|Małe okienko pokazujące, jak wygląda transmisja.
+888|Twoja kamerka w okienku nad wszystkim. Widzisz ją tylko ty.
+889|Krótsze pauzy zostają w filmie.
+890|Tryb studia: przygotuj następną scenę bez zmiany tego, co jest na żywo.
+891|Przeciągnij, aby przenieść pasek w inny róg. Przeciągnij przycisk, aby zmienić kolejność.
+892|Rozgrupuj
+893|Grupa rozwiązana.
+894|Wejście interfejsu
+895|Oba, w stereo
+896|Tylko wejście 1
+897|Tylko wejście 2
+898|Połącz w mono
+899|Efekt gitarowy
+900|Bez efektu
+901|Czysty z echem
+902|Lekki rock
+903|Mocny przester
+904|Solo
+905|Strona dźwięku
+906|W połowie w lewo
+907|Środek
+908|W połowie w prawo
+909|Opóźnij dźwięk
+910|Brak
+911|Słuchaj w słuchawkach
+912|Gdzie jest podłączone?
+913|Wejście 1
+914|Wejście 2
+915|Gitara elektryczna
+916|Gitara akustyczna
+917|Bas
+918|Klawisze
+919|Perkusja
+920|Inny instrument
+921|Instrument
+922|Efekt głosu
+923|Głos lektora
+924|Niski głos
+925|Wysoki głos
+926|Potwór
+927|Robot
+928|Stare radio
+929|Jaskinia
+930|Kosmita
+931|Słuchaj mojego głosu
+932|Przestań słuchać
+933|Mikrofon jest wyciszony. Włącz go, aby się słyszeć.
+934|Słyszysz siebie. Użyj słuchawek, aby uniknąć echa.
+935|Już siebie nie słyszysz.
+936|Internet
+937|Dobry
+938|Średni
+939|Słaby
+940|Brak
+941|Kliknij tutaj, aby zmienić tekst
+942|Ukryj wszystko
+943|Weź z innej sceny
+944|Usuń ze wszystkich scen
+945|Usunięto tylko z tej sceny.
+946|Usunięto ze wszystkich scen.
+947|Wszystko w tej scenie znów widać.
+948|Wszystko ukryte, tylko w tej scenie.
+949|Scena wróciła do domyślnej.
+950|Pobieranie
+951|Wysyłanie
+952|Podziel plik
+953|Co pewien czas zaczyna nowy plik. Dobre przy długich nagraniach.
+954|1440p i 4K są dla YouTube. Na innych platformach wybierz 1080p.
+955|Każda scena to jeden układ transmisji. Kliknij, aby zmienić. Prawy przycisk pokazuje więcej opcji.
+956|Wszystko w tej scenie. Oko pokazuje lub ukrywa. Inne sceny się nie zmieniają.
+957|Dźwięki na transmisji. Kliknij nazwę, aby zobaczyć filtry i efekty.
+958|Tytuł i gra, które widzowie widzą na platformie.
+959|Gdzie pojawia się transmisja. Można włączyć kilka platform.
+960|Tak wygląda transmisja. Przeciągnij elementy, aby je przesunąć.
+961|Duże przyciski do wszystkiego: zmiana sceny, dźwięk, nagrywanie jednym kliknięciem.
+962|Ile sekund wstecz trafia do klipu.
+963|Tytuł jest napisany na obrazie.
+964|Ustawienia czystszego głosu: mniej szumu i równa głośność.
+965|Te same ustawienia dla dźwięku gry, muzyki i programów.
+966|Zmienia głos na transmisji: niski, wysoki, robot, potwór i inne.
+967|Słyszysz siebie podczas ustawiania. Załóż słuchawki, by uniknąć echa.
+968|Dodaje dźwięk do transmisji: muzykę, mikrofon, instrument lub program.
+969|Ukrywa lub pokazuje wszystko w tej scenie. Inne się nie zmieniają.
+970|Gotowy plik kolorów, który zmienia nastrój obrazu.
+971|Te same filtry co w OBS: kadrowanie, ostrość, kolor, chroma key i inne.
+972|Zapisane ustawienia kolorów. Kliknij, aby użyć ich ponownie.
+973|Usuwa wentylator, klawiaturę i szum w tle.
+974|Wycina dźwięk, gdy nie mówisz.
+975|Wyrównuje głośność: ścisza to, co za głośne.
+976|Nie pozwala na przesterowanie dźwięku.
+977|Jeszcze bardziej ścisza drobne odgłosy między zdaniami.
+978|Podgłaśnia to, co za ciche.
+979|Zwiększa lub zmniejsza głośność.
+980|Reguluje tony niskie, średnie i wysokie.
+981|Używa efektu dźwiękowego zainstalowanego na PC.
+982|Zmienia jasność, kontrast i kolor.
+983|Przycina brzegi obrazu.
+984|Usuwa zielone lub niebieskie tło.
+985|Usuwa wybrany kolor.
+986|Usuwa najciemniejsze lub najjaśniejsze miejsca.
+987|Używa innego obrazu do wycięcia lub mieszania.
+988|Wyostrza obraz.
+989|Przewija obraz bez przerwy.
+990|Zmienia rozmiar lub proporcje.
+991|Lekko opóźnia, aby obraz i dźwięk się zgadzały.
+992|Odwraca falę dźwięku. Pomaga, gdy dwa mikrofony się znoszą.
+993|Poprawia kolory obrazu HDR.
+994|Czysta czerń
+995|Ocean
+996|Las
+997|Wino
+998|Neon
+999|Kawa
+1000|Niebo
+1001|Mięta
+1002|Brzoskwinia
+1003|Piasek
+1004|Cofnij
+1005|Pełny ekran
+1006|Ukryj w panelu. Dźwięk zostaje na żywo.
+1007|Wycisz
+1008|Włącz dźwięk
+1009|Ukryte dźwięki. Kliknij, aby je przywrócić.
+1010|Pokaż wszystkie
+1011|Usunięto tylko z panelu; dźwięk działa dalej. Aby przywrócić, kliknij przekreślone oko u góry Dźwięku.
+1012|Zmniejsz
+1013|Zwiększ
+1014|Kliknij nazwę, aby zobaczyć filtry, efekty i inne ustawienia.
+1015|Wyślij tytuł do transmisji
+1016|Simone, asystent głosowy
+1017|Powiedz imię i prośbę po portugalsku: “Simone, clipa isso”.
+1018|Odpowiadaj na głos
+1019|Na żywo lub podczas nagrywania odpowiedź pojawia się tylko na ekranie.
+1020|Rozwiń
+1021|Zamknij pełny ekran
+1022|Dzieje się teraz
+1023|Co się działo na streamie
+1024|Teraz
+1025|Przeciągnij po wykresie, aby zobaczyć tylko jeden okres.
+1026|Klucze są zaszyfrowane na tym komputerze. Pozostałe platformy jeszcze nie pokazują tu liczb.
+1027|Dolny pasek
+1028|Bloki
+1029|Dobry wieczór
+1030|Dzień dobry
+1031|Dzień dobry
+1032|Nie znaleziono kanału
+1033|Najżywszy czat
+1034|Klucz Google
+1035|Klucz odrzucony
+1036|Kliknij blok i wybierz kolor.
+1037|Jak to zrobić
+1038|Połączono, teraz bez streamu
+1039|Połącz
+1040|Połącz konta
+1041|Kolor bloku
+1042|Kolor motywu
+1043|Utwórz klucz
+1044|Utwórz aplikację w strefie dewelopera LivePix i wklej tutaj ID oraz sekret.
+1045|Gradient
+1046|Zaloguj się przez Twitch, aby liczyć widzów.
+1047|Dostarczono
+1048|Wybierz kolor
+1049|Ten stream nie ma zapisanej tej liczby.
+1050|Pisali na streamie
+1051|Niepołączone
+1052|Poza anteną
+1053|Tło aplikacji
+1054|ID LivePix
+1055|Włącz
+1056|Cały stream
+1057|Poprzednie streamy
+1058|Wiadomości
+1059|Mieszane
+1060|Modzi na czacie
+1061|Średnia widzów
+1062|Liczby
+1063|Wykres zacznie się, gdy wejdziesz na żywo.
+1064|Liczby jeszcze nie dotarły. Może to potrwać kilka minut.
+1065|Panel streamu
+1066|Widzowie
+1067|Widzowie teraz
+1068|Widzowie na żywo i obserwujący.
+1069|Widzowie na streamie
+1070|Osoby na czacie
+1071|Szczyt
+1072|Szczyt widzów
+1073|Na minutę
+1074|Strony
+1075|Sieć
+1076|Odnowiono suba
+1077|Kondycja streamu
+1078|Sekret LivePix
+1079|Obserwujący
+1080|Teraz bez streamu
+1081|Brak odpowiedzi
+1082|Twój kanał, np. @nazwa
+1083|Słońce
+1084|Nowy sub
+1085|Podarowane suby
+1086|Suby, prezenty, raidy, bitsy, LivePix i Super Chaty pojawiają się tu od razu.
+1087|Super Chat, członkowie i widzowie. Klucz jest darmowy, na stronie Google.
+1088|Usuń kolory bloków
+1089|Nowy członek
+1090|Kamera wyłączona
+1091|osób
+1092|Minimum
+1093|Przeciągnij, aby przenieść pasek.
+1094|Pasek główny
+1095|Z nazwami
+1096|Położenie paska
+1097|Na środku
+1098|Upuść, gdzie chcesz.
+1099|Rozmiar paska
+1100|Przyciski paska
+1101|Odblokuj
+1102|Tryb swobodny
+1103|Tryb swobodny wyłączony. Układ został zapisany.
+1104|Tryb swobodny: przeciągnij blok i pociągnij za krawędzie.
+1105|Usuń z paska
+1106|Zablokuj
+1107|Kopiuj grę i otwórz stronę
+1108|Kopiuj tytuł i otwórz stronę
+1109|Gra skopiowana. Wklej ją na otwartej stronie.
+1110|Ogólna gra zapisana. Twitch zachowuje własną.
+1111|Nie udało się skopiować. Spróbuj ponownie.
+1112|Globus dotyczy wszystkich. Kliknij platformę, aby nadać jej własny tytuł i grę.
+1113|Szukaj gry na Twitchu
+1114|Tytuł skopiowany. Wklej go na otwartej stronie.
+1115|Tytuł i gra
+1116|Ogólny tytuł zapisany. Twitch zachowuje własny.
+1117|Dotyczy wszystkich platform
+1118|Deck na pasku
+1119|Deck jest na pasku. Pociągnij za kropki, aby znów pływał.
+1120|Pływający nad wszystkim
+1121|Miejsce Decka
+1122|Na pasku głównym
+1123|Na ekranie głównym
+1124|Pociągnij, aby Deck znów pływał.
+1125|Pływający blok zamiast paska
+1126|Pasek przy krawędzi
+1127|Pływający blok
+1128|Blok w normalnym rozmiarze
+1129|Pokaż blok
+1130|Zwiń blok
+1131|Przełącz na pasek
+1132|Przełącz na pływający blok
+1133|Dźwięk komputera. Przeciągnij, by zmienić głośność, kliknij, by wyciszyć.
+1134|Mikrofon. Przeciągnij, by zmienić głośność, kliknij, by wyciszyć.
+1135|Goście
+1136|Gość
+1137|Imię gościa
+1138|Utwórz link
+1139|Kopiuj link
+1140|Miejsce na żywo
+1141|Dowolnie
+1142|Siatka
+1143|Wyróżnienie
+1144|Z boku
+1145|Wyróżniony
+1146|Dźwięk na żywo
+1147|Słysz w słuchawkach
+1148|Połącz ponownie
+1149|Usuń gościa
+1150|Rozmawiaj z gośćmi
+1151|Zmień wszystkie linki
+1152|Czeka na wejście
+1153|Poza transmisją
+1154|Na żywo, bez dźwięku
+1155|Mówi
+1156|Gość dołączył.
+1157|Gość wyszedł.
+1158|Wszyscy tej samej wielkości.
+1159|Najpierw kogoś zaproś.
+1160|Link skopiowany. Wyślij go tylko tej osobie.
+1161|Gość usunięty. Jego link nie wchodzi już na transmisję.
+1162|Linki zmienione. Skopiuj je i wyślij ponownie każdej osobie.
+1163|Zezwól na mikrofon w otwartej karcie i nie zamykaj jej.
+1164|Ta transmisja ma już maksymalną liczbę elementów. Usuń jeden, by zaprosić więcej osób.
+1165|Jeszcze nikogo nie ma. Wpisz imię i utwórz pierwszy link.
+1166|Każda osoba dostaje własny link i wchodzi przez przeglądarkę, bez instalowania.
+1167|Połączenie idzie prosto z komputera gościa do twojego przez VDO.Ninja, darmową usługę. Załóż słuchawki, by nie było echa.
+1168|Nazwa na czacie
+1169|Wpisz nazwę tej osoby na czacie Twitcha.
+1170|Gotowe. Wiadomości tej osoby są wyróżnione na czacie.
+1171|Bez wyróżnienia na czacie.
+1172|Rozmiar bloku
+1173|Rozmiar interfejsu
+1174|Bardzo mały
+1175|Miejsce paska
+1176|Pasek z boku
+1177|Pasek u góry
+1178|Pasek na dole
+1179|Pasek obok Startu
+1180|Zarezerwuj dla niego miejsce
+1181|Przyklej do Startu
+1182|Duet
+1183|Wybierz zdjęcie
+1184|Zdjęcie zmienione.
+1185|Zdjęcia
+1186|Zmień nazwę
+1187|Nie udało się otworzyć tego zdjęcia.
+1188|Mgła
+1189|Powitanie na stronie głównej
+1190|Twoje imię
+1191|Twoje imię i statystyki transmisji nad panelami.
+1192|Twoje zdjęcie i imię zostają tylko na tym komputerze.
+1193|Usuń zdjęcie
+1194|Oryginalny
+1195|Prosty
+1196|Interfejs
+1197|Ułatwienia dostępu
+1198|Kolory dla daltonistów
+1199|Uwaga
+1200|Zwykłe
+1201|Protanopia
+1202|Deuteranopia
+1203|Tritanopia
+1204|Rozmiar tekstu
+1205|Dużo większy
+1206|Kursor myszy
+1207|Ogromny
+1208|Z Windows
+1209|Wysoki kontrast
+1210|Grubsza czcionka
+1211|Bez przezroczystości
+1212|Mniej animacji
+1213|Mocniejszy kontur
+1214|Czytaj na głos
+1215|Klawiatura ekranowa
+1216|Lupa Windows
+1217|Protanopia i deuteranopia: czerwony i zielony się mylą. Tritanopia: niebieski i żółty.
+1218|Wyraźnie zaznacza wybrany przycisk, gdy używasz klawisza Tab.
+1219|Czyta to, co jest pod myszą. Głos idzie przez dźwięk komputera i może być słyszalny w transmisji.
+1220|Otwiera się, gdy klikniesz, aby pisać. Nigdy nie pojawia się w transmisji.
+1221|Usuń z listy
+1222|Dodaj platformę
+1223|Zachowaj ostry mikrofon
+1224|Włącz kamerę, aby wybrać.
+1225|Przeciągnij ramkę na mikrofon lub to, co masz przed sobą. Wszystko w środku pozostaje ostre.
+1226|Ułóż
+1227|Więcej
+1228|Mniej przycisków na ekranie
+1229|Przesuń w górę
+1230|Przesuń w dół
+1231|Nie rozumiem. Powiedz jeszcze raz.
+1232|Rozumiem.
+1233|Słucham…
+1234|Gotowe. Możesz mówić.
+1235|Windows przestał słuchać. Wznawianie…
+1236|Liczba z Twojego Twitcha
+1237|Zaloguj się do Twitcha, aby pokazać obserwujących.
+1238|Zobacz powitanie
+1239|Zakończ transmisję i nagrywanie, aby zobaczyć powitanie.
+1240|Pomiń
+1241|Dalej
+1242|Witaj w Belero Stream
+1243|Wszystko jest gotowe do użycia i możesz to dopasować do siebie. Pokażę każdą część w minutę.
+1244|Twoje sceny
+1245|Każda scena to inny sposób pokazania się na żywo. Kliknij, aby zmienić, przeciągnij, aby ułożyć.
+1246|Jak wygląda transmisja
+1247|To, co tu widzisz, widzą widzowie. Przeciągnij kamerę i elementy, gdzie chcesz.
+1248|Twój dźwięk
+1249|Zmieniaj głośność mikrofonu i komputera. Kliknij nazwę, aby usunąć szum lub zmienić głos.
+1250|Gdzie nadajesz
+1251|Zaloguj się do Twitcha lub wklej klucz pozostałych. Usuń z listy te, których nie używasz.
+1252|Cała reszta jest tutaj
+1253|Kamera, dźwięk, opcje, a w Więcej klipy, Deck i goście.
+1254|Kiedy zechcesz zacząć
+1255|Ten przycisk rozpoczyna transmisję. Aby najpierw sprawdzić bez widzów, włącz „Test bez widzów”.
+1256|Zacznij
+1257|obserwujących
+1258|Klucz Instagram
+1259|Serwer Instagram
+1260|Na Instagramie kliknij Utwórz, a potem Wideo na żywo. Następnie skopiuj serwer i klucz.
+1261|Instagram odbiera obraz. Teraz kliknij na jego stronie Rozpocznij transmisję.
+1262|Klucz Facebook
+1263|Klucz Kwai
+1264|Klucz X
+1265|Klucz LinkedIn
+1266|Serwer Facebook
+1267|Serwer Kwai
+1268|Serwer X
+1269|Serwer LinkedIn
+1270|Klucz transmisji
+1271|Serwer transmisji
+1272|Otwórz stronę
+1273|Trzeba jeszcze rozpocząć transmisję na stronie
+1274|Na stronie skopiuj serwer i klucz. Potem wklej oba tutaj.
+1275|Pomarańczowy
+1276|Czego potrzeba, aby nadawać
+1277|Twitch może wymagać weryfikacji dwuetapowej konta.
+1278|Ukończone 16 lat i kanał zweryfikowany telefonicznie. Za pierwszym razem może to potrwać.
+1279|Ukończone 18 lat, około 1000 obserwujących i klucz udostępniony przez TikTok. Klucz zmienia się przy każdej transmisji.
+1280|Konto publiczne z co najmniej 1000 obserwujących. Klucz jest na stronie, na komputerze.
+1281|Konto mające co najmniej 60 dni. Strona lub profil profesjonalny z co najmniej 100 obserwującymi.
+1282|Co najmniej 500 obserwujących i zgoda na transmisje od Kwai.
+1283|X może wymagać subskrypcji Premium.
+1284|Ponad 150 obserwujących lub kontaktów i zatwierdzony dostęp do LinkedIn Live.
+1285|Platforma może zmienić te zasady.
+1286|Transmisja zakończona
+1287|Zobacz panel transmisji
+1288|Nie udało się
+1289|Dlaczego się nie udało
+1290|Platforma odrzuciła klucz. Mógł się zmienić albo konto nie może jeszcze nadawać. Pobierz klucz ponownie.
+1291|Internet zniknął podczas transmisji i nie wrócił. Sprawdź połączenie i zacznij ponownie.
+1292|Aplikacja nie połączyła się z platformą. Sprawdź, czy internet działa i czy serwer jest poprawny.
+1293|Transmisja przerwana z powodu błędu. Zacznij ponownie. Jeśli to się powtórzy, sprawdź niżej, czego wymaga platforma.
+1294|Zaloguj się przez Twitch lub wklej klucz. Potem naciśnij Wejdź na żywo.
+1295|Naciśnij Pobierz mój klucz i skopiuj klucz na stronie. Aplikacja zapisze go sama.
+1296|Naciśnij Pobierz mój klucz i skopiuj na stronie serwer i klucz. Aplikacja zapisze oba sama.
+1297|Skopiuj serwer i klucz na stronie platformy i wklej oba tutaj.
+1298|Kick może wymagać weryfikacji dwuetapowej konta.
+1299|Usuwa odstępy między blokami, żeby więcej się zmieściło.
+1300|Zapisuje ostatnie sekundy jako krótki film: kliknięciem, skrótem lub głosem.
+1301|Twoje nagrania i klipy, gotowe do obejrzenia i edycji.
+1302|Przeciągnij każdy blok, gdzie chcesz, i zmień jego rozmiar.
+1303|Co widać na transmisji, gdy na chwilę odchodzisz.
+1304|Nikt cię nie słyszy, gdy na ekranie jest przerwa.
+1305|Aplikacja staje się małym paskiem, by grać i prowadzić transmisję na jednym ekranie.
+1306|Odwraca obraz jak w lustrze.
+1307|Jak bardzo rozmyte jest tło za tobą.
+1308|Powiększa lub zmniejsza całą aplikację. Transmisja się nie zmienia.
+1309|Kolor głównych przycisków i tego, co wybrane.
+1310|Zmieniają kolory aplikacji. Transmisja się nie zmienia.
+1311|Mikrofon, który przenosi twój głos na transmisję.
+1312|Bot czatu
+1313|Odpowiada na komendy, wysyła ogłoszenia i pilnuje czatu Twitch.
+1314|Brakuje zgody na pisanie na Twoim czacie.
+1315|Otwarty czat należy do innego kanału.
+1316|Twitch wstrzymał ostatnią wiadomość bota.
+1317|Gotowe. Pisze z Twojego konta.
+1318|Zezwól na Twitchu
+1319|Otwórz czat mojego kanału
+1320|Zezwól Twitchowi w przeglądarce, aby bot mógł pisać na czacie.
+1321|Bot włączony.
+1322|Bot wyłączony.
+1323|Twitch nie dopuścił bota. Zezwól ponownie.
+1324|Pilnowanie czatu
+1325|Usuwaj wulgaryzmy
+1326|Zawiera listę po portugalsku, angielsku i hiszpańsku.
+1327|Inne zakazane słowa
+1328|Słowa oddzielone przecinkami
+1329|Usuwaj linki
+1330|Ty, moderatorzy i VIP-y nadal mogą je wysyłać.
+1331|Usuwaj krzyki i powtórki
+1332|Same wielkie litery albo kilka razy ta sama wiadomość.
+1333|Informuj na czacie o usunięciu
+1334|Komendy
+1335|Nowa komenda
+1336|Dotknij, aby napisać odpowiedź
+1337|Napisz odpowiedź
+1338|Napisz komendę i odpowiedź.
+1339|Ta komenda już istnieje.
+1340|W odpowiedzi {nome}, {jogo} i {tempo} zmieniają się w bieżącą nazwę, grę i czas.
+1341|Automatyczne ogłoszenia
+1342|Nowe ogłoszenie
+1343|Napisz ogłoszenie
+1344|Tylko na żywo i gdy ktoś pisze.
+1345|Co
+1346|Pierwszy raz na kanale
+1347|Powitanie
+1348|Witaj, {nome}! Rozgość się.
+1349|Komendy: {comandos}
+1350|Nadaję od {tempo}.
+1351|Transmisja jeszcze się nie zaczęła.
+1352|Teraz gram w: {jogo}
+1353|Podoba się? Obserwuj kanał, by nie przegapić kolejnej transmisji.
+1354|{nome}, bez wulgaryzmów, proszę.
+1355|{nome}, linki tylko za zgodą.
+1356|{nome}, bez krzyków i powtórek, proszę.
+1357|Folder
+1358|Przeciągnij tutaj
+1359|Umieść w folderze
+1360|Nowy folder
+1361|Co jest w środku
+1362|Folder utworzony. Wpisz nazwę i naciśnij Enter.
+1363|W folderze. Teraz przesuwają się razem.
+1364|Poza folderem.
+1365|Ukryj tę scenę
+1366|Gotowe sceny
+1367|Scena ukryta. Kliknij prawym dowolną scenę, aby ją przywrócić.
+1368|Scena wróciła na listę.
+1369|Najpierw utwórz własną scenę, aby było dokąd przejść.
+1370|Zmień scenę, zanim ukryjesz tę.
+1371|Ukryte sceny. Kliknij, aby je przywrócić.
+1372|Styl muzyki
+1373|Pasek
+1374|Obracająca się płyta
+1375|Płyta z tytułem
+1376|Tylko okładka
+1377|Okładka z tytułem
+1378|Tylko tytuł
+1379|Okrągła okładka z czasem
+1380|Dodano do transmisji. Prawy przycisk zmienia styl muzyki.
+1381|Zdjęcie profilowe na pasku
+1382|Wstrzymano
+1383|Szeroka
+1384|Zwarta
+1385|Prywatność i warunki
+1386|Prywatność
+1387|Warunki korzystania
+1388|Licencje
+1389|Ten tekst jest po portugalsku.
+1390|Rozpocznij klip
+1391|Zakończ klip
+1392|Klip trwa. Aby zakończyć, powiedz “terminar clipe”.
+1393|Nie rozpoczęto klipu. Powiedz “iniciar clipe”.
+1394|Klip trwa: {}
+1395|Klip się nie rozpoczął. Zobacz log.txt.
+1396|Klip trwa.
+1397|Muzyka poza VOD
+1398|Transmisja bez muzyki
+1399|Ten dźwięk to muzyka
+1400|Muzyka gra na żywo i nie zostaje w VOD na Twitchu.
+1401|Muzyka znów trafia do VOD.
+1402|YouTube zapisuje transmisję tak, jak została nadana. Dlatego muzyka tam nie trafia, ale nadal ją słyszysz.
+1403|Muzyka znów trafia na YouTube.
+1404|Ten dźwięk nie trafia do VOD ani na YouTube, gdy ta opcja jest włączona w Platformach.
+1405|Ten dźwięk nie jest już traktowany jako muzyka.
+1406|Bez rozdzielenia programów cały dźwięk komputera jest pomijany.
+1407|Otwieranie Simone…
+1408|Myślę…
+1409|Simone gotowa. Możesz ją wołać.
+1410|Rozumie cię po twojemu, dzięki AI
+1411|Mówisz, jak chcesz, a ona rozumie. Gdy jest włączona, zajmuje 4 GB pamięci.
+1412|Pobierz AI Simone
+1413|Pobieranie AI Simone
+1414|Sprawdzanie plików. To potrwa minutę…
+1415|Z AI prosisz po swojemu, po portugalsku: “Simone, muda o jogo para Valorant”. To 3,6 GB, za darmo. Wszystko działa na twoim PC: twój głos nie trafia do internetu.
+1416|Pobrać 3,6 GB? To nic nie kosztuje.
+1417|Pobierz
+1418|Zatrzymano. To, co już pobrane, zostaje zapisane.
+1419|Usuń AI z PC
+1420|Usunąć AI Simone z tego PC?
+1421|AI została usunięta. Możesz ją pobrać ponownie, kiedy chcesz.
+1422|AI Simone jest gotowa.
+1423|Ten PC ma za mało pamięci dla AI. Gotowe frazy nadal działają.
+1424|Brakuje miejsca na dysku. AI Simone potrzebuje 6 GB wolnego miejsca.
+1425|Zerwało internet. Kliknij Pobierz, aby wznowić od miejsca przerwania.
+1426|Plik był uszkodzony i został usunięty. Spróbuj pobrać ponownie.
+1427|Pobieranie się zatrzymało. Kliknij Pobierz, aby wznowić od miejsca przerwania.
+1428|Simone się nie otworzyła. Spróbuj ponownie.
+1429|Simone nie znalazła mikrofonu. Sama spróbuje ponownie.
+1430|AI Simone się nie otworzyła. Na razie działają gotowe frazy.
+1431|Chcesz teraz zacząć transmisję na żywo? Powiedz “sim” lub “não”.
+1432|Na pewno chcesz zakończyć transmisję? Powiedz “sim” lub “não”.
+1433|Dobrze, zostawiam bez zmian.
+1434|Już nadajesz na żywo.
+1435|Nie nadajesz na żywo.
+1436|Szukam gry na Twitchu…
+1437|Tytuł transmisji: 
+1438|Gra w transmisji: 
+1439|Scena: 
+1440|Tego nie potrafię.
+1441|Wersja

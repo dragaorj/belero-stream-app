@@ -1,0 +1,1441 @@
+1|Mörkt
+2|Ljust
+3|Rosa
+4|Ljusrosa
+5|Grått
+6|Lila
+7|Ljust glas
+8|Mörkt glas
+9|Lime
+10|Blått
+11|Violett
+12|Korall
+13|Mjukrosa
+14|Ingen färg
+15|Din färg
+16|Studio
+17|Sänd
+18|Alternativ
+19|Webbkamera
+20|Ljud
+21|Paus
+22|Klipp
+23|Teman
+24|Allt klart.
+25|Inter SemiBold
+26|Twitch-nyckel
+27|YouTube-nyckel
+28|Kick-nyckel
+29|TikTok-nyckel
+30|Kick-server
+31|TikTok-server
+32|Kanalnamn
+33|Ditt meddelande
+34|Skriv titeln
+35|Skriv texten
+36|Klistra in adressen
+37|Ge ett namn
+38|Paus på: tittarna ser ditt meddelande.
+39|Du är tillbaka.
+40|Avsluta testet nu?
+41|Avsluta sändningen nu?
+42|Avsluta
+43|Avslutar sändningen…
+44|Ansluter…
+45|Spelar in.
+46|Sparar klippet…
+47|Klippen startar fortfarande. Försök igen om en stund.
+48|Klipp på. Vid nästa tryck sparar jag de senaste sekunderna.
+49|Röstkommando av.
+50|Röstkommando på. Säg “clipa isso”.
+51|Ett annat program använder redan den genvägen.
+52|Webbkamera på.
+53|Webbkamera dold.
+54|Testar
+55|Live
+56|Ansluter
+57|Återansluter
+58|Nyckel saknas
+59|Klar
+60|Mikrofon
+61|PC-ljud
+62|Tyst
+63|Togs bara bort från panelen; ljudet finns kvar. Använd + i Ljud för att få tillbaka.
+64|Bildutsnitt sparat.
+65|Dra bilden i förhandsvisningen. Mushjulet zoomar in och ut.
+66|Klart
+67|Normal
+68|Hel
+69|Fyll
+70|Dra bilden. Hjulet zoomar.
+71|Dra bilden
+72|Vy
+73|Liggande
+74|Stående
+75|Full
+76|Inget ljud här. Använd + för att visa eller lägga till.
+77|Lätt
+78|Balanserad
+79|Medel
+80|Maximal
+81|Anpassad
+82|Välj upplösning och bitrate själv.
+83|Skärm + kamera
+84|Bara webbkamera
+85|Bara skärm
+86|Rast
+87|Båda tillsammans
+88|Stor webbkamera
+89|Ingen webbkamera
+90|Strax tillbaka
+91|Scen bytt.
+92|Du kan ha upp till sex egna scener. Ta bort en för att skapa en ny.
+93|Scen skapad med det som syns på skärmen. Skriv namnet och tryck Enter.
+94|Scen borttagen.
+95|Belero Stream syns inte längre i sändningen eller inspelningen.
+96|Belero Stream syns i sändningen igen.
+97|Webbsida
+98|Aviseringar, mål och widgetar
+99|Bild eller GIF
+100|Logga, ram, klistermärke
+101|Video eller musik
+102|Spelas i loop
+103|Text
+104|En mening i sändningen
+105|Fönster eller spel
+106|Ett fönster till
+107|Annan skärm
+108|En skärm till
+109|Annan webbkamera
+110|En kamera till
+111|Spelfångst
+112|Spelet i helskärm
+113|Bildspel
+114|En mapp med bilder
+115|Färg
+116|En bakgrund i en enda färg
+117|Musik
+118|Annan mikrofon
+119|Ljud från en app
+120|Annan ljudutgång
+121|Klart, bytt.
+122|Öppnar sidan…
+123|Det gick inte att lägga till. Se log.txt.
+124|Ljud tillagt. Volymen finns i panelen Ljud.
+125|Lades i sändningen. Dra i förhandsvisningen och dra i ett hörn för att ändra storlek.
+126|Filter sparat i Mina filter.
+127|Scennamn sparat.
+128|Klistra först in sidans adress.
+129|Skriv först texten.
+130|Bilder
+131|Musik och effekter
+132|Videor och musik
+133|Spel
+134|Lägg till i scen
+135|Musik, mikrofon eller app
+136|Lägg till
+137|Spara
+138|Klistra in adressen till en avisering, ett mål eller en widget. Funkar med alla sajter, som LivePix, StreamElements och Streamlabs.
+139|Texten syns i sändningen. Sedan är det bara att dra den i förhandsvisningen.
+140|Inget hittades just nu.
+141|Tillbaka
+142|Vad som ska visas
+143|Vilken webbkamera
+144|Skärmar
+145|Öppna fönster
+146|Filter
+147|Format och storlek
+148|Webbkamera bytt.
+149|Visar skärmen.
+150|Visar bara det här fönstret.
+151|Enskärmsläge
+152|Dölj den här appen
+153|Scener
+154|Sändningens titel
+155|Vart den går
+156|Chatt
+157|Egen scen
+158|Ny
+159|Ny scen
+160|Live nu
+161|I scenen
+162|Skärm
+163|Fönster
+164|Skärm
+165|Lägg till en skärm till
+166|Lägg till ett fönster till
+167|Anpassa skärmen
+168|Fyll utan kanter
+169|Visa musen
+170|Skärmfilter
+171|Spela in på PC
+172|Lägg till en till
+173|Spegla
+174|Chatt i sändningen
+175|Skriv din Twitch-kanal i Chatt så att meddelandena syns i sändningen.
+176|Livemätare
+177|Stående
+178|Liggande
+179|Sänk PC-ljudet när jag pratar
+180|Sänk när jag pratar
+181|Sänk vid tal
+182|Visa i sändningen
+183|Kvalitet
+184|Byt titel på sajten
+185|Byt på sajten
+186|Klicka på kopiera nyckel på sajten. Den hamnar här automatiskt.
+187|Kopiera servern och sedan nyckeln på sajten. De hamnar här automatiskt.
+188|sk_[A-Za-z0-9_-]+
+189|Server sparad. Kopiera nu nyckeln.
+190|Avsluta sändningen för att byta plattformar.
+191|Avsluta sändningen för att ändra detta.
+192|Skicka sändningen hit
+193|Väntar på att du kopierar
+194|Hämta min nyckel
+195|Testa utan att synas
+196|Test på: bara Twitch tar emot, och ingen ser det.
+197|Test av: nästa sändning är på riktigt.
+198|Spelar in
+199|Inspelning på PC
+200|Spela in
+201|Twitch-chatt
+202|Ansluten
+203|Inga meddelanden ännu. De visas här.
+204|Skriv kanalnamnet nedan och tryck Enter för att se chatten.
+205|Upplösning
+206|Bilder per sek.
+207|Videobitrate
+208|Ljudbitrate
+209|Kodare
+210|Automatisk
+211|Grafikkort
+212|Processor
+213|Hastighetsstyrning
+214|CBR, fast
+215|VBR, variabel
+216|Keyframe
+217|Förinställning
+218|Profil
+219|B-bildrutor
+220|Skalningsfilter
+221|Bikubisk
+222|Försök återansluta
+223|Nej
+224|10 gånger
+225|20 gånger
+226|50 gånger
+227|Avsluta sändning, inspelning och klipp för att ändra.
+228|Är du osäker, låt det vara. P1 är lättare, P7 är snyggare.
+229|Från sändningen
+230|Hög
+231|Mycket hög
+232|Bitrate
+233|Videoformat
+234|Fil
+235|När det är klart
+236|Öppna mappen
+237|Öppna inte
+238|Mapp för inspelningar
+239|Byt
+240|Nästa inspelningar sparas i den här mappen.
+241|HEVC och AV1 gör filen mindre med samma kvalitet, men en del program öppnar dem inte. MKV går inte förlorad om datorn stängs av mitt i. 4K blir skarpare när skärmen eller spelet går över 1080p.
+242|Plattformar
+243|Slå på så många du vill. Alla får sändningen samtidigt.
+244|Huvud
+245|Avancerad sändning
+246|Inspelning
+247|Sändningskvalitet
+248|Twitch tillåter upp till 6 000 kbps. Över det kan de neka.
+249|720p, 30 fps, 3 000 kbps. För svagt internet.
+250|720p, 60 fps, 4 500 kbps. Bra för de flesta.
+251|1080p, 60 fps, 6 000 kbps. Kräver bra internet.
+252|Inspelningskvalitet
+253|Som sändningen
+254|Använder samma kvalitet som sändningen.
+255|Sändningsfördröjning
+256|Ingen
+257|Mot ghosting: tittarna ser spelet fördröjt.
+258|Liggande
+259|Var hittar jag nyckeln?
+260|Twitch: Creator Dashboard > Inställningar > Ström.\nYouTube: Studio > Skapa > Sänd live.\nDe andra visar också serveradressen.\nNyckeln stannar bara på den här datorn. Visa den inte för någon.
+261|Inget hittades. Anslut och öppna den här skärmen igen.
+262|Inställningar
+263|Allmänt
+264|Sändning
+265|Ljud
+266|Video
+267|Genvägar
+268|Paneler och meny
+269|Avancerat
+270|Vid stängning, lägg i systemfältet
+271|Appen fortsätter köra, vid klockan.
+272|Webbkamera alltid redo
+273|Visas direkt. Kamerans lampa är tänd.
+274|Dölj Belero Stream
+275|Det här fönstret syns inte i sändningen eller inspelningen.
+276|Vid minimering finns bara webbkameran och verktygsfältet kvar.
+277|Flytande webbkamera
+278|Sändningens miniatyr
+279|Teman och färger
+280|Återställ allt
+281|Sändningens storlek och kvalitet
+282|Nycklar och servrar
+283|Ta bort brus från mikrofonen
+284|Mikrofon tyst vid paus
+285|Lägg till ljud
+286|Mikrofonfilter
+287|Fyll skärmen, utan svarta kanter
+288|Klipptangent
+289|Pausa och komma tillbaka med F8
+290|Klipp med rösten
+291|Säg: clipa isso.
+292|Var menyn finns
+293|Vänster
+294|Höger
+295|Överst
+296|Dra en panel över en annan
+297|Nederst
+298|Fäll ihop
+299|Tätt ihop
+300|Tillbaka till normalt
+301|Uppe till vänster
+302|Uppe i mitten
+303|Uppe till höger
+304|Mitten, vänster
+305|Precis i mitten
+306|Mitten, höger
+307|Nere till vänster
+308|Nere i mitten
+309|Nere till höger
+310|Naturlig
+311|Varm
+312|Kall
+313|Livlig
+314|Svartvitt
+315|Bio
+316|Retro
+317|Solnedgång
+318|Mjuk
+319|Mörkrum
+320|Ljus
+321|Kontrast
+322|Kall eller varm
+323|Skärpa
+324|Spegla webbkameran
+325|Ta bort grön bakgrund
+326|Färdiga och mina
+327|Justera
+328|Mina filter
+329|Filter använt.
+330|Radera det här filtret?
+331|Radera
+332|Filter raderat.
+333|Spara nuvarande filter
+334|Lägg till LUT
+335|Färg-LUT
+336|LUT på webbkameran.
+337|OBS-filter
+338|Annan
+339|Välj
+340|Välj fil
+341|Filer
+342|Lägg till filter
+343|Inga filter ännu. De är samma som i OBS: färg, LUT, beskärning, chroma key, skärpa, förstärkning, kompressor och fler.
+344|Filter borttaget.
+345|Filtret öppnades inte. Se log.txt.
+346|Det här filtret har inga inställningar.
+347|Återställ standard
+348|Form
+349|Kamera
+350|Visas direkt. Kamerans lampa är tänd när appen är öppen, men bilden går bara till sändningen om du visar den.
+351|Rund
+352|Avrundad
+353|Fyrkantig
+354|Sexhörning
+355|Dra webbkameran var som helst i förhandsvisningen. Dra i ett hörn för storlek, eller använd högerklick.
+356|Storlek i stående sändning
+357|Storlek
+358|Kamerans plats
+359|PC-ljudfilter
+360|Dämpar fläkt, tangentbord och bakgrundsljud.
+361|Vilken mikrofon
+362|Pausläge
+363|Visar ditt meddelande med skärmen rullande bakom. Webbkameran är dold.
+364|Täcker sändningen med ditt meddelande. Skärmen och webbkameran är dolda.
+365|Jag är åter
+366|Pausa nu
+367|Skriv din mening eller välj en färdig
+368|Måste på toa, strax tillbaka!
+369|Hämtar vatten, strax tillbaka!
+370|Tillbaka om 5 minuter
+371|Strax tillbaka!
+372|Skärmen rullar bakom
+373|Slät bakgrund
+374|Slå på och av med F8
+375|Röstkommando
+376|Säg “modo pausa”, “voltei pra live” eller “clipa isso”.
+377|Spara de senaste sekunderna
+378|Spelar in i minnet. När något häftigt händer sparar du det.
+379|Klipp på.
+380|Klipp av.
+381|Klipplängd
+382|Tangent för klipp
+383|Klipp nu
+384|Videor
+385|Sparar hela sändningen som MP4. Funkar även utan att vara live.
+386|Öppna inspelningsmappen
+387|Öppna klippmappen
+388|Säg “clipa isso”, “iniciar clipe” eller “terminar clipe”.
+389|Standard
+390|Accentfärg
+391|En skärm
+392|Avsluta test
+393|Avsluta sändning
+394|Testa sändningen
+395|Gå live
+396|Stoppa
+397|Pausa
+398|Avbryt
+399|Större
+400|Mindre
+401|Flytta
+402|Upp
+403|Ner
+404|Åt vänster
+405|Åt höger
+406|Till mitten
+407|Position
+408|Flytta fram
+409|Skicka bakåt
+410|Lås på plats
+411|Låst på plats.
+412|Olåst för flytt.
+413|Dölj
+414|Visa
+415|Byt adress
+416|Byt bild
+417|Byt fil
+418|Ändra texten
+419|Byt fönster
+420|Byt skärm
+421|Byt kamera
+422|Sök spelet igen
+423|Byt mapp
+424|Byt färg
+425|Öppna sidan igen
+426|Ta bort från scenen
+427|Borttagen från scenen.
+428|Justera på mitt sätt
+429|Byt kamera
+430|Tillbaka till spelet
+431|Webbkamera i helskärm
+432|Dölj webbkameran
+433|Visa webbkameran
+434|Fler inställningar
+435|Visa en skärm
+436|Visa ett fönster
+437|Se alla
+438|Dölj Belero Stream i sändningen
+439|Dölj skärmen
+440|Visa skärmen
+441|På
+442|Byt mikrofon
+443|Ta bort brus
+444|Dölj från panelen
+445|Ställ in
+446|Kvalitet och fördröjning
+447|Stoppa inspelningen
+448|Öppna videomappen
+449|Inspelning i 4K.
+450|Inspelningsupplösning ändrad.
+451|Visa den här scenen
+452|Byt namn
+453|Ta bort scenen
+454|Min skärm rullar bakom
+455|Din skärm syns bakom meningen.
+456|Slät bakgrund, utan min skärm
+457|Din skärm syns inte i väntescenerna.
+458|Mikrofon tyst
+459|Skriv meningen
+460|Välj skärmen
+461|Välj webbkameran
+462|Musik eller effekt
+463|Ta bort
+464|Ljud borttaget.
+465|Visa titeln i sändningen
+466|Justera kvaliteten
+467|Ställ in plattformarna
+468|Visa chatten i sändningen
+469|Byt plats med
+470|Normal storlek här
+471|Byt tema
+472|Paneler tätt ihop
+473|Paneler tillbaka till normalt
+474|Avsluta Belero Stream
+475|Allt är tillbaka till standard. Dina konton, scener och sparade filter finns kvar.
+476|Avsluta sändningen och inspelningen först.
+477|Återställa alla alternativ till standard?
+478|Redigera
+479|Visa
+480|Källor
+481|Verktyg
+482|Hjälp
+483|Meny till vänster
+484|Meny till höger
+485|Meny överst
+486|Anpassa panelerna
+487|Inspelningsupplösning
+488|Visa inspelningarna
+489|Avsluta
+490|Fyll skärmen
+491|Återställ utsnittet
+492|Lås webbkameran
+493|Webbkamerans position
+494|Från webbkameran
+495|Från skärmen
+496|Från mikrofonen
+497|Från PC-ljudet
+498|Liggande förhandsvisning
+499|Stående förhandsvisning
+500|Full förhandsvisning
+501|Paneler
+502|Fäll ihop vänster
+503|Fäll ihop nedre raden
+504|Fäll ihop höger
+505|Ta bort den här scenen
+506|Skärmfångst
+507|Fönsterfångst
+508|Webbkamera eller capture-kort
+509|Webbläsare
+510|Bild
+511|Bildspel
+512|Ljudkälla
+513|Mikrofon på
+514|PC-ljud på
+515|Sänk ljudet när jag pratar
+516|Byt mikrofon
+517|Klippinställningar
+518|Tillbaka från paus
+519|Pausa sändningen
+520|Pausmeddelande
+521|Dölj den här appen i sändningen
+522|Se appens logg
+523|Öppna appens mapp
+524|Belero Stream: live
+525|Belero Stream: spelar in
+526|Belero Stream är fortfarande öppet
+527|Vid stängning ligger appen kvar i systemfältet, vid klockan.
+528|Vid stängning avslutas appen helt.
+529|Klicka på den här ikonen vid klockan för att öppna igen. Använd högerklick för att avsluta.
+530|Öppna Belero Stream
+531|Avsluta sändningen
+532|På. Klicka på En skärm eller minimera appen.
+533|Enskärmsläge av.
+534|Visa verktygsfältet
+535|Fäll ihop verktygsfältet
+536|Webbkamera i nedre hörnet
+537|Avsluta och öppna Belero Stream
+538|Stäng av enskärmsläget
+539|Dölj miniatyren
+540|Se sändningen
+541|Mikrofon tyst. Klicka för att slå på.
+542|I sändningen, liggande
+543|I sändningen
+544|Test igång: Twitch tar emot, men ingen ser det.
+545|Klipp sparat i klippmappen.
+546|Inspelning sparad. Mappen har öppnats.
+547|Inspelning sparad. Mappikonen visar filen.
+548|Du är live. Att avsluta stoppar sändningen.
+549|Stoppa och avsluta
+550|Belero Stream kräver att OBS Studio är installerat. Installera från den officiella sajten, obsproject.com.
+551|Videomotorn gick inte att starta. Filen log.txt visar varför.
+552|Välj minst en plattform i Sänd.
+553|Inspelningen startade inte. Se log.txt.
+554|Klippen startade inte. Se log.txt.
+555|Windows blockerade mikrofonen. Tillåt i Sekretess > Mikrofon.
+556|Windows startade inte röstkommandot på portugisiska.
+557|Släpp {} här
+558|Nyckel sparad: {}. Kopiera nu servern.
+559|Nyckel sparad: {}.
+560|Ditt internet måste skicka {} totalt.
+561|{}, 60 fps. Upp till ungefär {} GB per timme.
+562|{}. I Avancerat kan du ändra var och en.
+563|Webbkamerafilter
+564|Filter för {}
+565|{}, i paus
+566|Spelar in i {}
+567|Testar i {}
+568|Live i {}
+569|I paus i {}
+570|{} plattform, {}
+571|{} plattformar, {}
+572|TEST  {}
+573|LIVE  {}
+574|Scen {}
+575|Mitt filter {}
+576|{} på.
+577|{} tyst.
+578|{} tar emot den stående sändningen.
+579|{} tar emot den liggande sändningen.
+580|Mikrofon på {}. Klicka för tyst, rulla för volym.
+581|Dölj titeln
+582|Dölj mätaren
+583|Dölj chatten
+584|Visa titeln
+585|Visa mätaren
+586|Visa chatten
+587|Visa mikrofonen
+588|Visa PC-ljudet
+589|Visa {}
+590|Du är live: {}.
+591|{}: anslutningen bröts. Försöker igen…
+592|{}: anslutningen är tillbaka.
+593|{}: sändningen avslutad.
+594|{} nekade nyckeln. Kontrollera i Sänd.
+595|{}: ingen anslutning. Kontrollera internet och adressen.
+596|{}: anslutningen bröts och kom inte tillbaka.
+597|{}: det finns inte mer diskutrymme.
+598|{} stoppade på grund av ett fel ({}). Se log.txt.
+599|Nyckel saknas: {}. Klistra in den i Sänd.
+600|Serveradress saknas: {}.
+601|Startade inte: {}.
+602|Språk
+603|Språk ändrat.
+604|Datorljud på {}. Klicka för att tysta, scrolla för volym.
+605|Datorljudet är tystat. Klicka för att slå på.
+606|Källa för datorljud
+607|Släpp här
+608|Släpp på en annan panel för att byta plats.
+609|Spara även stående
+610|Varje inspelning och klipp blir två filer.
+611|Visa Belero Stream i sändningen
+612|Belero Stream syns inte i sändningen.
+613|Belero Stream syns i sändningen.
+614|OBS-plugin
+615|Windows kunde inte öppna bilden.
+616|Lås scenen
+617|Rama in webbkameran
+618|Dra webbkameran
+619|Förbättra till 4K
+620|Plugin
+621|Plugin som du har i OBS dyker upp här av sig själva.
+622|Bara i OBS
+623|Bakgrund
+624|Suddig
+625|Borttagen
+626|Du skarp, resten suddigt.
+627|Bara du, utan green screen.
+628|Oskärpa
+629|Deck
+630|Dra webbkameran eller skärmen
+631|Dra mittlinjen för att dela som du vill.
+632|Webbkamera som flyter över skärmen.
+633|Flytande webbkamera
+634|Webbkamera överst
+635|Webbkamera nederst
+636|Inget att ångra.
+637|Inget att göra om.
+638|Ångrat. Ctrl+Y gör om.
+639|Gjort om.
+640|Klipp
+641|Tona till svart
+642|Tona till vitt
+643|Knuffa
+644|Glid upp
+645|Täck
+646|Svep
+647|Diagonal
+648|Cirkel
+649|Zoom
+650|Oskärpa
+651|Pixlar
+652|Persienn
+653|Snurr
+654|Glitch
+655|Byt scen för att se det live.
+656|Scenen byts direkt, utan effekt.
+657|Längd
+658|Övergångar
+659|Mina studior
+660|Typsnitt
+661|Ångra (Ctrl+Z)
+662|Öppna panelerna
+663|Fäll ihop panelerna
+664|Dold i sändningen
+665|Syns i sändningen
+666|Anpassa
+667|Visa namnen
+668|Bara ikoner
+669|I mitten byter de två plats. Vid kanten delas utrymmet.
+670|Stående version
+671|Flytande Deck
+672|Gör om (Ctrl+Y)
+673|Skapa min studio
+674|Visa alla
+675|Byt scen
+676|Klipp
+677|Webbkamerans bakgrund
+678|Visa ett objekt
+679|Spela introt
+680|Spela ett ljud
+681|Öppna program
+682|Stäng program
+683|Öppna en webbplats
+684|Tryck på tangenter
+685|Den här scenen finns inte längre.
+686|Det här objektet finns inte längre.
+687|Hittade inte knappens fil.
+688|Det gick inte att spela filen.
+689|Det gick inte att öppna programmet.
+690|Programmet är redan stängt.
+691|Skriv webbplatsens adress i den här knappen.
+692|Inga knappar
+693|Knappen borttagen. Ctrl+Z tar tillbaka den.
+694|Ändra knappen
+695|Ta bort knappen
+696|Kolumner
+697|Liten
+698|Mellan
+699|Stor
+700|Lägg till knapp
+701|Dölj Deck
+702|Deck är dolt. Ta fram det igen på sidan Deck.
+703|Använd med Ctrl eller Alt, så stör det inte när du skriver.
+704|Genväg sparad.
+705|Deck är fullt. Ta bort en knapp för att lägga till en ny.
+706|Lägg först till ett objekt i scenen, på sidan Studio.
+707|Öppna programmet först, så syns det i listan.
+708|Stäng
+709|Ljud
+710|Program och filer
+711|Ligger överst, var du vill.
+712|Knapp
+713|Namn
+714|Adress
+715|Kortkommando
+716|Tryck på tangenterna nu
+717|Välj genväg
+718|Genväg borttagen.
+719|Byt tangenter
+720|Byt scen
+721|Byt bakgrund
+722|Byt objekt
+723|Byt program
+724|Testa
+725|Tidigare
+726|Senare
+727|Använd en adress som börjar med https://
+728|Knapp sparad.
+729|Text sparad.
+730|Skriv och tryck på Enter. Esc återställer.
+731|Avsluta sändningen eller inspelningen för att byta studio.
+732|Det gick inte att öppna studion.
+733|Studio öppnad:
+734|Du kan ha upp till 12 studior. Ta bort en för att skapa en ny.
+735|Det gick inte att spara studion.
+736|Studio skapad. Det du ändrar nu sparas i den.
+737|Fil sparad. Den innehåller adresserna till dina aviseringar: skicka den bara till folk du litar på.
+738|Det gick inte att spara där. Finns det redan en fil med det namnet?
+739|Belero Streams studio
+740|Studio tillagd. Deck-knappar som öppnar program togs inte med, för säkerhets skull.
+741|Den här filen är ingen studio.
+742|Sparar paneler, scener, tema, typsnitt, Deck och inställningar. Det sparas i ditt Windows-konto, utan dina sändningsnycklar.
+743|Öppen
+744|Ta bort den här studion?
+745|Studio borttagen.
+746|Hämta från en fil
+747|Stream
+748|Bild och ljud
+749|Utseende
+750|Program
+751|Ändra vad den gör
+752|Namn och genväg
+753|Borttagen bakgrund
+754|Suddig bakgrund
+755|Live och inspelning
+756|Visa eller dölj
+757|Bläddra på datorn
+758|Klicka på + för att lägga till. Högerklicka för att ändra eller ta bort.
+759|Deck-inställningar
+760|Klistra in
+761|Kopiera
+762|Rensa
+763|Öppna
+764|Spara till fil
+765|Använd
+766|Rektangel
+767|Redigering
+768|Klipp bort tystnad automatiskt
+769|När inspelningen slutar får du även en klippt version. Originalet sparas.
+770|Spela in varje live
+771|Inspelningen börjar och slutar med liven.
+772|Klipp när
+773|Ingen pratar
+774|Det är helt tyst
+775|Tystnad från
+776|Välj en video att klippa
+777|Klipper bort tystnad…
+778|Väntar på att live eller inspelning ska sluta
+779|Klipper bort tystnad: {}
+780|{} till i kön
+781|Den klippta videon sparas i H.264 i samma mapp, med ”editado” i namnet. Under live eller inspelning väntar redigeringen för att inte belasta datorn.
+782|Redigerad video sparad: {}
+783|Det fanns ingen tystnad att klippa.
+784|Videon har inget ljud att klippa efter.
+785|Windows kan inte öppna formatet. Spela in i H.264.
+786|För lite diskutrymme för den redigerade videon.
+787|Redigeringen avbröts. Originalet finns kvar.
+788|Redigeringen misslyckades. Originalet finns kvar.
+789|Liggande version
+790|I båda versionerna
+791|Logga in med Twitch
+792|Godkänn i webbläsaren
+793|Logga ut {}
+794|Twitch anslutet: {}
+795|Kontrollera koden {} i webbläsaren och godkänn.
+796|Twitch svarade inte. Försök igen.
+797|Twitch godkände inte. Logga in igen.
+798|Twitch lämnade inte ut nyckeln. Klistra in den här.
+799|Du är utloggad från Twitch.
+800|Inloggningen avbröts.
+801|Spelas nu
+802|Från Spotify eller YouTube
+803|Tillagd i sändningen. Syns när musik spelas på Spotify eller YouTube.
+804|Musikens källa
+805|Alla appar
+806|Bara Spotify
+807|Spotify och YouTube
+808|Spel eller kategori
+809|Titeln ändrad på Twitch.
+810|Spelet ändrat på Twitch: {}
+811|Godkänn Twitch i webbläsaren för att ändra titel och spel.
+812|Inget spel med det namnet.
+813|Twitch tillät inte ändringen. Försök igen.
+814|Fungerar i alla öppna program. Klicka på tangenten för att byta.
+815|Nytt kortkommando
+816|Listan med kortkommandon är full.
+817|Återställa standardkortkommandon?
+818|Kortkommandon återställda.
+819|Paustangent
+820|Zoom i förhandsvisning
+821|Visa allt
+822|Exportera
+823|Exportera till en fil
+824|Namnge din studio och tryck sedan på Exportera.
+825|Ta bort beskärning
+826|Helskärm. Tryck på F11 för att gå tillbaka.
+827|Helskärm (F11)
+828|Avsluta helskärm (F11)
+829|Du spelar in. Om du avslutar stoppas inspelningen.
+830|Stoppa och avsluta
+831|Panel
+832|Lägg till panel
+833|Startsidans paneler
+834|Ta bort från startsidan
+835|Öppna hela sidan
+836|Panelen är tillagd. Dra i prickarna för att flytta den.
+837|Windows-ljud
+838|Dela upp ljudet per program
+839|Varje program har nu egen volym.
+840|Datorns ljud går ut tillsammans.
+841|Studioläge
+842|Övergång
+843|I förhandsvisning
+844|Slå på studioläget för att använda övergången.
+845|Studioläge på. Gör klar scenen i förhandsvisningen och tryck på Övergång.
+846|Studioläge av.
+847|Förhandsvisningen är nu live.
+848|Scen i förhandsvisning. Tryck på Övergång för att sända den.
+849|Minne
+850|Bilder
+851|Tappade
+852|Datoranvändning
+853|Visa användning
+854|Processor, grafikkort, minne och bilder, bredvid Pausa.
+855|Hela datorn
+856|Bara Belero Stream
+857|Gruppera med
+858|Ta bort ur gruppen
+859|Grupp {}
+860|Dölj gruppen
+861|Visa gruppen
+862|Grupperade. Nu rör de sig tillsammans.
+863|Borttagen ur gruppen.
+864|Dra för att ändra ordning. Överst ligger framför.
+865|Hur mycket bild som skickas per sekund. Högre ser bättre ut men kräver mer internet.
+866|Högre ser bättre ut, men filen tar mer plats.
+867|Hur mycket ljud som skickas per sekund. 160 räcker långt.
+868|Bildens storlek. Större är skarpare men tyngre.
+869|60 ger mjuk rörelse. 30 är lättare för dator och internet.
+870|Det som förbereder videon. Med grafikkortet går spelet lättare.
+871|Konstant är vad plattformarna vill ha. Variabel sparar när scenen står still.
+872|Hur ofta en hel bild skickas. Twitch och YouTube vill ha 2 s.
+873|P1 är lättare. P7 ser bättre ut och är tyngre.
+874|Hur videon komprimeras. High passar nästan alla.
+875|Mellanbilder som höjer kvaliteten utan mer internet. 2 är vanligt.
+876|Hur bilden förminskas. Lanczos är skarpast, Bilinear lättast.
+877|Om internet bryts försöker appen själv komma tillbaka.
+878|H.264 öppnas överallt. HEVC och AV1 ger mindre filer.
+879|MP4 öppnas överallt. MKV går inte förlorad om datorn stängs av.
+880|När du pratar sänks spelet och musiken av sig själva.
+881|Varje program får egen volym. Du kan ta bort bara musiken ur sändningen.
+882|Förstorar webbkamerans bild och gör den skarpare. Tyngre för grafikkortet.
+883|För dig med grön duk bakom. Det gröna försvinner.
+884|Gör en testsändning på Twitch. Ingen ser den.
+885|Tittarna ser allt försenat. Hjälper mot dem som använder sändningen för att hitta dig i spelet.
+886|Lätt är för långsamt internet. Balanserad passar de flesta. Max kräver bra internet.
+887|Ett litet fönster som visar hur sändningen ser ut.
+888|Din webbkamera i ett litet fönster ovanpå allt. Bara du ser det.
+889|Kortare pauser blir kvar i videon.
+890|Studioläge: bygg nästa scen utan att ändra det som sänds.
+891|Dra för att flytta fältet till ett annat hörn. Dra en knapp för att ändra ordningen.
+892|Dela upp gruppen
+893|Gruppen är uppdelad.
+894|Ljudkortets ingång
+895|Båda, i stereo
+896|Bara ingång 1
+897|Bara ingång 2
+898|Blanda till mono
+899|Gitarreffekt
+900|Ingen effekt
+901|Ren med eko
+902|Lätt rock
+903|Tung distorsion
+904|Solo
+905|Ljudets sida
+906|Halvt åt vänster
+907|Mitten
+908|Halvt åt höger
+909|Fördröj ljudet
+910|Ingen
+911|Hör i mina hörlurar
+912|Var är den inkopplad?
+913|Ingång 1
+914|Ingång 2
+915|Elgitarr
+916|Akustisk gitarr
+917|Bas
+918|Keyboard
+919|Trummor
+920|Annat instrument
+921|Instrument
+922|Rösteffekt
+923|Hallåröst
+924|Mörk röst
+925|Ljus röst
+926|Monster
+927|Robot
+928|Gammal radio
+929|Grotta
+930|Utomjording
+931|Hör min röst
+932|Sluta lyssna
+933|Mikrofonen är avstängd. Slå på den för att höra dig.
+934|Du hör dig själv. Använd hörlurar för att slippa eko.
+935|Du hör inte längre dig själv.
+936|Internet
+937|Bra
+938|Okej
+939|Dåligt
+940|Nere
+941|Klicka här för att ändra texten
+942|Dölj allt
+943|Hämta från en annan scen
+944|Ta bort från alla scener
+945|Borttaget bara från den här scenen.
+946|Borttaget från alla scener.
+947|Allt i den här scenen syns igen.
+948|Allt dolt, bara i den här scenen.
+949|Scenen är återställd.
+950|Hämtar
+951|Skickar
+952|Dela filen
+953|Börjar på en ny fil då och då. Bra för långa inspelningar.
+954|1440p och 4K är för YouTube. Välj 1080p på andra plattformar.
+955|Varje scen är en uppsättning av din sändning. Klicka för att byta. Högerklicka för fler val.
+956|Allt i den här scenen. Ögat visar eller döljer. Andra scener ändras inte.
+957|Ljuden i sändningen. Klicka på ett namn för filter och effekter.
+958|Titeln och spelet som tittarna ser på plattformen.
+959|Var sändningen visas. Du kan slå på flera plattformar.
+960|Så här ser sändningen ut. Dra i delarna för att flytta dem.
+961|Stora knappar som gör allt med ett klick: byta scen, spela ljud, spela in.
+962|Hur många sekunder bakåt som hamnar i klippet.
+963|Titeln skrivs ovanpå bilden.
+964|Inställningar för renare röst: mindre brus och jämn volym.
+965|Samma inställningar, för ljud från spel, musik och program.
+966|Ändrar din röst i sändningen: mörk, ljus, robot, monster med mera.
+967|Du hör dig själv medan du justerar. Använd hörlurar mot eko.
+968|Lägger till ett ljud: musik, en mikrofon, ett instrument eller ett program.
+969|Döljer eller visar allt i den här scenen. De andra ändras inte.
+970|En färdig färgfil som ändrar bildens känsla.
+971|Samma filter som i OBS: beskärning, skärpa, färg, chroma key med mera.
+972|Färginställningar du sparat. Klicka för att använda dem igen.
+973|Tar bort fläkt, tangentbord och bakgrundsbrus.
+974|Stänger av ljudet när du inte pratar.
+975|Jämnar ut volymen: sänker det som är för högt.
+976|Hindrar ljudet från att spricka.
+977|Sänker svaga ljud mellan meningarna ännu mer.
+978|Höjer det som är för lågt.
+979|Höjer eller sänker volymen.
+980|Justerar bas, mellanregister och diskant.
+981|Använder en ljudeffekt som finns på datorn.
+982|Ändrar ljusstyrka, kontrast och färg.
+983|Skär av bildens kanter.
+984|Tar bort grön eller blå bakgrund.
+985|Tar bort färgen du väljer.
+986|Tar bort de mörkaste eller ljusaste delarna.
+987|Använder en annan bild för att klippa ut eller blanda.
+988|Gör bilden skarpare.
+989|Låter bilden rulla utan stopp.
+990|Ändrar storlek eller proportion.
+991|Fördröjer lite så att bild och ljud stämmer.
+992|Vänder ljudvågen. Hjälper när två mikrofoner tar ut varandra.
+993|Rättar färgerna i en HDR-bild.
+994|Helsvart
+995|Hav
+996|Skog
+997|Vin
+998|Neon
+999|Kaffe
+1000|Himmel
+1001|Mynta
+1002|Persika
+1003|Sand
+1004|Ångra
+1005|Helskärm
+1006|Dölj från panelen. Ljudet är kvar i sändningen.
+1007|Stäng av ljudet
+1008|Slå på ljudet
+1009|Dolda ljud. Klicka för att ta tillbaka dem.
+1010|Visa alla
+1011|Borta bara från panelen; ljudet är kvar. Klicka på det överstrukna ögat högst upp i Ljud för att ta tillbaka det.
+1012|Minska
+1013|Öka
+1014|Klicka på namnet för filter, effekter och andra inställningar.
+1015|Skicka titeln till sändningen
+1016|Simone, röstassistent
+1017|Säg namnet och önskemålet på portugisiska: “Simone, clipa isso”.
+1018|Svara högt
+1019|Under sändning eller inspelning visas svaret bara på skärmen.
+1020|Expandera
+1021|Avsluta helskärm
+1022|Händer nu
+1023|Hände i streamen
+1024|Nu
+1025|Dra i diagrammet för att se en enda period.
+1026|Nycklarna är krypterade på den här datorn. De andra plattformarna visar inga siffror här än.
+1027|Nedre raden
+1028|Block
+1029|God kväll
+1030|God eftermiddag
+1031|God morgon
+1032|Kanalen hittades inte
+1033|Livligaste chatten
+1034|Google-nyckel
+1035|Nyckeln nekades
+1036|Klicka på ett block och välj färg.
+1037|Så gör du
+1038|Ansluten, ingen stream just nu
+1039|Anslut
+1040|Anslut konton
+1041|Blockets färg
+1042|Temats färg
+1043|Skapa nyckeln
+1044|Skapa en app i LivePix utvecklardel och klistra in ID och hemlighet här.
+1045|Övertoning
+1046|Logga in med Twitch för att räkna tittare.
+1047|Levererat
+1048|Välj färg
+1049|Den här streamen har inte den siffran sparad.
+1050|Skrev i streamen
+1051|Inte ansluten
+1052|Inte live
+1053|Appens bakgrund
+1054|LivePix-ID
+1055|Slå på
+1056|Hela streamen
+1057|Tidigare streamar
+1058|Meddelanden
+1059|Blandade
+1060|Moddar i chatten
+1061|Tittare i snitt
+1062|Siffror
+1063|Diagrammet börjar när du går live.
+1064|Siffrorna har inte kommit än. Det kan ta några minuter.
+1065|Streampanel
+1066|Tittare
+1067|Tittare nu
+1068|Livetittare och följare.
+1069|Tittare i streamen
+1070|Personer i chatten
+1071|Topp
+1072|Tittartopp
+1073|Per minut
+1074|Sidor
+1075|Nät
+1076|Förnyade sin sub
+1077|Streamens hälsa
+1078|LivePix-hemlighet
+1079|Följare
+1080|Ingen stream just nu
+1081|Inget svar
+1082|Din kanal, t.ex. @namn
+1083|Sol
+1084|Ny sub
+1085|Bortskänkta subs
+1086|Subs, gåvor, raids, bits, LivePix och Super Chats syns här direkt.
+1087|Super Chat, medlemmar och tittare. Nyckeln är gratis, på Googles sida.
+1088|Ta bort blockfärgerna
+1089|Blev medlem
+1090|Webbkameran är av
+1091|personer
+1092|Lägst
+1093|Dra för att flytta fältet.
+1094|Huvudfält
+1095|Med namn
+1096|Fältets plats
+1097|I mitten
+1098|Släpp var du vill.
+1099|Fältets storlek
+1100|Fältets knappar
+1101|Lås upp
+1102|Fritt läge
+1103|Fritt läge av. Din layout är sparad.
+1104|Fritt läge: dra ett block och dra i kanterna.
+1105|Ta bort från fältet
+1106|Lås
+1107|Kopiera spelet och öppna sidan
+1108|Kopiera titeln och öppna sidan
+1109|Spelet kopierat. Klistra in det på sidan som öppnades.
+1110|Allmänt spel sparat. Twitch behåller sitt eget.
+1111|Det gick inte att kopiera. Försök igen.
+1112|Jordgloben gäller alla. Klicka på en plattform för egen titel och eget spel.
+1113|Sök spelet på Twitch
+1114|Titeln kopierad. Klistra in den på sidan som öppnades.
+1115|Titel och spel
+1116|Allmän titel sparad. Twitch behåller sin egen.
+1117|Gäller alla plattformar
+1118|Deck i fältet
+1119|Deck är i fältet. Dra i prickarna så svävar det igen.
+1120|Svävande ovanpå allt
+1121|Deckets plats
+1122|I huvudfältet
+1123|På startsidan
+1124|Dra så svävar Deck igen.
+1125|Svävande block i stället för fältet
+1126|Fält vid kanten
+1127|Svävande block
+1128|Block i normal storlek
+1129|Visa blocket
+1130|Fäll ihop blocket
+1131|Byt till fältet
+1132|Byt till det svävande blocket
+1133|Datorljud. Dra för volymen, klicka för att tysta.
+1134|Mikrofon. Dra för volymen, klicka för att tysta.
+1135|Gäster
+1136|Gäst
+1137|Gästens namn
+1138|Skapa länk
+1139|Kopiera länken
+1140|Plats i sändningen
+1141|Fritt
+1142|Rutnät
+1143|I fokus
+1144|Vid sidan
+1145|Är i fokus
+1146|Ljud i sändningen
+1147|Hör i dina hörlurar
+1148|Anslut igen
+1149|Ta bort gästen
+1150|Prata med gästerna
+1151|Byt alla länkar
+1152|Väntar på att gå med
+1153|Inte i sändningen
+1154|I sändningen, utan ljud
+1155|Pratar
+1156|En gäst gick med.
+1157|En gäst lämnade.
+1158|Alla lika stora.
+1159|Bjud in någon först.
+1160|Länken kopierad. Skicka den bara till den personen.
+1161|Gästen borttagen. Länken leder inte längre till sändningen.
+1162|Länkarna bytta. Kopiera och skicka dem igen till var och en.
+1163|Tillåt mikrofonen i fliken som öppnades och låt den vara öppen.
+1164|Sändningen har redan max antal objekt. Ta bort ett för att bjuda in fler.
+1165|Ingen än. Skriv ett namn och skapa den första länken.
+1166|Var och en får sin egen länk och går med via webbläsaren, utan att installera något.
+1167|Anslutningen går direkt från deras dator till din, via VDO.Ninja, en gratis tjänst. Använd hörlurar för att slippa eko.
+1168|Namn i chatten
+1169|Skriv personens namn i Twitch-chatten.
+1170|Klart. Personens meddelanden lyfts fram i chatten.
+1171|Lyfts inte fram i chatten.
+1172|Blockstorlek
+1173|Gränssnittets storlek
+1174|Mycket liten
+1175|Fältets plats
+1176|Fält på sidan
+1177|Fält överst
+1178|Fält nederst
+1179|Fält bredvid Start
+1180|Reservera plats för det
+1181|Fäst vid Start
+1182|Duo
+1183|Välj foto
+1184|Fotot har bytts.
+1185|Foton
+1186|Byt namn
+1187|Det gick inte att öppna fotot.
+1188|Dimma
+1189|Hälsning på startsidan
+1190|Ditt namn
+1191|Ditt namn och livesiffrorna, ovanför panelerna.
+1192|Ditt foto och namn stannar bara på den här datorn.
+1193|Ta bort foto
+1194|Original
+1195|Enkel
+1196|Gränssnitt
+1197|Tillgänglighet
+1198|Färger vid färgblindhet
+1199|Varning
+1200|Normala
+1201|Protanopi
+1202|Deuteranopi
+1203|Tritanopi
+1204|Textstorlek
+1205|Mycket större
+1206|Muspekare
+1207|Enorm
+1208|Från Windows
+1209|Hög kontrast
+1210|Fetare text
+1211|Utan genomskinlighet
+1212|Mindre animation
+1213|Tydligare kontur
+1214|Läs upp
+1215|Skärmtangentbord
+1216|Windows Förstoringsglaset
+1217|Protanopi och deuteranopi: rött och grönt ser lika ut. Tritanopi: blått och gult.
+1218|Markerar den valda knappen tydligt när du använder Tab-tangenten.
+1219|Läser upp det som finns under musen. Rösten spelas i datorns ljud och kan höras i sändningen.
+1220|Öppnas när du klickar för att skriva. Syns aldrig i sändningen.
+1221|Ta bort från listan
+1222|Lägg till plattform
+1223|Håll mikrofonen skarp
+1224|Slå på webbkameran för att välja.
+1225|Dra ramen över mikrofonen eller det som står framför dig. Allt inuti förblir skarpt.
+1226|Ordna
+1227|Mer
+1228|Färre knappar på skärmen
+1229|Flytta upp
+1230|Flytta ner
+1231|Jag förstod inte. Säg det igen.
+1232|Uppfattat.
+1233|Jag hör dig…
+1234|Redo. Du kan prata.
+1235|Windows slutade lyssna. Startar om…
+1236|Ditt Twitch-antal
+1237|Logga in på Twitch för att visa följare.
+1238|Visa introduktionen
+1239|Avsluta sändningen och inspelningen för att se introduktionen.
+1240|Hoppa över
+1241|Nästa
+1242|Välkommen till Belero Stream
+1243|Allt är klart att använda, och du kan göra det till ditt eget. Jag visar varje del på en minut.
+1244|Dina scener
+1245|Varje scen är ett sätt att synas i sändningen. Klicka för att byta och dra för att ändra ordning.
+1246|Så ser sändningen ut
+1247|Det du ser här är det publiken ser. Dra webbkameran och delarna vart du vill.
+1248|Ditt ljud
+1249|Höj och sänk volymen för mikrofon och dator. Klicka på namnet för att ta bort brus eller ändra rösten.
+1250|Där du sänder
+1251|Logga in på Twitch eller klistra in nyckeln för de andra. Ta bort dem du inte använder.
+1252|Allt annat finns här
+1253|Webbkamera, ljud, alternativ och under Mer klipp, Deck och gäster.
+1254|När du är redo
+1255|Den här knappen startar sändningen. Slå på ”Testa utan att synas” för att prova först utan publik.
+1256|Börja
+1257|följare
+1258|Instagram-nyckel
+1259|Instagram-server
+1260|Klicka på Skapa på Instagram och sedan på Livevideo. Kopiera därefter servern och nyckeln.
+1261|Instagram tar emot. Klicka nu på Sänd live på deras webbplats.
+1262|Facebook-nyckel
+1263|Kwai-nyckel
+1264|X-nyckel
+1265|LinkedIn-nyckel
+1266|Facebook-server
+1267|Kwai-server
+1268|X-server
+1269|LinkedIn-server
+1270|Sändningsnyckel
+1271|Sändningsserver
+1272|Öppna sidan
+1273|Du behöver fortfarande starta sändningen på sidan
+1274|Kopiera servern och nyckeln på sidan. Klistra sedan in båda här.
+1275|Orange
+1276|Det här behövs för att sända live
+1277|Twitch kan kräva tvåstegsverifiering för ditt konto.
+1278|Vara 16 år och ha en kanal verifierad via telefon. Första gången kan det dröja.
+1279|Vara 18 år, ha cirka 1 000 följare och en nyckel som TikTok har aktiverat. Nyckeln ändras vid varje sändning.
+1280|Offentligt konto med minst 1 000 följare. Nyckeln finns på webbplatsen, på en dator.
+1281|Konto som är minst 60 dagar gammalt. Sida eller professionell profil med minst 100 följare.
+1282|Minst 500 följare och livetillstånd begärt från Kwai.
+1283|X kan kräva ett Premium-abonnemang.
+1284|Fler än 150 följare eller kontakter och godkänd åtkomst till LinkedIn Live.
+1285|Plattformen kan ändra reglerna.
+1286|Sändningen avslutad
+1287|Visa sändningens panel
+1288|Det gick inte
+1289|Varför det inte gick
+1290|Plattformen nekade nyckeln. Den kan ha ändrats, eller så får ditt konto inte sända än. Hämta nyckeln igen.
+1291|Internet försvann under sändningen och kom inte tillbaka. Kontrollera anslutningen och gå live igen.
+1292|Appen nådde inte plattformen. Kontrollera att internet fungerar och att servern stämmer.
+1293|Sändningen stoppades av ett fel. Gå live igen. Om det upprepas, se nedan vad plattformen kräver.
+1294|Logga in med Twitch eller klistra in nyckeln. Tryck sedan på Gå live.
+1295|Tryck på Hämta min nyckel och kopiera nyckeln på sajten. Appen sparar den själv.
+1296|Tryck på Hämta min nyckel och kopiera servern och nyckeln på sajten. Appen sparar båda själv.
+1297|Kopiera servern och nyckeln på plattformens sajt och klistra in båda här.
+1298|Kick kan kräva tvåstegsverifiering för ditt konto.
+1299|Tar bort mellanrummen mellan blocken, så att mer får plats.
+1300|Sparar de sista sekunderna som en kort video, med ett klick, ett kortkommando eller rösten.
+1301|Dina inspelningar och klipp, redo att ses och redigeras.
+1302|Dra varje block vart du vill och ändra dess storlek.
+1303|Det som visas i sändningen medan du är borta en stund.
+1304|Ingen hör dig medan pausen visas.
+1305|Appen blir en liten rad, så att du kan spela och sända på samma skärm.
+1306|Vänder bilden, som i en spegel.
+1307|Hur suddig bakgrunden bakom dig blir.
+1308|Gör allt i appen större eller mindre. Sändningen ändras inte.
+1309|Färgen på huvudknapparna och på det som är valt.
+1310|De ändrar appens färger. Sändningen ändras inte.
+1311|Mikrofonen som för din röst till sändningen.
+1312|Chattbot
+1313|Svarar på kommandon, skickar meddelanden och tar hand om din Twitch-chatt.
+1314|Den behöver tillåtelse att skriva i din chatt.
+1315|Den öppna chatten tillhör en annan kanal.
+1316|Twitch höll inne botens senaste meddelande.
+1317|Klar. Den skriver från ditt konto.
+1318|Tillåt på Twitch
+1319|Öppna min kanals chatt
+1320|Godkänn Twitch i webbläsaren så att boten kan skriva i chatten.
+1321|Bot på.
+1322|Bot av.
+1323|Twitch tillät inte boten. Tillåt igen.
+1324|Ta hand om chatten
+1325|Ta bort svordomar
+1326|Har en lista på portugisiska, engelska och spanska.
+1327|Andra förbjudna ord
+1328|Ord åtskilda med komma
+1329|Ta bort länkar
+1330|Du, moderatorer och VIP får fortfarande.
+1331|Ta bort skrik och upprepning
+1332|Bara versaler, eller samma meddelande flera gånger.
+1333|Säg till i chatten vid borttagning
+1334|Kommandon
+1335|Nytt kommando
+1336|Tryck för att skriva svaret
+1337|Skriv svaret
+1338|Skriv kommandot och svaret.
+1339|Kommandot finns redan.
+1340|I svaret blir {nome}, {jogo} och {tempo} aktuellt namn, spel och tid.
+1341|Automatiska meddelanden
+1342|Nytt meddelande
+1343|Skriv meddelandet
+1344|Bara live och när någon chattar.
+1345|Var
+1346|Första gången på kanalen
+1347|Välkomsthälsning
+1348|Välkommen, {nome}! Känn dig som hemma.
+1349|Kommandon: {comandos}
+1350|Jag har varit live i {tempo}.
+1351|Sändningen har inte börjat än.
+1352|Spelar nu: {jogo}
+1353|Gillar du det? Följ kanalen så missar du inte nästa sändning.
+1354|{nome}, inga svordomar här, tack.
+1355|{nome}, länkar bara med tillåtelse.
+1356|{nome}, inget skrik eller upprepande, tack.
+1357|Mapp
+1358|Dra hit
+1359|Lägg i mapp
+1360|Ny mapp
+1361|Vad som finns i
+1362|Mappen skapad. Skriv namnet och tryck på Enter.
+1363|I mappen. Nu flyttas de tillsammans.
+1364|Utanför mappen.
+1365|Dölj den här scenen
+1366|Färdiga scener
+1367|Scenen dold. Högerklicka på en scen för att få tillbaka den.
+1368|Scenen är tillbaka i listan.
+1369|Skapa en egen scen först, så att det finns något att byta till.
+1370|Byt scen innan du döljer den här.
+1371|Dolda scener. Klicka för att få tillbaka dem.
+1372|Musikstil
+1373|List
+1374|Snurrande skiva
+1375|Skiva med titel
+1376|Bara omslag
+1377|Omslag med titel
+1378|Bara titel
+1379|Runt omslag med tid
+1380|Tillagt i sändningen. Högerklicka för att ändra musikstilen.
+1381|Profilbild i listen
+1382|Pausad
+1383|Bred
+1384|Kompakt
+1385|Integritet och villkor
+1386|Integritet
+1387|Användarvillkor
+1388|Licenser
+1389|Den här texten är på portugisiska.
+1390|Starta klipp
+1391|Avsluta klipp
+1392|Klipper. Säg “terminar clipe” för att avsluta.
+1393|Inget klipp har startat. Säg “iniciar clipe”.
+1394|Klipper i {}
+1395|Klippet startade inte. Se log.txt.
+1396|Klipper.
+1397|Musik utanför VOD
+1398|Sändning utan musik
+1399|Det här ljudet är musik
+1400|Musiken hörs live och sparas inte i Twitch-VOD:en.
+1401|Musiken sparas i VOD:en igen.
+1402|YouTube sparar sändningen som den sändes. Därför skickas musiken inte dit, men du hör den fortfarande.
+1403|Musiken går till YouTube igen.
+1404|Ljudet hålls utanför VOD och YouTube när alternativet är på under Plattformar.
+1405|Ljudet räknas inte längre som musik.
+1406|Om programmen inte delas upp lämnas allt datorljud utanför.
+1407|Öppnar Simone…
+1408|Tänker…
+1409|Simone är redo. Ropa bara.
+1410|Förstår dig på ditt sätt, med AI
+1411|Du pratar som du vill och hon förstår. Använder 4 GB minne så länge hon är på.
+1412|Ladda ner Simones AI
+1413|Laddar ner Simones AI
+1414|Kontrollerar filerna. Det tar en minut…
+1415|Med AI:n ber du på ditt sätt, på portugisiska: “Simone, muda o jogo para Valorant”. 3,6 GB, gratis. Allt körs på din dator: din röst går inte ut på internet.
+1416|Ladda ner 3,6 GB? Det är gratis.
+1417|Ladda ner
+1418|Jag stoppade. Det som redan laddats ner sparas.
+1419|Radera AI:n från datorn
+1420|Radera Simones AI från den här datorn?
+1421|AI:n har raderats. Du kan ladda ner den igen när du vill.
+1422|Simones AI är redo.
+1423|Den här datorn har för lite minne för AI:n. De färdiga fraserna fungerar fortfarande.
+1424|Det finns inte nog med diskutrymme. Simones AI behöver 6 GB ledigt.
+1425|Internet försvann. Klicka på Ladda ner för att fortsätta där du slutade.
+1426|Filen var felaktig och har raderats. Försök ladda ner igen.
+1427|Nedladdningen stannade. Klicka på Ladda ner för att fortsätta där du slutade.
+1428|Simone öppnades inte. Försök igen.
+1429|Simone hittade inte mikrofonen. Hon försöker igen av sig själv.
+1430|Simones AI öppnades inte. Tills vidare gäller de färdiga fraserna.
+1431|Vill du gå live nu? Säg “sim” eller “não”.
+1432|Vill du verkligen avsluta liven? Säg “sim” eller “não”.
+1433|Okej, jag lät det vara.
+1434|Du är redan live.
+1435|Du är inte live.
+1436|Söker efter spelet på Twitch…
+1437|Livens titel: 
+1438|Livens spel: 
+1439|Scen: 
+1440|Det kan jag inte.
+1441|Version
