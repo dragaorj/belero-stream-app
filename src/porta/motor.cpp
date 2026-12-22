@@ -26,6 +26,7 @@
 #ifdef __APPLE__
 #include <CoreGraphics/CoreGraphics.h>
 #include <mach-o/dyld.h>
+#include <IOSurface/IOSurface.h>
 #else
 #include <fcntl.h>
 #include <linux/videodev2.h>
@@ -981,7 +982,22 @@ obs_source_t *PxCria(const char *id, const char *name, obs_data_t *d, obs_data_t
 					obs_enter_graphics();
 					gs_texrender_t *r = gs_texrender_create(GS_BGRA, GS_ZS_NONE);
 					gs_stagesurf_t *st = gs_stagesurface_create(256, 192, GS_BGRA);
-					for (int k = 0; k < 3; k++) {
+					// [3]: uma imagem do sistema (IOSurface) pintada por nos, sem captura nenhuma. Vazia aqui = a maquina nao sabe desenhar nenhuma delas.
+					gs_texture_t *mine4 = nullptr;
+					{
+						int w4 = 256, h4 = 192, b4 = 4; uint32_t f4 = 'BGRA';
+						CFNumberRef n[4] = {CFNumberCreate(nullptr, kCFNumberIntType, &w4), CFNumberCreate(nullptr, kCFNumberIntType, &h4), CFNumberCreate(nullptr, kCFNumberIntType, &b4), CFNumberCreate(nullptr, kCFNumberSInt32Type, &f4)};
+						const void *ks[4] = {kIOSurfaceWidth, kIOSurfaceHeight, kIOSurfaceBytesPerElement, kIOSurfacePixelFormat};
+						CFDictionaryRef dd = CFDictionaryCreate(nullptr, ks, (const void **)n, 4, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+						IOSurfaceRef io = IOSurfaceCreate(dd);
+						if (io) {
+							IOSurfaceLock(io, 0, nullptr);
+							for (int y = 0; y < h4; y++) for (int x = 0; x < w4; x++) ((uint32_t *)((uint8_t *)IOSurfaceGetBaseAddress(io) + y * IOSurfaceGetBytesPerRow(io)))[x] = 0xFF1060F0;
+							IOSurfaceUnlock(io, 0, nullptr);
+							mine4 = gs_texture_create_from_iosurface(io);
+						}
+					}
+					for (int k = 0; k < 4; k++) {
 						gs_texrender_reset(r);
 						if (!gs_texrender_begin(r, 256, 192)) { say += " sem alvo"; continue; }
 						vec4 cl; vec4_set(&cl, 0.2f, 0.f, 0.f, 1.f);
@@ -990,6 +1006,7 @@ obs_source_t *PxCria(const char *id, const char *name, obs_data_t *d, obs_data_t
 						gs_blend_state_push(); gs_blend_function(GS_BLEND_ONE, GS_BLEND_ZERO);
 						if (k == 0) obs_source_default_render(t);
 						else if (k == 1) obs_source_video_render(t);
+						else if (k == 3) { gs_effect_t *e = obs_get_base_effect(OBS_EFFECT_DEFAULT_RECT); gs_effect_set_texture(gs_effect_get_param_by_name(e, "image"), mine4); while (mine4 && gs_effect_loop(e, "Draw")) gs_draw_sprite(mine4, 0, 1024, 768); }
 						else { gs_effect_t *e = obs_get_base_effect(OBS_EFFECT_SOLID); vec4 v; vec4_set(&v, 0, 1, 0, 1); gs_effect_set_vec4(gs_effect_get_param_by_name(e, "color"), &v); while (gs_effect_loop(e, "Solid")) gs_draw_sprite(nullptr, 0, 1024, 768); }
 						gs_blend_state_pop();
 						gs_texrender_end(r);
@@ -1005,6 +1022,7 @@ obs_source_t *PxCria(const char *id, const char *name, obs_data_t *d, obs_data_t
 					}
 					gs_stagesurface_destroy(st);
 					gs_texrender_destroy(r);
+					if (mine4) gs_texture_destroy(mine4); else say += " sem IOSurface";
 					obs_leave_graphics();
 					blog(LOG_WARNING, "diag: imagem%s", say.c_str());
 				}
