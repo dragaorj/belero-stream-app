@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-Windows.exe"><img src=".github/pagina/baixar-windows.webp" height="52" alt="Baixar para Windows"></a>&nbsp;
-  <a href="https://github.com/dragaorj/belero-stream-app/releases/tag/v0.9.1"><img src=".github/pagina/baixar-mac.webp" height="52" alt="Baixar para Mac (em breve)"></a>&nbsp;
+  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-mac-arm64.dmg"><img src=".github/pagina/baixar-mac.webp" height="52" alt="Baixar para Mac"></a>&nbsp;
   <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/belero-stream_0.9.1_amd64.deb"><img src=".github/pagina/baixar-linux.webp" height="52" alt="Baixar para Linux"></a>
 </p>
 
@@ -99,7 +99,7 @@ Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X e LinkedIn, juntas s
 | Sistema | Arquivo | Precisa de | Situação |
 |---|---|---|---|
 | **Windows** | [instalador .exe](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-Windows.exe), 162 MB | Windows 10 ou 11, de 64 bits | a versão completa |
-| **Mac** | .dmg, em breve [nesta página](https://github.com/dragaorj/belero-stream-app/releases/tag/v0.9.1) | chip Apple (M1 ou mais novo) e macOS 15 ou mais novo | em teste. [Veja como abrir](#abrir-no-mac-pela-primeira-vez) |
+| **Mac** | [.dmg](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-mac-arm64.dmg), 53 MB | chip Apple (M1 ou mais novo) e macOS 15 ou mais novo | em teste. [Veja como abrir](#abrir-no-mac-pela-primeira-vez) |
 | **Linux** | [.deb](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/belero-stream_0.9.1_amd64.deb), 2,5 MB | Ubuntu 26.04 ou mais novo, de 64 bits (Intel ou AMD) | em teste |
 
 <details>
