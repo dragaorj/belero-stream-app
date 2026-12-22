@@ -1,0 +1,37 @@
+# Troca só o pacote do Mac na página de downloads da versão atual. Só roda quando alguém aperta "Run workflow".
+name: Trocar o do Mac
+on:
+  workflow_dispatch:
+    inputs:
+      rodada:
+        description: Número da rodada do Mac (o final do endereço dela)
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  trocar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RODADA: ${{ inputs.rodada }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Conferir e trocar
+        run: |
+          set -euo pipefail
+          versao=$(sed -n 's/^#define VERSAO "\(.*\)"/\1/p' src/versao.h)
+          mkdir troca && cd troca
+          gh run download "$RODADA" -n Belero-Stream-macos-15 -D .
+          dmg=$(ls ./*.dmg | sed 's#^\./##')
+          sha256sum --strict -c ./*.sha256
+          gh release download "v$versao" -p SHA256.txt
+          grep -q " $dmg\$" SHA256.txt # o nome tem de ser o mesmo que já está lá
+          { grep -v " $dmg\$" SHA256.txt; sha256sum "$dmg"; } > novo.txt && mv novo.txt SHA256.txt
+          cat SHA256.txt
+          gh release upload "v$versao" "$dmg" SHA256.txt --clobber
+          gh release edit "v$versao" --notes-file ../.github/pagina/lancamento.md
