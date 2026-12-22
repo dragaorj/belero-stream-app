@@ -1443,3 +1443,42 @@
 1443|Otevře se, když kliknete a chcete psát.
 1444|Tvoje webkamera v okénku nade vším.
 1445|Nahlásit odpověď AI
+1446|Napiš do chatu
+1447|Seskupit
+1448|Uložit do složky
+1449|Seskupeno do složky. Pravým tlačítkem změníš název.
+1450|Ve složce.
+1451|Scény: {}
+1452|Simulace
+1453|Mezi dvě: změní pořadí. Na jinou: seskupí.
+1454|Zastavit simulaci
+1455|Simulovat chat
+1456|Možnosti chatu
+1457|Odeslat
+1458|Slyšela jsem:
+1459|Povol přístup v prohlížeči a piš do chatu i ho spravuj odsud.
+1460|Pro simulaci chatu ukonči vysílání.
+1461|Dobrý večer! Právě jsem tu.
+1462|To byla akce!
+1463|Pozdrav mě!
+1464|Co se dneska hraje?
+1465|Obraz je super.
+1466|Hahaha to snad ne
+1467|Jsem tu poprvé, už sleduju.
+1468|Slyšet je to dobře.
+1469|Tenhle level je fakt těžký.
+1470|Pojď, už jen kousek!
+1471|Ty
+1472|Pomalý režim
+1473|Chat je vidět ve vysílání.
+1474|Chat už není ve vysílání.
+1475|Kdo může psát
+1476|Všichni
+1477|Jen sledující
+1478|Jen odběratelé
+1479|Jen emotikony
+1480|Změnit kanál
+1481|Vymazat zprávy tady
+1482|Zpoždění
+1483|Odpovědět odsud
+1484|Twitch tuhle zprávu zadržel.

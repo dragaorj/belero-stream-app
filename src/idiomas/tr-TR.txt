@@ -1443,3 +1443,42 @@
 1443|Yazmak için tıkladığınızda açılır.
 1444|Web kameran her şeyin üstünde küçük bir pencerede.
 1445|Yapay zekâ yanıtını bildir
+1446|Sohbete yaz
+1447|Grupla
+1448|Klasöre koy
+1449|Bir klasörde gruplandı. Adı değiştirmek için sağ tıkla.
+1450|Klasöre kondu.
+1451|{} sahne
+1452|Simülasyon açık
+1453|İkisinin arasına bırakınca yeri değişir. Birinin üstüne bırakınca gruplanır.
+1454|Simülasyonu durdur
+1455|Sohbeti simüle et
+1456|Sohbet seçenekleri
+1457|Gönder
+1458|Duyduğum:
+1459|Buradan yazmak ve sohbeti yönetmek için tarayıcıda izin ver.
+1460|Sohbeti simüle etmek için yayını bitir.
+1461|İyi akşamlar! Yeni geldim.
+1462|Ne hamleydi ama!
+1463|Bir selam gönder!
+1464|Bugün hangi oyun var?
+1465|Görüntü harika.
+1466|JSJSJS inanamıyorum
+1467|İlk kez geldim, takip ettim bile.
+1468|Ses buradan gayet net.
+1469|Bu bölüm çok zor.
+1470|Hadi, az kaldı!
+1471|Sen
+1472|Yavaş mod
+1473|Sohbet yayında görünüyor.
+1474|Sohbet artık yayında görünmüyor.
+1475|Kimler yazabilir
+1476|Herkes
+1477|Sadece takipçiler
+1478|Sadece aboneler
+1479|Sadece emote
+1480|Kanalı değiştir
+1481|Buradaki mesajları temizle
+1482|Gecikme
+1483|Buradan yanıtla
+1484|Twitch bu mesajı beklemeye aldı.

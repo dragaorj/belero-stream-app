@@ -1443,3 +1443,42 @@
 1443|Opens when you click to type.
 1444|Your webcam in a small window on top of everything.
 1445|Report an AI answer
+1446|Type in chat
+1447|Group
+1448|Put in folder
+1449|Grouped in a folder. Right-click to rename it.
+1450|In the folder.
+1451|{} scenes
+1452|Simulating
+1453|Between two, it moves. On top of another, it groups.
+1454|Stop the simulation
+1455|Simulate the chat
+1456|Chat options
+1457|Send
+1458|I heard:
+1459|Authorize in the browser to chat and moderate from here.
+1460|End the stream to simulate the chat.
+1461|Good evening! Just got here.
+1462|What a play!
+1463|Give me a shoutout!
+1464|What's today's game?
+1465|The picture looks great.
+1466|LMAO no way
+1467|First time here, already followed.
+1468|I can hear you fine from here.
+1469|This level is so hard.
+1470|Let's go, almost there!
+1471|You
+1472|Slow mode
+1473|The chat shows on stream.
+1474|The chat is off the stream.
+1475|Who can chat
+1476|Everyone
+1477|Followers only
+1478|Subscribers only
+1479|Emotes only
+1480|Change channel
+1481|Clear the messages here
+1482|Delay
+1483|Reply from here
+1484|Twitch held this message.

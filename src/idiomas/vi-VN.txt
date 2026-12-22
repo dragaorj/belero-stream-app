@@ -1443,3 +1443,42 @@
 1443|Mở ra khi bạn nhấp để viết.
 1444|Webcam của bạn trong cửa sổ nhỏ trên cùng.
 1445|Báo cáo câu trả lời của AI
+1446|Nhập tin nhắn chat
+1447|Gộp nhóm
+1448|Cho vào thư mục
+1449|Đã gộp vào một thư mục. Bấm chuột phải để đổi tên.
+1450|Đã vào thư mục.
+1451|{} cảnh
+1452|Đang giả lập
+1453|Thả giữa hai cảnh để đổi chỗ. Thả lên cảnh khác để gộp nhóm.
+1454|Dừng giả lập
+1455|Giả lập chat
+1456|Tùy chọn chat
+1457|Gửi
+1458|Đã nghe:
+1459|Cho phép trong trình duyệt để nhắn và quản lý chat từ đây.
+1460|Kết thúc live để giả lập chat.
+1461|Chào buổi tối! Mình mới vào.
+1462|Pha xử lý đỉnh quá!
+1463|Cho mình xin lời chào với!
+1464|Hôm nay chơi game gì thế?
+1465|Hình đẹp quá.
+1466|HAHAHA không tin nổi
+1467|Lần đầu ghé, follow luôn rồi.
+1468|Bên này nghe rõ lắm.
+1469|Màn này khó thật sự.
+1470|Cố lên, sắp được rồi!
+1471|Bạn
+1472|Chế độ chậm
+1473|Chat đang hiện trong live.
+1474|Chat không còn hiện trong live.
+1475|Ai được nhắn
+1476|Mọi người
+1477|Chỉ người theo dõi
+1478|Chỉ người đăng ký
+1479|Chỉ emote
+1480|Đổi kênh
+1481|Xóa tin nhắn ở đây
+1482|Độ trễ
+1483|Trả lời từ đây
+1484|Twitch đã giữ lại tin nhắn này.

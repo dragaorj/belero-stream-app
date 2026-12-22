@@ -1443,3 +1443,42 @@
 1443|S'ouvre quand vous cliquez pour écrire.
 1444|Votre webcam dans une petite fenêtre au-dessus de tout.
 1445|Signaler une réponse de l’IA
+1446|Écris dans le chat
+1447|Grouper
+1448|Mettre dans le dossier
+1449|Groupées dans un dossier. Le clic droit change le nom.
+1450|Dans le dossier.
+1451|{} scènes
+1452|Simulation en cours
+1453|Entre deux, elle se déplace. Sur une autre, elle se groupe.
+1454|Arrêter la simulation
+1455|Simuler le chat
+1456|Options du chat
+1457|Envoyer
+1458|J'ai entendu :
+1459|Autorise dans le navigateur pour écrire et modérer le chat d'ici.
+1460|Arrête le direct pour simuler le chat.
+1461|Bonsoir ! Je viens d'arriver.
+1462|Quelle action !
+1463|Fais-moi un coucou !
+1464|C'est quoi le jeu du jour ?
+1465|L'image est super.
+1466|MDRRR j'y crois pas
+1467|Première fois ici, je follow déjà.
+1468|On t'entend bien d'ici.
+1469|Ce niveau est trop dur.
+1470|Allez, on y est presque !
+1471|Toi
+1472|Mode lent
+1473|Le chat apparaît dans le direct.
+1474|Le chat n'est plus dans le direct.
+1475|Qui peut écrire
+1476|Tout le monde
+1477|Followers seulement
+1478|Abonnés seulement
+1479|Emotes seulement
+1480|Changer de chaîne
+1481|Effacer les messages d'ici
+1482|Délai
+1483|Répondre d'ici
+1484|Twitch a retenu ce message.

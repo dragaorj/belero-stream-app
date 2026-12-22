@@ -69,7 +69,7 @@ static void BotLoad()
 			   {false, L"!discord", L""}, {false, pt ? L"!redes" : L"!social", L""}, {false, pt ? L"!pix" : L"!donate", L""}};
 		bot.note = {{false, 15, Tr(L"Está gostando? Segue o canal para não perder a próxima live.")}};
 	}
-	TwChat(bot.on);
+	TwChat(bot.on || bot.ok); // quem já deixou escrever no chat continua podendo
 }
 // ---------- palavras ----------
 // Tira acento e troca número por letra, para "p0rr4" e "PÔRRA" serem a mesma palavra.
@@ -290,7 +290,7 @@ static void BotGot(const TwResult &r)
 static void BotFlip()
 {
 	bot.on = !bot.on;
-	TwChat(bot.on);
+	TwChat(bot.on || bot.ok); // quem já deixou escrever no chat continua podendo
 	BotSave();
 	if (!bot.on) { if (botWaits) { botWaits = false; TwStop(); } Say(L"Bot desligado."); return; }
 	if (!bot.ok || cfg.twPass.empty()) { BotAsk(); return; }
@@ -302,6 +302,7 @@ static void BotJob(const TwJob &j)
 		if (bot.ok) { bot.ok = false; BotSave(); Say(L"A Twitch não liberou o bot. Permita de novo.", true); }
 		return;
 	}
+	if (j.only) { if (j.code != 200 || !j.view) Say(L"A Twitch segurou essa mensagem.", true); return; }
 	if (j.kind == TW_SAY) botErr = j.code == 200 && j.view ? 0 : 1;
 	Redraw();
 }

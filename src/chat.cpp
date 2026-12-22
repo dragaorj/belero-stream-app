@@ -29,6 +29,10 @@ static std::deque<ChatIn> fresh;
 std::vector<ChatIn> ChatNew() { std::lock_guard<std::mutex> l(mx); std::vector<ChatIn> v(fresh.begin(), fresh.end()); fresh.clear(); return v; }
 void ChatDrop(const std::wstring &id) { if (id.empty()) return; std::lock_guard<std::mutex> l(mx); msgs.erase(std::remove_if(msgs.begin(), msgs.end(), [&](auto &m) { return m.id == id; }), msgs.end()); }
 
+void ChatFake(const std::wstring &who, const std::wstring &text) { std::lock_guard<std::mutex> l(mx); msgs.push_back({who, text, L"sim"}); if (msgs.size() > 60) msgs.pop_front(); }
+void ChatFakeEnd() { std::lock_guard<std::mutex> l(mx); msgs.erase(std::remove_if(msgs.begin(), msgs.end(), [](auto &m) { return m.id == L"sim"; }), msgs.end()); }
+void ChatWipe() { std::lock_guard<std::mutex> l(mx); msgs.clear(); }
+
 // ---------- números da live ----------
 static ChatSum sum;
 static std::set<std::string> people, mods;

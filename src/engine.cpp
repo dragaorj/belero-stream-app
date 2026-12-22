@@ -451,6 +451,15 @@ void LoadCfg()
 	cfg.bgBlur = min(100, max(0, GI(L"fundo_desfoque", 55)));
 	cfg.bgZone = GI(L"nitido", 0) != 0;
 	cfg.scOrd = GS(L"app", L"ordem_cenas"); cfg.scHide = GI(L"cenas_ocultas", 0) & 15;
+	cfg.scFold.clear();
+	{
+		const std::wstring f = GS(L"app", L"cenas_pastas");
+		for (size_t i = 0; i < f.size();) {
+			const size_t e = min(f.find(L';', i), f.size()), a = f.find(L'|', i), b = a == f.npos ? a : f.find(L'|', a + 1);
+			if (b != f.npos && b < e) cfg.scFold.push_back({f.substr(i, a - i), f.substr(b + 1, e - b - 1), f[a + 1] == L'1'});
+			i = e + 1;
+		}
+	}
 	for (int k = 0; k < 3; k++) {
 		const std::wstring z = GS(L"app", (L"painel_tam" + std::to_wstring(k)).c_str());
 		const wchar_t *p = z.c_str();
@@ -565,6 +574,7 @@ static void CfgWrite2()
 		std::wstring gs;
 		for (auto &q : cfg.grp) gs += (gs.empty() ? L"" : L",") + std::to_wstring(q.first) + L":" + std::to_wstring(q.second);
 		PS(L"app", L"grupos", gs); PS(L"app", L"grupos_nomes", NamesNow()); PI(L"tirados", cfg.baseOff); PI(L"cenas_ocultas", cfg.scHide);
+		{ std::wstring f; for (auto &q : cfg.scFold) f += q.in + (q.shut ? L"|1|" : L"|0|") + q.name + L";"; PS(L"app", L"cenas_pastas", f); }
 		PI(L"grupos_fechados", cfg.grpShut); PI(L"barra_previa", cfg.barAt); PS(L"app", L"barra_ordem", cfg.barOrd);
 		int n = (int)cfg.items.size();
 		for (int i = 0; i < n; i++) {
@@ -2054,6 +2064,19 @@ int GrpInto(int e, int g)
 	GrpTidy();
 	return GrpOf(e);
 }
+void OrdSet(const std::vector<int> &front, int e, int g)
+{
+	{
+		std::lock_guard<std::recursive_mutex> k(itemsMx);
+		cfg.z.assign(front.rbegin(), front.rend());
+	}
+	if (g >= 0) {
+		auto &v = cfg.grp;
+		v.erase(std::remove_if(v.begin(), v.end(), [e](const std::pair<int, int> &q) { return q.first == e; }), v.end());
+		if (g) v.push_back({e, g});
+	}
+	GrpTidy();
+}
 std::wstring LayNow()
 {
 	std::wstring s;
@@ -3353,6 +3376,9 @@ bool EngineStart(HWND notify)
 	obs_set_output_source(0, obs_scene_get_source(sets[0].sc));
 	obs_data_t *a = obs_data_create();
 	obs_data_set_string(a, "device_id", "default");
+#ifdef FYW_MEDIR
+	if (GI(L"falsa", 0)) obs_data_set_string(a, "device_id", "nenhum"); // teste não abre o microfone de verdade
+#endif
 	desk = obs_source_create("wasapi_output_capture", "Som do PC", a, nullptr);
 	mic = obs_source_create("wasapi_input_capture", "Microfone", a, nullptr);
 #ifdef FYW_MEDIR

@@ -86,7 +86,7 @@ void TwChat(bool want) { chatWant = want; }
 static void Work(HWND h, int me, bool chat)
 {
 	auto end = [h, me](int s) { if (turn == me) { state = s; PostMessageW(h, WM_TWITCH, 0, 0); } };
-	const std::string id = std::string("client_id=") + CLIENT, scope = "&scopes=" + Esc(std::string("channel:read:stream_key channel:manage:broadcast") + (chat ? " user:write:chat moderator:manage:chat_messages" : "")); // o chat só quando a pessoa liga o bot
+	const std::string id = std::string("client_id=") + CLIENT, scope = "&scopes=" + Esc(std::string("channel:read:stream_key channel:manage:broadcast") + (chat ? " user:write:chat moderator:manage:chat_messages moderator:manage:chat_settings" : "")); // o chat só quando a pessoa liga o bot
 	std::string out, form = id + scope, device, token, fresh;
 	int wait, left;
 	{
@@ -161,6 +161,7 @@ static void Ask(HWND h, TwJob *j)
 		j->code = j->kind == TW_FIND ? Call(L"api.twitch.tv", L"/helix/search/categories?first=12&query=" + W(Esc(U8(j->game))), nullptr, token, out)
 			  : j->kind == TW_SAY  ? Call(L"api.twitch.tv", L"/helix/chat/messages", nullptr, token, out, &body, L"POST")
 			  : j->kind == TW_DEL  ? Call(L"api.twitch.tv", L"/helix/moderation/chat?broadcaster_id=" + W(Esc(uid)) + L"&moderator_id=" + W(Esc(uid)) + L"&message_id=" + W(Esc(U8(j->gameId))), nullptr, token, out, nullptr, L"DELETE")
+			  : j->kind == TW_MODE ? Call(L"api.twitch.tv", L"/helix/chat/settings?broadcaster_id=" + W(Esc(uid)) + L"&moderator_id=" + W(Esc(uid)), nullptr, token, out, j->pic.empty() ? nullptr : &j->pic, j->pic.empty() ? nullptr : L"PATCH")
 			  : j->kind == TW_FACE ? Call(L"api.twitch.tv", L"/helix/users", nullptr, token, out)
 			  : j->kind == TW_NOW  ? Call(L"api.twitch.tv", L"/helix/streams?user_id=" + W(Esc(uid)), nullptr, token, out)
 					     : Call(L"api.twitch.tv", chan, nullptr, token, out, j->kind == TW_SEND ? &body : nullptr);
@@ -183,6 +184,16 @@ static void Ask(HWND h, TwJob *j)
 			obs_data_array_t *v = obs_data_get_array(q.d, "data");
 			obs_data_t *d = obs_data_array_item(v, 0);
 			j->view = d && obs_data_get_bool(d, "is_sent");
+			obs_data_release(d);
+			obs_data_array_release(v);
+		}
+		else if (j->kind == TW_MODE) {
+			obs_data_array_t *v = obs_data_get_array(q.d, "data");
+			obs_data_t *d = obs_data_array_item(v, 0);
+			if (d) {
+				j->slow = obs_data_get_bool(d, "slow_mode") ? (int)obs_data_get_int(d, "slow_mode_wait_time") : 0;
+				j->folOnly = obs_data_get_bool(d, "follower_mode"); j->subOnly = obs_data_get_bool(d, "subscriber_mode"); j->emotes = obs_data_get_bool(d, "emote_mode");
+			} else j->code = 0;
 			obs_data_release(d);
 			obs_data_array_release(v);
 		}

@@ -1443,3 +1443,42 @@
 1443|Opent wanneer je klikt om te typen.
 1444|Je webcam in een klein venster boven alles.
 1445|Een AI-antwoord melden
+1446|Typ in de chat
+1447|Groeperen
+1448|In map zetten
+1449|Gegroepeerd in een map. Klik rechts om de naam te wijzigen.
+1450|In de map gezet.
+1451|{} scènes
+1452|Simulatie loopt
+1453|Tussen twee in: verplaatsen. Boven op een andere: groeperen.
+1454|Simulatie stoppen
+1455|Chat simuleren
+1456|Chatopties
+1457|Versturen
+1458|Gehoord:
+1459|Geef toestemming in de browser om hier te chatten en de chat te beheren.
+1460|Stop de stream om de chat te simuleren.
+1461|Goedenavond! Ben er net.
+1462|Wat een actie!
+1463|Doe me de groeten!
+1464|Welke game is het vandaag?
+1465|Het beeld is top.
+1466|HAHAHA niet te geloven
+1467|Eerste keer hier, volg je al.
+1468|Het geluid is hier prima.
+1469|Dit level is echt moeilijk.
+1470|Kom op, bijna!
+1471|Jij
+1472|Langzame modus
+1473|De chat is te zien in de stream.
+1474|De chat is uit de stream.
+1475|Wie mag chatten
+1476|Iedereen
+1477|Alleen volgers
+1478|Alleen abonnees
+1479|Alleen emotes
+1480|Ander kanaal
+1481|Berichten hier wissen
+1482|Vertraging
+1483|Hier antwoorden
+1484|Twitch heeft dit bericht tegengehouden.

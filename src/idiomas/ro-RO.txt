@@ -1443,3 +1443,42 @@
 1443|Se deschide când dai clic ca să scrii.
 1444|Camera ta într-o fereastră mică deasupra a tot.
 1445|Raportează un răspuns AI
+1446|Scrie în chat
+1447|Grupează
+1448|Pune în dosar
+1449|Grupate într-un dosar. Cu clic dreapta schimbi numele.
+1450|În dosar.
+1451|Scene: {}
+1452|Simulare
+1453|Între două, își schimbă locul. Peste alta, se grupează.
+1454|Oprește simularea
+1455|Simulează chatul
+1456|Opțiuni chat
+1457|Trimite
+1458|Am auzit:
+1459|Autorizează în browser ca să scrii și să ai grijă de chat de aici.
+1460|Oprește live-ul ca să simulezi chatul.
+1461|Bună seara! Abia am ajuns.
+1462|Ce fază!
+1463|Salută-mă și pe mine!
+1464|Ce joc e azi?
+1465|Imaginea e super.
+1466|Hahaha nu-mi vine să cred
+1467|Prima dată aici, deja urmăresc.
+1468|Se aude bine de aici.
+1469|Nivelul ăsta e foarte greu.
+1470|Hai, mai e puțin!
+1471|Tu
+1472|Mod lent
+1473|Chatul apare în live.
+1474|Chatul nu mai e în live.
+1475|Cine poate scrie
+1476|Toată lumea
+1477|Doar urmăritori
+1478|Doar abonați
+1479|Doar emote-uri
+1480|Schimbă canalul
+1481|Șterge mesajele de aici
+1482|Întârziere
+1483|Răspunde de aici
+1484|Twitch a reținut acest mesaj.

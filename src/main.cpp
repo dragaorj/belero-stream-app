@@ -302,7 +302,7 @@ static const wchar_t *PLAT[] = {L"Twitch", L"YouTube", L"Kick", L"TikTok", L"Ins
 static const DWORD PLATC[] = {0xFF9146FF, 0xFFFF0033, 0xFF0B0E0F, 0xFF000000, 0xFFD62976, 0xFF0866FF, 0xFFFF7705, 0xFF000000, 0xFF0A66C2, 0xFF6B7280};
 static_assert(sizeof PLAT / sizeof *PLAT == P_COUNT && sizeof PLATC / sizeof *PLATC == P_COUNT, "plataforma sem nome ou sem cor");
 
-enum { E_KEY0 = 0, E_SRV_KICK = P_COUNT, E_CHAN = E_SRV_KICK + P_COUNT - P_KICK, E_PAUSE, E_TITLE, E_BIT, E_ADD, E_NAME, E_GAME, E_PIXID, E_PIXKEY, E_YTCH, E_YTKEY, E_GUEST, E_BOTA, E_BOTB, E_COUNT };
+enum { E_KEY0 = 0, E_SRV_KICK = P_COUNT, E_CHAN = E_SRV_KICK + P_COUNT - P_KICK, E_PAUSE, E_TITLE, E_BIT, E_ADD, E_NAME, E_GAME, E_PIXID, E_PIXKEY, E_YTCH, E_YTKEY, E_GUEST, E_BOTA, E_BOTB, E_SAY, E_COUNT };
 
 struct Hit { RectF r; std::function<void()> fn; std::function<void(float)> drag; float val; std::wstring id; bool up = false; std::function<void(float, float)> grab = nullptr; bool row = false; };
 
@@ -1372,7 +1372,7 @@ static void EditAt(int i, RectF r)
 	static const wchar_t *CK[] = {L"Chave da Twitch", L"Chave do YouTube", L"Chave da Kick", L"Chave do TikTok", L"Chave do Instagram", L"Chave do Facebook", L"Chave do Kwai", L"Chave do X", L"Chave do LinkedIn", L"Chave da live"};
 	static const wchar_t *CS[] = {L"Servidor da Kick", L"Servidor do TikTok", L"Servidor do Instagram", L"Servidor do Facebook", L"Servidor do Kwai", L"Servidor do X", L"Servidor do LinkedIn", L"Servidor da live"};
 	static_assert(sizeof CK / sizeof *CK == P_COUNT && sizeof CS / sizeof *CS == E_CHAN - E_SRV_KICK, "campo sem dica");
-	const wchar_t *CUE[] = {L"Nome do canal", L"Seu aviso", L"Escreva o título", L"8000", addType == IT_TEXT ? L"Escreva o texto" : L"Cole o endereço", naming == 6000 ? L"Seu nome" : naming > 6000 ? L"Dê um nome" : naming >= 5000 ? L"Nome no chat" : L"Dê um nome", L"Jogo ou categoria", L"ID do LivePix", L"Segredo do LivePix", L"Seu canal, tipo @nome", L"Chave do Google", L"Nome do convidado", L"!comando", botEdit == 2 ? L"Escreva o aviso" : botEdit == 3 ? L"Palavras separadas por vírgula" : L"Escreva a resposta"};
+	const wchar_t *CUE[] = {L"Nome do canal", L"Seu aviso", L"Escreva o título", L"8000", addType == IT_TEXT ? L"Escreva o texto" : L"Cole o endereço", naming == 6000 ? L"Seu nome" : naming > 6000 ? L"Dê um nome" : naming >= 5000 ? L"Nome no chat" : L"Dê um nome", L"Jogo ou categoria", L"ID do LivePix", L"Segredo do LivePix", L"Seu canal, tipo @nome", L"Chave do Google", L"Nome do convidado", L"!comando", botEdit == 2 ? L"Escreva o aviso" : botEdit == 3 ? L"Palavras separadas por vírgula" : L"Escreva a resposta", L"Escreva no chat"};
 	bool empty = !GetWindowTextLengthW(edits[i]) && GetFocus() != edits[i];
 	if (!cut) { editSeen[i] = !empty && !own; editDrawn[i] = !editSeen[i]; editBox[i] = q; }
 	RECT o{};
@@ -2368,7 +2368,7 @@ static void FxOpen(int t);
 std::wstring TrOut(const std::wstring &s) { return Tr(s); }
 static const int NOGRIP = -99;
 static int gripAt = NOGRIP; // peça que pode ser arrastada na lista
-static void OrdGrab(int e, float y);
+static void GrabMark(int e, RectF r, const std::wstring &id);
 static void MenuLock(int e);
 // Vista uma versão só, o cadeado é dela; no Completo, ele pergunta em qual.
 static bool LockSeen(int e) { return cfg.view == 2 ? ElLock(e) != 0 : (ElLock(e) >> (cfg.view == 1) & 1) != 0; }
@@ -2394,15 +2394,14 @@ static void Eye(const std::wstring &id, RectF r, const wchar_t *icon, const std:
 	Glow(id, r, 12, on);
 	const std::wstring over = Bare(hoverId);
 	hovNow.push_back(id + L"a");
-	if (gripAt >= 0 && gripAt != NOGRIP && on && (over == id || over == id + L"a" || over == id + L"k" || over == L"ord" + std::to_wstring(gripAt))) rowEl = gripAt;
-	HoverOn(id, over == id || over == id + L"a" || over == id + L"k" || (gripAt < 0 && gripAt != NOGRIP && over == L"gdes" + std::to_wstring(-gripAt)) || (gripAt >= 0 && gripAt != NOGRIP && gripAt == preEl) || (gripAt != NOGRIP && (over == L"ord" + std::to_wstring(gripAt) || Bare(dragId) == L"ord" + std::to_wstring(gripAt))), r, 12);
+	if (gripAt >= 0 && gripAt != NOGRIP && on && (over == id || over == id + L"a" || over == id + L"k")) rowEl = gripAt;
+	HoverOn(id, over == id || over == id + L"a" || over == id + L"k" || (gripAt < 0 && gripAt != NOGRIP && over == L"gdes" + std::to_wstring(-gripAt)) || (gripAt >= 0 && gripAt != NOGRIP && gripAt == preEl), r, 12);
 	float v = Anim(id + L"~e", on ? 1.f : 0.f);
 	DWORD c = Mix(M().soft, M().text, v);
 	Icon(icon, RectF(r.X + (Lean() ? 7 : gripAt != NOGRIP ? 15 : 10), r.Y, 20, r.Height), 15, c);
 	const RectF all = r;
 	if (gripAt != NOGRIP) {
-		const std::wstring g = L"ord" + std::to_wstring(gripAt);
-		const DWORD d = Bare(hoverId) == g || Bare(dragId) == g ? M().text : Fade(M().faint, Near(curPan));
+		const DWORD d = over == id + L"a" ? M().text : Fade(M().faint, Near(curPan));
 		for (int i = 0; i < 6; i++) Fill(RectF(r.X + (Lean() ? -5 : 5) + (i & 1) * 4.5f, r.Y + r.Height / 2 - 7 + (i / 2) * 5.f, 2.6f, 2.6f), 1.3f, d);
 	}
 	// Qual aparelho está em uso: ao lado quando cabe inteiro, embaixo quando não cabe.
@@ -2447,14 +2446,7 @@ static void Eye(const std::wstring &id, RectF r, const wchar_t *icon, const std:
 	Icon(on ? L"\uE7B3" : L"\uED1A", RectF(r.GetRight() - (Lean() ? 28 : 34), r.Y, 24, r.Height), 15, c);
 	Ring(id, r, 12);
 	Add(id, r, fn);
-	if (gripAt != NOGRIP) {
-		const int e = gripAt;
-		Hit z{RectF(all.X, all.Y, 38, all.Height), nullptr, nullptr, 0, L"ord" + std::to_wstring(e)};
-		z.grab = [e](float, float y) { OrdGrab(e, y); };
-		z.row = true;
-		hits.push_back(z);
-		if (Bare(dragId) == z.id) { Stroke(RectF(all.X + 1, all.Y + 1, all.Width - 2, all.Height - 2), 11, A().bg, 2); }
-	}
+	if (gripAt != NOGRIP) GrabMark(gripAt, all, id + L"a");
 }
 static void SoundTall(RectF r, int e)
 {
@@ -2775,6 +2767,7 @@ static void DropScene(int i)
 		std::wstring o;
 		for (wchar_t c : cfg.scOrd) if (c != L'e' + i) o += c > L'e' + i ? (wchar_t)(c - 1) : c;
 		cfg.scOrd = o;
+		for (auto &f : cfg.scFold) { o.clear(); for (wchar_t c : f.in) if (c != L'e' + i) o += c > L'e' + i ? (wchar_t)(c - 1) : c; f.in = o; }
 	}
 	{ int low = (1 << (4 + i)) - 1; cfg.lockS = (cfg.lockS & low) | (cfg.lockS >> 1 & ~low); }
 	naming = -1;
@@ -2996,6 +2989,16 @@ static void NameDone()
 	t.resize(GetWindowTextW(edits[E_NAME], t.data(), (int)t.size()));
 	while (!t.empty() && iswspace(t.back())) t.pop_back();
 	int i = naming;
+	if (i > 5800 && i < NAME_FOLD) { // pasta de cenas
+		naming = -1;
+		SetFocus(wnd);
+		for (wchar_t &c : t) if (c == L';' || c == L'|' || c < 32) c = L' ';
+		if (i - 5801 < (int)cfg.scFold.size()) cfg.scFold[i - 5801].name = t.substr(0, 24);
+		SaveCfg();
+		Say(L"Pronto, trocado.");
+		Redraw();
+		return;
+	}
 	if (i >= NAME_FOLD && i < 6000) {
 		naming = -1;
 		SetFocus(wnd);
@@ -3845,23 +3848,50 @@ static std::vector<int> SceneSeq(bool all = false)
 	for (int i = 0; i < SceneAll(); i++) put(i);
 	return v;
 }
-static int SceneN() { return (int)SceneSeq().size(); }
-static void SceneMove(int i, int to)
+static int SceneFold(int i) { for (size_t f = 0; f < cfg.scFold.size(); f++) if (cfg.scFold[f].in.find((wchar_t)(L'a' + i)) != std::wstring::npos) return (int)f + 1; return 0; }
+// Quem está na mesma pasta fica junto. Pasta com uma cena só e sem nome dado deixa de existir.
+static void SceneTidy()
 {
-	std::vector<int> v = SceneSeq();
-	const int at = (int)(std::find(v.begin(), v.end(), i) - v.begin());
-	to = max(0, min((int)v.size() - 1, to));
-	if (at >= (int)v.size() || at == to) return;
-	v.erase(v.begin() + at);
-	v.insert(v.begin() + to, i);
+	for (auto &f : cfg.scFold) {
+		std::wstring o;
+		for (wchar_t c : f.in) if (c >= L'a' && c - L'a' < SceneAll() && o.find(c) == o.npos) o += c;
+		f.in = o;
+	}
+	cfg.scFold.erase(std::remove_if(cfg.scFold.begin(), cfg.scFold.end(), [](auto &f) { return f.in.empty() || (f.in.size() < 2 && f.name.empty()); }), cfg.scFold.end());
 	const std::vector<int> all = SceneSeq(true);
-	cfg.scOrd.clear();
-	size_t n = 0; // as ocultas ficam no lugar delas
-	for (int k : all) cfg.scOrd += (wchar_t)(L'a' + (SceneOut(k) ? k : v[n++]));
-	SaveCfg();
-	Redraw();
+	std::wstring o;
+	for (int i : all) {
+		if (o.find((wchar_t)(L'a' + i)) != o.npos) continue;
+		const int f = SceneFold(i);
+		for (int k : all) if (k == i || (f && SceneFold(k) == f)) o += (wchar_t)(L'a' + k);
+	}
+	cfg.scOrd = o;
 }
-static int ScenePos(int i) { const std::vector<int> v = SceneSeq(); return (int)(std::find(v.begin(), v.end(), i) - v.begin()); }
+// As linhas da lista: cenas soltas, pastas e o que está dentro das abertas. key negativo é a pasta.
+struct SceneRow { int key, in; };
+static std::vector<SceneRow> SceneRows()
+{
+	std::vector<SceneRow> v;
+	const std::vector<int> all = SceneSeq();
+	std::vector<bool> put(cfg.scFold.size() + 1);
+	for (int i : all) {
+		const int f = SceneFold(i);
+		if (!f) { v.push_back({i, 0}); continue; }
+		if (put[f]) continue;
+		put[f] = true;
+		v.push_back({-f, 0});
+		if (!cfg.scFold[f - 1].shut) for (int k : all) if (SceneFold(k) == f) v.push_back({k, f});
+	}
+	return v;
+}
+static int SceneRowOf(int i) // a linha da cena; na pasta fechada, a linha dela
+{
+	const auto v = SceneRows();
+	const int f = SceneFold(i);
+	for (size_t n = 0; n < v.size(); n++) if (v[n].key == i || (f && v[n].key == -f && cfg.scFold[f - 1].shut)) return (int)n;
+	return 0;
+}
+static std::wstring SceneFoldName(int f) { const std::wstring &n = cfg.scFold[f - 1].name; return n.empty() ? Tr(L"Pasta") + L" " + std::to_wstring(f) : n; }
 static void SceneShow(int i, bool on)
 {
 	if (on) { cfg.scHide &= ~(1 << i); SaveCfg(); Say(L"Cena de volta na lista."); Redraw(); return; }
@@ -3878,17 +3908,12 @@ static void SceneShow(int i, bool on)
 	Redraw();
 }
 static void MenuScenesBack();
-// Os seis pontinhos: segurar e levar para cima, para baixo ou para o lado.
-static void SceneGrip(int i, RectF r, std::function<int(float, float)> where)
+// Os seis pontinhos só avisam que dá para arrastar: a linha inteira serve para pegar.
+static void SceneGrip(int i, RectF r)
 {
-	const std::wstring g = L"ordc" + std::to_wstring(i);
-	const bool on = Bare(hoverId) == g || Bare(dragId) == g;
+	const bool on = Bare(hoverId) == L"cena" + std::to_wstring(i);
 	const DWORD d = on ? M().text : Fade(M().faint, Near(curPan));
 	for (int k = 0; k < 6; k++) Fill(RectF(r.X + r.Width / 2 - 4 + (k & 1) * 4.5f, r.Y + r.Height / 2 - 7 + (k / 2) * 5.f, 2.6f, 2.6f), 1.3f, d);
-	Hit z{r, nullptr, nullptr, 0, g};
-	z.grab = [i, where](float x, float y) { SceneMove(i, where(x, y)); };
-	z.row = true;
-	hits.push_back(z);
 }
 // O que entra na tela sobe de leve até o lugar, um depois do outro.
 struct Rise {
@@ -3905,6 +3930,8 @@ struct Rise {
 	~Rise() { if (s) G->Restore(s); }
 };
 static std::wstring SceneName(int i) { return i >= 4 ? cfg.mine[i - 4].name : cfg.pad[i].name.empty() ? nm[i] : cfg.pad[i].name; }
+static std::wstring ElName(int e);
+#include "arrasta.inl"
 static std::wstring SceneSub(int i) { return i < 4 ? sb[i] : L"Cena sua"; }
 static void Dashed(RectF r, float rad, DWORD c, float w)
 {
@@ -3917,6 +3944,67 @@ static void Dashed(RectF r, float rad, DWORD c, float w)
 	REAL gap[] = {4, 3};
 	q.SetDashPattern(gap, 2);
 	G->DrawPath(&q, &p);
+}
+static const int NAME_SCF = 5800; // naming: daqui em diante, o nome de uma pasta de cenas
+static void SceneDrop(int key, int to, int how, bool out)
+{
+	std::vector<int> seq = SceneSeq(true);
+	int g;
+	bool with;
+	if (!GrabPlan(seq, SceneFold, key, to, how, out, g, with)) return;
+	cfg.scOrd.clear();
+	for (int i : seq) cfg.scOrd += (wchar_t)(L'a' + i);
+	const wchar_t me = (wchar_t)(L'a' + max(0, key));
+	const int was = key >= 0 ? SceneFold(key) : 0;
+	auto leave = [&] { for (auto &f : cfg.scFold) f.in.erase(std::remove(f.in.begin(), f.in.end(), me), f.in.end()); };
+	if (with) { leave(); cfg.scFold.push_back({std::wstring(1, (wchar_t)(L'a' + to)) + me, L"", false}); }
+	else if (g >= 0 && g != was) { leave(); if (g) cfg.scFold[g - 1].in += me; }
+	SceneTidy();
+	SaveCfg();
+	if (with) Say(L"Agrupadas numa pasta. O botão direito muda o nome.");
+	else if (g > 0 && g != was) Say(L"Dentro da pasta.");
+	else if (!g && was) Say(L"Fora da pasta.");
+}
+// Pelo menu, sem arrastar: d é -1 para cima e 1 para baixo.
+static bool SceneCan(int i, int d) { const int n = SceneRowOf(i); return SceneFold(i) || (d < 0 ? n > 0 : n < (int)SceneRows().size() - 1); }
+static void SceneStep(int i, int d)
+{
+	const auto v = SceneRows();
+	const int n = SceneRowOf(i), f = SceneFold(i);
+	if (f && !(n + d >= 0 && n + d < (int)v.size() && v[n + d].in == f)) { SceneDrop(i, -f, d < 0 ? 1 : 2, false); return; }
+	if (n + d < 0 || n + d >= (int)v.size()) return;
+	const int to = v[n + d].key;
+	if (to < 0) { SceneDrop(i, to, d < 0 ? 1 : 2, false); return; }
+	SceneDrop(i, v[n + d].in ? -v[n + d].in : to, d < 0 ? 1 : 2, false);
+}
+// A linha de uma pasta de cenas. Um clique abre e fecha.
+static void SceneFolder(int f, RectF r, float rad, int size, DWORD fg, DWORD sub) // size: 0 pequena, 1 média, 2 grande
+{
+	const std::wstring id = L"cpas" + std::to_wstring(f);
+	auto &q = cfg.scFold[f - 1];
+	if (naming == NAME_SCF + f) { EditAt(E_NAME, size == 2 ? RectF(r.X, r.Y + (r.Height - 44) / 2, r.Width, 44) : r); return; }
+	Hover(id, r, rad);
+	const float at = Anim(id + L"~s", q.shut ? 0.f : 1.f, 260), dd = 2.4f - 4.8f * at, cx = r.GetRight() - 18, cy = r.Y + r.Height / 2;
+	const std::wstring n = std::to_wstring(q.in.size());
+	rawText = !q.name.empty();
+	if (size == 2) {
+		RectF th(r.X + 9, r.Y + (r.Height - 38) / 2, 56, 38);
+		Fill(th, 9, Fade(M().raised, .7f));
+		Icon(L"\uE8B7", th, 18, sub);
+		Txt(SceneFoldName(f), RectF(r.X + 76, r.Y + r.Height / 2 - 19, r.Width - 108, 20), 15, SEMI, fg);
+		rawText = false;
+		const std::wstring t = Tr(L"{} cenas");
+		Txt(t.substr(0, t.find(L"{}")) + n + t.substr(min(t.size(), t.find(L"{}") + 2)), RectF(r.X + 76, r.Y + r.Height / 2 + 1, r.Width - 108, 18), 13, REG, sub);
+	} else {
+		if (size) Icon(L"\uE8B7", RectF(r.X + 12, r.Y, 22, r.Height), 15, sub);
+		Txt(SceneFoldName(f), RectF(r.X + (size ? 46 : 14), r.Y, r.Width - (size ? 74 : 40), r.Height), size ? 14.f : 12.f, SEMI, fg);
+		rawText = false;
+	}
+	Pen pn(Color(sub), 1.6f);
+	PointF pt[] = {{cx - 4, cy - dd}, {cx, cy + dd}, {cx + 4, cy - dd}};
+	G->DrawLines(&pn, pt, 3);
+	Ring(id, r, rad);
+	Add(id, r, [f] { if (f <= (int)cfg.scFold.size()) cfg.scFold[f - 1].shut = !cfg.scFold[f - 1].shut; SaveCfg(); Redraw(); });
 }
 // O último lugar: criar uma cena, ou o campo do nome quando ela acaba de nascer.
 static void NewSceneAt(RectF r, float rad)
@@ -3938,26 +4026,39 @@ static void ScenesSmall(RectF L)
 	Panel(L);
 	Txt(L"Cenas", RectF(L.X + 20, L.Y + 12, 160, 30), 20, SEMI, M().text);
 	int cur = SceneCur();
+	const auto rows = SceneRows();
+	const int N = (int)rows.size();
 	float w = (L.Width - 32) / 2;
-	NewSceneAt(RectF(L.X + 12 + (SceneN() % 2) * (w + 8), L.Y + 52 + (SceneN() / 2) * 44, w, 38), 12);
-	const std::vector<int> seq = SceneSeq();
-	for (int n = 0; n < (int)seq.size(); n++) {
-		const int i = seq[n];
+	NewSceneAt(RectF(L.X + 12 + (N % 2) * (w + 8), L.Y + 52 + (N / 2) * 44, w, 38), 12);
+	for (int n = 0; n < N; n++) {
+		const int i = rows[n].key;
 		RectF r(L.X + 12 + (n % 2) * (w + 8), L.Y + 52 + (n / 2) * 44, w, 38);
+		if (i < 0) {
+			const bool here = cfg.scFold[-i - 1].shut && SceneFold(cur) == -i;
+			Fill(r, 12, here ? SelBg() : M().raised);
+			SceneFolder(-i, r, 12, 0, here ? SelFg() : M().text, here ? SelFg() : M().soft);
+			GrabPut(1, i, 0, r, L"cpas" + std::to_wstring(-i), true, !cfg.scFold[-i - 1].shut);
+			GrabDim(1, i, r, 12);
+			continue;
+		}
 		std::wstring id = L"cena" + std::to_wstring(i);
 		Fill(r, 12, cur == i ? SelBg() : M().block);
+		if (rows[n].in) Fill(RectF(r.X + 5, r.Y + 10, 2, 18), 1, cur == i ? SelFg() : M().faint);
 		Hover(id, r, 12);
 		Txt(SceneName(i), RectF(r.X + 20, r.Y, w - 28, 38), 12, SEMI, cur == i ? SelFg() : M().text, 1);
 		Ring(id, r, 12);
 		Add(id, r, [i] { PickScene(i); });
-		SceneGrip(i, RectF(r.X, r.Y + 3, 22, 32), [=](float mx, float my) { return 2 * (int)floorf((my - L.Y - 52) / 44) + (mx > L.X + L.Width / 2); });
+		SceneGrip(i, RectF(r.X, r.Y + 3, 22, 32));
+		GrabPut(1, i, rows[n].in, r, id, true);
+		GrabDim(1, i, r, 12);
 	}
 }
 static float ScenesPanel(RectF L)
 {
 	Dye dye(L"p0");
 	float lw = L.Width;
-	int n = SceneN(), cur = SceneCur();
+	const auto rows = SceneRows();
+	int n = (int)rows.size(), cur = SceneCur();
 	// Muitas cenas ou pouca altura: as linhas encolhem e, no fim, viram duas colunas.
 	bool big = 58 + n * 66 + 50 + 190 <= L.Height;
 	if (!big && 58 + n * 48 + 50 + 190 > L.Height) { ScenesSmall(L); return L.Y + 52 + (n / 2 + 1) * 44 + 8; }
@@ -3965,14 +4066,21 @@ static float ScenesPanel(RectF L)
 	Title(L"Cenas", L.X + 20, L.Y + 12, 110);
 	RoundIcon(L"trocab", RectF(L.GetRight() - 84, L.Y + 11, 32, 32), L"\uE8AB", [] { confTab = 10; Go(PG_CONF); });
 	if (cfg.scHide && lw >= 250) RoundIcon(L"cenavolta", RectF(L.GetRight() - 124, L.Y + 11, 32, 32), L"\uED1A", MenuScenesBack);
-	float step = big ? 66.f : 48.f, rh = step - 6, y0 = L.Y + 58, at = Anim(L"cenas~y", (float)ScenePos(cur));
-	const std::vector<int> seq = SceneSeq();
-	for (int i = 0; i < n; i++) RowBg(RectF(L.X + 12, y0 + i * step, lw - 24, rh), big ? 16.f : 13.f);
-	Fill(RectF(L.X + 12, y0 + at * step, lw - 24, rh), big ? 16.f : 13.f, SelBg());
+	float step = big ? 66.f : 48.f, rh = step - 6, y0 = L.Y + 58, at = Anim(L"cenas~y", (float)SceneRowOf(cur));
+	for (int i = 0; i < n; i++) { const float d = rows[i].in ? 14.f : 0.f; RowBg(RectF(L.X + 12 + d, y0 + i * step, lw - 24 - d, rh), big ? 16.f : 13.f); if (d) Fill(RectF(L.X + 17, y0 + i * step - 3, 2, step), 1, M().raised); }
+	{ const float d = Anim(L"cenas~d", rows.empty() ? 0.f : rows[SceneRowOf(cur)].in ? 14.f : 0.f); Fill(RectF(L.X + 12 + d, y0 + at * step, lw - 24 - d, rh), big ? 16.f : 13.f, SelBg()); }
 	for (int pos = 0; pos < n; pos++) {
-		const int i = seq[pos];
+		const int i = rows[pos].key;
 		Rise up(pos);
-		RectF r(L.X + 12, y0 + Anim(L"cenay" + std::to_wstring(i), (float)pos, 320) * step, lw - 24, rh);
+		const float in = rows[pos].in ? 14.f : 0.f;
+		RectF r(L.X + 12 + in, y0 + Anim(L"cenay" + std::to_wstring(i), (float)pos, 320) * step, lw - 24 - in, rh);
+		if (i < 0) {
+			const float v = cfg.scFold[-i - 1].shut && SceneFold(cur) == -i ? max(0.f, 1 - fabsf(at - pos)) : 0.f;
+			SceneFolder(-i, r, big ? 16.f : 13.f, big ? 2 : 1, Mix(M().text, SelFg(), v), Mix(M().soft, SelFg(), v));
+			GrabPut(1, i, 0, r, L"cpas" + std::to_wstring(-i), false, !cfg.scFold[-i - 1].shut);
+			GrabDim(1, i, r, big ? 16.f : 13.f);
+			continue;
+		}
 		bool s = cur == i;
 		if (Bare(dragId) == L"ordc" + std::to_wstring(i)) Stroke(RectF(r.X + 1, r.Y + 1, r.Width - 2, r.Height - 2), 15, A().bg, 2);
 		std::wstring id = L"cena" + std::to_wstring(i);
@@ -3994,7 +4102,9 @@ static float ScenesPanel(RectF L)
 		if (SceneShut(i)) Icon(L"\uE72E", RectF(r.GetRight() - 46, r.Y + r.Height / 2 - 9, 18, 18), 10, cur == i ? SelFg() : M().soft);
 		Ring(id, r, 16);
 		Add(id, r, [i] { PickScene(i); });
-		SceneGrip(i, RectF(r.GetRight() - 28, r.Y + (big ? 14.f : 8.f), 28, r.Height - (big ? 28.f : 16.f)), [=](float, float my) { return (int)floorf((my - y0) / step); });
+		SceneGrip(i, RectF(r.GetRight() - 28, r.Y + (big ? 14.f : 8.f), 28, r.Height - (big ? 28.f : 16.f)));
+		GrabPut(1, i, rows[pos].in, r, id);
+		GrabDim(1, i, r, big ? 16.f : 13.f);
 	}
 	NewSceneAt(RectF(L.X + 12, y0 + n * step, lw - 24, 42), 14);
 	return y0 + n * step + 54;
@@ -4006,15 +4116,22 @@ static void ScenesRow(RectF L)
 	Panel(L);
 	Txt(L"Cenas", RectF(L.X + 20, L.Y + 12, 160, 30), 20, SEMI, M().text);
 	int cur = SceneCur();
-	int n = SceneN();
-	float w = (L.Width - 24 - n * 8) / (n + 1), y = L.Y + 52, ch = min(120.f, max(60.f, L.Height - 64)), cy = (ch - 60) / 2, at = Anim(L"cenas~x", (float)ScenePos(cur));
-	const std::vector<int> seq = SceneSeq();
+	const auto rows = SceneRows();
+	int n = (int)rows.size();
+	float w = (L.Width - 24 - n * 8) / (n + 1), y = L.Y + 52, ch = min(120.f, max(60.f, L.Height - 64)), cy = (ch - 60) / 2, at = Anim(L"cenas~x", (float)SceneRowOf(cur));
 	for (int i = 0; i < n; i++) RowBg(RectF(L.X + 12 + i * (w + 8), y, w, ch), 16);
 	Fill(RectF(L.X + 12 + at * (w + 8), y, w, ch), 16, SelBg());
 	for (int pos = 0; pos < n; pos++) {
-		const int i = seq[pos];
+		const int i = rows[pos].key;
 		RectF r(L.X + 12 + Anim(L"cenax" + std::to_wstring(i), (float)pos, 320) * (w + 8), y, w, ch);
-		if (Bare(dragId) == L"ordc" + std::to_wstring(i)) Stroke(RectF(r.X + 1, r.Y + 1, r.Width - 2, r.Height - 2), 15, A().bg, 2);
+		if (i < 0) {
+			const float v = cfg.scFold[-i - 1].shut && SceneFold(cur) == -i ? max(0.f, 1 - fabsf(at - pos)) : 0.f;
+			SceneFolder(-i, r, 16, 0, Mix(M().text, SelFg(), v), Mix(M().soft, SelFg(), v));
+			GrabPut(1, i, 0, r, L"cpas" + std::to_wstring(-i), true, !cfg.scFold[-i - 1].shut);
+			GrabDim(1, i, r, 16);
+			continue;
+		}
+		if (rows[pos].in) Fill(RectF(r.X + 14, r.Y + 5, r.Width - 28, 2), 1, M().faint);
 		std::wstring id = L"cena" + std::to_wstring(i);
 		Hover(id, r, 16);
 		float v = max(0.f, 1 - fabsf(at - pos));
@@ -4023,7 +4140,9 @@ static void ScenesRow(RectF L)
 		if (SceneShut(i)) Icon(L"\uE72E", RectF(r.GetRight() - 46, r.Y + r.Height / 2 - 9, 18, 18), 10, cur == i ? SelFg() : M().soft);
 		Ring(id, r, 16);
 		Add(id, r, [i] { PickScene(i); });
-		SceneGrip(i, RectF(r.GetRight() - 26, r.Y + ch / 2 - 16, 26, 32), [=](float mx, float) { return (int)floorf((mx - L.X - 12) / (w + 8)); });
+		SceneGrip(i, RectF(r.GetRight() - 26, r.Y + ch / 2 - 16, 26, 32));
+		GrabPut(1, i, rows[pos].in, r, id, true);
+		GrabDim(1, i, r, 16);
 	}
 	NewSceneAt(RectF(L.X + 12 + n * (w + 8), y, w, ch), 16);
 }
@@ -4067,64 +4186,25 @@ static void SceneLock()
 	SaveCfg();
 	Redraw();
 }
-// As peças da lista, de cima para baixo: em cima fica na frente.
-struct OrdRow { int key, in; float y; }; // key negativo é a pastinha; in é o grupo em que a linha está
-static std::vector<OrdRow> ordRows;
-static float ordEnd;
-static int ordDrop = -1; // ao soltar: a pasta em que a peça entra; 0 sai da dela
-static bool ordUp;
 static bool GrpSeen(int g);
-static void OrdPut(int e)
+static void GrabMark(int e, RectF r, const std::wstring &id)
 {
-	const int g = ordDrop;
-	ordDrop = -1;
-	if (g > 0) { GrpInto(e, g); Say(L"Dentro da pasta. Agora elas andam juntas."); }
-	else if (g == 0) {
-		int o = -1;
-		for (auto &q : cfg.grp) if (q.second == GrpOf(e) && q.first != e) o = q.first;
-		GrpLeave(e);
-		if (ordUp && o >= 0) ElOrder(e, GrpOf(o) ? -GrpOf(o) : o);
-		Say(L"Fora da pasta.");
-	}
-	ApplyScene();
+	GrabPut(0, e, e < 0 ? 0 : GrpOf(e), r, id, false, e < 0 && GrpSeen(-e) && !(cfg.grpShut >> -e & 1));
+	GrabDim(0, e, r, 12);
 }
-static void OrdGrab(int e, float y)
+static void PieceDrop(int key, int to, int how, bool out)
 {
-	// Em cima de uma pasta, a peça entra nela ao soltar; para fora da sua, ela sai.
-	ordDrop = -1;
-	if (e >= 0) {
-		const int mine = GrpOf(e);
-		int out = -1;
-		for (size_t i = 0; i < ordRows.size(); i++) if (ordRows[i].key < 0) {
-			const int g = -ordRows[i].key;
-			size_t n = i + 1;
-			while (n < ordRows.size() && ordRows[n].in == g) n++;
-			const float a = ordRows[i].y, b = n < ordRows.size() ? ordRows[n].y : ordEnd;
-			if (g == mine) { if (y < a + 8 || y > b + 4) { out = 0; ordUp = y < a + 8; } }
-			else if (y > a + 6 && y < b - 12) { ordDrop = g; return; }
-		}
-		if (out == 0) { ordDrop = 0; return; }
-	}
-	// Só os vizinhos do mesmo nível: dentro da pastinha, as peças dela; fora, as soltas e as pastinhas.
-	struct B { int key; float a, b; };
-	std::vector<B> v;
-	int in = -1, me = -1;
-	for (auto &r : ordRows) if (r.key == e) in = r.in;
-	if (in < 0) return;
-	for (size_t i = 0; i < ordRows.size(); i++) {
-		if (ordRows[i].in != in || (ordRows[i].key < 0 && !GrpSeen(-ordRows[i].key))) continue; // pasta vazia não está na pilha
-		size_t n = i + 1;
-		while (n < ordRows.size() && ordRows[n].in != in && ordRows[n].in) n++;
-		if (ordRows[i].key == e) me = (int)v.size();
-		v.push_back({ordRows[i].key, ordRows[i].y, n < ordRows.size() ? ordRows[n].y : ordEnd});
-	}
-	if (me < 0) return;
-	// Troca quando a linha arrastada já cabe no lugar novo: não fica indo e voltando.
-	const float own = v[me].b - v[me].a;
-	int to = me;
-	for (int i = me + 1; i < (int)v.size(); i++) if (y > v[i].b - own + 22) to = i;
-	if (to == me) for (int i = me - 1; i >= 0; i--) if (y < v[i].a + 22) to = i;
-	if (to != me) ElOrder(e, v[to].key);
+	std::vector<int> seq(cfg.z.rbegin(), cfg.z.rend()); // na lista, em cima fica na frente
+	int g;
+	bool with;
+	const int was = key >= 0 ? GrpOf(key) : 0;
+	if (!GrabPlan(seq, GrpOf, key, to, how, out, g, with)) return;
+	OrdSet(seq, key, with ? -1 : g);
+	if (with) { GrpJoin(key, to); Say(L"Agrupados. Agora eles andam juntos."); }
+	else if (g > 0 && g != was) Say(L"Dentro da pasta. Agora elas andam juntas.");
+	else if (!g && was) Say(L"Fora da pasta.");
+	ApplyScene();
+	SaveCfg();
 }
 static std::wstring ElName(int e)
 {
@@ -4213,6 +4293,7 @@ static void Sources(RectF L, float y)
 	y += 40;
 	if (rest && !PanOn(HOST0 + 3)) { EditAt(E_PAUSE, RectF(L.X + 12, y, lw - 24, 42)); y += 48; } // com o painel Pausa na home, o campo já está lá
 	RectF view(L.X + 4, y, lw - 8, max(1.f, L.GetBottom() - 8 - y));
+	grabView = GrabWin(view);
 	size_t from = hits.size();
 	Region was;
 	G->GetClip(&was);
@@ -4231,7 +4312,6 @@ static void Sources(RectF L, float y)
 			else {
 				lockAt = shotRow ? E_SHOT : e >= 0 && !(mine && SndOnly(mine->type)) ? e : -1;
 				gripAt = who >= 0 && !(mine && SndOnly(mine->type)) ? who : NOGRIP;
-				if (gripAt != NOGRIP) ordRows.push_back({who, GrpOf(who), y});
 				Eye(id, RectF(x, y, w, 38), icon, t, on, fn, open, sub);
 				lockAt = -1;
 				gripAt = NOGRIP;
@@ -4271,7 +4351,6 @@ static void Sources(RectF L, float y)
 		Add(id, r, fn);
 	};
 	// A lista mostra as camadas: o que está em cima fica na frente. A tela é sempre o fundo; os sons vêm por último.
-	ordRows.clear();
 	auto item = [&](int id) {
 		const Item *q0 = ItemOf(id);
 		if (!q0) return;
@@ -4288,10 +4367,8 @@ static void Sources(RectF L, float y)
 			if (naming == NAME_FOLD + gr) EditAt(E_NAME, RectF(x, y, w, 38));
 			else {
 				gripAt = -gr;
-				ordRows.push_back({-gr, 0, y});
 				Eye(L"gru" + std::to_wstring(gr), RectF(x, y, w, 38), L"\uE8B7", FolderText(gr), on, [gr, on] { GrpShow(gr, !on); }, [gr] { cfg.grpShut ^= 1 << gr; SaveCfg(); Redraw(); }, none ? L"Arraste para cá" : L"");
 				gripAt = NOGRIP;
-				if (ordDrop == gr && !dragId.empty()) Stroke(RectF(x + 1, y + 1, w - 2, 36), 11, A().bg, 2);
 			}
 		}
 		y += 44;
@@ -4368,7 +4445,6 @@ static void Sources(RectF L, float y)
 	}
 	}
 	x = x0; w = w0;
-	ordEnd = y;
 	if (rest) PauseList(x, y, w);
 	else if (!BaseGone(4)) { shotRow = true; row(L"fTela", L"\uE7F4", cfg.winId.empty() ? L"Tela" : L"Janela", cfg.screenOn && cfg.scene != 1, [] {
 		cfg.screenOn = !(cfg.screenOn && cfg.scene != 1);
@@ -4642,6 +4718,7 @@ static void DashGot(int view, int fol);
 static void TwFaceAsk() { TwJob j; j.kind = TW_FACE; j.pass = cfg.twPass; TwAsk(wnd, j); }
 static void VoiceTalk(const std::wstring &t);
 static void OnTwJobDo(TwJob *p);
+static void ChatModeGot(const TwJob &j);
 // Pedido feito por voz: quando a Twitch responde, a Simone também responde.
 static void OnTwJob(TwJob *p)
 {
@@ -4657,6 +4734,7 @@ static void OnTwJobDo(TwJob *p)
 	if (cfg.twPass.empty()) return; // saiu da conta no meio
 	if (cfg.twPass != j.pass) { cfg.twPass = j.pass; SaveCfg(); }
 	if (j.kind == TW_SAY || j.kind == TW_DEL) { BotJob(j); return; }
+	if (j.kind == TW_MODE) { ChatModeGot(j); return; }
 	if (j.kind == TW_NOW && j.code == 200) { DashGot(j.view, j.fol); return; }
 	if (j.kind == TW_FACE && j.code != 401) { if (!j.pic.empty()) TwFaceGot(j.pic); return; }
 	if (j.code == 401) {
@@ -5114,16 +5192,32 @@ static void PlatSide(RectF P)
 	G->SetClip(&was);
 	if (sideMax) Roll(L"lado", RectF(P.GetRight() - 7, view.Y + 4, 4, view.Height - 8), sideOff / (float)sideMax, view.Height / full, [](float f) { sideOff = (int)(f * sideMax + .5f); });
 }
+static float DrawMark(float x, float y, float h, DWORD c);
+static float ChatFoot(RectF H);
+static void ChatSimSet(bool on);
+static bool chatSim;
+static RectF chatR;
 static void ChatPanel(RectF H)
 {
+	chatR = H;
 	Dye dye(L"p4");
 	float rw = H.Width;
 	Panel(H);
 	Txt(L"Chat da Twitch", RectF(H.X + 20, H.Y + 12, min(200.f, rw - 40 - headPad), 30), page == PG_DASH ? 18.f : 20.f, SEMI, M().text);
 	int cs = ChatState();
-	if (cs) Txt(cs == 2 ? L"Conectado" : L"Conectando", RectF(H.X + 20, H.Y + 14, rw - 40 - headPad, 26), 12, REG, cs == 2 ? M().ok : M().warn, 2);
-	RectF msgsR(H.X + 20, H.Y + 48, rw - 40, H.Height - 48 - 68);
+	const float hx = H.GetRight() - 12 - headPad - 32;
+	RoundIcon(L"chatsim", RectF(hx, H.Y + 11, 32, 32), chatSim ? L"\uE71A" : L"\uE768", [] { ChatSimSet(!chatSim); });
+	if ((cs || chatSim) && hx - H.X - 26 > TextW(L"Chat da Twitch", 20, SEMI) + 74) Txt(chatSim ? L"Simulando" : cs == 2 ? L"Conectado" : L"Conectando", RectF(H.X + 20, H.Y + 14, hx - 8 - H.X - 20, 26), 12, REG, cs == 2 && !chatSim ? M().ok : M().warn, 2);
+	const float foot = ChatFoot(H);
+	RectF msgsR(H.X + 20, H.Y + 48, rw - 40, foot - 12 - H.Y - 48);
 	auto ms = ChatGet();
+	{
+		// A marca grande e bem apagada no fundo; com conversa por cima, mais apagada ainda.
+		const bool low = H.Height < 250; // baixo demais: ela ocupa o painel inteiro, atrás de tudo
+		const RectF z = low ? RectF(H.X, H.Y, H.Width, H.Height - 64) : msgsR;
+		const float h = min(min(z.Width * .72f, 330.f) / 1.0643f, z.Height * (low ? .84f : .74f)), a = Anim(L"chat~marca", ms.empty() ? .085f : .045f, 400);
+		if (h > 50) DrawMark(z.X + (z.Width - h * 1.0643f) / 2, z.Y + (z.Height - h) / 2, h, Fade(M().text, a));
+	}
 	if (ms.empty())
 		Txt(cs == 2 ? L"Nenhuma mensagem ainda. Elas aparecem aqui." : L"Escreva o nome do canal embaixo e aperte Enter para ver o chat.", msgsR, 13, REG, M().soft, 0, true);
 	float by = msgsR.GetBottom();
@@ -5146,7 +5240,6 @@ static void ChatPanel(RectF H)
 		if (!guest) Txt(ms[i].who, RectF(msgsR.X + 32, by - h - 18, msgsR.Width - 32, 18), 12, SEMI, M().soft);
 		by -= h + (guest ? 34 : 28);
 	}
-	EditAt(E_CHAN, RectF(H.X + 12, H.GetBottom() - 56, rw - 24, 44));
 }
 // Divisória entre painéis: arraste para redimensionar, botão direito volta ao automático.
 static void Grip(int i, RectF r, std::function<void(float, float)> fn)
@@ -7683,10 +7776,10 @@ static void BarState(float sx, float sw)
 	if (sw < 60) return;
 	const float y = 12;
 	const bool live = AnyLive(), rec = OutState(O_REC) != 0;
-	if (moveP >= 0) {
-		// Enquanto segura um painel, a barra explica o que fazer.
-		const wchar_t *how = L"No meio, troca os dois. Na beirada, divide o espaço.";
-		if (moveP == P_NAV || TextW(how, 14, SEMI) + 40 > sw) how = L"Solte onde quiser.";
+	if (moveP >= 0 || grabOn) {
+		// Enquanto segura um painel ou uma linha, a barra explica o que fazer.
+		const wchar_t *how = grabOn ? L"Entre duas, muda de lugar. Em cima de outra, agrupa." : L"No meio, troca os dois. Na beirada, divide o espaço.";
+		if ((moveP == P_NAV && !grabOn) || TextW(how, 14, SEMI) + 40 > sw) how = L"Solte onde quiser.";
 		RectF t(sx, 14, min(sw, TextW(how, 14, SEMI) + 40), 36);
 		Fill(t, 18, A().bg);
 		Txt(how, RectF(t.X + 14, t.Y, t.Width - 28, 36), 14, SEMI, A().fg, 1);
@@ -7790,6 +7883,8 @@ static std::wstring DotId(int n) { const int p = DOTS[n]; return p == -3 ? L"men
 static int DotCur() { int c = -1; for (int n = 0; n < DOTN; n++) if (DOTS[n] == (page == PG_CONF && confTab == 5 ? -2 : page == PG_CONF && confTab == 14 ? -3 : page)) c = n; return c; }
 static void DotGo(int p)
 {
+	// Clicar de novo no que está aberto fecha.
+	if (page != PG_STUDIO && !fxOn && page == (p < 0 ? PG_CONF : p) && (p >= 0 || confTab == (p == -2 ? 5 : p == -3 ? 14 : -1))) { Go(PG_STUDIO); return; }
 	if (p == -2) { if (page != PG_CONF || confTab != 5) StartFade(); confTab = 5; Go(PG_CONF); }
 	else if (p == -3) { if (page != PG_CONF || confTab != 14) StartFade(); confTab = 14; Go(PG_CONF); }
 	else if (p < 0) OneStart();
@@ -7997,6 +8092,7 @@ static void NavSide(RectF f)
 	act(L"grav", rec ? L"Parar" : L"Gravar", rec ? L"\uE71A" : L"\uE7C8", 0, ToggleRec);
 	act(L"pausa", paused ? L"Voltei" : L"Pausar", paused ? L"\uE768" : L"\uE769", paused ? 1 : 0, [] { SetPause(!paused); });
 	if (cfg.use & 1 && !useRow) { useHid = true; act(L"consumo", L"Consumo do PC", L"\uE9D9", 0, UseOpen); }
+	if (page != PG_STUDIO || fxOn) act(L"volta", L"Voltar", L"\uE72B", 0, [] { if (!FxBack()) Go(PG_STUDIO); });
 	y -= 6;
 	Fill(RectF(f.X + in + 6, y, bw - 12, 1), 0, M().border);
 	const float y0 = f.Y + 26, room = y - 8 - y0, gap = room < 520 ? 4.f : 8.f;
@@ -8047,11 +8143,13 @@ static void NavBar(RectF f, int rows)
 	if (rows == 2) {
 		const float T = (f.Height + 24) / 2, d = T - 30, bh = T - 26, w = f.Width - 28;
 		const bool use = cfg.use & 1 && !useRow;
-		const float one = (w - 16 - (use ? bh + 8 : 0)) / 3.4f;
+		const bool back = page != PG_STUDIO || fxOn;
+		const float one = (w - 16 - (use ? bh + 8 : 0) - (back ? bh + 8 : 0)) / 3.4f;
 		NavGrabAt(RectF(f.X + f.Width / 2 - 20, f.Y, 40, 13), true);
 		DotNav(RectF(f.X + 14, f.Y + 13, w, d), f.GetRight() - 14, d, true);
 		const float y = f.GetBottom() - 12 - bh;
 		float x = f.X + 14;
+		if (back) { RoundIcon(L"volta", RectF(x, y, bh, bh), L"\uE72B", [] { if (!FxBack()) Go(PG_STUDIO); }); x += bh + 8; }
 		if (use) { UseDot(RectF(x, y, bh, bh)); x += bh + 8; }
 		Button(L"pausa", RectF(x, y, one, bh), paused ? L"Voltei" : L"Pausar", paused ? 1 : 0, [] { SetPause(!paused); }, paused ? L"\uE768" : L"\uE769"); x += one + 8;
 		Button(L"grav", RectF(x, y, one, bh), rec ? L"Parar" : L"Gravar", 0, ToggleRec, rec ? L"\uE71A" : L"\uE7C8"); x += one + 8;
@@ -8073,6 +8171,9 @@ static void NavBar(RectF f, int rows)
 	if ((page != PG_STUDIO || fxOn) && bx - f.X > 26 + DotsN() * (big + 8) + 134) {
 		bx -= 134;
 		Button(L"volta", RectF(bx, by, 122, bh), L"Voltar", 0, [] { if (!FxBack()) Go(PG_STUDIO); }, L"\uE72B");
+	} else if (page != PG_STUDIO || fxOn) {
+		bx -= bh + 12;
+		RoundIcon(L"volta", RectF(bx, by, bh, bh), L"\uE72B", [] { if (!FxBack()) Go(PG_STUDIO); });
 	}
 	const float end = DotNav(RectF(f.X + 26, f.Y, f.Width, f.Height), bx - 12 - (cfg.use & 1 && !useRow ? 62 : 0), big, false); // o ícone do consumo tem lugar garantido
 	if (!useRow) UseBar(RectF(f.X, by - 13, f.Width, 76), end + 4, bx - 12);
@@ -8193,12 +8294,10 @@ static float LivePulse()
 	if (cfg.calm || !motion) return 1;
 	return .5f - .5f * cosf((float)(GetTickCount64() % 1800) / 1800.f * 6.2831853f);
 }
-static float DrawLogo(float x, float y, float h)
+static float DrawMark(float x, float y, float h, DWORD c)
 {
 	const float L = 64.377f, T = 93.858f, W = 337.579f, H = 317.168f, k = h / H; // a caixa do desenho dentro do SVG
 	static const PointF P[] = {{229.498f, 164.169f}, {354.962f, 127.151f}, {296.263f, 208.517f}, {363.127f, 261.141f}, {109, 371.362f}};
-	const float live = Anim(L"marca~vivo", liveSince ? 1.f : 0.f, 400);
-	const DWORD c = Mix(DarkMode() ? 0xFFC0FF2C : 0xFF000000, 0xFFFF2C30, live * LivePulse());
 	auto at = [&](PointF p) { return PointF(x + (p.X - L) * k, y + (p.Y - T) * k); };
 	PointF q[5];
 	for (int i = 0; i < 5; i++) q[i] = at(P[i]);
@@ -8210,6 +8309,11 @@ static float DrawLogo(float x, float y, float h)
 	SolidBrush b((Color(c)));
 	G->FillEllipse(&b, o.X - r, o.Y - r, 2 * r, 2 * r);
 	return W * k;
+}
+static float DrawLogo(float x, float y, float h)
+{
+	const float live = Anim(L"marca~vivo", liveSince ? 1.f : 0.f, 400);
+	return DrawMark(x, y, h, Mix(DarkMode() ? 0xFFC0FF2C : 0xFF000000, 0xFFFF2C30, live * LivePulse()));
 }
 // O nome do app, na letra da marca. Devolve a largura.
 static float BrandName(float x, float y, float h, float size, DWORD c)
@@ -8416,7 +8520,12 @@ static void TipNow()
 	else if (at == L"pasta") t = L"Abrir a pasta";
 	else if (at == L"trancac") t = L"Trancar a cena";
 	else if (at == L"ftranca") t = L"Trancar no lugar";
-	else if (at == L"pvolta" || at == L"fxv") t = L"Voltar";
+	else if (at == L"pvolta" || at == L"fxv" || at == L"volta") t = L"Voltar";
+	else if (at == L"fechapag") t = L"Fechar";
+	else if (at == L"chatsim") t = chatSim ? L"Parar a simulação" : L"Simular o chat";
+	else if (at == L"chatops") t = L"Opções do chat";
+	else if (at == L"chatatr") t = L"Atraso da live";
+	else if (at == L"chatvai") t = L"Enviar";
 	else if (at == L"fmais" || !at.compare(0, 6, L"pvmais")) t = L"Aumentar";
 	else if (at == L"fmenos" || !at.compare(0, 7, L"pvmenos")) t = L"Diminuir";
 	else if (at.size() == 6 && !at.compare(0, 5, L"dobra") && iswdigit(at[5])) t = L"Mostrar ou esconder";
@@ -8518,6 +8627,7 @@ static void Kids()
 		if (!IsWindowVisible(pv)) { if (DisplayFresh(k)) ShowWindow(pv, SW_SHOWNA); else { moving = true; SetTimer(wnd, 3, 10, nullptr); } }
 	}
 }
+static RectF pageR, sideR; // a página aberta: clicar fora dela volta para o Estúdio
 static bool HelloOn() { return cfg.hello && page == PG_STUDIO && !fxOn && CH >= 760; }
 static void Paint()
 {
@@ -8525,6 +8635,8 @@ static void Paint()
 	hovNow.clear();
 	MusicLook(DarkMode(), A().bg);
 	hits.clear();
+	grabRows.clear();
+	chatR = RectF();
 	sndSpots.clear();
 	HintShow(paused && !cfg.two && pauseOver.empty() && !PauseTyping());
 	meterRects.clear();
@@ -8588,7 +8700,8 @@ static void Paint()
 	}
 	if (page == PG_CONF && !fxOn) {
 		const float lw = a.Width < 1100 ? 184.f : 212.f;
-		SideNav(RectF(a.X, a.Y, lw, min(a.Height, 860.f)));
+		sideR = RectF(a.X, a.Y, lw, min(a.Height, 860.f));
+		SideNav(sideR);
 		a.X += lw + e;
 		a.Width -= lw + e;
 	}
@@ -8622,6 +8735,12 @@ static void Paint()
 		Rise up(0, 14);
 		if (fxOn) FxPage(a);
 		else pages[page](a);
+		pageR = a;
+		if (page == PG_CONF && !fxOn) {
+			pageR = sideR;
+			pageR.Width = a.GetRight() - pageR.X;
+			RoundIcon(L"fechapag", RectF(a.GetRight() - 46, a.Y + 14, 34, 34), L"\uE711", [] { Go(PG_STUDIO); });
+		}
 	}
 
 	Dye dye(L"barra");
@@ -8638,6 +8757,7 @@ static void Paint()
 	NavMarks();
 
 	skin = nullptr;
+	GrabDraw();
 	TourDraw();
 	UseDraw();
 	ByeDraw();
@@ -9698,8 +9818,13 @@ static void MenuScene(int i)
 {
 	MenuB b;
 	b.add(b.m, L"Mostrar esta cena", [i] { PickScene(i); }, SceneCur() == i);
-	if (ScenePos(i) > 0) b.add(b.m, L"Mover para cima", [i] { SceneMove(i, ScenePos(i) - 1); });
-	if (ScenePos(i) < SceneN() - 1) b.add(b.m, L"Mover para baixo", [i] { SceneMove(i, ScenePos(i) + 1); });
+	if (SceneCan(i, -1)) b.add(b.m, L"Mover para cima", [i] { SceneStep(i, -1); });
+	if (SceneCan(i, 1)) b.add(b.m, L"Mover para baixo", [i] { SceneStep(i, 1); });
+	{
+		const int g = b.sub(L"Agrupar com"), f = SceneFold(i);
+		for (int o : SceneSeq()) if (o != i) { const bool in = f && SceneFold(o) == f; b.add(g, SceneName(o), [i, o, in, f] { if (in) SceneDrop(o, -f, 2, false); else SceneDrop(i, SceneFold(o) ? -SceneFold(o) : o, 3, false); }, in); }
+		if (f) b.add(b.m, L"Tirar do grupo", [i, f] { SceneDrop(i, -f, 2, false); });
+	}
 	if (i != 3) b.add(b.m, L"Trancar a cena", [i] { cfg.lockS ^= 1 << i; Say(SceneShut(i) ? L"Trancado no lugar." : L"Solto para mover."); }, SceneShut(i));
 	{
 		b.add(b.m, L"Esconder tudo", [i] { SceneHide(i); }, SceneBare(i));
@@ -10158,6 +10283,7 @@ static void StudioMenu(void *m)
 #include "convida.inl"
 #include "paineis.inl"
 #include "bot.inl"
+#include "conversa.inl"
 #include "painel.inl"
 #include "perfil.inl"
 #include "acesso.inl"
@@ -11750,6 +11876,7 @@ static LRESULT CALLBACK PreviewProc(HWND h, UINT m, WPARAM w, LPARAM l)
 		DockHide(k);
 		if (mode >= 0) { mode = -1; ReleaseCapture(); SaveCfg(); Redraw(); }
 		// Clicou no texto sem arrastar: escreve ali mesmo.
+		if ((page == PG_CONF || page == PG_LIVE || page == PG_SOUND || page == PG_CLIPS || page == PG_LOOK || page == PG_DECK || page == PG_GUEST) && !framing && !fxOn && fabsf(mx - pressX) + fabsf(my - pressY) < 6 * s) { press = -1; Go(PG_STUDIO); return 0; } // com as opções abertas, um clique na live volta para ela
 		if (press > 0 && fabsf(mx - pressX) + fabsf(my - pressY) < 6 * s && TypeCan(press)) TypeStart(press, k);
 		else if (!press && k == 1 && fabsf(mx - pressX) + fabsf(my - pressY) < 6 * s) MenuStand();
 		press = -1;
@@ -11965,7 +12092,8 @@ static LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l)
 	}
 	if (m == WM_CHAR && (w == VK_TAB || w == VK_RETURN)) {
 		if (w == VK_RETURN) {
-			if (h == edits[E_CHAN]) { ChatConnect(cfg.channel, wnd); SaveCfg(); }
+			if (h == edits[E_CHAN]) { chatChan = false; ChatConnect(cfg.channel, wnd); SaveCfg(); }
+			if (h == edits[E_SAY]) { ChatSay(); return 0; } // o cursor fica para a próxima
 			if (h == edits[E_ADD]) { AddText(); return 0; }
 			if (h == edits[E_NAME]) { NameDone(); return 0; }
 			if (h == edits[E_GUEST]) { GuestAdd(); return 0; }
@@ -12321,8 +12449,11 @@ static void VoiceHeard(int w, bool name)
 	voiceArmed = w == VOICE_WAKE ? Now() : -1e9;
 	toast.clear();
 	VoiceDo(w);
+	// Em voz alta, uma palavra solta soa seca: ela diz o que fez.
+	const wchar_t *did = w == VOICE_CAMON ? L"Pronto, sua webcam está aparecendo." : w == VOICE_CAMOFF ? L"Pronto, escondi a sua webcam." : w == VOICE_BLUR ? L"Pronto, desfoquei o seu fundo." : w == VOICE_CUT ? L"Pronto, tirei o seu fundo." : w == VOICE_BACKN ? L"Pronto, o seu fundo voltou ao normal." : w == VOICE_MUTE ? L"Seu microfone está mudo." : w == VOICE_UNMUTE ? L"Seu microfone está ligado." : w == VOICE_UNDO ? L"Pronto, desfiz a última mudança." : w == VOICE_PLAY || w == VOICE_NEXT || w == VOICE_PREV ? L"" : L"Prontinho, já fiz.";
+	const bool dry = toast.empty() || toast == L"Pronto." || toast == Tr(L"Pronto.");
 	if (toast.empty()) Say(L"Pronto.");
-	if (name || armed) VoiceTalk(toast);
+	if (name || armed) VoiceTalk(dry ? std::wstring(did) : toast);
 }
 // Uma linha da Simone com IA. kind 1: a que está baixando.
 static void SimLine(int kind, const std::wstring &l)
@@ -12350,6 +12481,7 @@ static void SimLine(int kind, const std::wstring &l)
 	static int falls;
 	if (v[0] == L"pronta") { falls = 0; voiceSt = 1; Say(L"Simone pronta. Pode chamar."); }
 	else if (v[0] == L"ouve") { if (voiceSt != 4) voiceSt = _wtoi(at(1).c_str()); }
+	else if (v[0] == L"ouvi") Say(Tr(L"Ouvi:") + L" " + at(1)); // o que ela entendeu, para a pessoa conferir
 	else if (v[0] == L"pensa") voiceSt = 5;
 	else if (v[0] == L"faz") {
 		voiceSt = 1;
@@ -12511,6 +12643,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			ZoneTick();
 			{ static int n; if (++n % 3 == 0) LiveIcon(); }
 			FolTick();
+			ChatSimTick();
 			MusicTick();
 			{
 				static int was = -1;
@@ -12562,6 +12695,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		PreSet(-1); // o mouse está fora da prévia
 		int x = GET_X_LPARAM(l), y = GET_Y_LPARAM(l);
 		if (!dragId.empty()) { DragTo(x, y); return 0; }
+		if (grabDown) { GrabMove(PointF(x / K, y / K)); return 0; }
 		if (barDown >= 0) {
 			if (!barDrag && fabsf(x / K - slotDown.X) + fabsf(y / K - slotDown.Y) > 8) { barDrag = true; SetCursor(Hand(true)); Redraw(); }
 			if (barDrag) BarOver(x / K);
@@ -12653,7 +12787,11 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		SetFocus(h);
 		showFocus = false;
 		Hit *t = At(GET_X_LPARAM(l), GET_Y_LPARAM(l));
-		if (!t) return 0;
+		if (!t) {
+			const PointF p(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K);
+			if (page != PG_STUDIO && page != PG_DASH && !fxOn && !framing && !useOn && tour < 0 && p.Y > TOP && !pageR.Contains(p) && !navR.Contains(p) && !deckBarR.Contains(p) && !useRect.Contains(p) && !chatR.Contains(p)) Go(PG_STUDIO);
+			return 0;
+		}
 		if (!t->grab) { pressId = Bare(t->id); pressAt = Now(); pressPt = PointF(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K); Redraw(); }
 		focusId = t->id;
 		// Clicar num bloco que está meio tapado traz ele para a frente.
@@ -12661,6 +12799,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		slotDown = RectF(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K, 0, 0);
 		if (t->grab) { grabNew = true; dragId = t->id; SetCapture(h); if (t->id.compare(0, 4, L"pega") == 0) SetCursor(Hand(true)); if (Bare(t->id).compare(0, 3, L"cor") == 0 || Bare(t->id).compare(0, 4, L"rola") == 0) DragTo(GET_X_LPARAM(l), GET_Y_LPARAM(l)); return 0; }
 		if (!useOn && page == PG_STUDIO && BarPiece(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K) >= 0) { barDown = BarPiece(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K); barDrag = false; SetCapture(h); return 0; }
+		if (!useOn && GrabPress(Bare(t->id), PointF(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K))) { SetCapture(h); return 0; }
 		if (DotOf(Bare(t->id)) > -9) { dotDown = DotOf(Bare(t->id)); dotDrag = false; SetCapture(h); return 0; }
 		if (t->drag) { dragId = t->id; SetCapture(h); DragTo(GET_X_LPARAM(l), GET_Y_LPARAM(l)); return 0; }
 		auto fn = t->fn;
@@ -12704,6 +12843,16 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			b.add(b.m, L"Desagrupar", [g] { GrpUndo(g); SaveCfg(); Say(L"Grupo desfeito."); });
 			b.show();
 		}
+		else if (id.size() > 4 && !id.compare(0, 4, L"cpas")) {
+			const int f = _wtoi(id.c_str() + 4);
+			if (f < 1 || f > (int)cfg.scFold.size()) return 0;
+			MenuB b;
+			const int in = b.sub(L"O que fica dentro");
+			for (int i : SceneSeq()) { const bool has = SceneFold(i) == f; b.add(in, SceneName(i), [i, f, has] { SceneDrop(i, -f, has ? 2 : 3, false); }, has); }
+			b.add(b.m, L"Mudar o nome", [f] { NameStart(NAME_SCF + f, SceneFoldName(f)); });
+			b.add(b.m, L"Desagrupar", [f] { cfg.scFold.erase(cfg.scFold.begin() + f - 1); SaveCfg(); Say(L"Grupo desfeito."); Redraw(); });
+			b.show();
+		}
 		else if (page == PG_STUDIO && BarPiece(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K) >= 0) {
 			const int i = BarPiece(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K);
 			MenuB b;
@@ -12743,6 +12892,14 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		return 0;
 	}
 	case WM_LBUTTONUP:
+		if (grabDown) {
+			if (grabOn) { GrabDrop(); ReleaseCapture(); return 0; }
+			GrabStop();
+			ReleaseCapture();
+			Hit *t = At(GET_X_LPARAM(l), GET_Y_LPARAM(l));
+			if (t && t->id == focusId && t->fn) { auto fn = t->fn; fn(); }
+			return 0;
+		}
 		if (moveP == P_NAV) { NavPut(navDrop, dropS, dropZ); SlotDrop(); Redraw(); }
 		else if (moveP >= 0) { int a = moveP, b = dropS, z = dropZ; SlotDrop(); SlotMove(a, b, z); Redraw(); }
 		if (barDown >= 0) {
@@ -12763,15 +12920,16 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			if (t && t->id == focusId && t->fn) { auto fn = t->fn; fn(); }
 			return 0;
 		}
-		if (ordDrop >= 0 && !Bare(dragId).compare(0, 3, L"ord")) OrdPut(_wtoi(Bare(dragId).c_str() + 3));
 		if (!dragId.empty()) { dragId.clear(); FreeDrop(); ReleaseCapture(); SaveCfg(); }
 		return 0;
-	case WM_CAPTURECHANGED: ordDrop = -1; dragId.clear(); FreeDrop(); dotDown = -9; dotDrag = false; barDown = -1; barDrag = false; if (moveP >= 0) { SlotDrop(); Redraw(); } return 0;
+	case WM_CAPTURECHANGED: if (grabDown) { GrabStop(); Redraw(); } dragId.clear(); FreeDrop(); dotDown = -9; dotDrag = false; barDown = -1; barDrag = false; if (moveP >= 0) { SlotDrop(); Redraw(); } return 0;
 	case WM_CLIPBOARDUPDATE: OnClipboard(); return 0;
+	case WM_APP + 78: ShowWindow(edits[E_CHAN], SW_SHOWNA); SetFocus(edits[E_CHAN]); SendMessageW(edits[E_CHAN], EM_SETSEL, 0, -1); return 0;
 	case WM_APP + 77: SetFocus(wnd); return 0; // o campo rolou para fora do painel
 	case WM_XBUTTONUP: if (framing) FrameEnd();
 		else if (!FxBack() && !ClosePick() && page != PG_STUDIO) Go(PG_STUDIO); return TRUE;
 	case WM_KEYDOWN: {
+		if (w == VK_ESCAPE && grabDown) { GrabStop(); ReleaseCapture(); Redraw(); return 0; }
 		if (w == VK_ESCAPE && tour >= 0) { TourEnd(); return 0; }
 		if (tour >= 0 && (w == VK_RIGHT || w == VK_LEFT)) { if (w == VK_RIGHT) TourGo(tour + 1); else if (tour > 1) TourGo(tour - 1); return 0; }
 		if (w == VK_ESCAPE && useOn) { useOn = false; StartFade(); Redraw(); return 0; }
@@ -12839,7 +12997,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			else if (i < E_CHAN) cfg.server[P_KICK + i - E_SRV_KICK] = s;
 			else if (i == E_CHAN) cfg.channel = s;
 			else if (i == E_BIT) cfg.cBit = (int)min(60000L, wcstol(s.c_str(), nullptr, 10));
-			else if (i == E_ADD || i == E_NAME || i == E_GUEST || i == E_BOTA || i == E_BOTB) return 0;
+			else if (i == E_ADD || i == E_NAME || i == E_GUEST || i == E_BOTA || i == E_BOTB || i == E_SAY) return 0;
 			else if (i == E_GAME) GameSlot(titOf) = s;
 			else if (i >= E_PIXID && i <= E_YTKEY) { while (!s.empty() && iswspace(s.back())) s.pop_back(); cfg.link[i - E_PIXID] = s; }
 			else if (i == E_TITLE) { TitSlot(titOf) = s; if (!titOf) ApplyScene(); }
@@ -13056,7 +13214,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	wnd = CreateWindowExW(0, L"FywStudio", L"Belero Stream", WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, CW_USEDEFAULT, CW_USEDEFAULT, 1200, 800, nullptr, nullptr, inst, nullptr);
 	dpiK = K = GetDpiForWindow(wnd) / 96.f;
 	for (HWND &pv : preview) pv = CreateWindowExW(0, L"FywPrevia", L"", WS_CHILD, 0, 0, 640, 360, wnd, nullptr, inst, nullptr);
-	const std::wstring val[] = {cfg.channel, cfg.pauseText, cfg.title, std::to_wstring(cfg.cBit), L"", L"", cfg.game, cfg.link[0], cfg.link[1], cfg.link[2], cfg.link[3], L"", L"", L""};
+	const std::wstring val[] = {cfg.channel, cfg.pauseText, cfg.title, std::to_wstring(cfg.cBit), L"", L"", cfg.game, cfg.link[0], cfg.link[1], cfg.link[2], cfg.link[3], L"", L"", L"", L""};
 	for (int i = 0; i < E_COUNT; i++) {
 		edits[i] = CreateWindowExW(0, L"EDIT", (i < P_COUNT ? cfg.key[i] : i < E_CHAN ? cfg.server[P_KICK + i - E_SRV_KICK] : val[i - E_CHAN]).c_str(), WS_CHILD | ES_AUTOHSCROLL | (i < P_COUNT || i == E_PIXKEY || i == E_YTKEY ? ES_PASSWORD : i == E_BIT ? ES_NUMBER : 0), 0, 0, 10, 10, wnd, (HMENU)(INT_PTR)(100 + i), inst, nullptr);
 		SetWindowLongPtrW(edits[i], GWLP_USERDATA, SetWindowLongPtrW(edits[i], GWLP_WNDPROC, (LONG_PTR)EditProc));

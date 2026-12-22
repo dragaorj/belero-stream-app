@@ -1443,3 +1443,42 @@
 1443|Öffnet sich, wenn du zum Schreiben klickst.
 1444|Deine Webcam in einem kleinen Fenster über allem.
 1445|KI-Antwort melden
+1446|Schreib in den Chat
+1447|Gruppieren
+1448|In den Ordner legen
+1449|In einem Ordner gruppiert. Rechtsklick ändert den Namen.
+1450|Im Ordner.
+1451|{} Szenen
+1452|Simulation läuft
+1453|Zwischen zwei: verschieben. Auf eine andere: gruppieren.
+1454|Simulation stoppen
+1455|Chat simulieren
+1456|Chat-Optionen
+1457|Senden
+1458|Gehört:
+1459|Erlaube es im Browser, um hier zu schreiben und den Chat zu moderieren.
+1460|Beende den Stream, um den Chat zu simulieren.
+1461|Guten Abend! Bin gerade erst da.
+1462|Was für ein Spielzug!
+1463|Grüß mich mal!
+1464|Welches Spiel gibt's heute?
+1465|Das Bild ist super.
+1466|Hahaha, ich glaub's nicht
+1467|Zum ersten Mal hier, hab direkt gefolgt.
+1468|Der Ton kommt hier gut an.
+1469|Dieses Level ist echt schwer.
+1470|Los, fast geschafft!
+1471|Du
+1472|Langsamer Modus
+1473|Der Chat ist im Stream zu sehen.
+1474|Der Chat ist nicht mehr im Stream.
+1475|Wer schreiben darf
+1476|Alle
+1477|Nur Follower
+1478|Nur Abonnenten
+1479|Nur Emotes
+1480|Kanal wechseln
+1481|Nachrichten hier leeren
+1482|Verzögerung
+1483|Von hier antworten
+1484|Twitch hat diese Nachricht zurückgehalten.

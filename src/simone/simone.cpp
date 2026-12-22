@@ -27,6 +27,7 @@
 #include "llama.h"
 #include "sherpa.h"
 #include "frases.h"
+#include "fala.h"
 #include "jogos.h"
 
 using Str = std::string;
@@ -57,7 +58,13 @@ static bool IsName(const std::wstring &w)
 {
 	static const wchar_t *N[] = {L"simone", L"simoni", L"simony", L"simon", L"simona", L"cimone", L"simones", L"symone", L"simonne", L"simonetta"};
 	for (auto n : N) if (w == n) return true;
-	return false;
+	// Uma letra trocada, a mais ou a menos ainda é o nome: "semone", "simonee".
+	static const std::wstring T = L"simone";
+	if (w.size() < 5 || w.size() > 7 || !wcschr(L"scxz", w[0])) return false;
+	size_t a = 0, b = 0;
+	while (a < w.size() && a < T.size() && w[a] == T[a]) a++;
+	while (b < w.size() - std::min(a, w.size()) && b < T.size() - std::min(a, T.size()) && w[w.size() - 1 - b] == T[T.size() - 1 - b]) b++;
+	return std::max(w.size(), T.size()) - a - b <= 1;
 }
 // Tira o "Simone" (e um "oi" ou "ei" colado nele) do começo, do fim ou do meio da frase.
 static std::wstring DropName(const std::wstring &t, bool &named)
@@ -67,6 +74,7 @@ static std::wstring DropName(const std::wstring &t, bool &named)
 	std::wstring w;
 	for (wchar_t c : t + L" ") if (c == L' ') { if (!w.empty()) v.push_back(w); w.clear(); } else w += c;
 	for (size_t i = 0; i < v.size();) {
+		if (i + 1 < v.size() && v[i].size() < 4 && IsName(Plain(v[i]) + Plain(v[i + 1]))) { v[i] += v[i + 1]; v.erase(v.begin() + i + 1); } // "si mone"
 		if (!IsName(Plain(v[i]))) { i++; continue; }
 		named = true;
 		const bool stop = i && wcschr(L".!?", v[i].back()); // o nome fechava a frase: a pontuação passa para a palavra de antes
@@ -191,10 +199,10 @@ static const Act ACTS[] = {
 static const char *EX[][2] = {
 	{"troca o jogo pra Fortnite", "jogo: Fortnite"}, {"vou jogar Roblox agora", "jogo: Roblox"}, {"muda pra blaque torne", "jogo: blaque torne"}, {"troca a categoria pra Música", "jogo: Música"},
 	{"título novo, sexta do terror", "titulo: sexta do terror"}, {"já volto, vou pegar um café", "pausar"}, {"vou ali, escreve volto já", "pausar: volto já"},
-	{"tô de volta", "voltar"}, {"oi, voltei gente", "voltar"}, {"já cheguei", "voltar"}, {"embaça meu fundo", "fundo_desfocar"}, {"some com o meu fundo", "fundo_recortar"},
+	{"tô de volta", "voltar"}, {"oi, voltei gente", "voltar"}, {"já cheguei", "voltar"}, {"embaça meu fundo", "fundo_desfocar"}, {"borra o fundo que tá feio", "fundo_desfocar"}, {"some com o meu fundo", "fundo_recortar"},
 	{"esconde minha câmera", "webcam_esconder"}, {"mostra a câmera", "webcam_mostrar"}, {"deixa a música em vinte", "som_volume: 20"}, {"e bota o som em 40%", "som_volume: 40"}, {"abaixa um pouco isso", "som_abaixar"},
 	{"passa essa música", "musica_proxima"}, {"guarda essa jogada", "clipe"}, {"não grava não", "nada: Tudo bem, não vou gravar."}, {"me empresta dinheiro", "nada: Isso eu não sei fazer."},
-	{"compra esse jogo pra mim", "nada: Isso eu não consigo fazer."}, {"tudo bem com você", "conversar: Tudo ótimo! E aí, bora fazer live?"}, {"quanto é dois mais dois", "conversar: Quatro!"},
+	{"compra esse jogo pra mim", "nada: Isso eu não consigo fazer."}, {"tudo bem com você", "conversar: Tudo ótimo por aqui! E você, bora fazer uma live?"}, {"quanto é dois mais dois", "conversar: Dois mais dois dá quatro."},
 	{"conta uma piada", "conversar: Por que o jogo foi ao médico? Porque estava com bug!"}, {"qual o seu nome", "conversar: Sou a Simone, sua assistente de live."}};
 struct Mind {
 	llama_model *m = nullptr;
@@ -244,7 +252,7 @@ struct Mind {
 		}
 		Str list, ex;
 		for (auto &s : scenes) if (!s.empty()) { list += (list.empty() ? "" : "; ") + s; g += "\"cena: " + s + "\" | "; if (ex.empty()) ex = s; }
-		p += "conversar: pergunta ou conversa com a assistente; depois vem uma resposta curta e verdadeira\nnada: não é um pedido, é um pedido para NÃO fazer, ou é algo fora desta lista; depois vem o que dizer\n"
+		p += "conversar: pergunta ou conversa com a assistente; depois vem a resposta verdadeira, como se fala em voz alta: uma frase inteira, simpática e sem abreviar\nnada: não é um pedido, é um pedido para NÃO fazer, ou é algo fora desta lista; depois vem o que dizer\n"
 			"Cenas da pessoa: " + list + "\nPara mostrar uma tela ou câmera sozinha, use cena. Nunca diga que fez algo.\nExemplos:\n";
 		if (!ex.empty()) p += "bota a cena " + ex + " => cena: " + ex + "\n";
 		for (auto &e : EX) p += Str(e[0]) + " => " + e[1] + "\n";
@@ -319,13 +327,15 @@ static void Heard(const Str &raw)
 	}
 	if (p.empty()) { if (named) { armed = Now() + 8; Tell(VOICE_WAKE, true); } return; }
 	for (auto &f : FRASES) for (auto t : f.say) if (t && p == Plain(t)) {
-		if (f.id >= VOICE_WAKE && !open) return;
+		// Estas são curtas demais e aparecem em conversa comum: sem o nome, não valem.
+		if ((f.id >= VOICE_WAKE || f.id == VOICE_CAM || f.id == VOICE_SCREEN || f.id == VOICE_BOTH || f.id == VOICE_BACKN) && !open) return;
 		armed = f.id == VOICE_WAKE ? Now() + 8 : -1e9;
 		Tell(f.id, open);
 		return;
 	}
 	if (!open) return;
 	armed = -1e9;
+	Out("ouvi\t" + U8(said)); // para a pessoa conferir na tela; não fica guardado
 	Out("pensa");
 	const Str r = mind.Ask(U8(said));
 	const size_t c = r.find(": ");
@@ -364,13 +374,13 @@ static void Think()
 static std::mutex sM;
 static std::condition_variable sC;
 static std::deque<std::pair<Str, Str>> says; // o texto e, no teste, o arquivo
-static void Wav(std::vector<char> &o, const SherpaOnnxGeneratedAudio *a)
+static void Wav(std::vector<char> &o, const std::vector<float> &a, DWORD sr)
 {
-	const DWORD n = a->n * 2, sr = a->sample_rate;
+	const DWORD n = (DWORD)a.size() * 2;
 	o.resize(44 + n);
 	auto d = [&](int i, DWORD x) { memcpy(&o[i], &x, 4); };
 	memcpy(&o[0], "RIFF", 4); d(4, 36 + n); memcpy(&o[8], "WAVEfmt ", 8); d(16, 16); d(20, 1 | 1 << 16); d(24, sr); d(28, sr * 2); d(32, 2 | 16 << 16); memcpy(&o[36], "data", 4); d(40, n);
-	for (int i = 0; i < a->n; i++) { const short v = (short)(std::clamp(a->samples[i], -1.f, 1.f) * 32767); memcpy(&o[44 + i * 2], &v, 2); }
+	for (size_t i = 0; i < a.size(); i++) { const short v = (short)(std::clamp(a[i], -1.f, 1.f) * 32767); memcpy(&o[44 + i * 2], &v, 2); }
 }
 static void Speak()
 {
@@ -385,21 +395,35 @@ static void Speak()
 			says.pop_front();
 		}
 		const double t0 = Now();
-		auto *a = S_OfflineTtsGenerate(mouth, t.first.c_str(), 42, 1.0f); // 42: Dora, português do Brasil
-		if (!a || !a->n) { Out("erro\tfala"); continue; }
-		std::vector<char> w;
-		Wav(w, a);
-		const double len = (double)a->n / a->sample_rate;
-		S_DestroyOfflineTtsGeneratedAudio(a);
-		if (!outDir.empty()) {
+		const auto parts = fala::Partes(fala::Dizer(W(t.first)));
+		std::vector<float> all;
+		std::thread play;
+		double first = 0;
+		int rate = 24000;
+		SetPriorityClass(GetCurrentProcess(), NORMAL_PRIORITY_CLASS); // quem perguntou está esperando
+		for (size_t k = 0; k < parts.size() && !quit; k++) {
+			auto *a = S_OfflineTtsGenerate(mouth, U8(parts[k]).c_str(), 42, 1.0f); // 42: Dora, português do Brasil
+			if (!a || !a->n) { Out("erro\tfala"); if (a) S_DestroyOfflineTtsGeneratedAudio(a); continue; }
+			std::vector<float> f(a->samples, a->samples + a->n);
+			rate = a->sample_rate;
+			S_DestroyOfflineTtsGeneratedAudio(a);
+			fala::Pausas(f, rate, k + 1 == parts.size());
+			if (!first) first = Now() - t0;
+			if (!outDir.empty()) { all.insert(all.end(), f.begin(), f.end()); continue; }
+			// Enquanto esta toca, a próxima já vai sendo feita.
+			if (play.joinable()) play.join();
+			mute = Now() + 60; // não obedece à própria voz
+			play = std::thread([f = std::move(f), rate] { std::vector<char> w; Wav(w, f, rate); PlaySoundA(w.data(), nullptr, SND_MEMORY | SND_SYNC | SND_NODEFAULT); });
+		}
+		SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS);
+		if (play.joinable()) { play.join(); mute = Now() + .5; if (armed > t0) armed = Now() + 8; } // o tempo de responder conta do fim da fala
+		if (!outDir.empty() && !all.empty()) {
+			std::vector<char> w;
+			Wav(w, all, rate);
 			const std::wstring f = outDir + L"\\" + (t.second.empty() ? L"simone" + std::to_wstring(num++) + L".wav" : W(t.second));
 			if (FILE *q = _wfopen(f.c_str(), L"wb")) { fwrite(w.data(), 1, w.size(), q); fclose(q); }
-			char b[80]; sprintf_s(b, "teste\tfalou\t%.2f\t%.2f", Now() - t0, len); Out(b);
-			continue;
+			char b[80]; sprintf_s(b, "teste\tfalou\t%.2f\t%.2f", first, (double)all.size() / rate); Out(b);
 		}
-		mute = Now() + len + .6; // não obedece à própria voz
-		PlaySoundA(w.data(), nullptr, SND_MEMORY | SND_SYNC | SND_NODEFAULT);
-		mute = Now() + .5;
 	}
 }
 
@@ -583,10 +607,10 @@ static bool Open(int threads)
 	rc.model_config.transducer.encoder = enc.c_str(); rc.model_config.transducer.decoder = dec.c_str(); rc.model_config.transducer.joiner = joi.c_str();
 	rc.model_config.tokens = tok.c_str(); rc.model_config.num_threads = std::min(4, threads); rc.model_config.provider = "cpu"; rc.model_config.model_type = "nemo_transducer";
 	rc.decoding_method = "greedy_search";
-	const Str km = K + "model.onnx", kv = K + "voices.bin", kt = K + "tokens.txt", kd = K + "espeak-ng-data";
+	const Str km = K + "model.onnx", kv = K + "voices.bin", kt = K + (fala::Sons(W(K)) ? "tokens-pt.txt" : "tokens.txt"), kd = K + "espeak-ng-data";
 	SherpaOnnxOfflineTtsConfig tc{};
 	tc.model.kokoro.model = km.c_str(); tc.model.kokoro.voices = kv.c_str(); tc.model.kokoro.tokens = kt.c_str(); tc.model.kokoro.data_dir = kd.c_str(); tc.model.kokoro.lang = "pt-br"; tc.model.kokoro.length_scale = 1;
-	tc.model.num_threads = std::min(4, threads); tc.model.provider = "cpu"; tc.max_num_sentences = 1; tc.silence_scale = .2f;
+	tc.model.num_threads = std::min(4, threads); tc.model.provider = "cpu"; tc.max_num_sentences = 1; tc.silence_scale = 1; // as pausas quem ajusta é a fala.h
 	const Str vm = D + "\\silero_vad.onnx";
 	SherpaOnnxVadModelConfig vc{};
 	vc.silero_vad.model = vm.c_str(); vc.silero_vad.threshold = .5f; vc.silero_vad.min_silence_duration = .6f; vc.silero_vad.min_speech_duration = .2f; vc.silero_vad.window_size = 512; vc.silero_vad.max_speech_duration = 14;

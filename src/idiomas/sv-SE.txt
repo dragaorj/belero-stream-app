@@ -1443,3 +1443,42 @@
 1443|Öppnas när du klickar för att skriva.
 1444|Din webbkamera i ett litet fönster ovanpå allt.
 1445|Rapportera ett AI-svar
+1446|Skriv i chatten
+1447|Gruppera
+1448|Lägg i mappen
+1449|Grupperade i en mapp. Högerklicka för att byta namn.
+1450|Ligger i mappen.
+1451|{} scener
+1452|Simulerar
+1453|Mellan två: flyttas. Ovanpå en annan: grupperas.
+1454|Stoppa simuleringen
+1455|Simulera chatten
+1456|Chattalternativ
+1457|Skicka
+1458|Hörde:
+1459|Godkänn i webbläsaren för att skriva och sköta chatten härifrån.
+1460|Avsluta sändningen för att simulera chatten.
+1461|God kväll! Kom precis.
+1462|Vilket drag!
+1463|Hälsa till mig!
+1464|Vad är det för spel idag?
+1465|Bilden är grym.
+1466|HAHAHA inte sant
+1467|Första gången här, följer redan.
+1468|Ljudet är bra här.
+1469|Den här banan är jättesvår.
+1470|Kom igen, nästan där!
+1471|Du
+1472|Långsamt läge
+1473|Chatten syns i sändningen.
+1474|Chatten syns inte längre i sändningen.
+1475|Vem får skriva
+1476|Alla
+1477|Bara följare
+1478|Bara prenumeranter
+1479|Bara emotes
+1480|Byt kanal
+1481|Rensa meddelandena här
+1482|Fördröjning
+1483|Svara härifrån
+1484|Twitch höll kvar meddelandet.

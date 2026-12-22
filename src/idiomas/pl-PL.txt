@@ -1443,3 +1443,42 @@
 1443|Otwiera się, gdy klikniesz, aby pisać.
 1444|Twoja kamerka w okienku nad wszystkim.
 1445|Zgłoś odpowiedź AI
+1446|Napisz na czacie
+1447|Grupuj
+1448|Włóż do folderu
+1449|Zgrupowano w folderze. Prawy przycisk zmienia nazwę.
+1450|W folderze.
+1451|Sceny: {}
+1452|Symulacja
+1453|Między dwiema: zmienia miejsce. Na innej: grupuje.
+1454|Zatrzymaj symulację
+1455|Symuluj czat
+1456|Opcje czatu
+1457|Wyślij
+1458|Usłyszałam:
+1459|Zezwól w przeglądarce, aby pisać na czacie i zarządzać nim stąd.
+1460|Zakończ transmisję, aby symulować czat.
+1461|Dobry wieczór! Właśnie wpadłem.
+1462|Ale akcja!
+1463|Pozdrów mnie!
+1464|W co dziś gramy?
+1465|Obraz jest super.
+1466|Hahaha nie wierzę
+1467|Pierwszy raz tutaj, już obserwuję.
+1468|Dobrze słychać.
+1469|Ten poziom jest bardzo trudny.
+1470|Dawaj, już niewiele zostało!
+1471|Ty
+1472|Tryb powolny
+1473|Czat jest widoczny w transmisji.
+1474|Czat zniknął z transmisji.
+1475|Kto może pisać
+1476|Wszyscy
+1477|Tylko obserwujący
+1478|Tylko subskrybenci
+1479|Tylko emotki
+1480|Zmień kanał
+1481|Wyczyść wiadomości tutaj
+1482|Opóźnienie
+1483|Odpowiedz stąd
+1484|Twitch zatrzymał tę wiadomość.

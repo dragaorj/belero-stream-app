@@ -1443,3 +1443,42 @@
 1443|Terbuka saat Anda mengeklik untuk menulis.
 1444|Webcam kamu di jendela kecil di atas segalanya.
 1445|Laporkan jawaban AI
+1446|Tulis di chat
+1447|Kelompokkan
+1448|Simpan ke folder
+1449|Dikelompokkan dalam folder. Klik kanan untuk ganti nama.
+1450|Masuk ke folder.
+1451|{} scene
+1452|Simulasi berjalan
+1453|Di antara dua, pindah tempat. Di atas yang lain, jadi satu folder.
+1454|Hentikan simulasi
+1455|Simulasikan chat
+1456|Opsi chat
+1457|Kirim
+1458|Terdengar:
+1459|Izinkan di browser untuk menulis dan mengurus chat dari sini.
+1460|Akhiri siaran untuk menyimulasikan chat.
+1461|Malam! Baru sampai nih.
+1462|Gila, keren banget mainnya!
+1463|Kirim salam dong!
+1464|Hari ini main game apa?
+1465|Gambarnya bagus banget.
+1466|WKWKWK nggak percaya
+1467|Baru pertama ke sini, langsung follow.
+1468|Suaranya jelas dari sini.
+1469|Level ini susah banget.
+1470|Ayo, dikit lagi!
+1471|Kamu
+1472|Mode lambat
+1473|Chat muncul di siaran.
+1474|Chat tidak lagi muncul di siaran.
+1475|Siapa yang boleh menulis
+1476|Semua orang
+1477|Hanya pengikut
+1478|Hanya subscriber
+1479|Hanya emote
+1480|Ganti kanal
+1481|Bersihkan pesan di sini
+1482|Jeda
+1483|Balas dari sini
+1484|Twitch menahan pesan ini.

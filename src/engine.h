@@ -80,6 +80,8 @@ struct Cfg {
 	bool lean = true, toured = false; // menos botões à vista; boas-vindas já vistas
 	int dashZ[3][7] = {}; // tamanhos puxados no painel da live: larga, média e estreita; 0 é o automático
 	std::wstring scOrd; // a ordem das cenas na lista: uma letra para cada
+	struct SceneFold { std::wstring in, name; bool shut; };
+	std::vector<SceneFold> scFold; // pastas de cenas: in são as letras de quem está dentro
 	bool bgZone = false, platHide[P_COUNT] = {false, false, false, false, false, false, false, true, true, true}; // um pedaço sempre nítido; plataformas fora da lista
 	float bgZ[4] = {.36f, .55f, .64f, 1.f}; // esquerda, alto, direita, baixo, na imagem da câmera
 	int bgMode = 0, bgBlur = 55; // fundo da webcam: 0 normal, 1 desfocado, 2 recortado
@@ -277,6 +279,7 @@ void GrpJoin(int e, int with);
 void GrpLeave(int e);
 void GrpUndo(int g); // desfaz o grupo inteiro
 int GrpNew(const std::wstring &name); // pasta vazia; 0: já tem muitas
+void OrdSet(const std::vector<int> &front, int e, int g); // a pilha inteira, da frente para trás; g: a pasta da peça e, 0 nenhuma, -1 não mexe
 int GrpInto(int e, int g); // devolve o número da pasta depois de arrumar
 std::wstring LayNow(); // camadas, pastas e o que foi tirado: cada cena tem os seus
 void LayRead(const std::wstring &s);
@@ -408,6 +411,9 @@ void ShapePath(Gdiplus::GraphicsPath &p, const Gdiplus::RectF &r, int shape);
 struct ChatMsg { std::wstring who, text, id; };
 struct ChatIn { std::wstring login, name, text, id, room; bool owner, mod, vip, first; }; // para o bot
 std::vector<ChatIn> ChatNew(); // o que chegou desde a última vez
+void ChatFake(const std::wstring &who, const std::wstring &text); // simulação: só aparece aqui
+void ChatFakeEnd();
+void ChatWipe();
 void ChatDrop(const std::wstring &id); // tira uma mensagem da tela
 // O que conta na live: chega pelo chat da Twitch, pelo LivePix e pelo YouTube.
 enum { EV_SUB, EV_RESUB, EV_GIFT, EV_RAID, EV_BITS, EV_PIX, EV_SUPER, EV_MEMBER };
@@ -433,9 +439,9 @@ int ChatState(); // 0 parado, 1 conectando, 2 conectado
 enum { TW_IDLE, TW_OPEN, TW_WAIT, TW_OK, TW_FAIL, TW_LATE, TW_NOKEY };
 struct TwResult { std::wstring code, login, name, key, pass; bool chat = false; /* deixou escrever no chat */ };
 void TwChat(bool want); // a próxima entrada pede também para escrever e apagar no chat
-enum { TW_READ, TW_SEND, TW_FIND, TW_NOW, TW_FACE, TW_SAY /* title: o texto; volta view 1 se saiu */, TW_DEL /* gameId: a mensagem */ };
+enum { TW_READ, TW_SEND, TW_FIND, TW_NOW, TW_FACE, TW_SAY /* title: o texto; volta view 1 se saiu */, TW_DEL /* gameId: a mensagem */, TW_MODE /* pic: o que mudar no chat, em json; vazio só olha */ };
 // Um pedido para a Twitch. Volta em WM_TWITCH com w = 1; quem recebe apaga. code: 200/204 deu certo, 401 precisa entrar de novo.
-struct TwJob { bool only = false; /* só da Twitch, não o geral */ int kind = 0, view = -1, fol = -1; std::wstring pass, title, gameId, game; std::string pic; /* TW_FACE: a foto, como veio */ int code = 0; std::vector<std::pair<std::wstring, std::wstring>> found; };
+struct TwJob { bool only = false; /* só da Twitch, não o geral */ int kind = 0, view = -1, fol = -1, slow = 0; bool folOnly = false, subOnly = false, emotes = false; std::wstring pass, title, gameId, game; std::string pic; /* TW_FACE: a foto, como veio */ int code = 0; std::vector<std::pair<std::wstring, std::wstring>> found; };
 void TwAsk(HWND notify, const TwJob &j);
 void TwLeave(const std::wstring &pass);
 void TwStart(HWND notify); // avisa com WM_TWITCH a cada mudança

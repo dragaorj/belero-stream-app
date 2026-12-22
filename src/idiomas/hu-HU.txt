@@ -1443,3 +1443,42 @@
 1443|Akkor nyílik meg, amikor írni kattintasz.
 1444|A webkamerád egy kis ablakban minden felett.
 1445|MI-válasz jelentése
+1446|Írj a chatbe
+1447|Csoportosítás
+1448|Mappába tétel
+1449|Mappába csoportosítva. Jobb gombbal átnevezheted.
+1450|A mappában van.
+1451|{} jelenet
+1452|Szimuláció
+1453|Kettő közé: áthelyezi. Egy másikra: csoportosítja.
+1454|Szimuláció leállítása
+1455|Chat szimulálása
+1456|Chat beállításai
+1457|Küldés
+1458|Ezt hallottam:
+1459|Engedélyezd a böngészőben, hogy innen írhass a chatbe és kezelhesd.
+1460|A chat szimulálásához állítsd le az élőt.
+1461|Jó estét! Most értem ide.
+1462|Ez nagyon ment!
+1463|Köszönj be nekem is!
+1464|Mi a mai játék?
+1465|Szuper a kép.
+1466|Hahaha nem hiszem el
+1467|Először vagyok itt, már követlek.
+1468|Innen jól hallani.
+1469|Ez a pálya nagyon nehéz.
+1470|Gyerünk, már csak egy kicsi!
+1471|Te
+1472|Lassú mód
+1473|A chat látszik az élőben.
+1474|A chat lekerült az élőről.
+1475|Ki írhat
+1476|Mindenki
+1477|Csak követők
+1478|Csak feliratkozók
+1479|Csak emote-ok
+1480|Csatornaváltás
+1481|Az itteni üzenetek törlése
+1482|Késleltetés
+1483|Válasz innen
+1484|A Twitch visszatartotta ezt az üzenetet.

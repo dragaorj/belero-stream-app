@@ -1443,3 +1443,42 @@
 1443|Se abre cuando haces clic para escribir.
 1444|Tu webcam en una ventanita encima de todo.
 1445|Denunciar una respuesta de la IA
+1446|Escribe en el chat
+1447|Agrupar
+1448|Guardar en la carpeta
+1449|Agrupadas en una carpeta. El botón derecho cambia el nombre.
+1450|Dentro de la carpeta.
+1451|{} escenas
+1452|Simulando
+1453|Entre dos, cambia de sitio. Encima de otra, agrupa.
+1454|Parar la simulación
+1455|Simular el chat
+1456|Opciones del chat
+1457|Enviar
+1458|He oído:
+1459|Autoriza en el navegador para escribir y moderar el chat desde aquí.
+1460|Termina el directo para simular el chat.
+1461|¡Buenas noches! Acabo de llegar.
+1462|¡Qué jugada!
+1463|¡Mándame un saludo!
+1464|¿Qué juego toca hoy?
+1465|La imagen se ve genial.
+1466|JAJAJA no me lo creo
+1467|Primera vez aquí, ya te sigo.
+1468|Se oye bien desde aquí.
+1469|Este nivel es muy difícil.
+1470|¡Vamos, falta poco!
+1471|Tú
+1472|Modo lento
+1473|El chat aparece en el directo.
+1474|El chat ya no está en el directo.
+1475|Quién puede escribir
+1476|Todo el mundo
+1477|Solo seguidores
+1478|Solo suscriptores
+1479|Solo emotes
+1480|Cambiar de canal
+1481|Limpiar los mensajes de aquí
+1482|Retraso
+1483|Responder desde aquí
+1484|Twitch ha retenido este mensaje.
