@@ -1,9 +1,10 @@
 // Abre qualquer imagem: o que o OBS não lê sozinho (SVG, TIFF, HEIC, AVIF, ícone, foto RAW) vira um PNG guardado na pasta do app.
 #include <windows.h>
 #include <algorithm>
+#include <string>
+#ifdef _WIN32 // no Linux e no Mac este arquivo entra dentro do porta/imagens_px.cpp, que abre as imagens de lá
 #include <d2d1_3.h>
 #include <shlwapi.h>
-#include <string>
 #include <wincodec.h>
 #include <wrl/client.h>
 #pragma comment(lib, "d2d1")
@@ -76,6 +77,10 @@ static bool Svg(IWICImagingFactory *w, const std::wstring &in, const std::wstrin
 	c->DrawSvgDocument(big.Get());
 	return SUCCEEDED(c->EndDraw()) && SavePng(w, b.Get(), out);
 }
+#else
+static float Ratio(const std::wstring &f);
+static bool Convert(const std::wstring &f, bool svg, int side, const std::wstring &out);
+#endif
 static std::wstring Ext(const std::wstring &f)
 {
 	size_t p = f.rfind(L'.');
@@ -159,6 +164,7 @@ std::wstring LoopFile(const std::wstring &f, const std::wstring &dir)
 float SvgRatio(const std::wstring &f)
 {
 	if (Ext(f) != L"svg") {
+#ifdef _WIN32
 		HRESULT co = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 		float r = 0;
 		{
@@ -170,6 +176,9 @@ float SvgRatio(const std::wstring &f)
 		}
 		if (SUCCEEDED(co)) CoUninitialize();
 		return r;
+#else
+		return Ratio(f);
+#endif
 	}
 	FILE *h = _wfopen(f.c_str(), L"rb");
 	if (!h) return 0;
@@ -208,6 +217,7 @@ std::wstring ImageFile(const std::wstring &f, const std::wstring &dir, int side)
 	std::wstring folder = dir + L"\\imagens", out = folder + L"\\" + std::to_wstring(std::hash<std::wstring>()(f)) + L"_" + std::to_wstring(a.ftLastWriteTime.dwLowDateTime) + (e == L"svg" ? L"_" + std::to_wstring(side) : L"") + L".png";
 	if (GetFileAttributesW(out.c_str()) != INVALID_FILE_ATTRIBUTES) return out;
 	CreateDirectoryW(folder.c_str(), nullptr);
+#ifdef _WIN32
 	HRESULT co = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 	bool ok = false;
 	{
@@ -232,6 +242,9 @@ std::wstring ImageFile(const std::wstring &f, const std::wstring &dir, int side)
 		}
 	}
 	if (SUCCEEDED(co)) CoUninitialize();
+#else
+	const bool ok = Convert(f, e == L"svg", side, out);
+#endif
 	if (!ok) { DeleteFileW(out.c_str()); return L""; }
 	return out;
 }

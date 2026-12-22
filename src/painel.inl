@@ -498,7 +498,7 @@ static void DashHealth(RectF R)
 	const float fps = FpsNow();
 	struct Bar { const wchar_t *t; std::wstring v; float p; int bad; } B[] = {
 		{L"CPU", std::to_wstring((int)lroundf(u.cpu)) + L"%", u.cpu / 100, u.cpu >= 90 ? 2 : u.cpu >= 75 ? 1 : 0},
-		{L"GPU", std::to_wstring((int)lroundf(u.gpu)) + L"%", u.gpu / 100, u.gpu >= 97 ? 2 : u.gpu >= 90 ? 1 : 0},
+		{L"GPU", u.gpu < 0 ? std::wstring(L"—") : std::to_wstring((int)lroundf(u.gpu)) + L"%", u.gpu / 100, u.gpu >= 97 ? 2 : u.gpu >= 90 ? 1 : 0},
 		{L"Quadros", std::to_wstring((int)lroundf(fps)) + L" fps", fps / max(1, ql.fps), 0},
 		{L"Internet", NetMs() == -2 ? Tr(L"Caiu") : Mbps(live ? mb : up), live ? mb * 1000 / max(1, ql.kbps) : 0, NetMs() == -2 || lo >= 5 ? 2 : lo >= .5f ? 1 : 0}};
 	const float x = c.GetRight() + 22, w = (R.GetRight() - 20 - x - 16) / 2, h = d / 2;

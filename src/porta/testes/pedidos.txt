@@ -1,0 +1,166 @@
+R	; topo\r\n[app]\r\nnum=12\r\nneg=-5\r\nhex=0x1F\r\nvazio=\r\nlixo=12abc\r\nabc=abc\r\nesp =  7 \r\nmais=+9\r\ngrande=99999999999\r\nq="a b "\r\nq1='x y'\r\nq2="ab\r\nq3="a"b"\r\nq4=""\r\nq5="\r\nsem\r\n = v\r\nigual=a=b\r\n;coment=1\r\n  recuo=3\r\ntab\t=\tz\t\r\npv=a;b\r\nAcento=ação 🎮\r\nnum=99\r\n\r\n[APP]\r\nsoaqui=1\r\n[ dois ]\r\na=1\r\n[tres\r\nb=2\r\n[]\r\nc=3\r\n  [qu]atro] x\r\nd=4\r\n[cinco] ; oi\r\ne=5\r\n
+I	app	num	77
+I	app	neg	77
+I	app	hex	77
+I	app	vazio	77
+I	app	lixo	77
+I	app	abc	77
+I	app	esp	77
+I	app	mais	77
+I	app	grande	77
+I	app	q	77
+I	app	igual	77
+I	app	recuo	77
+I	app	tab	77
+I	app	nada	77
+I	app	sem	77
+I	nada	x	-3
+I	 APP 	NUM	1
+I	app	 num 	1
+S	app	num	pad	200
+S	app	vazio	pad	200
+S	app	esp	pad	200
+S	app	q	pad	200
+S	app	q1	pad	200
+S	app	q2	pad	200
+S	app	q3	pad	200
+S	app	q4	pad	200
+S	app	q5	pad	200
+S	app	sem	pad	200
+S	app	igual	pad	200
+S	app	;coment	pad	200
+S	app	coment	pad	200
+S	app	recuo	pad	200
+S	app	tab	pad	200
+S	app	pv	pad	200
+S	app	acento	pad	200
+S	app	ACENTO	pad	200
+S	app	nada	pad	200
+S	app	soaqui	pad	200
+S	app		pad	200
+S	app	nada	  pad  	200
+S	app	nada	\N	200
+S	app	nada	"pad"	200
+S	dois	a	pad	200
+S	 dois 	a	pad	200
+S	tres	b	pad	200
+S		c	pad	200
+S	qu	d	pad	200
+S	qu]atro	d	pad	200
+S	cinco	e	pad	200
+S	app	igual	pad	0
+S	app	igual	pad	1
+S	app	igual	pad	2
+S	app	igual	pad	3
+S	app	igual	pad	5
+S	app	igual	pad	6
+S	app	igual	pad	7
+S	\N	\N	pad	200
+S	app	\N	pad	200
+S	nada	\N	pad	200
+S	nada	\N		200
+S	app	\N		1
+S	\N	\N		1
+S	app	\N		2
+S	\N	\N		2
+S	app	\N		3
+S	\N	\N		3
+S	app	\N		5
+S	\N	\N		5
+S	app	\N		8
+S	\N	\N		8
+S	app	\N		12
+S	\N	\N		12
+W	app	num	13
+W	APP	NEG	x
+W	app	novo	1
+W	dois	b	 com espaco 
+W	novas	k	v
+W	app	vazio	\N
+W	app	nada	\N
+W	nada	nada	\N
+D
+W	tres	\N	\N
+W	app	q	"aspas"
+W	app	ac	é 🎮
+W	novas	w	
+W	 esp 	 k 	v
+D
+S	app	ac		200
+S	novas	w	pad	200
+S	esp	k	pad	200
+W	app	\N	\N
+D
+R	
+W	a	b	c
+W	a	d	e
+W	b	b	c
+W	a	f	g
+D
+R	[a]\r\nx=1
+W	a	y	2
+D
+W	b	y	2
+D
+R	[a]\r\nx=1\r\n\r\n\r\n[b]\r\ny=1\r\n\r\n
+W	a	z	2
+W	b	z	2
+W	c	z	2
+D
+R	[a]\r\nx=1\r\n; fim\r\n\r\n[b]\r\n
+W	a	z	2
+W	b	z	2
+W	a	X	5
+W	a	x	5
+D
+R	[a]\r\nx = 1\r\n[a]\r\nx=2\r\n
+W	a	x	9
+D
+W	a	x	\N
+D
+W	a	\N	\N
+D
+M	41
+M	c3a7
+M	f09f8eae
+M	ff41
+M	c341
+M	e28241
+M	f09f8e41
+M	f08080
+M	c080
+M	eda080
+M	f4908080
+M	e2
+M	80
+M	f09f
+M	c3
+M	f8888080
+N	ação
+N	PÔRRA
+N	Ǖ ẫ
+N	한국어
+N	é̱
+N	ạ́
+N	ώ
+N	й
+N	Å
+N	🎮x
+N	日本が
+C	a	B
+C	B	a
+C	á	b
+C	z	é
+C	Ação	acao
+C	Acao	ação
+C	abc	ABC
+C	abc	ABCD
+C	Á	á
+C	Contraste	Cor
+C	É	F
+C	nível	nitidez
+C		a
+C	10	9
+C	a b	ab
+C	ç	c
+C	ç	d

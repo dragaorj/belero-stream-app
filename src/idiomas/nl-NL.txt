@@ -1439,3 +1439,6 @@
 1439|Scène: 
 1440|Dat kan ik niet.
 1441|Versie
+1442|‘{}’ werkt nog niet op dit systeem.
+1443|Opent wanneer je klikt om te typen.
+1444|Je webcam in een klein venster boven alles.

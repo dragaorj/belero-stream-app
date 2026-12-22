@@ -1439,3 +1439,6 @@
 1439|Scene: 
 1440|Aku belum bisa melakukan itu.
 1441|Versi
+1442|“{}” belum berfungsi di sistem ini.
+1443|Terbuka saat Anda mengeklik untuk menulis.
+1444|Webcam kamu di jendela kecil di atas segalanya.

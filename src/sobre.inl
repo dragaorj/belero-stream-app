@@ -10,6 +10,15 @@ static std::vector<DocLine> &Doc(int k)
 		return q ? W(std::string((const char *)LockResource(LoadResource(nullptr, q)), SizeofResource(nullptr, q))) : std::wstring();
 	};
 	std::wstring s = file(300 + k), who = file(303);
+#ifndef _WIN32
+	// O que muda fora do Windows, para o texto continuar dizendo a verdade.
+	for (auto &t : std::vector<std::pair<std::wstring, std::wstring>>{{L"de live para Windows", std::wstring(L"de live para ") + SISTEMA},
+		{L"ficam protegidos pelo Windows e só abrem no seu usuário deste computador", L"ficam cifrados com uma chave guardada só no seu usuário deste computador"},
+		{L"Sem a IA, quem reconhece as frases é o Windows. Com", L"Neste sistema ele ainda não funciona. Onde funciona, com"},
+		{L"vêm do Windows", L"vêm do tocador de música, pelo próprio sistema"},
+		{L"Se o histórico do Windows (tecla Windows + V) estiver ligado", L"Se o seu sistema guarda o histórico do que você copia"}})
+		for (size_t p = 0; (p = s.find(t.first, p)) != std::wstring::npos; p += t.second.size()) s.replace(p, t.first.size(), t.second);
+#endif
 	while (!who.empty() && who.back() < 33) who.pop_back();
 	if (const size_t p = s.find(L"{CONTATO}"); p != std::wstring::npos) s.replace(p, 9, who);
 	std::wstringstream in(s);

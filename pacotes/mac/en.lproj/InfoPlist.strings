@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Belero Stream uses the camera to show you in your stream and recordings.";
+"NSMicrophoneUsageDescription" = "Belero Stream uses the microphone so your voice is heard in your stream and recordings.";
+"NSScreenCaptureUsageDescription" = "Belero Stream captures the screen or window you choose to show it in your stream and recordings.";

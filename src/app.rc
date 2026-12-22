@@ -12,6 +12,10 @@
 15 RCDATA "../assets/GoogleSans-SemiBold.ttf"
 16 RCDATA "../assets/Montserrat-Regular.ttf"
 17 RCDATA "../assets/Montserrat-SemiBold.ttf"
+// Só o Linux e o Mac: no Windows os ícones são da letra que já vem com ele, e o compilador de recursos pula esta linha.
+#ifdef FYW_PORTA
+19 RCDATA "../assets/icones/icones.ttf"
+#endif
 100 RCDATA "idiomas/pt-BR.txt"
 101 RCDATA "idiomas/en-US.txt"
 102 RCDATA "idiomas/es-ES.txt"

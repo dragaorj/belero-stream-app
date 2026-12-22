@@ -100,8 +100,27 @@ static std::wstring TrNew(const std::wstring &s, int deep)
 	}
 	return s;
 }
+#ifndef _WIN32
+// As poucas frases nossas que citam o Windows passam a citar o sistema daqui. O que a pessoa escreveu não muda.
+#ifdef __APPLE__
+static const wchar_t *const SISTEMA = L"macOS";
+#else
+static const wchar_t *const SISTEMA = L"Linux";
+#endif
+static bool TrCita(const std::wstring &s)
+{
+	if (s.find(L"Windows") == std::wstring::npos) return false;
+	static const std::unordered_map<std::wstring, int> ours = [] { std::unordered_map<std::wstring, int> o; for (auto &k : TrFile(0)) if (k.second.find(L"Windows") != std::wstring::npos) o[k.second] = 1; return o; }();
+	return ours.count(s) != 0;
+}
+static std::wstring TrTroca(std::wstring s) { for (size_t p; (p = s.find(L"Windows")) != std::wstring::npos;) s.replace(p, 7, SISTEMA); return s; }
+#else
+static bool TrCita(const std::wstring &) { return false; }
+static std::wstring TrTroca(std::wstring s) { return s; }
+#endif
 static std::wstring Tr(const std::wstring &s)
 {
+	if (!lang && TrCita(s)) return TrTroca(s);
 	if (!lang || s.empty()) return s;
 	// Relógios e números não têm o que traduzir.
 	bool word = false;
@@ -110,5 +129,5 @@ static std::wstring Tr(const std::wstring &s)
 	auto i = trSeen.find(s);
 	if (i != trSeen.end()) return i->second;
 	if (trSeen.size() > 3000) trSeen.clear();
-	return trSeen[s] = TrNew(s, 0);
+	return trSeen[s] = TrCita(s) ? TrTroca(TrNew(s, 0)) : TrNew(s, 0);
 }

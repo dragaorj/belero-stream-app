@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-43.440 -42.549 585.930 585.930">
+<circle id="bola" cx="249.525" cy="250.416" r="292.965" fill="#000"/>
+<circle id="ponto" cx="372.352" cy="193.577" r="18.012" fill="#C0FF2C"/>
+<path id="B" d="M229.498 164.169L354.962 127.151L296.263 208.517L363.127 261.141L109 371.362L229.498 164.169Z" fill="none" stroke="#C0FF2C" stroke-width="37.2664" stroke-miterlimit="4"/>
+</svg>

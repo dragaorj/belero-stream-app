@@ -1439,3 +1439,6 @@
 1439|Jelenet: 
 1440|Ezt nem tudom megcsinálni.
 1441|Verzió
+1442|A(z) „{}” ezen a rendszeren még nem működik.
+1443|Akkor nyílik meg, amikor írni kattintasz.
+1444|A webkamerád egy kis ablakban minden felett.

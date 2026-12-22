@@ -299,11 +299,22 @@ static void AccessPage(float x, float y, float w)
 		sw(L"avid", L"Sem transparência", cfg.solid, CareRedo),
 		sw(L"acal", L"Menos animação", cfg.calm, [] { MotionSync(); SaveCfg(); Redraw(); }),
 		sw(L"afoc", L"Contorno mais forte", cfg.ring, [] { SaveCfg(); Redraw(); })});
-	Group(x, y, w, L"", {
-		sw(L"aler", L"Ler em voz alta", cfg.read, [] { if (!cfg.read) ReadSay(L"", cfg.lang); SaveCfg(); Redraw(); }),
+#ifdef _WIN32
+	const bool lens = true;
+#else
+	const bool lens = false; // a lupa é um programa do Windows
+#endif
+	std::vector<Line> aid = {
+		sw(L"aler", L"Ler em voz alta", cfg.read, [] { if (cfg.read && Falta(L"Ler em voz alta")) cfg.read = false; if (!cfg.read) ReadSay(L"", cfg.lang); SaveCfg(); Redraw(); }),
+#ifdef _WIN32
 		sw(L"atec", L"Teclado virtual", cfg.kb, [] { KbShow(cfg.kb); SaveCfg(); Redraw(); }),
+#else
+		sw(L"atec", L"Teclado virtual", cfg.kb, [] { KbShow(cfg.kb); if (cfg.kb) Say(L"O Belero Stream aparece na live.", true); SaveCfg(); Redraw(); }), // aqui a captura vê o que é digitado
+#endif
 		To(L"alup", L"Lupa do Windows", [] { ShellExecuteW(nullptr, L"open", L"magnify.exe", nullptr, nullptr, SW_SHOWNORMAL); }, L"\uE8A3"),
-		To(L"aint", L"Tamanho da interface", [] { StartFade(); confTab = 6; Redraw(); })});
+		To(L"aint", L"Tamanho da interface", [] { StartFade(); confTab = 6; Redraw(); })};
+	if (!lens) aid.erase(aid.begin() + 2);
+	Group(x, y, w, L"", aid);
 	Group(x, y, w, L"", {To(L"anor", L"Voltar ao normal", [] {
 		cfg.blind = cfg.txt = cfg.curZ = 0;
 		cfg.contrast = cfg.bold = cfg.solid = cfg.calm = cfg.ring = cfg.read = cfg.kb = false;

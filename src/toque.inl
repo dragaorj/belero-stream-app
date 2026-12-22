@@ -188,5 +188,5 @@ static int FontH(HFONT f)
 	GetTextMetricsW(dc, &t);
 	SelectObject(dc, was);
 	ReleaseDC(nullptr, dc);
-	return max(8L, t.tmHeight);
+	return max<LONG>(8, t.tmHeight);
 }

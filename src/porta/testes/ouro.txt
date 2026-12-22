@@ -1,0 +1,166 @@
+ok
+12
+-5
+31
+77
+12
+0
+7
+9
+1215752191
+0
+0
+3
+0
+77
+77
+-3
+12
+12
+2 12\0
+0 \0
+1 7\0
+4 a b \0
+3 x y\0
+3 "ab\0
+3 a"b\0
+0 \0
+1 "\0
+3 pad\0
+3 a=b\0
+3 pad\0
+3 pad\0
+1 3\0
+1 z\0
+3 a;b\0
+7 ação 🎮\0
+7 ação 🎮\0
+3 pad\0
+3 pad\0
+1 v\0
+5   pad\0
+0 \0
+5 "pad"\0
+1 1\0
+1 1\0
+1 2\0
+1 3\0
+1 4\0
+3 pad\0
+1 5\0
+0 
+0 \0
+1 a\0
+2 a=\0
+3 a=b\0
+3 a=b\0
+3 a=b\0
+28 app\0APP\0dois\0tres\0\0qu\0cinco\0\0#
+91 num\0neg\0hex\0vazio\0lixo\0abc\0esp\0mais\0grande\0q\0q1\0q2\0q3\0q4\0q5\0\0igual\0recuo\0tab\0pv\0Acento\0num\0\0#
+3 pad\0#
+0 \0#
+0 \0#
+0 \0#
+0 \0\0
+0 \0\0
+1 n\0\0
+1 a\0\0
+3 num\0\0
+3 app\0\0
+6 num\0ne\0\0
+6 app\0AP\0\0
+10 num\0neg\0he\0\0
+10 app\0APP\0do\0\0
+1
+1
+1
+1
+1
+1
+1
+1
+; topo\n[app]\nnum=13\nneg=x\nhex=0x1F\nlixo=12abc\nabc=abc\nesp =  7 \nmais=+9\ngrande=99999999999\nq="a b "\nq1='x y'\nq2="ab\nq3="a"b"\nq4=""\nq5="\nsem\n = v\nigual=a=b\n;coment=1\n  recuo=3\ntab\t=\tz\t\npv=a;b\nAcento=ação 🎮\nnum=99\nnovo=1\n\n[APP]\nsoaqui=1\n[ dois ]\na=1\nb= com espaco \n[tres\nb=2\n[]\nc=3\n  [qu]atro] x\nd=4\n[cinco] ; oi\ne=5\n[novas]\nk=v\n
+1
+1
+1
+1
+1
+; topo\n[app]\nnum=13\nneg=x\nhex=0x1F\nlixo=12abc\nabc=abc\nesp =  7 \nmais=+9\ngrande=99999999999\nq="aspas"\nq1='x y'\nq2="ab\nq3="a"b"\nq4=""\nq5="\nsem\n = v\nigual=a=b\n;coment=1\n  recuo=3\ntab\t=\tz\t\npv=a;b\nAcento=ação 🎮\nnum=99\nnovo=1\nac=é 🎮\n\n[APP]\nsoaqui=1\n[ dois ]\na=1\nb= com espaco \n[]\nc=3\n  [qu]atro] x\nd=4\n[cinco] ; oi\ne=5\n[novas]\nk=v\nw=\n[esp]\nk=v\n
+4 é 🎮\0
+0 \0
+1 v\0
+1
+; topo\n\n[APP]\nsoaqui=1\n[ dois ]\na=1\nb= com espaco \n[]\nc=3\n  [qu]atro] x\nd=4\n[cinco] ; oi\ne=5\n[novas]\nk=v\nw=\n[esp]\nk=v\n
+ok
+1
+1
+1
+1
+\n[a]\nb=c\nd=e\nf=g\n[b]\nb=c\n
+ok
+1
+[a]\nx=1\ny=2\n
+1
+[a]\nx=1\ny=2\n[b]\ny=2\n
+ok
+1
+1
+1
+[a]\nx=1\nz=2\n\n\n[b]\ny=1\n\nz=2\n[c]\nz=2\n
+ok
+1
+1
+1
+1
+[a]\nx=5\nz=2\n; fim\n\n[b]\nz=2\n
+ok
+1
+[a]\nx =9\n[a]\nx=2\n
+1
+[a]\n[a]\nx=2\n
+1
+[a]\nx=2\n
+41
+e7
+1f3ae
+fffd 41
+fffd 41
+fffd 41
+fffd 41
+fffd fffd
+fffd fffd
+fffd fffd
+fffd fffd fffd
+fffd
+fffd
+fffd
+fffd
+fffd fffd fffd fffd
+61 63 327 61 303 6f
+50 4f 302 52 52 41
+55 308 304 20 61 302 303
+1112 1161 11ab 1100 116e 11a8 110b 1165
+65 331 301
+61 323 301
+3c9 301
+438 306
+41 30a
+1f3ae 78
+65e5 672c 304b 3099
+-1
+1
+-1
+1
+1
+-1
+0
+-1
+0
+-1
+-1
+1
+-1
+-1
+-1
+1
+-1

@@ -1439,3 +1439,6 @@
 1439|Sahne: 
 1440|Bunu yapmayı bilmiyorum.
 1441|Sürüm
+1442|“{}” bu sistemde henüz çalışmıyor.
+1443|Yazmak için tıkladığınızda açılır.
+1444|Web kameran her şeyin üstünde küçük bir pencerede.

@@ -76,6 +76,7 @@ static Bitmap *ProgIcon(const std::wstring &f)
 	auto i = all.find(f);
 	if (i != all.end()) return i->second;
 	Bitmap *out = nullptr;
+#ifdef _WIN32
 	IShellItemImageFactory *q = nullptr;
 	if (SUCCEEDED(SHCreateItemFromParsingName(f.c_str(), nullptr, IID_PPV_ARGS(&q)))) {
 		HBITMAP h = nullptr;
@@ -99,6 +100,19 @@ static Bitmap *ProgIcon(const std::wstring &f)
 		}
 		q->Release();
 	}
+#else
+	std::vector<uint32_t> px;
+	int w = 0, h = 0;
+	if (PxIcone(f, 96, px, w, h)) {
+		out = new Bitmap(w, h, PixelFormat32bppPARGB);
+		BitmapData d;
+		Rect r(0, 0, w, h);
+		if (out->LockBits(&r, ImageLockModeWrite, PixelFormat32bppPARGB, &d) == Ok) {
+			for (int y = 0; y < h; y++) memcpy((BYTE *)d.Scan0 + y * d.Stride, &px[(size_t)y * w], w * 4);
+			out->UnlockBits(&d);
+		}
+	}
+#endif
 	return all[f] = out;
 }
 static void DeckTile(RectF r, const DeckKey &k, bool hot, bool down)

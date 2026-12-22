@@ -5,7 +5,19 @@
 #include <cstdio>
 #include <cwchar>
 #include <string>
+#ifdef _WIN32
 extern "C" __declspec(dllimport) unsigned obs_get_total_frames(void);
+#else
+#include "porta/porta.h"
+#include <mutex>
+extern "C" unsigned obs_get_total_frames(void);
+// Ao fechar, o motor some com esta vigia ainda rodando. Aqui ela para de perguntar os quadros antes disso.
+static std::mutex obsMx;
+static bool obsFim;
+void BoxStop() { std::lock_guard<std::mutex> g(obsMx); obsFim = true; }
+static unsigned Quadros() { std::lock_guard<std::mutex> g(obsMx); return obsFim ? 0 : obs_get_total_frames(); }
+#define obs_get_total_frames Quadros
+#endif
 extern std::wstring dataDir;
 
 static std::atomic<ULONGLONG> beat{0}, actAt{0};
@@ -35,6 +47,9 @@ static void Line(const char *f, ...)
 // Onde a janela está presa: só lê a pilha, e solta logo em seguida.
 static int Stack(DWORD64 *out, int most)
 {
+#ifndef _WIN32
+	return PxPilha(uiT, out, most);
+#else
 	int n = 0;
 	alignas(16) CONTEXT c{};
 	c.ContextFlags = CONTEXT_FULL;
@@ -50,6 +65,7 @@ static int Stack(DWORD64 *out, int most)
 	} __except (EXCEPTION_EXECUTE_HANDLER) {}
 	ResumeThread(uiT);
 	return n;
+#endif
 }
 static void Where()
 {
@@ -61,6 +77,7 @@ static void Where()
 		char f[MAX_PATH] = "?", b[MAX_PATH + 32];
 		if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCSTR)a[i], &m)) GetModuleFileNameA(m, f, MAX_PATH);
 		const char *k = strrchr(f, '\\');
+		if (!k) k = strrchr(f, '/'); // fora do Windows
 		snprintf(b, sizeof b, " %s+%llx", k ? k + 1 : f, m ? a[i] - (DWORD64)m : a[i]);
 		s += b;
 	}
@@ -86,6 +103,9 @@ static DWORD WINAPI Loop(void *)
 			if (!ui) { ui = true; Line("JANELA parada; ultima acao %s ha %.1f s", q ? q : "nenhuma", since); Where(); }
 		} else if (ui) { ui = false; Line("janela voltou"); }
 		const unsigned fr = obs_get_total_frames();
+#ifndef _WIN32
+		if (!fr) continue; // fechando
+#endif
 		if (fr != last) {
 			if (img) { img = false; Line("imagem voltou depois de %.1f s", (now - lastAt) / 1000.); }
 			last = fr;

@@ -1439,3 +1439,6 @@
 1439|Cảnh: 
 1440|Tôi chưa biết làm việc đó.
 1441|Phiên bản
+1442|“{}” chưa hoạt động trên hệ thống này.
+1443|Mở ra khi bạn nhấp để viết.
+1444|Webcam của bạn trong cửa sổ nhỏ trên cùng.

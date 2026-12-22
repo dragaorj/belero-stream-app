@@ -1,6 +1,7 @@
 #include "engine.h"
 #include <thread>
 #include <map>
+#include <memory>
 #include <list>
 #include <functional>
 #include <mutex>
@@ -8,7 +9,9 @@
 #include <sstream>
 #include <string>
 #include <objbase.h>
+#ifdef _WIN32
 #include <dshow.h>
+#endif
 #include <algorithm>
 using std::max;
 using std::min;
@@ -22,6 +25,9 @@ using std::min;
 #include <obs.h>
 #include <graphics/matrix4.h>
 #include <obs-audio-controls.h>
+#ifndef _WIN32
+#include "porta/motor.h"
+#endif
 
 Cfg cfg;
 bool paused = false;
@@ -806,6 +812,9 @@ static void Log(int lvl, const char *fmt, va_list a, void *)
 const std::string &MotorDir()
 {
 	static const std::string d = [] {
+#ifndef _WIN32
+		return PxMotorDir();
+#else
 		wchar_t p[MAX_PATH] = L"";
 		GetModuleFileNameW(nullptr, p, MAX_PATH);
 		if (wchar_t *b = wcsrchr(p, L'\\')) *b = 0;
@@ -813,6 +822,7 @@ const std::string &MotorDir()
 		if (GetFileAttributesW((m + L"\\bin\\64bit\\obs.dll").c_str()) == INVALID_FILE_ATTRIBUTES) return std::string(OBS_DIR_U8);
 		for (auto &c : m) if (c == L'\\') c = L'/';
 		return U8(m);
+#endif
 	}();
 	return d;
 }
@@ -827,11 +837,15 @@ static const char *TestFile(const char *n)
 #endif
 static void Load(const char *n)
 {
+#ifndef _WIN32
+	if (!PxCarrega(n)) blog(LOG_WARNING, "Belero: nao abriu %s", n);
+#else
 	std::string base = MotorDir() + "/core/" + n + "/";
 	obs_module_t *m = nullptr;
 	if (obs_open_module(&m, (base + n + ".dll").c_str(), (base + "data/").c_str()) != MODULE_SUCCESS ||
 	    !obs_init_module(m))
 		blog(LOG_WARNING, "Belero: nao abriu %s", n);
+#endif
 }
 // ---------- plugins do OBS ----------
 static std::vector<PlugInfo> plugs;
@@ -883,6 +897,11 @@ static void LoadPlugins()
 	std::vector<P> v;
 	std::set<std::string> seen;
 	auto there = [](const std::string &p) { return GetFileAttributesW(W(p).c_str()) != INVALID_FILE_ATTRIBUTES; };
+#ifndef _WIN32
+	for (auto &p : PxPlugins()) if (there(p.file) && seen.insert(p.name).second) v.push_back({p.name, p.file, p.data});
+	const char *const QT = "libQt6Widgets.so";
+#else
+	const char *const QT = "Qt6Widgets.dll";
 	auto each = [](const std::string &pat, std::function<void(std::string)> fn) {
 		WIN32_FIND_DATAW d;
 		HANDLE h = FindFirstFileW(W(pat).c_str(), &d);
@@ -900,9 +919,10 @@ static void LoadPlugins()
 		put({n, a + n + "/" + n + ".dll", a + n + "/data/"});
 	});
 	each(o + "/obs-plugins/64bit/*.dll", [&](std::string n) { n.resize(n.size() - 4); put({n, o + "/obs-plugins/64bit/" + n + ".dll", o + "/data/obs-plugins/" + n + "/"}); });
+#endif
 	std::set<std::string> before = InputIds();
 	for (auto &p : v) {
-		bool own = p.name == "svg-source" || p.name.find("logi_") == 0 || skip.find(p.name + "\n") != std::string::npos || HasText(W(p.dll), "Qt6Widgets.dll");
+		bool own = p.name == "svg-source" || p.name.find("logi_") == 0 || skip.find(p.name + "\n") != std::string::npos || HasText(W(p.dll), QT);
 		obs_module_t *m = nullptr;
 		bool ok = false;
 		if (!own) {
@@ -923,6 +943,10 @@ static void LoadWeb(bool force = false)
 	if (webOn || (webOn = obs_source_get_display_name("browser_source") != nullptr)) return;
 	for (auto &t : cfg.items) force |= t.type == IT_WEB;
 	if (!force) return;
+#ifndef _WIN32
+	Load("obs-browser");
+	webOn = obs_source_get_display_name("browser_source") != nullptr;
+#else
 	std::wstring dir = W(MotorDir() + "/core/obs-browser");
 	for (auto &c : dir) if (c == L'/') c = L'\\';
 	AddDllDirectory(dir.c_str());
@@ -935,6 +959,7 @@ static void LoadWeb(bool force = false)
 	Load("obs-browser");
 	webOn = obs_source_get_display_name("browser_source") != nullptr;
 	SetDllDirectoryW(bin.c_str());
+#endif
 }
 bool WebReady() { LoadWeb(true); return webOn; }
 static void Box(obs_sceneitem_t *i, float x, float y, float w, float h, obs_bounds_type t)
@@ -957,6 +982,9 @@ static const char *PropOf(int what)
 // Lista as webcams direto do Windows. A lista do OBS abre câmera por câmera e trava uns 5 segundos.
 static std::vector<Dev> Cams()
 {
+#ifndef _WIN32
+	return PxAparelhos(0, cam);
+#else
 	std::vector<Dev> v;
 	ICreateDevEnum *en = nullptr;
 	IEnumMoniker *it = nullptr;
@@ -989,12 +1017,18 @@ static std::vector<Dev> Cams()
 	}
 	en->Release();
 	return v;
+#endif
 }
 std::wstring TrOut(const std::wstring &s); // traduz; está no main.cpp
 static std::wstring MonOwn(const std::wstring &id) { for (auto &m : cfg.monName) if (m.first == id) return m.second; return L""; }
 std::vector<Dev> Devices(int what)
 {
 	if (what == 0) return Cams();
+#ifndef _WIN32
+	std::vector<Dev> got = PxAparelhos(what, what == 1 ? mic : what == 2 ? screen : what == 4 ? desk : winS);
+	if (what == 2) for (auto &m : got) if (const std::wstring own = MonOwn(m.id); !own.empty()) { const size_t c = m.name.find(L": "); m.name = own + L": " + (c == m.name.npos ? m.name : m.name.substr(c + 2)); }
+	return got;
+#else
 	std::vector<Dev> v;
 	obs_source_t *s = what == 1 ? mic : what == 2 ? screen : what == 4 ? desk : winS;
 	if (!s) return v;
@@ -1034,6 +1068,7 @@ std::vector<Dev> Devices(int what)
 	}
 	obs_properties_destroy(ps);
 	return v;
+#endif
 }
 static std::string Pick(int what, const std::wstring &want)
 {
@@ -1504,6 +1539,9 @@ static std::string CamSize(bool big)
 	const std::string dev = Pick(0, cfg.camId);
 	const std::wstring id = W(dev.c_str());
 	if (id.empty()) return plain;
+#ifndef _WIN32
+	return PxCamTamanho(dev, big);
+#endif
 	if (GS(L"app", L"webcam_30_de") != id) {
 		obs_properties_t *ps = obs_source_properties(cam);
 		obs_data_t *d = obs_data_create();
@@ -3147,7 +3185,11 @@ bool EngineStart(HWND notify)
 	ai.speakers = SPEAKERS_STEREO;
 	if (!obs_reset_audio(&ai)) return false;
 	obs_video_info vi{};
+#ifdef _WIN32
 	vi.graphics_module = "libobs-d3d11";
+#else
+	vi.graphics_module = PxGraficos();
+#endif
 	vi.fps_num = 60;
 	vi.fps_den = 1;
 	vi.base_width = vi.output_width = BW;
@@ -3845,7 +3887,11 @@ void DisplayCreate(int k, HWND h)
 	RECT r;
 	GetClientRect(h, &r);
 	gs_init_data d{};
+#ifdef _WIN32
 	d.window.hwnd = h;
+#else
+	if (!PxTela(h, d.window)) return;
+#endif
 	d.cx = max<LONG>(r.right, 1);
 	d.cy = max<LONG>(r.bottom, 1);
 	d.format = GS_BGRA;
@@ -3894,10 +3940,14 @@ static void SigSaved(void *p, calldata_t *) { Post(IdxOf(p), EV_SAVED, 0); }
 
 static bool HasEncoder(const char *want)
 {
+#ifndef _WIN32
+	return PxCodec(want) != nullptr;
+#else
 	const char *id;
 	for (size_t i = 0; obs_enum_encoder_types(i, &id); i++)
 		if (!strcmp(id, want)) return true;
 	return false;
+#endif
 }
 static bool UseNvenc() { return !forceX264 && cfg.aEnc != 2 && HasEncoder("obs_nvenc_h264_tex"); }
 bool HasCodec(int c) { return c == 0 || HasEncoder(c == 1 ? "obs_nvenc_hevc_tex" : "obs_nvenc_av1_tex"); }

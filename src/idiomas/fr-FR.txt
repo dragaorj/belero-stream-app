@@ -1439,3 +1439,6 @@
 1439|Scène : 
 1440|Ça, je ne sais pas le faire.
 1441|Version
+1442|« {} » ne fonctionne pas encore sur ce système.
+1443|S'ouvre quand vous cliquez pour écrire.
+1444|Votre webcam dans une petite fenêtre au-dessus de tout.

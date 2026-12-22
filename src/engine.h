@@ -169,7 +169,7 @@ struct obs_source;
 void AppsStart(obs_source *desk);
 void AppsStop();
 // Consumo: processador e placa de vídeo em %, memória em GB.
-struct Use { float cpu, gpu, mem; };
+struct Use { float cpu, gpu, mem; }; // gpu menor que 0: a placa não conta
 Use UseNow(bool app); // app: só o Fyw Studio; senão, o PC inteiro
 void UseStop();
 float FpsNow();

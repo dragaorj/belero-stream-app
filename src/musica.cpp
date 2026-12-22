@@ -1,11 +1,13 @@
 // "Música tocando": uma plaquinha na live com a capa, a música, quem canta, o álbum e o tempo.
 // Quem conta o que está tocando é o próprio Windows (Spotify, YouTube no navegador e outros), sem login e sem internet.
 #include "engine.h"
+#ifdef _WIN32 // no Linux e no Mac este arquivo entra dentro do porta/musica_px.cpp, que traz o Reader de lá
 #include <winrt/base.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Media.Control.h>
 #include <winrt/Windows.Storage.Streams.h>
+#endif
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -19,7 +21,9 @@ namespace Gdiplus { using std::min; using std::max; }
 #include <obs.h>
 
 using namespace Gdiplus;
+#ifdef _WIN32
 using namespace winrt::Windows::Media::Control;
+#endif
 static const int ART = 600; // lado da capa guardada
 static std::atomic<unsigned> look{0x4C6EF5}; // a cor de destaque do app
 static std::atomic<bool> dark{true};
@@ -35,6 +39,7 @@ struct Song {
 };
 static double Secs() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 
+#ifdef _WIN32
 static std::shared_ptr<Bitmap> Art(const winrt::Windows::Storage::Streams::IRandomAccessStreamReference &ref, bool spotify)
 {
 	if (!ref) return nullptr;
@@ -65,6 +70,7 @@ static std::shared_ptr<Bitmap> Art(const winrt::Windows::Storage::Streams::IRand
 	m->Release();
 	return out;
 }
+#endif
 // "Artista - Música (Official Video)" no YouTube: separa os dois e tira o que não é nome.
 static void Tidy(Song &s)
 {
@@ -90,6 +96,7 @@ static void Tidy(Song &s)
 	s.title = trim(s.title);
 	s.artist = trim(s.artist);
 }
+#ifdef _WIN32
 struct Reader {
 	GlobalSystemMediaTransportControlsSessionManager man{nullptr};
 	std::wstring key;
@@ -174,6 +181,13 @@ struct Reader {
 		return true;
 	}
 };
+#else
+struct Reader {
+	struct Mpris *d = nullptr;
+	~Reader();
+	bool Read(Song &s, int from);
+};
+#endif
 // ---------- desenho ----------
 static void Round(GraphicsPath &p, RectF r, float q)
 {
@@ -434,7 +448,9 @@ static void PutBitmap(Card *c, Layer &l, Bitmap &bm, int style, float a)
 }
 static void Work(Card *c)
 {
+#ifdef _WIN32
 	try { winrt::init_apartment(winrt::apartment_type::multi_threaded); } catch (...) {}
+#endif
 	Reader rd;
 	Song s;
 	std::unique_ptr<Bitmap> bm, disc;
@@ -450,6 +466,7 @@ static void Work(Card *c)
 		const double now = Secs();
 		if (now >= readAt) {
 			readAt = now + .5;
+#ifdef _WIN32
 			try { rd.Read(s, c->from); } catch (const winrt::hresult_error &e) {
 				if (!warned) blog(LOG_WARNING, "Musica: o Windows nao respondeu: %s", winrt::to_string(e.message()).c_str());
 				warned = true;
@@ -457,6 +474,14 @@ static void Work(Card *c)
 				s.on = false;
 				readAt = now + 3;
 			} catch (...) { s.on = false; }
+#else
+			if (!rd.Read(s, c->from)) {
+				if (!warned) blog(LOG_WARNING, "Musica: o sistema nao respondeu");
+				warned = true;
+				s.on = false;
+				readAt = now + 3;
+			}
+#endif
 			if (s.on && shown != s.title + s.artist) { shown = s.title + s.artist; since = now; }
 		}
 		// Aparece e some suave.
@@ -498,7 +523,12 @@ bool MusicNow()
 	// Pergunta rápida, para avisar quem adicionou sem nada tocando.
 	bool on = false;
 	std::thread([&] {
+#ifdef _WIN32
 		try { winrt::init_apartment(winrt::apartment_type::multi_threaded); Reader r; Song s; r.Read(s, 0); on = s.on; } catch (...) {}
+#else
+		Reader r; Song s;
+		on = r.Read(s, 0) && s.on;
+#endif
 	}).join();
 	return on;
 }

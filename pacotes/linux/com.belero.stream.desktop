@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Belero Stream
+GenericName=Live Streaming Studio
+GenericName[pt]=Estúdio de Live
+GenericName[pt_BR]=Estúdio de Live
+Comment=Stream live and record your screen and webcam
+Comment[pt]=Faça lives e grave a tela e a webcam
+Comment[pt_BR]=Faça lives e grave a tela e a webcam
+Keywords=stream;live;broadcast;record;webcam;twitch;youtube;
+Keywords[pt]=live;transmissão;transmitir;gravar;webcam;twitch;youtube;
+Keywords[pt_BR]=live;transmissão;transmitir;gravar;webcam;twitch;youtube;
+Exec=belero-stream
+Icon=com.belero.stream
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.belero.stream
+SingleMainWindow=true
+Categories=AudioVideo;Video;Recorder;

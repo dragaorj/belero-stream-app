@@ -25,6 +25,10 @@ using std::min;
 #include <cmath>
 #include <cwctype>
 #include <regex>
+#ifndef _WIN32
+#include "porta/porta.h"
+#include <sys/stat.h>
+#endif
 using namespace Gdiplus;
 
 // ---------- sistema de design ----------
@@ -961,7 +965,11 @@ static const struct { const wchar_t *name, *say; } AJUDA[] = {
 	{L"Cores para daltonismo", L"Protanopia e deuteranopia: vermelho e verde se confundem. Tritanopia: azul e amarelo."},
 	{L"Contorno mais forte", L"Destaca bem o botão escolhido quando você anda com a tecla Tab."},
 	{L"Ler em voz alta", L"Lê o que está embaixo do mouse. A voz sai no som do PC e pode entrar na live."},
+#ifdef _WIN32
 	{L"Teclado virtual", L"Abre quando você clica para escrever. Nunca aparece na live."},
+#else
+	{L"Teclado virtual", L"Abre quando você clica para escrever."}, // aqui nenhuma janela se esconde da captura
+#endif
 	{L"Bitrate do vídeo", L"Quanta imagem é enviada por segundo. Maior fica mais bonito, mas pede mais internet."},
 	{L"Bitrate", L"Maior fica mais bonito, mas o arquivo ocupa mais espaço."},
 	{L"Bitrate do som", L"Quanto som é enviado por segundo. 160 já fica ótimo."},
@@ -992,7 +1000,11 @@ static const struct { const wchar_t *name, *say; } AJUDA[] = {
 	{L"Qualidade da live", L"Leve é para internet fraca. Equilibrado serve para a maioria. Máximo pede internet boa."},
 	{L"Qualidade", L"Leve é para internet fraca. Equilibrado serve para a maioria. Máximo pede internet boa."},
 	{L"Miniatura da live", L"Uma janelinha que mostra como a live está saindo."},
+#ifdef _WIN32
 	{L"Webcam flutuante", L"A sua webcam numa janelinha por cima de tudo. Só você vê."},
+#else
+	{L"Webcam flutuante", L"A sua webcam numa janelinha por cima de tudo."},
+#endif
 	{L"Silêncio a partir de", L"Pausas mais curtas que isso continuam no vídeo."},
 	// Com fk: na frente, os filtros do OBS.
 	{L"Cenas", L"Cada cena é uma montagem da sua live. Clique para trocar. O botão direito mostra mais opções."},
@@ -1516,6 +1528,12 @@ static std::wstring VoiceOn()
 	return VoiceStart(wnd, VoiceScenes());
 }
 static double voiceHuh = -1e9, voiceGot = -1e9; // ouviu e não entendeu; entendeu
+// O que ainda não existe fora do Windows: a tela diz, em vez de ligar e não fazer nada.
+#ifdef _WIN32
+static bool Falta(const wchar_t *) { return false; }
+#else
+static bool Falta(const wchar_t *what) { Say(L"“" + std::wstring(what) + L"” ainda não funciona neste sistema.", true); Redraw(); return true; }
+#endif
 static void VoiceToggle()
 {
 	if (cfg.voice) { VoiceStop(); if (simGet < 0) SimStop(); cfg.voice = false; Say(L"Comando de voz desligado."); return; }
@@ -2872,14 +2890,18 @@ static void CursorTick()
 #endif
 	CursorLive(!mine);
 }
-static void HideApp(bool on)
+static bool HideApp(bool on)
 {
+#ifndef _WIN32
+	if (on && !SetWindowDisplayAffinity(wnd, 0x11)) { Falta(L"Esconder o Belero Stream da live"); return false; }
+#endif
 	cfg.showOne = !on;
 	for (HWND h : {oneBar, oneTip, card[0], deckW}) if (h) SetWindowDisplayAffinity(h, on && !NoHide(h) ? 0x11 : 0);
 	cfg.hideApp = on;
 	SetWindowDisplayAffinity(wnd, on ? 0x11 : 0);
 	SaveCfg();
 	Say(on ? L"O Belero Stream não aparece mais na live nem na gravação." : L"O Belero Stream aparece na live de novo.");
+	return true;
 }
 static void OpenPicker(int p)
 {
@@ -2903,9 +2925,12 @@ static const struct { const wchar_t *icon, *name, *sub; } KINDS[] = {
 static const int KORDER[] = {IT_WEB, IT_IMAGE, IT_VIDEO, IT_TEXT, IT_FOLLOW, IT_NOW, IT_WIN, IT_MON, IT_CAM, IT_GAME, IT_SLIDES, IT_COLOR, IT_VIS, IT_PLUG};
 static std::wstring PickFile(bool folder, const wchar_t *what = nullptr, const wchar_t *ext = nullptr)
 {
-	IFileOpenDialog *d = nullptr;
 	std::wstring out;
 	if (testing) { wchar_t t[600]; if (GetEnvironmentVariableW(L"FYW_PEGA", t, 600)) return t; } // teste: sem abrir a janela do Windows
+#ifndef _WIN32
+	return PxEscolhe(wnd, folder, what, ext);
+#else
+	IFileOpenDialog *d = nullptr;
 	if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&d)))) return out;
 	COMDLG_FILTERSPEC f{what, ext};
 	if (folder) d->SetOptions(FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM);
@@ -2919,6 +2944,7 @@ static std::wstring PickFile(bool folder, const wchar_t *what = nullptr, const w
 	}
 	d->Release();
 	return out;
+#endif
 }
 static std::wstring FolText();
 static void FolPlace(int e);
@@ -2934,6 +2960,9 @@ static void AddDone(const std::wstring &name, const std::wstring &data)
 		if (addType == IT_WEB) { Say(L"Abrindo a página…"); UpdateWindow(wnd); }
 		PadsInit(); // o que entra agora é só da cena aberta
 		int e = ItemAdd(addType, name, data);
+#ifndef _WIN32
+		if (const std::wstring q = PxMotivo(); e < 0 && !q.empty()) { Say(q, true); return; }
+#endif
 		if (e < 0) { Say(L"Não deu para adicionar. Veja o log.txt.", true); return; }
 		if (SndOnly(addType)) Say(L"Som adicionado. O volume fica no painel Som.");
 		else selEl = e;
@@ -5983,7 +6012,10 @@ static void Advanced(float x, float y, float w, int tab)
 			Txt(L"Pasta das gravações", RectF(p.X + 16, p.Y + 13, room, 20), 15, SEMI, M().text);
 			// Caminho comprido: tira o começo, porque o nome da pasta está no fim.
 			std::wstring dir = RecDir();
-			for (size_t at; TextW(dir, 13, REG) > room && (at = dir.find(L'\\', 2)) != std::wstring::npos;) dir = L"\u2026" + dir.substr(at);
+#ifndef _WIN32
+			dir = PxMostra(dir);
+#endif
+			for (size_t at; TextW(dir, 13, REG) > room && (at = dir.find_first_of(L"\\/", 2)) != std::wstring::npos;) dir = L"\u2026" + dir.substr(at);
 			Txt(dir, RectF(p.X + 16, p.Y + 34, room, 18), 13, REG, M().soft);
 			Button(L"rgp", RectF(p.GetRight() - 114, p.Y + 14, 100, 38), L"Trocar", 0, [] {
 				std::wstring d = PickFile(true);
@@ -6325,7 +6357,7 @@ static void SideNav(RectF L)
 static void ShowFile(std::wstring f);
 enum { WM_EDIT = WM_APP + 12 };
 static void EditPost(EditResult *r) { if (!PostMessageW(wnd, WM_EDIT, 0, (LPARAM)r)) delete r; }
-static void EditFile(const std::wstring &f) { EditAdd(f, cfg.cutMode, cfg.cutMs, EditPost); EditPause(Busy()); }
+static void EditFile(const std::wstring &f) { if (Falta(L"Cortar os silêncios sozinho")) return; EditAdd(f, cfg.cutMode, cfg.cutMs, EditPost); EditPause(Busy()); }
 static std::wstring Took(int s)
 {
 	if (s < 60) return std::to_wstring(s) + L" s";
@@ -6358,12 +6390,13 @@ static void EditPage(float x, float y, float w)
 	int at = 1;
 	for (int i = 0; i < 5; i++) if (cfg.cutMs == MS[i]) at = i;
 	Group(x, y, w, L"", {
-		Sw(w, L"edauto", L"Cortar os silêncios sozinho", L"Quando a gravação termina, sai outro vídeo já cortado. O original fica guardado.", cfg.cut, [] { cfg.cut = !cfg.cut; SaveCfg(); Redraw(); }),
+		Sw(w, L"edauto", L"Cortar os silêncios sozinho", L"Quando a gravação termina, sai outro vídeo já cortado. O original fica guardado.", cfg.cut, [] { if (!cfg.cut && Falta(L"Cortar os silêncios sozinho")) return; cfg.cut = !cfg.cut; SaveCfg(); Redraw(); }),
 		Pick(w, L"edmodo", L"Cortar quando", {L"Ninguém fala", L"Não há som nenhum"}, cfg.cutMode, [](int i) { cfg.cutMode = i; SaveCfg(); Redraw(); }),
 		Pick(w, L"edms", L"Silêncio a partir de", {L"1 s", L"2 s", L"3 s", L"5 s", L"10 s"}, at, [](int i) { cfg.cutMs = MS[i]; SaveCfg(); Redraw(); })});
 	Group(x, y, w, L"", {Sw(w, L"edlive", L"Gravar toda live", L"A gravação começa e termina junto com a live.", cfg.recLive, [] { cfg.recLive = !cfg.recLive; SaveCfg(); Redraw(); })});
 	const int p = EditPercent();
 	if (p < 0) Button(L"edfile", RectF(x, y, w, 48), L"Escolher um vídeo para cortar", 1, [] {
+		if (Falta(L"Escolher um vídeo para cortar")) return;
 		std::wstring f = PickFile(false, L"Vídeos", L"*.mp4;*.mkv;*.mov");
 		if (!f.empty()) { EditFile(f); Say(L"Cortando os silêncios…"); Redraw(); }
 	}, L"\uE8C6");
@@ -6894,6 +6927,7 @@ static void FxPage(RectF a)
 }
 static void BackSet(int i)
 {
+	if (i && Falta(L"Fundo da webcam")) return;
 	cfg.bgMode = i;
 	ApplyFilters();
 	SaveCfg();
@@ -7482,10 +7516,16 @@ static void Look(RectF a)
 	y += (MODE_N - 2) / per * (chh + 12) + 6;
 	const int fp = hostOn ? 2 : 4;
 	Label(L"Letra", x, y, 300); y += 28;
+	int at = 0; // quantas entraram na lista
 	{
 		float fx = x, fw = (a.Width - 48 - 8 * (fp - 1)) / fp;
 		for (int i = 0; i < FACE_N; i++) {
-			RectF r(fx + (i % fp) * (fw + 8), y + (i / fp) * 48, fw, 40);
+#ifndef _WIN32
+			static const std::vector<bool> has = [] { std::vector<bool> o; for (auto &q : FACES) o.push_back(q.own || FontFamily(q.reg).IsAvailable()); return o; }();
+			if (!has[i]) continue; // letras que vêm no Windows só aparecem se a pessoa tiver
+#endif
+			RectF r(fx + (at % fp) * (fw + 8), y + (at / fp) * 48, fw, 40);
+			at++;
 			std::wstring id = L"letra" + std::to_wstring(i);
 			bool on = cfg.font == i;
 			Bloom(id, r, 14, on, SelBg(), M().block);
@@ -7499,7 +7539,7 @@ static void Look(RectF a)
 			Add(id, r, [i] { StartFade(); cfg.font = i; MakeEditFont(); SaveCfg(); Redraw(); });
 		}
 	}
-	y += 8 / fp * 48 + 12;
+	y += (at + fp - 1) / fp * 48 + 12;
 	float end = a.GetBottom() - 16;
 	if (cfg.accent == 8 && end - y >= 56) {
 		const float ph = min(end - y, 170.f);
@@ -8069,7 +8109,7 @@ static std::vector<UseCell> UseCells(bool all = false)
 	const bool drop = lost >= .5f;
 	std::vector<UseCell> c = {
 		{L"CPU", std::to_wstring((int)lroundf(u.cpu)) + L"%", 2, 5, u.cpu >= 90 ? 2 : u.cpu >= 75 ? 1 : 0},
-		{L"GPU", std::to_wstring((int)lroundf(u.gpu)) + L"%", 4, 3, u.gpu >= 97 ? 2 : u.gpu >= 90 ? 1 : 0},
+		{L"GPU", u.gpu < 0 ? std::wstring(L"—") : std::to_wstring((int)lroundf(u.gpu)) + L"%", 4, 3, u.gpu >= 97 ? 2 : u.gpu >= 90 ? 1 : 0},
 		{L"Memória", mem, 8, 1, 0},
 		{drop ? L"Perdidos" : L"Quadros", drop ? std::to_wstring(max(1, (int)lroundf(lost))) + L"%" : std::to_wstring((int)lroundf(fps)) + L" fps", 16, 2, lost >= 5 ? 2 : drop ? 1 : 0},
 		{L"Internet", nt, 32, 4, nbad}};
@@ -8224,7 +8264,7 @@ static float TopTools(float left)
 	// Fora da tela inicial não há painéis para recolher.
 	if (freeOn) v.push_back({L"livretr", cfg.freeLock ? L"\uE72E" : L"\uE785", cfg.freeLock ? L"Destrancar" : L"Trancar", [] { cfg.freeLock = !cfg.freeLock; SaveCfg(); Redraw(); }, true, cfg.freeLock});
 	else if (page == PG_STUDIO && !fxOn) v.push_back({L"dobrat", fold ? L"\uE740" : L"\uE73F", fold ? L"Expandir" : L"Recolher", FoldAll, true});
-	v.push_back({L"naolive", cfg.hideApp ? L"\uED1A" : L"\uE7B3", cfg.hideApp ? L"Escondido na live" : L"Aparecendo na live", [] { HideApp(!cfg.hideApp); Say(cfg.hideApp ? L"O Belero Stream não aparece na live." : L"O Belero Stream aparece na live."); }, true});
+	v.push_back({L"naolive", cfg.hideApp ? L"\uED1A" : L"\uE7B3", cfg.hideApp ? L"Escondido na live" : L"Aparecendo na live", [] { if (HideApp(!cfg.hideApp)) Say(cfg.hideApp ? L"O Belero Stream não aparece na live." : L"O Belero Stream aparece na live."); }, true});
 	}
 	const float face = cfg.faceBar ? 0.f : H + gap, right = CW - 150 - face - THEMEW - gap, room = right - left - (CW < 1500 ? 210.f : 330.f); // o começo é do estado da live
 	const int n = (int)v.size();
@@ -9513,6 +9553,7 @@ static void MenuFrom(MenuB &b)
 }
 static void SepToggle()
 {
+	if (Falta(L"Separar o som de cada programa")) return;
 	cfg.sepSnd = !cfg.sepSnd;
 	ApplyAudio();
 	SaveCfg();
@@ -10925,7 +10966,11 @@ static void BarAtItems(MenuB &b, int f)
 	b.add(f, L"Bloco flutuante", [] { BlkForm(true); }, cfg.oneBlock);
 	if (!BarFlat()) return;
 	b.line(f);
+#ifdef _WIN32
 	if (cfg.barDock < 3) b.add(f, L"Reservar o espaço dela", [] { cfg.barRes = !cfg.barRes; SaveCfg(); OnePlace(); }, cfg.barRes);
+#else
+	if (cfg.barDock < 3) b.add(f, L"Reservar o espaço dela", [] { Falta(L"Reservar o espaço dela"); });
+#endif
 	else b.add(f, L"Colar no Iniciar", [] { cfg.dockT = -1; SaveCfg(); OnePlace(); }, cfg.dockT < 0);
 }
 static void MenuBarAt()
@@ -12597,7 +12642,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			if (!IsWindowVisible(edits[i])) ShowWindow(edits[i], SW_SHOWNA);
 			MapWindowPoints(h, edits[i], &p, 1);
 			GetClientRect(edits[i], &c);
-			const LPARAM to = MAKELPARAM(max(0L, min(p.x, c.right - 1)), max(0L, min(p.y, c.bottom - 1)));
+			const LPARAM to = MAKELPARAM(max<LONG>(0, min(p.x, c.right - 1)), max<LONG>(0, min(p.y, c.bottom - 1)));
 			SendMessageW(edits[i], WM_LBUTTONDOWN, w, to);
 			if (GetKeyState(VK_LBUTTON) >= 0) SendMessageW(edits[i], WM_LBUTTONUP, 0, to); // já soltou
 			return 0;
@@ -12921,9 +12966,13 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 		if (GetFileAttributesExW(c.c_str(), GetFileExInfoStandard, &f) && t(n) > t(f.ftCreationTime) + 7ull * 864000000000ull) DeleteFileW(c.c_str());
 	}
 	SHCreateDirectoryExW(nullptr, dataDir.c_str(), nullptr);
+#ifndef _WIN32
+	chmod(PxCaminho(dataDir.c_str()).c_str(), 0700); // chaves, conversas e o registro: só para quem é dono da pasta
+#endif
 	simDir = baseD.empty() ? dataDir + L"\\simone" : folder(FOLDERID_LocalAppData) + L"\\Belero Stream\\simone"; // grande demais para a pasta que o Windows leva de um PC para outro
 
 	// O motor vem do OBS instalado. Os plugins dele só acham os DLLs se a pasta for adicionada assim.
+#ifdef _WIN32
 	std::wstring bin = W(MotorDir() + "/bin/64bit");
 	for (auto &c : bin) if (c == L'/') c = L'\\';
 	if (GetFileAttributesW((bin + L"\\obs.dll").c_str()) == INVALID_FILE_ATTRIBUTES) {
@@ -12933,6 +12982,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	SetDllDirectoryW(bin.c_str());
 	AddDllDirectory(bin.c_str());
 	SetCurrentDirectoryW(bin.c_str());
+#endif
 
 	GdiplusStartupInput gi;
 	ULONG_PTR tok;
@@ -12940,6 +12990,9 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	cfgPlain = PausePlain;
 	LoadCfg();
 	LangLoad(cfg.lang);
+#ifndef _WIN32
+	PxTr = [](const std::wstring &s) { return Tr(s); }; // os textos da camada saem no idioma escolhido
+#endif
 	cfg.lang = LANGS[lang].code;
 	// As fontes vão dentro do próprio programa.
 	fonts = new PrivateFontCollection;
@@ -13024,7 +13077,12 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	ApplyPause(0x0E0F12, 0xFFFFFF);
 	PadsInit();
 	HintMake();
+#ifdef _WIN32
 	if (cfg.hideApp) SetWindowDisplayAffinity(wnd, 0x11);
+#else
+	if (!SetWindowDisplayAffinity(wnd, 0x11)) cfg.hideApp = false, cfg.showOne = true; // a tela diz a verdade: aqui o app aparece
+	else if (!cfg.hideApp) SetWindowDisplayAffinity(wnd, 0);
+#endif
 	if (cfg.clips && !ClipsOn().empty()) cfg.clips = false;
 	if (cfg.voice && !VoiceOn().empty()) cfg.voice = false;
 	AddClipboardFormatListener(wnd);
@@ -13072,6 +13130,10 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	SimStop();
 	TwStop();
 	ChatStop();
+#ifndef _WIN32
+	void BoxStop();
+	BoxStop();
+#endif
 	EngineStop();
 	// Tudo salvo. Sair direto: um leitor de imagem do Windows às vezes prende o fechamento.
 	TerminateProcess(GetCurrentProcess(), 0);

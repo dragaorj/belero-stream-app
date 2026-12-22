@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "O Belero Stream usa a câmera para mostrar você na live e nas gravações.";
+"NSMicrophoneUsageDescription" = "O Belero Stream usa o microfone para a sua voz sair na live e nas gravações.";
+"NSScreenCaptureUsageDescription" = "O Belero Stream captura a tela ou a janela que você escolher para mostrar na live e nas gravações.";

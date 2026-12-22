@@ -1,8 +1,14 @@
 cmake_minimum_required(VERSION 3.20)
-project(BeleroStream LANGUAGES CXX RC)
+project(BeleroStream LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+if(NOT WIN32)
+  include(cmake/porta.cmake)
+  return()
+endif()
+enable_language(RC)
 
 # OBS instalado no PC: o app usa o obs.dll e os plugins dele.
 set(OBS_DIR "C:/Program Files/obs-studio" CACHE PATH "Pasta do OBS instalado")

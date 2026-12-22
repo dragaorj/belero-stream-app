@@ -1,0 +1,63 @@
+# Compila o Belero Stream para Mac. Só roda quando alguém aperta "Run workflow" na aba Actions.
+# NÃO TESTADO: nunca rodou, porque o projeto foi escrito sem um Mac. A primeira rodada pode parar na compilação.
+name: Mac
+on:
+  workflow_dispatch:
+    inputs:
+      maquinas:
+        description: Para quais processadores (a Apple Silicon sozinha gasta metade dos minutos)
+        type: choice
+        options: [Apple Silicon, os dois]
+permissions:
+  contents: read
+jobs:
+  mac:
+    name: ${{ matrix.nome }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.maquinas == 'os dois' && '[{"nome":"Apple Silicon","maquina":"macos-15"},{"nome":"Intel","maquina":"macos-15-intel"}]' || '[{"nome":"Apple Silicon","maquina":"macos-15"}]') }}
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Testar a montagem
+        run: python3 pacotes/mac/testa.py
+      - name: Ferramentas
+        run: |
+          brew install cmake ninja pkgconf sdl3 cairo freetype fontconfig harfbuzz librsvg webp simde
+          brew list --versions
+          xcodebuild -version
+      - name: Compilar e montar
+        run: |
+          set -o pipefail
+          certo=0
+          bash pacotes/mac/pacote.sh "$RUNNER_TEMP/obra" "$RUNNER_TEMP/pacotes" 2>&1 | tee "$RUNNER_TEMP/obra.txt" || certo=$?
+          # Os erros vão para o resumo da rodada, que é fácil de ler.
+          { echo '```'; grep -A4 -E 'error:|Undefined symbols|referenced from|warning: .*(int-to-pointer|format)' "$RUNNER_TEMP/obra.txt" | sed "s#$GITHUB_WORKSPACE/##g" | head -c 600000 || true; echo; tail -30 "$RUNNER_TEMP/obra.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $certo
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Belero-Stream-${{ matrix.maquina }}
+          path: ${{ runner.temp }}/pacotes/
+          if-no-files-found: error
+      # Vermelho aqui quer dizer que o pacote foi feito, mas o app não ficou aberto.
+      - name: Abrir por 20 segundos
+        run: |
+          export FYW_DADOS="$RUNNER_TEMP/prova/dados"
+          mkdir -p "$FYW_DADOS"
+          "$RUNNER_TEMP"/obra/dmg.*/"Belero Stream.app/Contents/MacOS/Belero Stream" > "$RUNNER_TEMP/prova/saida.txt" 2>&1 & app=$!
+          sleep 20
+          screencapture -x "$RUNNER_TEMP/prova/tela.png" || true
+          vivo=1; kill -0 $app || vivo=0
+          kill $app || true
+          tail -40 "$RUNNER_TEMP/prova/saida.txt"
+          [ $vivo = 1 ]
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: prova-${{ matrix.maquina }}
+          path: ${{ runner.temp }}/prova/
+          if-no-files-found: ignore

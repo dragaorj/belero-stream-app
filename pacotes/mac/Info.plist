@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- O monta.py põe a versão e o macOS mínimo. As traduções ficam nas pastas .lproj. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key><string>Belero Stream</string>
+	<key>CFBundleDisplayName</key><string>Belero Stream</string>
+	<key>CFBundleIdentifier</key><string>com.belero.stream</string>
+	<key>CFBundleExecutable</key><string>Belero Stream</string>
+	<key>CFBundleIconFile</key><string>belero</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.video</string>
+	<key>LSAppNapIsDisabled</key><true/>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSCameraReactionEffectGesturesEnabledDefault</key><false/>
+	<key>NSCameraUsageDescription</key><string>Belero Stream uses the camera to show you in your stream and recordings.</string>
+	<key>NSMicrophoneUsageDescription</key><string>Belero Stream uses the microphone so your voice is heard in your stream and recordings.</string>
+	<key>NSScreenCaptureUsageDescription</key><string>Belero Stream captures the screen or window you choose to show it in your stream and recordings.</string>
+</dict>
+</plist>
