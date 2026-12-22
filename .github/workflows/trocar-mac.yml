@@ -1,4 +1,4 @@
-# Troca só o pacote do Mac na página de downloads da versão atual. Só roda quando alguém aperta "Run workflow".
+# Põe ou troca só o pacote do Mac na página de downloads da versão atual. Só roda quando alguém aperta "Run workflow".
 name: Trocar o do Mac
 on:
   workflow_dispatch:
@@ -32,8 +32,9 @@ jobs:
           dmg=$(ls ./*.dmg | sed 's#^\./##')
           sha256sum --strict -c ./*.sha256
           gh release download "v$versao" -p SHA256.txt
-          grep -q " $dmg\$" SHA256.txt # o nome tem de ser o mesmo que já está lá
-          { grep -v " $dmg\$" SHA256.txt; sha256sum "$dmg"; } > novo.txt && mv novo.txt SHA256.txt
+          test "$dmg" = "Belero-Stream-$versao-mac-arm64.dmg"
+          { grep -v " $dmg\$" SHA256.txt || true; sha256sum "$dmg"; } > novo.txt && mv novo.txt SHA256.txt
           cat SHA256.txt
           gh release upload "v$versao" "$dmg" SHA256.txt --clobber
-          gh release edit "v$versao" --notes-file ../.github/pagina/lancamento.md
+          python3 ../.github/pagina/notas.py > notas.md
+          gh release edit "v$versao" --notes-file notas.md

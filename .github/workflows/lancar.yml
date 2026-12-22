@@ -5,8 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       rodada:
-        description: Número da rodada do Mac (o final do endereço dela)
-        required: true
+        description: Número da rodada do Mac (o final do endereço dela). Vazio lança só Windows e Linux
+        required: false
+        default: ""
 permissions:
   contents: write
   actions: read
@@ -31,17 +32,21 @@ jobs:
         run: |
           set -euo pipefail
           # Só vale uma rodada do fluxo "Mac" iniciada à mão, no main deste repositório.
-          test "$(gh run view "$RODADA" --json event,headBranch,workflowName,conclusion -q '[.event,.headBranch,.workflowName,.conclusion]|join(" ")')" = "workflow_dispatch main Mac success"
+          # Sem rodada, o do Mac entra depois, pelo fluxo "Trocar o do Mac".
+          [ -z "$RODADA" ] || test "$(gh run view "$RODADA" --json event,headBranch,workflowName,conclusion -q '[.event,.headBranch,.workflowName,.conclusion]|join(" ")')" = "workflow_dispatch main Mac success"
           python3 .github/pagina/notas.py > /dev/null # sem as novidades desta versão, nada sai
           versao=$(sed -n 's/^#define VERSAO "\(.*\)"/\1/p' src/versao.h)
           cd prontos
           cat Belero-Stream-*-Windows.exe.parte* > "Belero-Stream-$versao-Windows.exe"
           sha256sum --strict -c SOMAS.txt
-          gh run download "$RODADA" -n Belero-Stream-macos-15 -D mac
-          mv mac/*.dmg .
-          sed 's# .*/# #' mac/*.sha256 > mac.txt
-          sha256sum --strict -c mac.txt
+          shopt -s nullglob; notas=sem-mac
+          if [ -n "$RODADA" ]; then
+            gh run download "$RODADA" -n Belero-Stream-macos-15 -D mac
+            mv mac/*.dmg .
+            sed 's# .*/# #' mac/*.sha256 > mac.txt
+            sha256sum --strict -c mac.txt; notas=
+          fi
           sha256sum "Belero-Stream-$versao-Windows.exe" ./*.dmg ./*.deb | sed 's# \./# #' > SHA256.txt
-          python3 ../.github/pagina/notas.py > notas.md
+          python3 ../.github/pagina/notas.py $notas > notas.md
           gh release create "v$versao" --prerelease --target "$GITHUB_SHA" --title "Belero Stream $versao" --notes-file notas.md \
             "Belero-Stream-$versao-Windows.exe" ./*.dmg ./*.deb SHA256.txt

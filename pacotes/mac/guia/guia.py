@@ -113,6 +113,7 @@ if SITE.exists():
 <meta name="description" content="{e(t['desc'])}">
 <link rel="icon" href="/logo.svg">
 <link rel="stylesheet" href="/estilo.css">
+<script>try{{if(localStorage.modo=='claro')document.documentElement.dataset.tema='claro'}}catch(e){{}}</script>
 <link rel="canonical" href="{BASE}{eu}">
 <link rel="alternate" hreflang="{t['lang']}" href="{BASE}{eu}"><link rel="alternate" hreflang="{T[o]['lang']}" href="{BASE}{la}">
 <meta property="og:title" content="{e(t['titulo'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="{BASE}/img/compartilhar{"" if k == "pt" else "-en"}.jpg">
