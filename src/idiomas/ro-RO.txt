@@ -1512,6 +1512,3 @@
 1512|Toate butoanele. Fă clic ca să rămână doar cele principale.
 1513|Un monitor este pornit: la minimizare rămâne bara mică. Fă clic ca să îl oprești.
 1514|Browserul intern nu s-a deschis. Închide și deschide din nou Belero Stream.
-1515|Fă reclamă aici
-1516|Arată-ți marca celor care fac live.
-1517|Publicitate

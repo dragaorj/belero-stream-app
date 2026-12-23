@@ -1512,6 +1512,3 @@
 1512|Semua tombol. Klik untuk menyisakan yang utama saja.
 1513|Satu monitor aktif: saat diminimalkan, bilah kecil tetap ada. Klik untuk mematikan.
 1514|Peramban bawaan tidak terbuka. Tutup lalu buka lagi Belero Stream.
-1515|Beriklan di sini
-1516|Tunjukkan merekmu kepada para streamer.
-1517|Iklan

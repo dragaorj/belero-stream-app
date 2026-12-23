@@ -1512,6 +1512,3 @@
 1512|Alle knoppen. Klik om alleen de belangrijkste te houden.
 1513|Eén monitor staat aan: bij minimaliseren blijft het balkje. Klik om uit te zetten.
 1514|De ingebouwde browser ging niet open. Sluit Belero Stream en open het opnieuw.
-1515|Adverteer hier
-1516|Laat je merk zien aan streamers.
-1517|Advertentie

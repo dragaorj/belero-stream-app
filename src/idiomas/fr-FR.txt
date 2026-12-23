@@ -1512,6 +1512,3 @@
 1512|Tous les boutons. Cliquez pour ne garder que les principaux.
 1513|Un seul écran est activé : une fois réduit, il reste la petite barre. Cliquez pour le désactiver.
 1514|Le navigateur intégré ne s'est pas ouvert. Fermez puis rouvrez Belero Stream.
-1515|Annoncez ici
-1516|Montrez votre marque aux streamers.
-1517|Publicité

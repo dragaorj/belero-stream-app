@@ -1512,6 +1512,3 @@
 1512|All buttons. Click to keep only the main ones.
 1513|One monitor is on: minimizing leaves the small bar. Click to turn it off.
 1514|The built-in browser didn't open. Close Belero Stream and open it again.
-1515|Advertise here
-1516|Show your brand to streamers.
-1517|Ad

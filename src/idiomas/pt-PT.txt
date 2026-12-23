@@ -1512,6 +1512,3 @@
 1512|Todos os botões. Clique para deixar só os principais.
 1513|Um monitor está ligado: ao minimizar, fica a barrinha. Clique para desligar.
 1514|O navegador interno não abriu. Feche e volte a abrir o Belero Stream.
-1515|Anuncie aqui
-1516|Mostre a sua marca a quem faz lives.
-1517|Publicidade

@@ -1512,6 +1512,3 @@
 1512|Wszystkie przyciski. Kliknij, aby zostawić tylko główne.
 1513|Jeden monitor jest włączony: po zminimalizowaniu zostaje mały pasek. Kliknij, aby wyłączyć.
 1514|Wbudowana przeglądarka się nie otworzyła. Zamknij i otwórz Belero Stream.
-1515|Zareklamuj się tutaj
-1516|Pokaż swoją markę streamerom.
-1517|Reklama

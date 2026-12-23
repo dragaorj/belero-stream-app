@@ -1,8 +1,4 @@
 #include <thread>
-#include <mutex>
-#include <memory>
-#include <fstream>
-#include <filesystem>
 #include <atomic>
 #include <array>
 #include <set>
@@ -5356,7 +5352,6 @@ static float ChatFoot(RectF H);
 static void ChatSimSet(bool on);
 static bool chatSim;
 static RectF chatR;
-#include "anuncio.inl"
 static void ChatPanel(RectF H)
 {
 	chatR = H;
@@ -5370,7 +5365,6 @@ static void ChatPanel(RectF H)
 	if ((cs || chatSim) && hx - H.X - 26 > TextW(L"Chat da Twitch", 20, SEMI) + 74) Txt(chatSim ? L"Simulando" : cs == 2 ? L"Conectado" : L"Conectando", RectF(H.X + 20, H.Y + 14, hx - 8 - H.X - 20, 26), 12, REG, cs == 2 && !chatSim ? M().ok : M().warn, 2);
 	const float foot = ChatFoot(H);
 	RectF msgsR(H.X + 20, H.Y + 48, rw - 40, foot - 12 - H.Y - 48);
-	AdDraw(msgsR);
 	auto ms = ChatGet();
 	{
 		// A marca grande e bem apagada no fundo; com conversa por cima, mais apagada ainda.
@@ -12964,7 +12958,6 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			CoverTick();
 			CursorTick();
 			NoteDraw();
-			AdTick();
 			ReadTick();
 			ZoneTick();
 			{ static int n; if (++n % 3 == 0) LiveIcon(); }

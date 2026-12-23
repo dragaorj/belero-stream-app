@@ -1512,6 +1512,3 @@
 1512|Minden gomb. Kattints, hogy csak a fontosak maradjanak.
 1513|Az egy monitor mód be van kapcsolva: kis méretnél a kis sáv marad. Kattints a kikapcsoláshoz.
 1514|A beépített böngésző nem nyílt meg. Zárd be, majd nyisd meg újra a Belero Streamet.
-1515|Hirdess itt
-1516|Mutasd meg a márkádat a streamereknek.
-1517|Hirdetés

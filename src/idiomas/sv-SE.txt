@@ -1512,6 +1512,3 @@
 1512|Alla knappar. Klicka för att bara behålla de viktigaste.
 1513|En skärm är på: när du minimerar blir den lilla listen kvar. Klicka för att stänga av.
 1514|Den inbyggda webbläsaren öppnades inte. Stäng Belero Stream och öppna igen.
-1515|Annonsera här
-1516|Visa ditt varumärke för streamare.
-1517|Annons

@@ -1512,6 +1512,3 @@
 1512|Alle Tasten. Klicke, um nur die wichtigsten zu behalten.
 1513|Ein Monitor ist an: Beim Minimieren bleibt die kleine Leiste. Klicke zum Ausschalten.
 1514|Der eingebaute Browser wurde nicht geöffnet. Schließe Belero Stream und öffne es wieder.
-1515|Hier werben
-1516|Zeig deine Marke allen, die streamen.
-1517|Anzeige

@@ -1512,6 +1512,3 @@
 1512|Tất cả các nút. Bấm để chỉ giữ các nút chính.
 1513|Chế độ một màn hình đang bật: khi thu nhỏ sẽ còn thanh nhỏ. Bấm để tắt.
 1514|Trình duyệt tích hợp không mở được. Hãy đóng rồi mở lại Belero Stream.
-1515|Quảng cáo tại đây
-1516|Giới thiệu thương hiệu của bạn với streamer.
-1517|Quảng cáo
