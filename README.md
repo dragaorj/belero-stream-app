@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Versão 0.9.1 · Mac e Linux em teste · <a href="https://belerostream.live">Site</a> · <a href="https://belerostream.live/novidades.html">Novidades</a> · <a href="#instalar">Como instalar</a> · <a href="LEIA-ME.md">Manual (Windows)</a>
+  Versão 0.9.1 · Mac e Linux em teste · <a href="https://belerostream.live">Site</a> · <a href="https://belerostream.live/en/">English</a> · <a href="https://belerostream.live/novidades.html">Novidades</a> · <a href="https://belerostream.live/guias/">Guias</a> · <a href="#instalar">Como instalar</a> · <a href="LEIA-ME.md">Manual (Windows)</a>
 </p>
 
 O Belero Stream junta num programa só o que você precisa para fazer live: cenas, webcam, som, chat, gravação e clipes. Entra em várias plataformas ao mesmo tempo, na horizontal e na vertical, e a Simone, a assistente do app, troca de cena, clipa, grava, pausa e cuida do som por voz, em português.
@@ -66,9 +66,9 @@ O Belero Stream junta num programa só o que você precisa para fazer live: cena
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src=".github/pagina/gravacao.webp" width="100%" alt="A mesma live na versão deitada e na em pé, lado a lado">
+      <img src=".github/pagina/gravacao.webp" width="100%" alt="A mesma live na horizontal e na vertical, lado a lado">
       <h3>Gravação e clipes</h3>
-      <p>Até 4K no vídeo deitado. Cada gravação e cada clipe podem sair também em pé, em 1080 × 1920.</p>
+      <p>Até 4K no vídeo horizontal. Cada gravação e cada clipe podem sair também na vertical, em 1080 × 1920.</p>
     </td>
     <td width="50%" valign="top">
       <img src=".github/pagina/temas.webp" width="100%" alt="Temas claros e escuros">
@@ -98,7 +98,7 @@ Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X e LinkedIn, juntas s
 
 | Sistema | Arquivo | Precisa de | Situação |
 |---|---|---|---|
-| **Windows** | [instalador .exe](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-Windows.exe), 162 MB | Windows 10 ou 11, de 64 bits | a versão completa |
+| **Windows** | [instalador .exe](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-Windows.exe), 162 MB | Windows 10 ou 11, de 64 bits | a versão completa. [Veja como instalar](https://belerostream.live/windows.html) |
 | **Mac** | [.dmg](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/Belero-Stream-0.9.1-mac-arm64.dmg), 53 MB | chip Apple (M1 ou mais novo) e macOS 15 ou mais novo | em teste. [Veja como abrir](#abrir-no-mac-pela-primeira-vez) |
 | **Linux** | [.deb](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.1/belero-stream_0.9.1_amd64.deb), 2,5 MB | Ubuntu 26.04 ou mais novo, de 64 bits (Intel ou AMD) | em teste |
 
