@@ -60,4 +60,6 @@ O teste `prova-loja.ps1` roda no GitHub, num Windows sem OBS: instala o pacote, 
 
 Em 23/12/2026 a 1.0.0 passou nesse teste, com resultado geral PASS no conferidor. O único aviso é opcional (“Blocked executables”): o app abre os próprios programas auxiliares, e isso só importa para o Windows no modo S.
 
-Falta testar: webcam, música tocando, captura de jogo e de janela, baixar a IA.
+No mesmo dia, com o pacote registrado num PC de verdade, gravaram certo: a webcam (30 quadros por segundo, sem pular depois dos 3 primeiros segundos), o som do PC, a música do app, a plaquinha de música tocando, a captura de janela e a captura de jogo (um programa de teste em Direct3D 11, em tela cheia).
+
+Falta testar: um jogo de verdade, o microfone e baixar a IA pela versão da loja.
