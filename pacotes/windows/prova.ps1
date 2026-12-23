@@ -12,11 +12,24 @@ public static class J {
 	[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string t);
 	[DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
 	[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
-	[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n);
 	[DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
 	[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
 	[DllImport("user32.dll")] public static extern void keybd_event(byte k, byte s, uint f, UIntPtr e);
 	[DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+	[DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+	[DllImport("user32.dll")] static extern void mouse_event(uint f, int x, int y, int d, UIntPtr e);
+	[DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr a, int x, int y, int w, int t, uint f);
+	[StructLayout(LayoutKind.Sequential)] struct Q { public int l, t, r, b; }
+	[StructLayout(LayoutKind.Sequential)] struct P { public int x, y; }
+	[DllImport("user32.dll")] static extern bool GetClientRect(IntPtr h, out Q r);
+	[DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out Q r);
+	[DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr h, ref P p);
+	static void Dorme(int ms) { System.Threading.Thread.Sleep(ms); }
+	// A área de dentro da janela fica com este tamanho. Maximizar não serve: a cópia de teste passa por baixo da barra do Windows.
+	public static void Tamanho(IntPtr h, int w, int t) { Q c, j; for (int i = 0; i < 3; i++) { GetClientRect(h, out c); GetWindowRect(h, out j); SetWindowPos(h, IntPtr.Zero, 30, 20, j.r - j.l - c.r + w, j.b - j.t - c.b + t, 4); Dorme(400); } }
+	static void Vai(IntPtr h, int x, int y) { P p; p.x = x; p.y = y; ClientToScreen(h, ref p); SetCursorPos(p.x - 3, p.y); Dorme(120); SetCursorPos(p.x, p.y); Dorme(200); }
+	public static void Clica(IntPtr h, int x, int y, bool direito) { Vai(h, x, y); mouse_event(direito ? 8u : 2u, 0, 0, 0, UIntPtr.Zero); Dorme(90); mouse_event(direito ? 16u : 4u, 0, 0, 0, UIntPtr.Zero); Dorme(300); }
+	public static void Arrasta(IntPtr h, int x, int y, int x2, int y2) { Vai(h, x, y); mouse_event(2u, 0, 0, 0, UIntPtr.Zero); for (int i = 1; i <= 12; i++) { P p; p.x = x + (x2 - x) * i / 12; p.y = y + (y2 - y) * i / 12; ClientToScreen(h, ref p); SetCursorPos(p.x, p.y); Dorme(40); } mouse_event(4u, 0, 0, 0, UIntPtr.Zero); Dorme(300); }
 }
 "@
 [J]::SetProcessDPIAware() | Out-Null
@@ -78,7 +91,7 @@ foreach ($t in @(38, 1, 21), @(39, 0, 22), @(40, 1, 23), @(41, 0, 24), @(114, 1,
 	$env:FYW_DADOS = $d; $env:FYW_AQUI = '1' # com pasta de teste, o app só fica visível na tela com FYW_AQUI
 	$q = Start-Process "$app\BeleroStream.exe" -PassThru; $h = Janela FywStudio 60
 	Confere ($h -ne [IntPtr]::Zero) "abriu com o tema $($t[0])"
-	[J]::ShowWindow($h, 3) | Out-Null; [J]::SetForegroundWindow($h) | Out-Null; Start-Sleep 9; Foto "5-tema-$($t[0])"
+	[J]::Tamanho($h, 1860, 960); [J]::SetForegroundWindow($h) | Out-Null; Start-Sleep 9; Foto "5-tema-$($t[0])"
 	if (-not $n++) {
 		Tecla 17, 16, 122; Start-Sleep 15; Foto 6-gravando; Tecla 17, 16, 122; Start-Sleep 6 # Ctrl+Shift+F11, o atalho de gravar
 		$v = @(Get-ChildItem $d -Recurse -File -Include *.mp4, *.mkv, *.mov); Confere ($v.Count -and $v[0].Length -gt 50kb) "gravou $($v.Count) vídeo, $([int](($v | Measure-Object Length -Sum).Sum / 1kb)) KB"
@@ -89,6 +102,28 @@ foreach ($t in @(38, 1, 21), @(39, 0, 22), @(40, 1, 23), @(41, 0, 24), @(114, 1,
 	Confere ("$li" -eq "$($t -join ' ')") "fechou com o mesmo tema: $li"
 	Confere ($c.Contains("tema_meu0=$($meus[0])") -and $c.Contains("tema_meu1=$($meus[1])")) 'os temas da pessoa continuam guardados'
 }
+
+'', '# 3b. Criar um tema com o mouse e o teclado'
+$d = "$Provas\dados-criar"; New-Item -ItemType Directory -Force $d | Out-Null; $env:FYW_DADOS = $d
+[IO.File]::WriteAllText("$d\config.ini", "[app]`r`nmodo=0`r`nidioma=pt-BR`r`nduas_versoes=0`r`ntela_leve=1`r`nmeu_nome=Teste`r`n", [Text.Encoding]::Unicode)
+function Ajuste($nome) { [regex]::Match([IO.File]::ReadAllText("$d\config.ini"), "(?m)^$nome=([^\r\n]*)").Groups[1].Value }
+function Meu($diz, $como) { $ok = Espera 10 { (Ajuste tema_meu0) -match $como }; Confere $ok "$diz`: $(Ajuste tema_meu0)" } # espera o app guardar
+$q = Start-Process "$app\BeleroStream.exe" -PassThru; $h = Janela FywStudio 60; Start-Sleep 5
+[J]::Tamanho($h, 1455, 818); [J]::SetForegroundWindow($h) | Out-Null; Start-Sleep 2 # neste tamanho, cada botão tem lugar certo
+[J]::Clica($h, 346, 764, $false); Start-Sleep 2; Foto 8-temas
+[J]::Clica($h, 860, 338, $false); Start-Sleep 1; Meu 'o botão Criar tema criou' '^\d+\|0\|.*\|Meu tema$'
+[J]::Clica($h, 849, 510, $false); Start-Sleep 1; [Windows.Forms.SendKeys]::SendWait('FF5A1F{ENTER}'); Meu 'a cor escrita pintou o claro e o escuro' '^\d+\|0\|\w+ \w+ FF5A1F .*\|\w+ \w+ FF5A1F .*\|'
+[J]::Clica($h, 676, 364, $false); Meu 'virou degradê' '^\d+\|1\|'
+[J]::Clica($h, 153, 257, $false); Start-Sleep 1; [Windows.Forms.SendKeys]::SendWait('Do teste{ENTER}'); Meu 'mudou o nome' '\|Do teste$'
+Start-Sleep 2; Foto 8-meu-tema
+[J]::Clica($h, 420, 434, $false); Start-Sleep 1; [J]::Clica($h, 787, 378, $false); Meu 'clicou no Chat da miniatura e pintou só ele' ' p\d+=\*?2A4BE8'
+Start-Sleep 2; Foto 8-so-o-chat
+[J]::SetForegroundWindow($h) | Out-Null; Tecla 17, 90; $ok = Espera 10 { (Ajuste tema_meu0) -notmatch ' p\d+=' }; Confere $ok "Ctrl+Z desfez: $(Ajuste tema_meu0)"
+Start-Sleep 1; Tecla 17, 89; Meu 'Ctrl+Y refez' ' p\d+=\*?2A4BE8'
+[J]::Arrasta($h, 560, 520, 690, 560); $ok = Espera 10 { (Ajuste tema_meu0) -notmatch '2A4BE8' -and (Ajuste tema_meu0) -match ' p\d+=' }; Confere $ok "arrastou no quadro de cor: $(Ajuste tema_meu0)"
+[J]::Clica($h, 256, 180, $true); Start-Sleep 1; Foto 8-botao-direito; Tecla 27; Start-Sleep 1
+[J]::Clica($h, 1236, 33, $false); $ok = Espera 10 { (Ajuste modo) -eq '1' }; Start-Sleep 2; Foto 8-claro; Confere $ok "o botão do sol trocou para o claro do mesmo tema: modo $(Ajuste modo), mescla $(Ajuste mescla)"
+$antes = Ajuste tema_meu0; Fecha $q $h; Confere ((Ajuste tema_meu0) -eq $antes -and $antes) 'fechou com o tema guardado'
 Remove-Item Env:FYW_DADOS, Env:FYW_AQUI
 
 '', '# 4. Remover'
