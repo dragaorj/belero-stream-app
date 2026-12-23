@@ -1487,3 +1487,24 @@
 1487|La chiave della diretta è di un altro account. Cambia account nel browser e riprova.
 1488|Ladro d'auto
 1489|Esilio
+1490|I miei temi
+1491|Crea tema
+1492|Il mio tema
+1493|Tutto il tema
+1494|Tinta unita
+1495|Scegli un colore e tutto il tema si abbina.
+1496|Cambia un colore e questo tema diventa tuo.
+1497|Chiaro e scuro si abbinano da soli: cambiane uno e l'altro lo segue.
+1498|Colore dello sfondo
+1499|Luce dall'alto
+1500|Luce di lato
+1501|Luce dal basso
+1502|Codice del colore
+1503|Scrivi il colore così: #C0FF2C
+1504|Duplica
+1505|Eliminare questo tema?
+1506|Tema eliminato.
+1507|Tema creato. Ora scegli i colori.
+1508|Questo tema ora è tuo.
+1509|Puoi avere fino a 12 temi. Eliminane uno per crearne un altro.
+1510|Il tema di questo studio non entra nella tua lista. Elimina uno dei tuoi e riaprilo.

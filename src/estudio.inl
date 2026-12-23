@@ -122,7 +122,7 @@ static void StudioOpen(const std::wstring &id)
 	if (id == cfg.studio) return;
 	if (Busy()) { Say(L"Encerre a live ou a gravação para trocar de estúdio.", true); return; }
 	Past p;
-	if (!StudioRead(id, p)) { Say(L"Não deu para abrir esse estúdio.", true); return; }
+	if (!StudioRead(id, p)) { Say(p.full ? L"O tema deste estúdio não cabe na sua lista. Apague um dos seus e abra de novo." : L"Não deu para abrir esse estúdio.", true); return; }
 	SetFocus(wnd);
 	if (framing) FrameEnd();
 	UndoWatch();

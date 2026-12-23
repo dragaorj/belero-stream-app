@@ -1487,3 +1487,24 @@
 1487|Sändningsnyckeln hör till ett annat konto. Byt konto i webbläsaren och försök igen.
 1488|Biltjuv
 1489|Exil
+1490|Mina teman
+1491|Skapa tema
+1492|Mitt tema
+1493|Hela temat
+1494|Enfärgad
+1495|Välj en färg så matchar hela temat den.
+1496|Ändra en färg så blir temat ditt.
+1497|Ljust och mörkt matchar av sig själva: ändra det ena så följer det andra med.
+1498|Bakgrundsfärg
+1499|Ljus uppifrån
+1500|Ljus från sidan
+1501|Ljus nerifrån
+1502|Färgkod
+1503|Skriv färgen så här: #C0FF2C
+1504|Duplicera
+1505|Ta bort det här temat?
+1506|Tema borttaget.
+1507|Temat är skapat. Välj färgerna nu.
+1508|Det här temat är nu ditt.
+1509|Du kan ha upp till 12 teman. Ta bort ett för att skapa ett nytt.
+1510|Studions tema får inte plats i din lista. Ta bort ett av dina och öppna studion igen.

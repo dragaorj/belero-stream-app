@@ -21,8 +21,13 @@ roda() { # nome, ajustes: abre, espera, fotografa e fecha
 	certo "$1: fechou em até 10 s" nada kill -0 $p 2>/dev/null; kill -9 $p 2>/dev/null; wait $p; echo "código $?"
 }
 echo; echo "# 2. Primeira vez"; roda primeira-vez 'boas_vindas=0\n'
-echo; echo "# 3. Os temas novos"
+echo; echo "# 3. Temas prontos e temas da pessoa"
 for t in "38 1 21" "39 0 22" "40 1 23" "41 0 24"; do set -- $t; roda "tema-$1" "mescla=$1\nmodo=$2\ntema=$3\nidioma=pt-BR\nduas_versoes=0\ntela_leve=1\n"; done
+meu='7|1|FFE1E2 FFFFFF F43F5E FF9EA5 FAA7EA C8BDFF 0|1D0305 2B1012 F43F5E 962D39 792669 543890 0 p1=*FFD23F|Chá das cinco'
+for t in "114 1" "115 0"; do set -- $t # de 100 para cima é tema da pessoa: 100 + 2 x número, + 1 no escuro
+	roda "tema-$1" "temas_meus=1\ntema_meu0=$meu\nminha_cor=16007006\nmescla=$1\nmodo=$2\ntema=8\nidioma=pt-BR\nduas_versoes=0\ntela_leve=1\n"
+	certo "tema-$1: o tema da pessoa continua guardado e em uso" test "$(grep -cxF -e "tema_meu0=$meu" -e "mescla=$1" <(tr -d '\r' < "$d/dados-tema-$1/config.ini"))" = 2
+done
 kill $tela
 echo; echo "# 4. Remover"
 certo "removeu" apt-get remove -y -qq belero-stream > "$d/apt2.txt" 2>&1; grep -h '^\(certo\|FALHOU\)' "$d/apt2.txt"; certo "nada do app ficou no sistema" test ! -e "$app"

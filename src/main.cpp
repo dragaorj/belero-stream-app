@@ -104,14 +104,17 @@ static void SysSync();
 static void BlendSet(int i);
 enum { NEVOA = 16 };
 // "Sem cor" é preto no claro e branco no escuro.
+enum { ACC_RGB = 0x1000000 }; // com isto, o número já é a cor: a de um tema da pessoa
+static float Contrast(DWORD a, DWORD b);
 static const Accent &AccentOf(int i)
 {
 	static const Accent white = {L"Sem cor", 0xFFF4F4F5, 0xFF0E0F12};
-	static Accent own = {L"Sua cor", 0, 0};
-	if (i == 8) {
-		unsigned c = cfg.accRgb;
+	static Accent own_[2] = {{L"Sua cor", 0, 0}, {L"Sua cor", 0, 0}};
+	if (i == 8 || i & ACC_RGB) {
+		Accent &own = own_[i == 8];
+		const unsigned c = i == 8 ? cfg.accRgb : i & 0xFFFFFF;
 		own.bg = 0xFF000000 | c;
-		own.fg = (c >> 16 & 255) * .3f + (c >> 8 & 255) * .59f + (c & 255) * .11f > 135 ? 0xFF12140A : 0xFFFFFFFF;
+		own.fg = Contrast(own.bg, 0xFFFFFFFF) < 3.6f ? 0xFF12140A : 0xFFFFFFFF;
 		return own;
 	}
 	return i == 6 && DarkMode() ? white : ACCENTS[i];
@@ -176,11 +179,34 @@ static const Blend BLENDS[] = {
 	{L"Exílio", L"", 0, 24, {0x08080A, 0x131215, 0x131215, 0x131215, 0x6E1F14, 0x131215, 0x131215, 0x131215, 0x131215}, {0x50545D, 0x9A3A12, 0x1A1512}},
 };
 static_assert(sizeof BLENDS / sizeof *BLENDS == BLEND_N);
+static int lookSeq; // muda a cada troca de cor: quem guarda um desenho pronto sabe que precisa refazer
 // A outra versão do mesmo tema: clara vira escura e o contrário.
 static int Twin(int b) { return b >= 36 ? b ^ 1 : b < NEVOA ? b + 20 : b < 20 ? b ^ 1 : b - 20; }
-static std::wstring BlendName(int b) { const Blend &q = BLENDS[b]; return *q.b ? Tr(q.a) + L" + " + Tr(q.b) : Tr(q.a); }
+static std::wstring BlendName(int b) { if (const MyLook *t = MyAt(b)) return t->name; const Blend &q = BLENDS[b]; return *q.b ? Tr(q.a) + L" + " + Tr(q.b) : Tr(q.a); }
 enum { OWN_B = 36 + 2, OWN_N = 2 }; // onde começam os pares de nome próprio e quantos são
-static bool BlendDark(int b) { const int m = BLENDS[b].mode; return m == 0 || (m >= 6 && m <= 13); }
+static bool BlendDark(int b) { if (b >= MY_B) return b & 1; const int m = BLENDS[b].mode; return m == 0 || (m >= 6 && m <= 13); }
+// A cor de uma parte num lado de um tema da pessoa. Bloco sem cor própria usa a dos blocos.
+static unsigned MyColor(const MySide &s, const std::wstring &k)
+{
+	if (k == L"fundo") return s.bg;
+	if (k == L"cor" || k == L"tudo") return s.acc;
+	if (!k.compare(0, 3, L"luz")) return s.g[(k[3] - L'0') % 3];
+	const auto i = s.dye.find(k);
+	return i == s.dye.end() ? s.block : i->second & 0xFFFFFF;
+}
+// O tema desse número, pronto ou da pessoa, no mesmo formato.
+static unsigned AccSee(unsigned c, unsigned block);
+static Blend Bl(int b)
+{
+	const MyLook *t = MyAt(b);
+	if (!t) return BLENDS[b >= 0 && b < BLEND_N ? b : NEVOA + 1];
+	static const wchar_t *K9[] = {L"fundo", L"barra", L"p0", L"p1", L"p2", L"p3", L"p4", L"blocos", L"nav"};
+	const MySide &s = t->s[b & 1];
+	Blend q = {t->name.c_str(), L"", b & 1 ? 0 : 1, (int)(ACC_RGB | AccSee(s.acc, s.block))};
+	for (int i = 0; i < 9; i++) q.c[i] = MyColor(s, K9[i]);
+	for (int i = 0; t->grad && i < 3; i++) q.g[i] = max(1u, s.g[i]); // zero quer dizer sem degradê
+	return q;
+}
 static float Lumi(DWORD c)
 {
 	auto f = [](int v) { float x = v / 255.f; return x <= .03928f ? x / 12.92f : powf((x + .055f) / 1.055f, 2.4f); };
@@ -188,9 +214,11 @@ static float Lumi(DWORD c)
 }
 static float Contrast(DWORD a, DWORD b) { float x = Lumi(a), y = Lumi(b); return (max(x, y) + .05f) / (min(x, y) + .05f); }
 static DWORD Mix(DWORD a, DWORD b, float t);
-static const std::map<std::wstring, int> &Dyes() // as cores que a pessoa escolheu; -1 é "a do tema"
+static DWORD Over(DWORD back, DWORD c);
+static const std::map<std::wstring, int> &Dyes() // as cores que a pessoa pôs em cima de um tema pronto; -1 é "a do tema"
 {
-	static std::map<std::wstring, int> m;
+	static std::map<std::wstring, int> m, none;
+	if (cfg.blend >= MY_B) return none; // no tema dela, a cor de cada bloco já faz parte
 	static std::wstring was;
 	if (was != cfg.dye) {
 		was = cfg.dye;
@@ -203,6 +231,8 @@ static const std::map<std::wstring, int> &Dyes() // as cores que a pessoa escolh
 static int BlendColor(int i, const std::wstring &k)
 {
 	if (i < 0) return -1;
+	if (const MyLook *t = MyAt(i)) return MyColor(t->s[i & 1], k);
+	if (i >= BLEND_N) return -1;
 	const unsigned *c = BLENDS[i].c;
 	if (k == L"fundo") return c[0];
 	if (k == L"barra") return c[1];
@@ -211,8 +241,10 @@ static int BlendColor(int i, const std::wstring &k)
 	return c[2 + _wtoi(k.c_str() + 1) % 5];
 }
 static int DyeOf(const std::wstring &k) { auto &m = Dyes(); auto i = m.find(k); return i != m.end() ? i->second : BlendColor(cfg.blend, k); }
+static void MySet(const std::wstring &k, int c);
 static void DyeSet(const std::wstring &k, int c)
 {
+	if (MyAt(cfg.blend)) { MySet(k, c); return; }
 	auto m = Dyes();
 	if (c < 0 && cfg.blend < 0) m.erase(k);
 	else m[k] = c;
@@ -285,7 +317,22 @@ static void SkinMake(Skin &s, unsigned rgb, int accent, bool airy = false, DWORD
 	// A cor de destaque que sumiria no bloco vira preto ou branco.
 	const int hi = max(c >> 16 & 255, max(c >> 8 & 255, c & 255)), lo = min(c >> 16 & 255, min(c >> 8 & 255, c & 255));
 	const bool vivid = hi - lo > 40;
-	if (vivid ? Contrast(s.a.bg, c) < 2.4f : s.dark && Contrast(s.a.bg, c) < 1.8f) s.a = {s.a.name, m.text, s.dark ? ink : white};
+	if (Contrast(s.a.bg, c) < (vivid ? 2.4f : s.dark ? 1.8f : 1.08f)) s.a = {s.a.name, m.text, s.dark ? ink : white};
+}
+// Num tema da pessoa as luzes e os blocos podem ter qualquer cor: esta é a pior luz para a letra, vista através do bloco.
+static DWORD WorstLight(const Blend &q, unsigned c)
+{
+	const DWORD b = 0xFF000000 | c;
+	const bool dark = Contrast(b, 0xFFFFFFFF) >= Contrast(b, 0xFF111216);
+	DWORD o = 0;
+	for (unsigned g : {q.c[0], q.g[0], q.g[1], q.g[2]}) if (!o || (Lumi(g) > Lumi(o)) == dark) o = 0xFF000000 | g;
+	return Over(o, c | (dark ? 0x99000000 : 0x94000000));
+}
+// No degradê os blocos deixam a luz passar, desde que continue dando para ler.
+static bool Airy(const Blend &q)
+{
+	const DWORD b = 0xFF000000 | q.c[7];
+	return q.g[0] && Contrast(WorstLight(q, q.c[7]), Contrast(b, 0xFFFFFFFF) >= Contrast(b, 0xFF111216) ? 0xFFFFFFFF : 0xFF111216) >= 4.6f;
 }
 // Enquanto existe, tudo o que é desenhado usa a cor daquele bloco.
 struct Dye {
@@ -297,8 +344,15 @@ struct Dye {
 		const int c = DyeOf(k);
 		if (c < 0) return;
 		DWORD light = 0;
-		if (cfg.blend >= OWN_B && k == L"fundo") for (unsigned g : BLENDS[cfg.blend].g) if (!light || (Lumi(g) > Lumi(light)) == BlendDark(cfg.blend)) light = 0xFF000000 | g;
-		SkinMake(s, c, cfg.accent, cfg.blend >= 0 && !cfg.contrast && !cfg.solid && BLENDS[cfg.blend].g[0] && Dyes().find(L"fundo") == Dyes().end() && (k == L"fundo" || c == (int)BLENDS[cfg.blend].c[7]), light);
+		bool airy = false;
+		if (cfg.blend >= 0) {
+			const Blend q = Bl(cfg.blend);
+			auto worst = [&](unsigned g, bool dark) { if (!light || (Lumi(g) > Lumi(light)) == dark) light = 0xFF000000 | g; };
+			airy = q.g[0] && !cfg.contrast && !cfg.solid && Dyes().find(L"fundo") == Dyes().end() && (k == L"fundo" || c == (int)q.c[7]);
+			if (q.g[0] && cfg.blend >= OWN_B && k == L"fundo") for (unsigned g : {q.c[0], q.g[0], q.g[1], q.g[2]}) worst(g, BlendDark(cfg.blend));
+			else if (airy && cfg.blend >= MY_B) { airy = Airy(q); if (airy) light = WorstLight(q, c); }
+		}
+		SkinMake(s, c, cfg.accent, airy, light);
 		skin = &s;
 	}
 	Dye(unsigned c, int accent, bool airy = false) { skin = nullptr; SkinMake(s, c, accent, airy); skin = &s; }
@@ -525,22 +579,36 @@ static void GroundMake(DWORD *px, int w, int h, const Blend &q)
 	}
 	float c0[3], g[3][3];
 	for (int k = 0; k < 3; k++) { c0[k] = (float)(q.c[0] >> k * 8 & 255); for (int i = 0; i < 3; i++) g[i][k] = (float)(q.g[i] >> k * 8 & 255); }
-	unsigned seed = 7;
-	for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
-		float v[3] = {c0[0], c0[1], c0[2]};
-		for (int i = 0; i < 3; i++) { const float t = ex[i][x] * ey[i][y] * .92f; for (int k = 0; k < 3; k++) v[k] += (g[i][k] - v[k]) * t; }
-		seed = seed * 1664525u + 1013904223u;
-		const float n = (seed >> 24) / 255.f; // um grão fininho, para o degradê não formar degraus
-		*px++ = 0xFF000000 | (DWORD)min(255.f, v[2] + n) << 16 | (DWORD)min(255.f, v[1] + n) << 8 | (DWORD)min(255.f, v[0] + n);
-	}
+	auto rows = [&](int from, int to) {
+		for (int y = from; y < to; y++) {
+			unsigned seed = 7 + y * 2654435761u;
+			DWORD *o = px + (size_t)y * w;
+			for (int x = 0; x < w; x++) {
+				float v[3] = {c0[0], c0[1], c0[2]};
+				for (int i = 0; i < 3; i++) { const float t = ex[i][x] * ey[i][y] * .92f; for (int k = 0; k < 3; k++) v[k] += (g[i][k] - v[k]) * t; }
+				seed = seed * 1664525u + 1013904223u;
+				const float n = (seed >> 24) / 255.f; // um grão fininho, para o degradê não formar degraus
+				*o++ = 0xFF000000 | (DWORD)min(255.f, v[2] + n) << 16 | (DWORD)min(255.f, v[1] + n) << 8 | (DWORD)min(255.f, v[0] + n);
+			}
+		}
+	};
+	// Tela grande: cada núcleo faz uma faixa. Arrastar no quadro de cor refaz o fundo a cada passo.
+	const int n = w * h < 300000 ? 1 : (int)min(8u, max(1u, std::thread::hardware_concurrency()));
+	std::vector<std::thread> t;
+	for (int i = 1; i < n; i++) t.emplace_back(rows, h * i / n, h * (i + 1) / n);
+	rows(0, h / n);
+	for (auto &q : t) q.join();
 }
 static bool Ground()
 {
-	if (!onMain || cfg.solid || cfg.contrast || cfg.blend < 0 || !BLENDS[cfg.blend].g[0] || Dyes().find(L"fundo") != Dyes().end()) return false;
+	if (!onMain || cfg.solid || cfg.contrast || cfg.blend < 0 || Dyes().find(L"fundo") != Dyes().end()) return false;
+	const Blend q = Bl(cfg.blend);
+	if (!q.g[0]) return false;
 	static Dib d;
-	static int was = -1;
+	static unsigned was[4];
+	const unsigned now[4] = {q.c[0], q.g[0], q.g[1], q.g[2]};
 	const bool fit = d.w == now_.w && d.h == now_.h;
-	if (!fit || was != cfg.blend) { d.size(now_.w, now_.h); if (!d.bits) return false; was = cfg.blend; GroundMake((DWORD *)d.bits, d.w, d.h, BLENDS[was]); }
+	if (!fit || memcmp(was, now, sizeof was)) { d.size(now_.w, now_.h); if (!d.bits) return false; memcpy(was, now, sizeof was); GroundMake((DWORD *)d.bits, d.w, d.h, q); }
 	G->Flush(FlushIntentionSync);
 	const RECT &c = tileClip;
 	BitBlt(now_.dc, c.left, c.top, c.right - c.left, c.bottom - c.top, d.dc, c.left, c.top, SRCCOPY);
@@ -711,7 +779,7 @@ static float TextH(const std::wstring &pt, float width, float size, int w)
 }
 static float TextW(const std::wstring &pt, float size, int w)
 {
-	const std::wstring s = Nome(pt);
+	const std::wstring s = Nome(pt, rawText);
 	RectF o;
 	G->MeasureString(s.c_str(), (int)s.size(), F(size, w), PointF(0, 0), StringFormat::GenericTypographic(), &o);
 	return ceilf(o.Width);
@@ -1229,7 +1297,7 @@ static float Glide(const wchar_t *name, int off) { return roundf(Anim(std::wstri
 // As linhas somem aos poucos na beirada quando a lista continua para aquele lado.
 static void Veil(RectF v, bool up, bool down)
 {
-	if (Glass()) return; // no vidro o fundo não é uma cor só
+	if (Glass() || (skin && M().panel >> 24 < 0xFF)) return; // no vidro e no degradê o fundo não é uma cor só: viraria uma faixa
 	const float h = min(22.f, v.Height / 4);
 	const Color a(0xFF000000 | (M().panel & 0xFFFFFF)), b(M().panel & 0xFFFFFF);
 	for (int k = 0; k < 2; k++) if (k ? down : up) {
@@ -1394,7 +1462,7 @@ static void EditAt(int i, RectF r)
 	static const wchar_t *CK[] = {L"Chave da Twitch", L"Chave do YouTube", L"Chave da Kick", L"Chave do TikTok", L"Chave do Instagram", L"Chave do Facebook", L"Chave do Kwai", L"Chave do X", L"Chave do LinkedIn", L"Chave da live"};
 	static const wchar_t *CS[] = {L"Servidor da Kick", L"Servidor do TikTok", L"Servidor do Instagram", L"Servidor do Facebook", L"Servidor do Kwai", L"Servidor do X", L"Servidor do LinkedIn", L"Servidor da live"};
 	static_assert(sizeof CK / sizeof *CK == P_COUNT && sizeof CS / sizeof *CS == E_CHAN - E_SRV_KICK, "campo sem dica");
-	const wchar_t *CUE[] = {L"Nome do canal", L"Seu aviso", L"Escreva o título", L"8000", addType == IT_TEXT ? L"Escreva o texto" : L"Cole o endereço", naming == 6000 ? L"Seu nome" : naming > 6000 ? L"Dê um nome" : naming >= 5000 ? L"Nome no chat" : L"Dê um nome", L"Jogo ou categoria", L"ID do LivePix", L"Segredo do LivePix", L"Seu canal, tipo @nome", L"Chave do Google", L"Nome do convidado", L"!comando", botEdit == 2 ? L"Escreva o aviso" : botEdit == 3 ? L"Palavras separadas por vírgula" : L"Escreva a resposta", L"Escreva no chat"};
+	const wchar_t *CUE[] = {L"Nome do canal", L"Seu aviso", L"Escreva o título", L"8000", addType == IT_TEXT ? L"Escreva o texto" : L"Cole o endereço", naming == 6000 ? L"Seu nome" : naming == 5701 ? L"#C0FF2C" : naming > 6000 || naming == 5700 ? L"Dê um nome" : naming >= 5000 ? L"Nome no chat" : L"Dê um nome", L"Jogo ou categoria", L"ID do LivePix", L"Segredo do LivePix", L"Seu canal, tipo @nome", L"Chave do Google", L"Nome do convidado", L"!comando", botEdit == 2 ? L"Escreva o aviso" : botEdit == 3 ? L"Palavras separadas por vírgula" : L"Escreva a resposta", L"Escreva no chat"};
 	bool empty = !GetWindowTextLengthW(edits[i]) && GetFocus() != edits[i];
 	if (!cut) { editSeen[i] = !empty && !own; editDrawn[i] = !editSeen[i]; editBox[i] = q; }
 	RECT o{};
@@ -2996,6 +3064,8 @@ static void AddDone(const std::wstring &name, const std::wstring &data)
 	SaveCfg();
 }
 static const int NAME_FOLD = 5900; // naming: daqui em diante, o nome de uma pasta
+static const int NAME_LOOK = 5700, NAME_HEX = 5701; // o nome de um tema da pessoa e uma cor escrita
+static void MyNamed(int i, std::wstring t);
 static void NameStart(int i, const std::wstring &now)
 {
 	naming = i;
@@ -3013,6 +3083,7 @@ static void NameDone()
 	t.resize(GetWindowTextW(edits[E_NAME], t.data(), (int)t.size()));
 	while (!t.empty() && iswspace(t.back())) t.pop_back();
 	int i = naming;
+	if (i == NAME_LOOK || i == NAME_HEX) { MyNamed(i, t); return; }
 	if (i > 5800 && i < NAME_FOLD) { // pasta de cenas
 		naming = -1;
 		SetFocus(wnd);
@@ -3353,6 +3424,7 @@ static void PastNow(bool before) { if (!presentOk) return; if (before) UndoWatch
 static bool studioOld = true; // a lista de estúdios precisa ser lida de novo
 static void PastApply(const Past &p)
 {
+	if (naming == NAME_LOOK || naming == NAME_HEX) naming = -1; // o tema do campo aberto pode não ser mais o que está em uso
 	std::wstring lang = cfg.lang;
 	const bool dOn = cfg.deckOn;
 	const int dx = cfg.deckX, dy = cfg.deckY, dw = cfg.deckWd, dh = cfg.deckHt;
@@ -3421,6 +3493,8 @@ static bool Shown(int pg, int tab);
 static std::vector<RectF> preCut; // pedaços da prévia que ficam embaixo de outro bloco
 static float slotS[PAN_ALL]; // tamanho em que cada bloco foi desenhado
 static RectF slotR[PAN_ALL], prevR;   // onde está cada painel, e a prévia
+static RectF slotWas[PAN_ALL]; // no desenho anterior: o painel de Temas mostra a home enquanto ela ainda está sendo montada
+static void SlotClear() { for (int i = 0; i < PAN_ALL; i++) { slotWas[i] = slotR[i]; slotR[i] = RectF(); } }
 static RectF navR, navHome;   // a barra principal, e onde ela fica na home
 static int navDrop = -1;
 static bool slotOn;
@@ -5910,7 +5984,7 @@ static void FreeStudio(RectF a)
 	FreeSync();
 	headPad = 0;
 	slotOn = false;
-	for (auto &q : slotR) q = RectF();
+	SlotClear();
 	auto &v = freeV[FreeK()];
 	for (auto &b : v) if (FreeWant(b.p)) slotR[b.p] = FreeR(b);
 	FreeApart();
@@ -5978,7 +6052,7 @@ static void Studio(RectF a)
 		// Monitor em pé: tudo empilhado. Cada parte sai do lugar pelos pontinhos e muda de altura pela divisa.
 		GrpLoad();
 		TallSync();
-		for (auto &q : slotR) q = RectF();
+		SlotClear();
 		prevR = RectF();
 		auto v = Flat(4, a.Width);
 		for (auto &q : v) if (q.h <= 0 || RowHas(q, P_NAV) || (q.c.size() == 1 && q.c[0].p == P_SCN)) q.h = TallNat(q, a.Width);
@@ -5998,7 +6072,7 @@ static void Studio(RectF a)
 	const float zl = GrpS(grp[0]), zr = GrpS(grp[3]);
 	const bool roomy = a.Width >= 1900;
 	float lw = (tight ? 218.f : roomy ? 270.f : 236.f) * zl, rw = (tight ? 240.f : roomy ? 330.f : 292.f) * zr;
-	for (auto &q : slotR) q = RectF();
+	SlotClear();
 	const bool le = grp[0].empty() && !picker, re = grp[3].empty(), be = grp[1].empty() && grp[2].empty(), two = !grp[1].empty() && !grp[2].empty();
 	const float gl = le ? 0 : g, gr = re ? 0 : g, gb = be ? 0 : g, side = a.Width - gl - gr - 496;
 	auto Rr = Flat(3, side - (le ? 0 : 218.f * zl));
@@ -6692,7 +6766,7 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 			// Em pé, a miniatura é a pilha de linhas.
 			GrpLoad();
 			TallSync();
-			for (auto &q : slotR) q = RectF();
+			SlotClear();
 			const auto &g = grp[4];
 			const float hh = (mh - 6 * (g.size() - 1)) / g.size();
 			for (size_t q = 0; q < g.size(); q++) for (size_t k = 0; k < g[q].c.size(); k++) {
@@ -7411,8 +7485,9 @@ static void HueSync(bool check = false)
 }
 static void ResetAsk();
 static void MakeEditFont();
-static std::wstring dyeKey = L"fundo"; // o bloco escolhido na página Temas
+static std::wstring dyeKey = L"tudo"; // a parte escolhida na página Temas
 static int lookTab;
+static void HueDone();
 static void HueBox(float x, float y, float qw, float ph)
 {
 	// Quadro de cor: em cima mais claro, para a direita mais forte. A barra do lado troca o tom.
@@ -7437,11 +7512,12 @@ static void HueBox(float x, float y, float qw, float ph)
 	}
 	RectF dot(q.X + sat * q.Width - 9, q.Y + (1 - val) * q.Height - 9, 18, 18);
 	Fill(dot, 9, 0xFF000000 | *hueOf);
+	Stroke(RectF(dot.X - 2, dot.Y - 2, 22, 22), 11, 0x48000000, 1.5f); // no canto branco, a bolinha branca sumia
 	Stroke(dot, 9, 0xFFFFFFFF, 3);
 	Stroke(RectF(h.X - 4, h.Y + hue * h.Height - 5, h.Width + 8, 10), 5, M().text, 2.5f);
 	auto grab = [&](const wchar_t *id, RectF r, std::function<void(float, float)> f) { Hit z{r, nullptr, nullptr, 0, id}; z.grab = f; hits.push_back(z); };
-	grab(L"corsv", q, [q](float mx, float my) { sat = min(1.f, max(0.f, (mx - q.X) / q.Width)); val = min(1.f, max(0.f, 1 - (my - q.Y) / q.Height)); *hueOf = hueWas = Hsv(hue, sat, val); if (hueOf == &dyePick) DyeSet(dyeKey, (int)dyePick); });
-	grab(L"corh", h, [h](float, float my) { hue = min(.999f, max(0.f, (my - h.Y) / h.Height)); if (sat < .05f) sat = .8f; if (val < .1f) val = .9f; *hueOf = hueWas = Hsv(hue, sat, val); if (hueOf == &dyePick) DyeSet(dyeKey, (int)dyePick); });
+	grab(L"corsv", q, [q](float mx, float my) { sat = min(1.f, max(0.f, (mx - q.X) / q.Width)); val = min(1.f, max(0.f, 1 - (my - q.Y) / q.Height)); *hueOf = hueWas = Hsv(hue, sat, val); HueDone(); });
+	grab(L"corh", h, [h](float, float my) { hue = min(.999f, max(0.f, (my - h.Y) / h.Height)); if (sat < .05f) sat = .8f; if (val < .1f) val = .9f; *hueOf = hueWas = Hsv(hue, sat, val); HueDone(); });
 }
 static const struct { const wchar_t *name; unsigned c; } SWATCH[] = {
 	{L"Preto total", 0x0B0B0C}, {L"Claro", 0xFFFFFF}, {L"Cinza", 0xD6D8DE}, {L"Lima", 0xD9F95F}, {L"Violeta", 0xA69BF0}, {L"Roxo", 0x5B2BD9}, {L"Azul", 0x2A4BE8}, {L"Céu", 0xBFE0FA},
@@ -7449,24 +7525,69 @@ static const struct { const wchar_t *name; unsigned c; } SWATCH[] = {
 static const wchar_t *DASHN[] = {L"Painel da live", L"Câmera", L"Som", L"Pessoas na live", L"Números", L"Acontecendo agora", L"Saúde da live"};
 static const wchar_t *DyeName(const std::wstring &k)
 {
-	return k == L"fundo" ? L"Fundo do app" : k == L"barra" ? L"Barra principal" : k == L"pag" ? L"Páginas" : k == L"nav" ? L"Opções" : k[0] == L'd' ? DASHN[_wtoi(k.c_str() + 1) % 7] : PanName(_wtoi(k.c_str() + 1));
+	return k == L"fundo" || k[0] == L'l' ? L"Fundo do app" : k == L"tudo" ? L"Tema inteiro" : k == L"blocos" ? L"Blocos" : k == L"cor" ? L"Cor de destaque" : k == L"barra" ? L"Barra principal" : k == L"pag" ? L"Páginas" : k == L"nav" ? L"Opções" : k[0] == L'd' ? DASHN[_wtoi(k.c_str() + 1) % 7] : PanName(_wtoi(k.c_str() + 1));
 }
+static unsigned PartColor(const std::wstring &k);
 static void DyePick(const std::wstring &k)
 {
+	if (naming == NAME_HEX) naming = -1; // o código que estava aberto era de outra parte
 	dyeKey = k;
-	const int c = DyeOf(k);
-	dyePick = c >= 0 ? c : k == L"fundo" ? MODES[cfg.mode].base & 0xFFFFFF : MODES[cfg.mode].panel & 0xFFFFFF;
+	dyePick = PartColor(k);
 	hueWas = 0xFFFFFFFF;
 }
 // O fundo do cartão de um tema com degradê.
-static void GroundCard(int i, RectF r)
+static void RoundPath(GraphicsPath &p, RectF r, float rad)
 {
-	static std::unique_ptr<Bitmap> pic[BLEND_N]; // pequena; esticada fica lisa
-	static std::vector<DWORD> dots[BLEND_N];
-	if (!pic[i]) { dots[i].resize(96 * 60); GroundMake(dots[i].data(), 96, 60, BLENDS[i]); pic[i] = std::make_unique<Bitmap>(96, 60, 96 * 4, PixelFormat32bppRGB, (BYTE *)dots[i].data()); }
+	const float d = min(rad * 2, min(r.Width, r.Height));
+	p.AddArc(r.X, r.Y, d, d, 180, 90);
+	p.AddArc(r.GetRight() - d, r.Y, d, d, 270, 90);
+	p.AddArc(r.GetRight() - d, r.GetBottom() - d, d, d, 0, 90);
+	p.AddArc(r.X, r.GetBottom() - d, d, d, 90, 90);
+	p.CloseFigure();
+}
+static void GroundCard(const Blend &q, RectF r)
+{
+	if (Skip(r)) return;
+	struct Pic { std::vector<DWORD> dots; std::unique_ptr<Bitmap> b; };
+	std::vector<unsigned> key = {q.c[0], q.g[0], q.g[1], q.g[2]};
+	if (r.Width > 200) {
+		// Área grande: esticar demora. Ela nasce do tamanho certo, com os cantos já redondos, e é só copiar.
+		static std::map<std::vector<unsigned>, Pic> big;
+		static size_t sum;
+		Matrix m;
+		REAL e[6];
+		G->GetTransform(&m);
+		m.GetElements(e);
+		const int w = max(1, (int)lroundf(r.Width * e[0])), h = max(1, (int)lroundf(r.Height * e[3]));
+		key.push_back(w); key.push_back(h);
+		if (sum > 4000000) { big.clear(); sum = 0; }
+		Pic &one = big[key];
+		if (!one.b) {
+			sum += (size_t)w * h;
+			one.dots.resize((size_t)w * h);
+			GroundMake(one.dots.data(), w, h, q);
+			const float rad = min(16 * e[0], min(w, h) / 2.f);
+			for (int y = 0; y < h; y++) {
+				const float dy = rad - min(y + .5f, h - y - .5f);
+				for (int i = 0; dy > 0 && i + .5f < rad; i++) { // só os cantos: i pontos a partir de cada ponta da linha
+					const float dx = rad - i - .5f, in = min(1.f, max(0.f, rad - sqrtf(dx * dx + dy * dy) + .5f));
+					if (in < 1) for (int x : {i, w - 1 - i}) { DWORD &c = one.dots[(size_t)y * w + x]; const DWORD k = (DWORD)(in * 255); c = k << 24 | (c >> 16 & 255) * k / 255 << 16 | (c >> 8 & 255) * k / 255 << 8 | (c & 255) * k / 255; }
+				}
+			}
+			one.b = std::make_unique<Bitmap>(w, h, w * 4, PixelFormat32bppPARGB, (BYTE *)one.dots.data());
+		}
+		G->ResetTransform();
+		G->DrawImage(one.b.get(), (int)lroundf(r.X * e[0] + e[4]), (int)lroundf(r.Y * e[3] + e[5]), w, h);
+		G->SetTransform(&m);
+		return;
+	}
+	static std::map<std::vector<unsigned>, Pic> all; // pequena; esticada fica lisa
+	if (all.size() > 120) all.clear(); // escolhendo uma cor com o mouse, cada tom faz uma
+	Pic &pic = all[key];
+	if (!pic.b) { pic.dots.resize(96 * 60); GroundMake(pic.dots.data(), 96, 60, q); pic.b = std::make_unique<Bitmap>(96, 60, 96 * 4, PixelFormat32bppRGB, (BYTE *)pic.dots.data()); }
 	GraphicsPath p;
-	ShapePath(p, r, SHAPE_SOFT);
-	TextureBrush tb(pic[i].get(), WrapModeTileFlipXY);
+	RoundPath(p, r, 16);
+	TextureBrush tb(pic.b.get(), WrapModeTileFlipXY);
 	tb.TranslateTransform(r.X, r.Y);
 	tb.ScaleTransform(r.Width / 96, r.Height / 60);
 	G->FillPath(&tb, &p);
@@ -7484,7 +7605,7 @@ static void LookBlends(float x, float y, float w, float end, int from)
 		const Blend &q = BLENDS[i];
 		RectF r(x + (n % per) * (cw + 14), y + (n / per) * (mh + 48), cw, mh);
 		const std::wstring id = L"mescla" + std::to_wstring(i);
-		if (q.g[0]) GroundCard(i, r);
+		if (q.g[0]) GroundCard(q, r);
 		else Fill(r, 16, 0xFF000000 | q.c[0]);
 		const float g = 5, X = r.X + 8, Y = r.Y + 8, W = r.Width - 16, H = r.Height - 16, bh = H * .16f, h = H - bh - g, lw = W * .23f, rw = W * .25f, mw = W - lw - rw - 2 * g, ph = h * .58f;
 		auto box = [&](int n, RectF b) {
@@ -7511,79 +7632,9 @@ static void LookBlends(float x, float y, float w, float end, int from)
 		Add(id, r, [i] { cfg.sysMode = false; BlendSet(i); SaveCfg(); });
 	}
 }
-// A cor de cada bloco: clica nele na miniatura e escolhe.
-static void LookBlocks(float x, float y, float w, float end)
-{
-	const bool side = w >= 660;
-	Txt(L"Clique num bloco e escolha a cor.", RectF(x, y, w, 20), 13, REG, M().soft);
-	y += 32;
-	float mw = side ? w * .54f : w, mh = mw * slotH / slotW;
-	const float most = side ? max(160.f, end - y - 60) : 260.f;
-	if (mh > most) { mw *= most / mh; mh = most; }
-	const float z = mw / slotW;
-	auto pick = [&](const std::wstring &k, RectF r, float rad, float fs) {
-		{
-			Dye d(k);
-			Fill(r, rad, k == L"fundo" ? M().base : Over(MODES[cfg.mode].base, M().panel));
-			if (k != L"fundo" && r.Height > 20 && r.Width > 40) Txt(DyeName(k), RectF(r.X + 8, r.Y + 5, r.Width - 12, 18), fs, SEMI, M().text);
-		}
-		Hover(L"blo" + k, r, rad);
-		if (dyeKey == k) Stroke(r, rad, A().bg, 2.5f);
-		Ring(L"blo" + k, r, rad);
-		Add(L"blo" + k, r, [k] { DyePick(k); Redraw(); });
-	};
-	auto at = [&](RectF r) { return RectF(x + r.X * z, y + r.Y * z, r.Width * z, r.Height * z); };
-	pick(L"fundo", RectF(x, y, mw, mh), 14, 12);
-	Stroke(RectF(x, y, mw, mh), 14, M().border, 1);
-	if (prevR.Width > 1) Fill(at(prevR), 8, 0xFF15161A);
-	for (int p = 0; p < PAN_N; p++) if (slotR[p].Width > 1) pick(PKey(p), at(slotR[p]), 8, 12);
-	const float e = Gap();
-	pick(L"barra", at(navHome.Width > 1 ? navHome : RectF(e, slotH - e - 76, slotW - 2 * e, 76)), 8, 12);
-	float cy = y + mh + 12;
-	{
-		static const wchar_t *K4[] = {L"fundo", L"barra", L"pag", L"nav"};
-		const int per = side ? 4 : 2;
-		const float bw = ((side ? w * .54f : w) - 8 * (per - 1)) / per;
-		for (int i = 0; i < 4; i++) {
-			const std::wstring k = K4[i], id = L"blc" + k;
-			RectF r(x + (i % per) * (bw + 8), cy + (i / per) * 46, bw, 38);
-			Fill(r, 99, M().raised);
-			Hover(id, r, 99);
-			DWORD c;
-			{ Dye d(k); c = k == L"fundo" ? M().base : Over(MODES[cfg.mode].base, M().panel); }
-			Fill(RectF(r.X + 11, r.Y + 11, 16, 16), 8, c);
-			Stroke(RectF(r.X + 11, r.Y + 11, 16, 16), 8, M().faint, 1);
-			Txt(DyeName(k), RectF(r.X + 35, r.Y, r.Width - 44, r.Height), 12, SEMI, M().text);
-			if (dyeKey == k) Stroke(r, 19, A().bg, 2.5f);
-			Ring(id, r, 19);
-			Add(id, r, [k] { DyePick(k); Redraw(); });
-		}
-		cy += 46.f * (4 / per);
-	}
-	float px = side ? x + w * .54f + 28 : x, py = side ? y : cy + 12, pw = side ? w - w * .54f - 28 : w;
-	Txt(DyeName(dyeKey), RectF(px, py, pw, 26), 18, SEMI, M().text);
-	py += 38;
-	const int now = DyeOf(dyeKey), cols = 8;
-	const float st = min(46.f, pw / cols), d = st - 10;
-	for (int i = 0; i < 16; i++) {
-		RectF r(px + (i % cols) * st, py + (i / cols) * st, d, d);
-		const std::wstring id = L"amostra" + std::to_wstring(i);
-		Fill(r, 99, 0xFF000000 | SWATCH[i].c);
-		Stroke(r, d / 2, M().border, 1);
-		if (now == (int)SWATCH[i].c) { RectF o = r; o.Inflate(3.5f, 3.5f); Stroke(o, d / 2 + 3.5f, M().text, 2.2f); }
-		Ring(id, r, d / 2);
-		Add(id, r, [i] { DyeSet(dyeKey, (int)SWATCH[i].c); DyePick(dyeKey); SaveCfg(); Redraw(); });
-	}
-	py += 2 * st + 8;
-	const float ph = side ? min(170.f, max(70.f, end - py - 116)) : 140.f;
-	hueOf = &dyePick;
-	HueBox(px, py, min(300.f, pw - 46), ph);
-	py += ph + 16;
-	if (now >= 0) Button(L"bltema", RectF(px, py, min(pw, 342.f), 42), L"Cor do tema", 0, [] { DyeSet(dyeKey, -1); DyePick(dyeKey); SaveCfg(); Redraw(); });
-	py += 50;
-	if (!cfg.dye.empty()) Button(L"bllimpa", RectF(px, py, min(pw, 342.f), 42), L"Tirar as cores dos blocos", 0, [] { StartFade(); cfg.dye.clear(); DyePick(dyeKey); SaveCfg(); Redraw(); });
-}
+#include "temas.inl"
 static void DyeOpen(const std::wstring &k) { DyePick(k); lookTab = 3; Go(PG_LOOK); }
+static float mineHigh = 900; // a altura que os temas da pessoa pedem, no painel da home
 static void Look(RectF a)
 {
 	Panel(a);
@@ -7591,10 +7642,10 @@ static void Look(RectF a)
 	Title(L"Temas", x, y, 300);
 	const bool thin = hostOn || a.Width < 640;
 	if (thin) y += 54;
-	Seg(L"ltab", thin ? RectF(x, y, a.Width - 48, 42) : RectF(a.GetRight() - 24 - 430, a.Y + 16, 430, 42), {L"Temas", L"Mesclados", L"Degradê", L"Blocos"}, lookTab, [](int i) { StartFade(); lookTab = i; DyePick(dyeKey); Redraw(); });
+	Seg(L"ltab", thin ? RectF(x, y, a.Width - 48, 42) : RectF(a.GetRight() - 24 - 430, a.Y + 16, 430, 42), {L"Temas", L"Mesclados", L"Degradê", L"Meus temas"}, lookTab, [](int i) { StartFade(); lookTab = i; DyePick(dyeKey); Redraw(); });
 	y += 54;
 	if (lookTab == 1 || lookTab == 2) { LookBlends(x, y + 6, a.Width - 48, a.GetBottom() - 20, lookTab == 2 ? 8 : 0); return; }
-	if (lookTab == 3) { LookBlocks(x, y, a.Width - 48, a.GetBottom() - 20); return; }
+	if (lookTab == 3) { mineHigh = LookMine(x, y, a.Width - 48, a.GetBottom() - 20) - a.Y + 20; return; }
 	// Claro e escuro são o padrão, com cor de destaque à escolha. Os temas já vêm com a cor deles.
 	const int per = hostOn ? 2 : 6, all = MODE_N - 2 + OWN_N, rows = (all + per - 1) / per;
 	const bool side = !hostOn && a.Width >= 760;
@@ -7645,6 +7696,8 @@ static void Look(RectF a)
 		static const int ORDER[] = {6, 0, 1, 2, 3, 4, 5, 7, 8};
 		const int line = side || hostOn ? 5 : 9;
 		const float cs = min(side ? 84.f : 76.f, aw / line);
+		int myAcc = -1; // num tema da pessoa, qual destes círculos tem a cor dele
+		if (MyAt(cfg.blend)) { myAcc = 8; for (int i : ORDER) if (i != 8 && (AccentOf(i).bg & 0xFFFFFF) == PartColor(L"cor")) myAcc = i; }
 		for (int k = 0; k < 9; k++) {
 			const int i = ORDER[k];
 			RectF r(ax + 5 + (k % line) * cs, y + 34 + (k / line) * (side ? 62.f : 58.f), 42, 42);
@@ -7653,15 +7706,33 @@ static void Look(RectF a)
 			SolidBrush b(Color(AccentOf(i).bg));
 			G->FillEllipse(&b, r);
 			if (i == 8) Icon(L"\uE70F", r, 15, AccentOf(8).fg);
-			const float on = Anim(id + L"~o", cfg.accent == i ? 1.f : 0.f, 220);
+			const bool sel = myAcc >= 0 ? myAcc == i : cfg.accent == i;
+			const float on = Anim(id + L"~o", sel ? 1.f : 0.f, 220);
 			if (on > .01f) { RectF o = r; o.Inflate(2 + 3 * on, 2 + 3 * on); Stroke(o, o.Width / 2, Fade(i == 6 ? M().text : AccentOf(i).bg, on), 2.5f); }
-			if (Bare(hoverId) == id && cfg.accent != i) { RectF o = r; o.Inflate(4, 4); Stroke(o, o.Width / 2, M().faint, 1.5f); }
+			if (Bare(hoverId) == id && !sel) { RectF o = r; o.Inflate(4, 4); Stroke(o, o.Width / 2, M().faint, 1.5f); }
 			Ring(id, r, 24);
-			Add(id, r, [i] { hueOf = &cfg.accRgb; if (i == 8) HueSync(); SetMode(cfg.mode, i); });
+			Add(id, r, [i] {
+				AccBox();
+				if (MyAt(cfg.blend)) { if (i != 8) { StartFade(); MySet(L"cor", (int)(AccentOf(i).bg & 0xFFFFFF)); SaveCfg(); } HueSync(); return; } // num tema da pessoa, a cor é do tema
+				if (i == 8) HueSync();
+				SetMode(cfg.mode, i);
+			});
 		}
 		y += side ? 190.f : 34 + ((9 + line - 1) / line) * 58.f + 14;
 	}
-	Label(L"Temas", x, y, 300); y += 30;
+	Label(L"Temas", x, y, 300);
+	{
+		const float tw = TextW(L"Criar tema", 13, SEMI), bw = min(a.Width - 200, tw + 46);
+		const RectF r(a.GetRight() - 24 - bw, y - 9, bw, 34);
+		Shrink z(L"mtcria", r);
+		Fill(r, 99, M().raised);
+		Hover(L"mtcria", r, 99);
+		Icon(L"\uE710", RectF(r.X + 13, r.Y, 16, r.Height), 12, M().text);
+		Txt(L"Criar tema", RectF(r.X + 33, r.Y, bw - 42, r.Height), 13, SEMI, M().text);
+		Ring(L"mtcria", r, 17);
+		Add(L"mtcria", r, [go = !hostOn] { MyNew(go); });
+	}
+	y += 30;
 	const float folga = a.GetBottom() - y - 28 - 8 / 4 * 48 - 36; // o que sobra para os cartões e para o quadro da "Sua cor"
 	const bool lado = !hostOn && cfg.accent == 8 && folga - rows * 64 < 90; // janela baixa: o quadro fica ao lado das letras, e não embaixo
 	const float cw = (a.Width - 48 - 12 * (per - 1)) / per, chh = hostOn ? 76.f : min(112.f, max(52.f, (folga - (cfg.accent == 8 && !lado ? 150 : 0)) / rows - 12));
@@ -7673,11 +7744,11 @@ static void Look(RectF a)
 		const Mode &m = own < 0 ? MODES[i] : M();
 		RectF r(cx, cy, w, chh);
 		std::wstring id = L"modo" + std::to_wstring(i);
-		if (own >= 0) GroundCard(own, r);
+		if (own >= 0) GroundCard(BLENDS[own], r);
 		else if (i == 6 || i == 7) {
 			LinearGradientBrush gb(r, Color(0xFF2EB8C9), Color(0xFF8A4FD8), LinearGradientModeForwardDiagonal);
 			GraphicsPath p;
-			ShapePath(p, r, SHAPE_SOFT);
+			RoundPath(p, r, 16);
 			G->FillPath(&gb, &p);
 			if (i == 7) { SolidBrush k(Color(0x80000000)); G->FillPath(&k, &p); }
 		} else Fill(r, 16, m.base);
@@ -7701,12 +7772,12 @@ static void Look(RectF a)
 	const float aw = a.Width - 48, lw = lado ? roundf(aw * (aw < 700 ? .62f : .56f)) : aw;
 	Label(L"Letra", x, y, min(lw, 300.f));
 	wchar_t hex[16];
-	swprintf_s(hex, L"#%06X", cfg.accRgb);
+	swprintf_s(hex, L"#%06X", MyAt(cfg.blend) ? PartColor(L"cor") : cfg.accRgb);
 	if (lado) {
 		const float px = x + lw + 24, pw = aw - lw - 24;
 		Label(L"Sua cor", px, y, pw - 70);
 		Txt(hex, RectF(px, y, pw, 20), 13, SEMI, M().soft, 2);
-		hueOf = &cfg.accRgb;
+		AccBox();
 		HueBox(px, y + 28, pw - 46, 88);
 	}
 	y += 28;
@@ -7738,7 +7809,7 @@ static void Look(RectF a)
 	float end = a.GetBottom() - 16;
 	if (cfg.accent == 8 && !lado && end - y >= 56) {
 		const float ph = min(end - y, 170.f);
-		hueOf = &cfg.accRgb;
+		AccBox();
 		HueBox(x, y, min(300.f, a.Width - 48 - 42), ph);
 		if (!hostOn) Fill(RectF(x + 362, y, 120, min(ph, 60.f)), 14, A().bg);
 		if (!hostOn) Txt(hex, RectF(x + 362, y, 120, min(ph, 60.f)), 14, SEMI, A().fg, 1);
@@ -8574,6 +8645,7 @@ static void Tip()
 	TipNow();
 	if (!tipKept && tipOn) { tipOn = false; ShowWindow(tipW, SW_HIDE); }
 }
+static const wchar_t *MyTip(const std::wstring &id);
 // Nome do botão que só tem desenho.
 static std::wstring DeckName(const DeckKey &k);
 static void TipNow()
@@ -8592,6 +8664,7 @@ static void TipNow()
 	else if (at == L"dobrat") t = (cfg.fold & 7) == 7 ? L"Abrir os painéis" : L"Recolher os painéis";
 	else if (at == L"naolive") t = cfg.hideApp ? L"Escondido na live" : L"Aparecendo na live";
 	else if (at == L"claro") t = AppDark() ? L"Escuro" : L"Claro";
+	else if (!at.compare(0, 2, L"mt") && MyTip(at)) t = MyTip(at);
 	else if (at == L"enqua") t = L"Enquadrar";
 	else if (at == L"doislados") t = L"Modo estúdio: monte a próxima cena sem mudar o que está no ar.";
 	else if (!at.compare(0, 4, L"gdes")) t = L"Desagrupar";
@@ -10073,8 +10146,10 @@ static std::wstring dyeHere = L"fundo"; // o que está debaixo do mouse
 static void DyeMenu(MenuB &b, const std::wstring &k)
 {
 	const int c = b.sub(L"Cor do bloco");
-	b.live(c, L"Cor do tema", [k] { DyeSet(k, -1); }, [k] { return DyeOf(k) < 0; });
-	b.line(c);
+	if (k != L"fundo" || !MyAt(cfg.blend)) { // o fundo de um tema da pessoa já é a cor do tema
+		b.live(c, L"Cor do tema", [k] { DyeSet(k, -1); }, [k] { const MyLook *t = MyAt(cfg.blend); return t ? !t->s[cfg.blend & 1].dye.count(k) : DyeOf(k) < 0; });
+		b.line(c);
+	}
 	for (auto &q : SWATCH) b.live(c, q.name, [k, n = (int)q.c] { DyeSet(k, n); }, [k, n = (int)q.c] { return DyeOf(k) == n; });
 	b.line(c);
 	b.add(c, L"Escolher a cor", [k] { DyeOpen(k); });
@@ -10241,7 +10316,7 @@ static void ResetAll()
 	n.pauseText = cfg.pauseText; n.accRgb = cfg.accRgb; n.trayTip = cfg.trayTip;
 	n.lang = cfg.lang; n.studio = cfg.studio; n.me = cfg.me;
 	n.deck = cfg.deck; n.deckOn = cfg.deckOn; n.deckX = cfg.deckX; n.deckY = cfg.deckY; n.deckBar = cfg.deckBar;
-	n.items = cfg.items; n.mine = cfg.mine;
+	n.items = cfg.items; n.mine = cfg.mine; n.looks = cfg.looks;
 	for (auto &t : n.items) { n.z.push_back(t.id); t.hide = false; }
 	for (int t = -3; t <= 0; t++) while (!FiltList(t).empty()) FiltRemove(t, 0);
 	if (paused) SetPause(false);
@@ -12111,15 +12186,37 @@ static void GlassUse(const DWORD *px, bool jump)
 // Cada tema entra com a cor dele. Escuro, Claro e os de vidro ficam com a cor escolhida, menos a que era só de um tema.
 static void ThemeSet(int i)
 {
+	const bool mine = cfg.blend >= MY_B; // o destaque era só do tema da pessoa
 	cfg.sysMode = false;
 	cfg.blend = -1;
 	const bool own = cfg.accent >= 4 && cfg.accent != 6 && cfg.accent != 8;
-	SetMode(i, DEF[i] >= 0 ? DEF[i] : own && cfg.mode >= 2 && (i < 2 || cfg.accent > 8) ? 0 : -1);
+	SetMode(i, DEF[i] >= 0 ? DEF[i] : mine || (own && cfg.mode >= 2 && (i < 2 || cfg.accent > 8)) ? 0 : -1);
 }
-static void BlendSet(int i) { cfg.blend = i; SetMode(BLENDS[i].mode, BLENDS[i].accent); }
+static void BlendSet(int i)
+{
+	if (i >= BLEND_N && !MyAt(i)) return;
+	const Blend q = Bl(i);
+	cfg.blend = i;
+	if (q.accent & ACC_RGB) cfg.accRgb = q.accent & 0xFFFFFF;
+	SetMode(q.mode, q.accent & ACC_RGB ? 8 : q.accent);
+}
+// O tema da pessoa mudou de cor. Sem trocar de lado, só as cores são refeitas: dá para arrastar no quadro de cor.
+static void MyShow(bool fade)
+{
+	const Blend q = Bl(cfg.blend);
+	if (fade || cfg.mode != q.mode || cfg.accent != 8) { BlendSet(cfg.blend); return; }
+	cfg.accRgb = q.accent & 0xFFFFFF;
+	lookSeq++;
+	EditBrush();
+	for (HWND h : {card[0], oneTip}) if (h) InvalidateRect(h, nullptr, FALSE);
+	if (oneOn) BarDraw();
+	Redraw();
+}
 static void SetMode(int m, int accent)
 {
 	StartFade();
+	lookSeq++;
+	if (MyAt(cfg.blend)) { const Blend q = Bl(cfg.blend); m = q.mode; accent = 8; cfg.accRgb = q.accent & 0xFFFFFF; } // o lado e o destaque são os do tema: um estúdio pode ter guardado os antigos
 	cfg.mode = m;
 	for (HWND q : {preview[0], oneBar, deckW}) CurSync(q);
 	if (accent >= 0) cfg.accent = accent;

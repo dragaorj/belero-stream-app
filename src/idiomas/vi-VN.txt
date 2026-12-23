@@ -1487,3 +1487,24 @@
 1487|Khóa live thuộc về tài khoản khác. Hãy đổi tài khoản trong trình duyệt rồi thử lại.
 1488|Trộm xe
 1489|Lưu đày
+1490|Giao diện của tôi
+1491|Tạo giao diện
+1492|Giao diện của tôi
+1493|Toàn bộ giao diện
+1494|Màu trơn
+1495|Chọn một màu, cả giao diện sẽ hợp với màu đó.
+1496|Đổi một màu và giao diện này sẽ là của bạn.
+1497|Sáng và tối tự hợp nhau: đổi một bên, bên kia đổi theo.
+1498|Màu nền
+1499|Ánh sáng trên
+1500|Ánh sáng bên
+1501|Ánh sáng dưới
+1502|Mã màu
+1503|Viết màu như sau: #C0FF2C
+1504|Nhân bản
+1505|Xóa giao diện này?
+1506|Đã xóa giao diện.
+1507|Đã tạo giao diện. Giờ hãy chọn màu.
+1508|Giao diện này giờ là của bạn.
+1509|Bạn có thể có tối đa 12 giao diện. Xóa một cái để tạo cái khác.
+1510|Giao diện của studio này không còn chỗ trong danh sách của bạn. Xóa một giao diện của bạn rồi mở lại.

@@ -44,6 +44,10 @@ enum { KEY_MAX = 24, DECK_MAX = 24, DECK_AUTO = -100000 };
 struct DeckKey { int act = 0; std::wstring arg, name; int vk = 0, mod = 0; };
 // Cena criada pela pessoa: guarda o que aparece e onde.
 struct MyScene { std::wstring name, mon, win, look, gone, lay; }; // gone: o que o botão de esconder tudo escondeu
+// Um tema que a pessoa criou, com o lado claro (0) e o escuro (1). O que ela não escolheu num lado acompanha o outro sozinho.
+enum { MY_B = 100, MY_MAX = 12, MY_HOLD = 18, MY_HAND = 0x1000000, MY_BG = 1, MY_BLOCK = 2, MY_ACC = 4, MY_LIGHT = 8 }; // em cfg.blend: MY_B + 2 x id, mais 1 no lado escuro
+struct MySide { unsigned bg = 0, block = 0, acc = 0, g[3] = {}, own = 0; std::map<std::wstring, unsigned> dye; }; // own: o que foi escolhido à mão neste lado; dye: os blocos de cor própria, com MY_HAND quando à mão
+struct MyLook { int id = 0; bool grad = false; std::wstring name; MySide s[2]; };
 struct Cfg {
 	int tab = 0; // cena do app que está aberta; scene é o jeito dela: 0 os dois, 1 webcam grande, 2 sem webcam
 	MyScene pad[4]; // o que cada cena do app guarda; da quarta, só o nome
@@ -102,6 +106,7 @@ struct Cfg {
 	float frX[2] = {}, frY[2] = {};
 	int blend = -1;             // tema mesclado, ou -1
 	std::wstring dye;           // cor de cada bloco: "p0=RRGGBB;barra=x;"
+	std::vector<MyLook> looks;  // os temas que a pessoa criou
 	unsigned accRgb = 0xFF7A1A; // cor de destaque escolhida pela pessoa
 	bool up[P_COUNT] = {false, false, false, true, true, false, true}; // recebe a versão em pé
 	std::vector<MyScene> mine;
@@ -471,12 +476,14 @@ extern std::atomic<int> simGet; // -1 não está baixando; 0 a 1000 quanto já v
 extern std::atomic<bool> simCheck; // conferindo e abrindo o que chegou
 void VoiceNames(HWND notify, const std::vector<std::wstring> &scenes);
 // Uma foto de tudo que a pessoa pode mudar, para desfazer e refazer.
-struct Past { Cfg c; std::string fx; std::map<std::wstring, std::wstring> m; };
+struct Past { Cfg c; std::string fx; std::map<std::wstring, std::wstring> m; bool full = false; }; // full: o tema do estúdio não coube na lista
 void PastTake(Past &p);
 void PastGo(const Past &p);
 // Estúdios da pessoa: um arquivo para cada, na pasta do app.
 enum { MODE_N = 18, ACC_N = 25 }; // temas e cores de destaque
 static const int BLEND_N = 42; // temas mesclados
+MyLook *MyAt(int b); // o tema da pessoa que está nesse número de cfg.blend, ou nulo
+int MyId(const std::vector<MyLook> &v); // um número que nenhum tema da lista usa
 struct StudioInfo { std::wstring id, name; int mode = 0, accent = 0; };
 std::vector<StudioInfo> Studios();
 std::wstring StudioFile(const std::wstring &id);

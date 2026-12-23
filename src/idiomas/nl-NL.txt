@@ -1487,3 +1487,24 @@
 1487|De streamsleutel hoort bij een ander account. Wissel van account in de browser en probeer het opnieuw.
 1488|Autodief
 1489|Ballingschap
+1490|Mijn thema's
+1491|Thema maken
+1492|Mijn thema
+1493|Hele thema
+1494|Effen kleur
+1495|Kies een kleur en het hele thema past erbij.
+1496|Verander een kleur en dit thema wordt van jou.
+1497|Licht en donker passen vanzelf bij elkaar: verander het ene en het andere volgt.
+1498|Achtergrondkleur
+1499|Licht boven
+1500|Licht opzij
+1501|Licht onder
+1502|Kleurcode
+1503|Schrijf de kleur zo: #C0FF2C
+1504|Dupliceren
+1505|Dit thema verwijderen?
+1506|Thema verwijderd.
+1507|Thema gemaakt. Kies nu de kleuren.
+1508|Dit thema is nu van jou.
+1509|Je kunt tot 12 thema's hebben. Verwijder er een om een nieuw te maken.
+1510|Het thema van deze studio past niet in je lijst. Verwijder er een van jezelf en open de studio opnieuw.

@@ -9,6 +9,7 @@
 #include <set>
 #include <sstream>
 #include <string>
+#include <random>
 #include <objbase.h>
 #ifdef _WIN32
 #include <dshow.h>
@@ -191,6 +192,62 @@ static void PS(const wchar_t *sec, const wchar_t *k, const std::wstring &v)
 	WritePrivateProfileStringW(sec, k, v.c_str(), Ini().c_str());
 }
 static void PI(const wchar_t *k, int v) { PS(L"app", k, std::to_wstring(v)); }
+// ---------- temas da pessoa ----------
+// No arquivo: número|degradê|lado claro|lado escuro|nome. Cada lado: fundo, blocos, destaque, as três luzes, o que foi à mão e os blocos de cor própria (com * quando à mão).
+MyLook *MyAt(int b)
+{
+	if (b >= MY_B) for (auto &t : cfg.looks) if (t.id == (b - MY_B) / 2) return &t;
+	return nullptr;
+}
+int MyId(const std::vector<MyLook> &v)
+{
+	static std::random_device r;
+	for (;;) {
+		const int id = 1 + (int)(r() % 16000);
+		bool has = false;
+		for (auto &t : v) has |= t.id == id;
+		if (!has) return id;
+	}
+}
+static std::wstring MyText(const MyLook &t)
+{
+	std::wstring o = std::to_wstring(t.id) + (t.grad ? L"|1" : L"|0");
+	for (const MySide &s : t.s) {
+		wchar_t n[80];
+		swprintf_s(n, L"|%06X %06X %06X %06X %06X %06X %X", s.bg, s.block, s.acc, s.g[0], s.g[1], s.g[2], s.own);
+		o += n;
+		for (auto &q : s.dye) { swprintf_s(n, L"%06X", q.second & 0xFFFFFF); o += L" " + q.first + (q.second & MY_HAND ? L"=*" : L"=") + n; }
+	}
+	return o + L"|" + t.name;
+}
+static bool MyRead(const std::wstring &s, MyLook &t)
+{
+	size_t at[5] = {0};
+	for (int i = 1; i < 5; i++) if ((at[i] = s.find(L'|', at[i - 1]) + 1) == 0) return false;
+	t.id = _wtoi(s.c_str());
+	t.grad = s[at[1]] == L'1';
+	t.name = s.substr(at[4], 24);
+	if (t.id < 1 || t.id > 16000 || t.name.empty()) return false;
+	for (int k = 0; k < 2; k++) {
+		MySide &d = t.s[k];
+		std::wistringstream q(s.substr(at[2 + k], at[3 + k] - at[2 + k] - 1));
+		for (unsigned *p : {&d.bg, &d.block, &d.acc, &d.g[0], &d.g[1], &d.g[2], &d.own}) { if (!(q >> std::hex >> *p)) return false; *p &= 0xFFFFFF; }
+		for (std::wstring w; d.dye.size() < 80 && q >> w;) {
+			const size_t e = w.find(L'=');
+			if (e == w.npos) continue;
+			const std::wstring b = w.substr(0, e);
+			if (b != L"barra" && b != L"pag" && b != L"nav" && !(e > 1 && e < 4 && (b[0] == L'p' || b[0] == L'd') && b.find_first_not_of(L"0123456789", 1) == b.npos)) continue;
+			const bool hand = w[e + 1] == L'*';
+			d.dye[b] = (unsigned)(wcstoul(w.c_str() + e + 1 + hand, nullptr, 16) & 0xFFFFFF) | (hand ? MY_HAND : 0);
+		}
+	}
+	return true;
+}
+static void MySave()
+{
+	PI(L"temas_meus", (int)cfg.looks.size());
+	for (size_t i = 0; i < cfg.looks.size(); i++) PS(L"app", (L"tema_meu" + std::to_wstring(i)).c_str(), MyText(cfg.looks[i]));
+}
 
 // As chaves ficam cifradas pelo Windows: só abrem neste usuário e neste PC.
 static std::wstring Seal(const std::wstring &v)
@@ -402,7 +459,12 @@ void LoadCfg()
 	cfg.mode = Clamp(GI(L"modo", 0), MODE_N);
 	cfg.accent = Clamp(GI(L"tema", 0), ACC_N);
 	cfg.accRgb = GI(L"minha_cor", 0xFF7A1A) & 0xFFFFFF;
-	cfg.blend = max(-1, min(BLEND_N - 1, GI(L"mescla", -1)));
+	cfg.looks.clear();
+	for (int i = 0, n = min((int)MY_HOLD, GI(L"temas_meus", 0)); i < n; i++) {
+		MyLook t;
+		if (MyRead(GS(L"app", (L"tema_meu" + std::to_wstring(i)).c_str()), t) && !MyAt(MY_B + 2 * t.id)) cfg.looks.push_back(t);
+	}
+	{ const int b = GI(L"mescla", -1); cfg.blend = b >= MY_B ? MyAt(b) ? b : -1 : max(-1, min(BLEND_N - 1, b)); }
 	if (!GI(L"preto_verde", 0) && cfg.mode == 0 && cfg.blend < 0 && cfg.accent == 6) cfg.accent = 0; // o preto com verde entra uma vez; depois vale a escolha de quem usa
 	cfg.dye = GS(L"app", L"cor_blocos");
 	cfg.fold = GI(L"recolhido", 8) & 15; cfg.foldWas = GI(L"recolhido_antes", 0) & 7;
@@ -624,7 +686,7 @@ static void CfgWrite2()
 		}
 	}
 	PI(L"previa", cfg.view); PI(L"tela", cfg.screenOn); PI(L"contador", cfg.showClock); PI(L"mostra_titulo", cfg.showTitle);
-	PI(L"minha_cor", (int)cfg.accRgb); PI(L"mescla", cfg.blend); PI(L"preto_verde", 1); PS(L"app", L"cor_blocos", cfg.dye); PI(L"recolhido", cfg.fold); PI(L"recolhido_antes", cfg.foldWas); PI(L"menu_curto", 1); PI(L"menu_onde", cfg.rail); PI(L"grav_res", cfg.rRes);
+	PI(L"minha_cor", (int)cfg.accRgb); PI(L"mescla", cfg.blend); MySave(); PI(L"preto_verde", 1); PS(L"app", L"cor_blocos", cfg.dye); PI(L"recolhido", cfg.fold); PI(L"recolhido_antes", cfg.foldWas); PI(L"menu_curto", 1); PI(L"menu_onde", cfg.rail); PI(L"grav_res", cfg.rRes);
 	for (int k = 0; k < 2; k++) {
 		std::wstring n = std::to_wstring(k);
 		PI((L"tela_zoom" + n).c_str(), cfg.frZ[k]); PI((L"tela_x" + n).c_str(), (int)lroundf(cfg.frX[k] * 1000)); PI((L"tela_y" + n).c_str(), (int)lroundf(cfg.frY[k] * 1000));
@@ -4865,6 +4927,24 @@ bool StudioRead(const std::wstring &id, Past &p)
 	n.monName = cfg.monName; n.lang = cfg.lang; n.recDir = cfg.recDir; n.channel = cfg.channel; n.twUser = cfg.twUser; n.twPass = cfg.twPass; for (int i = 0; i < 4; i++) n.link[i] = cfg.link[i];
 	n.one = cfg.one; n.oneX = cfg.oneX; n.oneY = cfg.oneY; n.oneW = cfg.oneW; n.me = cfg.me; n.oneBlock = cfg.oneBlock; n.barDock = cfg.barDock; n.dockX = cfg.dockX; n.dockT = cfg.dockT; n.barRes = cfg.barRes; n.blkX = cfg.blkX; n.blkY = cfg.blkY; n.blkS = cfg.blkS; n.tray = cfg.tray;
 	n.studio = id;
+	{
+		// Os temas da pessoa são do app, e não do estúdio. Dele só vem o que ele está usando, quando não está mais na lista.
+		const std::vector<MyLook> his = n.looks;
+		n.looks = cfg.looks;
+		if (n.blend >= MY_B) {
+			int now = 0;
+			for (auto &t : his) if (t.id == (n.blend - MY_B) / 2) {
+				auto same = [&](const MyLook &q) { const std::wstring a = MyText(q), b = MyText(t); return other ? a.substr(a.find(L'|')) == b.substr(b.find(L'|')) : q.id == t.id; };
+				for (auto &q : cfg.looks) if (!now && same(q)) now = q.id;
+				if (now) break;
+				if (n.looks.size() >= MY_HOLD) { p.full = true; return false; } // sem lugar, o estúdio perderia o tema dele
+				n.looks.push_back(t);
+				now = t.id;
+				for (auto &q : cfg.looks) if (q.id == t.id) now = n.looks.back().id = MyId(cfg.looks); // de outra pessoa, com o número de um que já existe aqui
+			}
+			n.blend = now ? MY_B + 2 * now + (n.blend & 1) : -1;
+		}
+	}
 	return true;
 }
 void StudioRename(const std::wstring &id, const std::wstring &name)

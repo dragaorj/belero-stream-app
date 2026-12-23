@@ -1487,3 +1487,24 @@
 1487|Klucz transmisji należy do innego konta. Przełącz konto w przeglądarce i spróbuj ponownie.
 1488|Złodziej samochodów
 1489|Wygnanie
+1490|Moje motywy
+1491|Utwórz motyw
+1492|Mój motyw
+1493|Cały motyw
+1494|Jednolity kolor
+1495|Wybierz kolor, a cały motyw się do niego dopasuje.
+1496|Zmień kolor, a ten motyw będzie twój.
+1497|Jasny i ciemny pasują do siebie same: zmień jeden, a drugi pójdzie za nim.
+1498|Kolor tła
+1499|Światło z góry
+1500|Światło z boku
+1501|Światło z dołu
+1502|Kod koloru
+1503|Wpisz kolor tak: #C0FF2C
+1504|Duplikuj
+1505|Usunąć ten motyw?
+1506|Motyw usunięty.
+1507|Motyw utworzony. Teraz wybierz kolory.
+1508|Ten motyw jest teraz twój.
+1509|Możesz mieć do 12 motywów. Usuń jeden, aby utworzyć kolejny.
+1510|Motyw tego studia nie mieści się na liście. Usuń jeden ze swoich i otwórz je ponownie.

@@ -1487,3 +1487,24 @@
 1487|Der Stream-Key gehört zu einem anderen Konto. Wechsle im Browser das Konto und versuch es noch einmal.
 1488|Autodieb
 1489|Exil
+1490|Meine Designs
+1491|Design erstellen
+1492|Mein Design
+1493|Ganzes Design
+1494|Einfarbig
+1495|Wähle eine Farbe, und das ganze Design passt dazu.
+1496|Ändere eine Farbe, und dieses Design gehört dir.
+1497|Hell und Dunkel passen von selbst zusammen: Ändere eins, das andere zieht mit.
+1498|Hintergrundfarbe
+1499|Licht oben
+1500|Licht seitlich
+1501|Licht unten
+1502|Farbcode
+1503|Schreib die Farbe so: #C0FF2C
+1504|Duplizieren
+1505|Dieses Design löschen?
+1506|Design gelöscht.
+1507|Design erstellt. Wähle jetzt die Farben.
+1508|Dieses Design gehört jetzt dir.
+1509|Du kannst bis zu 12 Designs haben. Lösche eins, um ein neues zu erstellen.
+1510|Das Design dieses Studios passt nicht mehr in deine Liste. Lösche eins von deinen und öffne es noch einmal.

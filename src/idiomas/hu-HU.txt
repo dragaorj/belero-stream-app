@@ -1487,3 +1487,24 @@
 1487|Az élő kulcsa egy másik fiókhoz tartozik. Válts fiókot a böngészőben, és próbáld újra.
 1488|Autótolvaj
 1489|Száműzetés
+1490|Saját témák
+1491|Téma létrehozása
+1492|Saját téma
+1493|Teljes téma
+1494|Egyszínű
+1495|Válassz egy színt, és az egész téma illeszkedik hozzá.
+1496|Változtass meg egy színt, és ez a téma a tiéd lesz.
+1497|A világos és a sötét magától összeillik: ha az egyiket módosítod, a másik követi.
+1498|Háttérszín
+1499|Felső fény
+1500|Oldalsó fény
+1501|Alsó fény
+1502|Színkód
+1503|Így írd be a színt: #C0FF2C
+1504|Másolat készítése
+1505|Törlöd ezt a témát?
+1506|Téma törölve.
+1507|A téma elkészült. Most válaszd ki a színeket.
+1508|Ez a téma mostantól a tiéd.
+1509|Legfeljebb 12 saját témád lehet. Törölj egyet, hogy újat hozz létre.
+1510|Ennek a stúdiónak a témája nem fér el a listádban. Törölj egyet a sajátjaid közül, és nyisd meg újra.

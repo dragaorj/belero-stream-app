@@ -1487,3 +1487,24 @@
 1487|La clave del directo es de otra cuenta. Cambia de cuenta en el navegador e inténtalo de nuevo.
 1488|Ladrón de coches
 1489|Exilio
+1490|Mis temas
+1491|Crear tema
+1492|Mi tema
+1493|Todo el tema
+1494|Color liso
+1495|Elige un color y todo el tema combina con él.
+1496|Cambia un color y este tema pasa a ser tuyo.
+1497|El claro y el oscuro combinan solos: cambia uno y el otro lo sigue.
+1498|Color del fondo
+1499|Luz de arriba
+1500|Luz lateral
+1501|Luz de abajo
+1502|Código del color
+1503|Escribe el color así: #C0FF2C
+1504|Duplicar
+1505|¿Borrar este tema?
+1506|Tema borrado.
+1507|Tema creado. Ahora elige los colores.
+1508|Este tema ahora es tuyo.
+1509|Puedes tener hasta 12 temas. Borra uno para crear otro.
+1510|El tema de este estudio no cabe en tu lista. Borra uno de los tuyos y ábrelo otra vez.

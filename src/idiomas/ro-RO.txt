@@ -1487,3 +1487,24 @@
 1487|Cheia live-ului este a altui cont. Schimbă contul în browser și încearcă din nou.
 1488|Hoț de mașini
 1489|Exil
+1490|Temele mele
+1491|Creează temă
+1492|Tema mea
+1493|Toată tema
+1494|Culoare simplă
+1495|Alege o culoare și toată tema se potrivește cu ea.
+1496|Schimbă o culoare și tema aceasta devine a ta.
+1497|Varianta deschisă și cea închisă se potrivesc singure: schimbă una și cealaltă o urmează.
+1498|Culoarea fundalului
+1499|Lumina de sus
+1500|Lumina din lateral
+1501|Lumina de jos
+1502|Codul culorii
+1503|Scrie culoarea așa: #C0FF2C
+1504|Duplică
+1505|Ștergi această temă?
+1506|Temă ștearsă.
+1507|Temă creată. Acum alege culorile.
+1508|Tema aceasta este acum a ta.
+1509|Poți avea până la 12 teme. Șterge una ca să creezi alta.
+1510|Tema acestui studio nu încape în lista ta. Șterge una dintre ale tale și deschide-l din nou.

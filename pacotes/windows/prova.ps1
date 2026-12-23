@@ -27,7 +27,7 @@ function Janela($classe, $seg = 60) { # espera a janela aparecer e devolve o nú
 }
 function Tecla([byte[]]$ks) { foreach ($k in $ks) { [J]::keybd_event($k, 0, 0, [UIntPtr]::Zero) }; Start-Sleep -Milliseconds 80; [array]::Reverse($ks); foreach ($k in $ks) { [J]::keybd_event($k, 0, 2, [UIntPtr]::Zero) } }
 function Foto($nome) {
-	$t = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $t.Width, $t.Height
+	$t = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $t.Width, $t.Height, ([Drawing.Imaging.PixelFormat]::Format24bppRgb) # sem alfa: com ele, a cor #0D0B0C sai furada na foto
 	$g = [Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0, 0, 0, 0, $b.Size); $g.Dispose()
 	$b.Save("$Provas\$nome.png"); $b.Dispose(); "foto: $nome"
 }
@@ -69,11 +69,12 @@ if ($q) {
 	Fecha $q $h
 }
 
-'', '# 3. Os quatro temas novos e uma gravação'
+'', '# 3. Quatro temas prontos, dois criados pela pessoa e uma gravação'
+$meus = '7|1|FFE1E2 FFFFFF F43F5E FF9EA5 FAA7EA C8BDFF 0|1D0305 2B1012 F43F5E 962D39 792669 543890 0|Chá das cinco', '9|0|CDF3EC FFFFFF 14B8A6 46D8C6 6BD7FF AFC6FF 0|00110D 001F1B 14B8A6 006758 00566A 224992 0 p1=*FFD23F|Noite de sexta'
 $n = 0
-foreach ($t in @(38, 1, 21), @(39, 0, 22), @(40, 1, 23), @(41, 0, 24)) {
+foreach ($t in @(38, 1, 21), @(39, 0, 22), @(40, 1, 23), @(41, 0, 24), @(114, 1, 8), @(115, 0, 8), @(119, 0, 8)) { # de 100 para cima é tema da pessoa: 100 + 2 x número, + 1 no escuro
 	$d = "$Provas\dados-$($t[0])"; New-Item -ItemType Directory -Force $d | Out-Null
-	[IO.File]::WriteAllText("$d\config.ini", "[app]`r`nmescla=$($t[0])`r`nmodo=$($t[1])`r`ntema=$($t[2])`r`nidioma=pt-BR`r`nduas_versoes=0`r`ntela_leve=1`r`nmeu_nome=Teste`r`n", [Text.Encoding]::Unicode)
+	[IO.File]::WriteAllText("$d\config.ini", "[app]`r`ntemas_meus=2`r`ntema_meu0=$($meus[0])`r`ntema_meu1=$($meus[1])`r`nminha_cor=$(if ($t[0] -eq 119) { 0x14B8A6 } else { 0xF43F5E })`r`nmescla=$($t[0])`r`nmodo=$($t[1])`r`ntema=$($t[2])`r`nidioma=pt-BR`r`nduas_versoes=0`r`ntela_leve=1`r`nmeu_nome=Teste`r`n", [Text.Encoding]::Unicode)
 	$env:FYW_DADOS = $d; $env:FYW_AQUI = '1' # com pasta de teste, o app só fica visível na tela com FYW_AQUI
 	$q = Start-Process "$app\BeleroStream.exe" -PassThru; $h = Janela FywStudio 60
 	Confere ($h -ne [IntPtr]::Zero) "abriu com o tema $($t[0])"
@@ -86,6 +87,7 @@ foreach ($t in @(38, 1, 21), @(39, 0, 22), @(40, 1, 23), @(41, 0, 24)) {
 	Fecha $q $h
 	$c = [IO.File]::ReadAllText("$d\config.ini"); $li = foreach ($k in 'mescla', 'modo', 'tema') { [regex]::Match($c, "(?m)^$k=(-?\d+)").Groups[1].Value } # ao fechar, o app grava o tema que estava usando
 	Confere ("$li" -eq "$($t -join ' ')") "fechou com o mesmo tema: $li"
+	Confere ($c.Contains("tema_meu0=$($meus[0])") -and $c.Contains("tema_meu1=$($meus[1])")) 'os temas da pessoa continuam guardados'
 }
 Remove-Item Env:FYW_DADOS, Env:FYW_AQUI
 

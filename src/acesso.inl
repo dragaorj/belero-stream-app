@@ -217,7 +217,7 @@ static LRESULT CALLBACK KbProc(HWND h, UINT m, WPARAM w, LPARAM l)
 		}
 		{
 			static std::wstring sig;
-			const std::wstring s = std::to_wstring((ULONG_PTR)KbLayout()) + (GetKeyState(VK_CAPITAL) & 1 ? L"M" : L"m") + std::to_wstring(cfg.mode * 1000 + cfg.blend) + L"," + std::to_wstring(cfg.accent) + L"," + std::to_wstring(cfg.contrast * 10 + cfg.blind) + cfg.lang;
+			const std::wstring s = std::to_wstring((ULONG_PTR)KbLayout()) + (GetKeyState(VK_CAPITAL) & 1 ? L"M" : L"m") + std::to_wstring(cfg.mode * 1000 + cfg.blend) + L"," + std::to_wstring(cfg.accent) + L"," + std::to_wstring(cfg.contrast * 10 + cfg.blind) + L"," + std::to_wstring(lookSeq) + cfg.lang;
 			if (s != sig) { sig = s; KbDraw(); }
 		}
 		return 0;

@@ -881,5 +881,55 @@
     "en": "The TikTok notice said 1,000 followers, but the minimum depends on your region"
    }
   ]
+ },
+ {
+  "v": "0.9.3",
+  "data": "2026-12-23",
+  "nome": {
+   "pt": "Crie o seu tema",
+   "en": "Make your own theme"
+  },
+  "novo": [
+   {
+    "pt": "Crie o seu próprio tema: escolha uma cor e o app inteiro combina com ela",
+    "en": "Make your own theme: pick a color and the whole app matches it"
+   },
+   {
+    "pt": "Clique na miniatura para mudar o fundo, a cor de destaque ou um bloco só",
+    "en": "Click the preview to change the background, the accent color or a single block"
+   },
+   {
+    "pt": "Monte um fundo em degradê com as suas cores",
+    "en": "Build a gradient background with your own colors"
+   },
+   {
+    "pt": "Digite o código de uma cor para usar a mesma da sua marca",
+    "en": "Type a color code to use the exact color of your brand"
+   },
+   {
+    "pt": "Guarde até 12 temas seus, com nome, e duplique o que quiser",
+    "en": "Keep up to 12 themes of your own, name them and duplicate any of them"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "O claro e o escuro do seu tema combinam sozinhos, e a letra continua fácil de ler",
+    "en": "The light and dark sides of your theme match on their own, and the text stays easy to read"
+   },
+   {
+    "pt": "Mexer numa cor de um tema pronto cria uma cópia sua, e o original fica igual",
+    "en": "Changing a color in a built-in theme makes your own copy and leaves the original alone"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "Nos temas em degradê, uma faixa branca aparecia no fim das listas",
+    "en": "In gradient themes, a white band showed up at the end of lists"
+   },
+   {
+    "pt": "Numa janela pequena, o quadro de cor ficava atrás da barra de baixo",
+    "en": "In a small window, the color box went behind the bottom bar"
+   }
+  ]
  }
 ]

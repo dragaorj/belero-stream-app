@@ -89,6 +89,7 @@ static void NewLook(int i)
 	} else {
 		const int w = max(0, cfg.lookWas);
 		const int b = (w >> 16) - 1;
+		if (MyAt(b)) { BlendSet(b); SaveCfg(); return; }
 		cfg.blend = b < BLEND_N && (b < NEVOA || b >= 20) ? b : -1;
 		SetMode(min(MODE_N - 1, w & 255), cfg.lookWas < 0 ? 0 : min(ACC_N - 1, w >> 8 & 255));
 	}

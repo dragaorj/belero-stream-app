@@ -51,6 +51,11 @@ static void MenuSnds()
 static void MenuLook()
 {
 	MenuB b;
+	const int c = b.sub(L"Meus temas");
+	for (auto &t : cfg.looks) b.add(c, t.name, [id = t.id] { MyUse(id); }, cfg.blend >= MY_B && (cfg.blend - MY_B) / 2 == t.id);
+	if (!cfg.looks.empty()) b.line(c);
+	b.add(c, L"Criar tema", [] { MyNew(true); });
+	b.line();
 	for (int i = OWN_B; i < OWN_B + OWN_N * 2; i += 2) b.add(b.m, BLENDS[i].a, [i] { cfg.sysMode = false; BlendSet(BlendDark(i) == AppDark() ? i : i + 1); SaveCfg(); }, cfg.blend == i || cfg.blend == i + 1);
 	for (int i = 0; i < MODE_N; i++) b.add(b.m, MODES[i].name, [i] { ThemeSet(i); }, cfg.blend < 0 && cfg.mode == i);
 	b.line();
@@ -108,6 +113,16 @@ static bool MenuHere(const std::wstring &id)
 	if (id == L"live") { MenuLive(); return true; }
 	if (id == L"consumo") { MenuUse(); return true; }
 	if (id == L"pausa") { MenuPause(); return true; }
+	if ((i = num(L"mttema")) >= 0 && i < (int)cfg.looks.size()) {
+		const int t = cfg.looks[i].id;
+		MenuB b;
+		b.add(b.m, L"Aplicar", [t] { MyUse(t); }, cfg.blend >= MY_B && (cfg.blend - MY_B) / 2 == t);
+		b.add(b.m, L"Mudar o nome", [t] { MyUse(t); MyName(t); });
+		b.add(b.m, L"Duplicar", [t] { MyCopy(t); });
+		b.add(b.m, L"Apagar", [t] { MyAsk(t); });
+		b.show();
+		return true;
+	}
 	if (id == L"claro" || num(L"modo") >= 0) { MenuLook(); return true; }
 	if (id == L"estabre") { MenuStudios(); return true; }
 	if (id == L"clipar") { MenuClips(); return true; }

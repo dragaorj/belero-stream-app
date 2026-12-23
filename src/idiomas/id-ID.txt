@@ -1487,3 +1487,24 @@
 1487|Kunci siaran milik akun lain. Ganti akun di browser lalu coba lagi.
 1488|Pencuri Mobil
 1489|Pengasingan
+1490|Tema saya
+1491|Buat tema
+1492|Tema saya
+1493|Seluruh tema
+1494|Warna polos
+1495|Pilih satu warna dan seluruh tema menyesuaikan.
+1496|Ubah satu warna dan tema ini jadi milikmu.
+1497|Terang dan gelap serasi sendiri: ubah satu, yang lain mengikuti.
+1498|Warna latar
+1499|Cahaya atas
+1500|Cahaya samping
+1501|Cahaya bawah
+1502|Kode warna
+1503|Tulis warnanya begini: #C0FF2C
+1504|Duplikat
+1505|Hapus tema ini?
+1506|Tema dihapus.
+1507|Tema dibuat. Sekarang pilih warnanya.
+1508|Tema ini sekarang milikmu.
+1509|Kamu bisa punya hingga 12 tema. Hapus satu untuk membuat yang lain.
+1510|Tema studio ini tidak muat di daftar kamu. Hapus salah satu tema kamu, lalu buka lagi.

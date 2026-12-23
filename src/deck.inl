@@ -476,7 +476,7 @@ static LRESULT CALLBACK DeckProc(HWND h, UINT m, WPARAM w, LPARAM l)
 	}
 	case WM_TIMER: {
 		// Redesenha só quando algo mudou: cena, mudo, tema, letra…
-		std::wstring s = std::to_wstring(cfg.mode) + L"," + std::to_wstring(cfg.accent) + L"," + std::to_wstring(cfg.accRgb) + L"," + std::to_wstring(cfg.font) + L"," + cfg.lang;
+		std::wstring s = std::to_wstring(cfg.mode) + L"," + std::to_wstring(cfg.accent) + L"," + std::to_wstring(lookSeq) + L"," + std::to_wstring(cfg.font) + L"," + cfg.lang;
 		for (auto &k : cfg.deck) s += L"|" + std::to_wstring(DeckState(k)) + DeckName(k);
 		if (s != deckSig) { deckSig = s; DeckDraw(); }
 		return 0;

@@ -93,7 +93,7 @@ static float HostHigh(int p, float w)
 	const HostP &h = HOSTS[p - HOST0];
 	if (h.page == PG_DECK) { const int cells = min((int)DECK_MAX, (int)cfg.deck.size() + 1), cols = max(2, (int)((w - 20) / 98)); return (cells + cols - 1) / cols * 82.f + 6; }
 	if (h.page == PG_GUEST) return GuestHigh(max(w, h.need));
-	if (h.page == PG_LOOK) return lookTab == 1 || lookTab == 2 ? 130 + 4 * ((w - 62) * .3f + 48) : lookTab == 3 ? 830 : h.high + 54 + (cfg.accent == 8 ? 190 : 0);
+	if (h.page == PG_LOOK) return lookTab == 1 || lookTab == 2 ? 130 + 4 * ((w - 62) * .3f + 48) : lookTab == 3 ? mineHigh : h.high + 54 + (cfg.accent == 8 ? 190 : 0);
 	if (h.page == PG_CONF && confHigh[h.tab] > 0) return confHigh[h.tab];
 	if (h.page == PG_CONF && h.tab == 11) return h.high + StudioAll().size() * 64.f;
 	if (h.page == PG_CONF && h.tab == 5) return h.high + cfg.keys.size() * 44.f;

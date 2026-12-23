@@ -1487,3 +1487,24 @@
 1487|La clé du direct appartient à un autre compte. Change de compte dans le navigateur et réessaie.
 1488|Voleur de voitures
 1489|Exil
+1490|Mes thèmes
+1491|Créer un thème
+1492|Mon thème
+1493|Tout le thème
+1494|Couleur unie
+1495|Choisissez une couleur et tout le thème s'accorde avec elle.
+1496|Changez une couleur et ce thème devient le vôtre.
+1497|Le clair et le sombre s'accordent tout seuls : changez l'un, l'autre suit.
+1498|Couleur du fond
+1499|Lumière du haut
+1500|Lumière de côté
+1501|Lumière du bas
+1502|Code de la couleur
+1503|Écrivez la couleur ainsi : #C0FF2C
+1504|Dupliquer
+1505|Supprimer ce thème ?
+1506|Thème supprimé.
+1507|Thème créé. Choisissez maintenant les couleurs.
+1508|Ce thème est maintenant le vôtre.
+1509|Vous pouvez avoir jusqu'à 12 thèmes. Supprimez-en un pour en créer un autre.
+1510|Le thème de ce studio ne tient pas dans votre liste. Supprimez un des vôtres et rouvrez-le.

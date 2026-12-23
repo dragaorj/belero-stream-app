@@ -1487,3 +1487,24 @@
 1487|A chave da emissão é de outra conta. Muda de conta no navegador e tenta de novo.
 1488|Ladrão de Carro
 1489|Exílio
+1490|Os meus temas
+1491|Criar tema
+1492|O meu tema
+1493|Tema inteiro
+1494|Cor lisa
+1495|Escolha uma cor e o tema inteiro combina com ela.
+1496|Mude uma cor e este tema passa a ser seu.
+1497|O claro e o escuro combinam sozinhos: mude um e o outro acompanha.
+1498|Cor do fundo
+1499|Luz de cima
+1500|Luz do lado
+1501|Luz de baixo
+1502|Código da cor
+1503|Escreva a cor assim: #C0FF2C
+1504|Duplicar
+1505|Apagar este tema?
+1506|Tema apagado.
+1507|Tema criado. Agora escolha as cores.
+1508|Este tema agora é seu.
+1509|Pode ter até 12 temas seus. Apague um para criar outro.
+1510|O tema deste estúdio não cabe na sua lista. Apague um dos seus e abra-o de novo.

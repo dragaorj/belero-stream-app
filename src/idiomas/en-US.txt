@@ -1487,3 +1487,24 @@
 1487|The stream key belongs to another account. Switch accounts in the browser and try again.
 1488|Car Thief
 1489|Exile
+1490|My themes
+1491|Create theme
+1492|My theme
+1493|Whole theme
+1494|Solid color
+1495|Pick a color and the whole theme matches it.
+1496|Change a color and this theme becomes yours.
+1497|Light and dark match on their own: change one and the other follows.
+1498|Background color
+1499|Top light
+1500|Side light
+1501|Bottom light
+1502|Color code
+1503|Type the color like this: #C0FF2C
+1504|Duplicate
+1505|Delete this theme?
+1506|Theme deleted.
+1507|Theme created. Now pick the colors.
+1508|This theme is yours now.
+1509|You can have up to 12 themes. Delete one to create another.
+1510|This studio's theme doesn't fit in your list. Delete one of yours and open it again.

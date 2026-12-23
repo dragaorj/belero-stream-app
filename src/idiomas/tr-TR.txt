@@ -1487,3 +1487,24 @@
 1487|Yayın anahtarı başka bir hesaba ait. Tarayıcıda hesap değiştir ve tekrar dene.
 1488|Araba Hırsızı
 1489|Sürgün
+1490|Temalarım
+1491|Tema oluştur
+1492|Temam
+1493|Tüm tema
+1494|Düz renk
+1495|Bir renk seç, tüm tema ona uysun.
+1496|Bir rengi değiştir, bu tema senin olsun.
+1497|Açık ve koyu kendiliğinden uyum sağlar: birini değiştir, diğeri onu izler.
+1498|Arka plan rengi
+1499|Üst ışık
+1500|Yan ışık
+1501|Alt ışık
+1502|Renk kodu
+1503|Rengi şöyle yaz: #C0FF2C
+1504|Çoğalt
+1505|Bu tema silinsin mi?
+1506|Tema silindi.
+1507|Tema oluşturuldu. Şimdi renkleri seç.
+1508|Bu tema artık senin.
+1509|En fazla 12 teman olabilir. Yenisini oluşturmak için birini sil.
+1510|Bu stüdyonun teması listene sığmıyor. Kendi temalarından birini sil ve yeniden aç.

@@ -1487,3 +1487,24 @@
 1487|Klíč vysílání patří k jinému účtu. Přepni účet v prohlížeči a zkus to znovu.
 1488|Zloděj aut
 1489|Vyhnanství
+1490|Moje motivy
+1491|Vytvořit motiv
+1492|Můj motiv
+1493|Celý motiv
+1494|Jedna barva
+1495|Vyberte barvu a celý motiv se jí přizpůsobí.
+1496|Změňte barvu a tento motiv bude váš.
+1497|Světlý a tmavý k sobě ladí samy: změňte jeden a druhý se přidá.
+1498|Barva pozadí
+1499|Světlo shora
+1500|Světlo z boku
+1501|Světlo zdola
+1502|Kód barvy
+1503|Napište barvu takto: #C0FF2C
+1504|Duplikovat
+1505|Smazat tento motiv?
+1506|Motiv smazán.
+1507|Motiv vytvořen. Teď vyberte barvy.
+1508|Tento motiv je teď váš.
+1509|Můžete mít až 12 motivů. Smažte jeden a vytvořte další.
+1510|Motiv tohoto studia se do seznamu nevejde. Smažte jeden svůj a otevřete ho znovu.
