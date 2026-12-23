@@ -79,7 +79,7 @@ struct Cfg {
 	bool deckOn = false, deckLock = false, deckBar = false; // deckBar: grudado na barra principal
 	int deckWd = 0, deckHt = 0; // tamanho puxado com o mouse; 0 segue as colunas e o tamanho dos botões
 	int deckX = DECK_AUTO, deckY = 0, deckCols = 4, deckSize = 104;
-	bool cam4k = true;
+	bool cam4k = false;
 	bool sysMode = false; // claro ou escuro como o Windows
 	bool lean = true, toured = false; // menos botões à vista; boas-vindas já vistas
 	int dashZ[3][7] = {}; // tamanhos puxados no painel da live: larga, média e estreita; 0 é o automático

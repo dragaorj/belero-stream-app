@@ -470,7 +470,7 @@ void LoadCfg()
 	cfg.fold = GI(L"recolhido", 8) & 15; cfg.foldWas = GI(L"recolhido_antes", 0) & 7;
 	if (!GI(L"menu_curto", 0)) cfg.fold |= 8; // o menu de cima começa recolhido
 	cfg.lockS = GI(L"cenas_trancadas", 0);
-	cfg.cam4k = GI(L"webcam_nitida", 1) != 0;
+	cfg.cam4k = GI(L"webcam_nitida", 0) != 0; // só para quem liga: usa umas 6 vezes mais placa de vídeo
 	cfg.studio = GS(L"app", L"estudio");
 	cfg.winAt = GS(L"app", L"janela_lugar");
 	cfg.faceBar = GI(L"foto_barra", 1) != 0;
