@@ -1,5 +1,6 @@
 # Instala, abre, grava e remove o app num Windows limpo, sem OBS. Só roda quando alguém aperta "Run workflow".
 # O instalador vem do ramo temporário "pacotes-prontos", o mesmo que o lancar.yml usa: este teste vem antes de lançar.
+# Se nesse ramo houver um Loja.msix em pedaços, o teste é o do pacote da Microsoft Store, e não o do instalador.
 # As fotos da tela ficam no ramo temporário "provas-windows". Depois de olhar, apague o ramo.
 name: Windows
 on:
@@ -9,7 +10,7 @@ permissions:
 jobs:
   prova:
     runs-on: windows-2025
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -19,10 +20,15 @@ jobs:
           persist-credentials: false
           ref: pacotes-prontos
           path: prontos
-      - name: Juntar o instalador
+      - name: Juntar o pacote
         shell: bash
         run: |
           set -euo pipefail
+          if ls prontos/Loja.msix.parte* > /dev/null 2>&1; then
+            cat prontos/Loja.msix.parte* > Loja.msix
+            tr -d '\r' < prontos/SOMAS.txt | grep Loja.msix | sha256sum --strict -c -
+            exit 0
+          fi
           versao=$(tr -d '\r' < src/versao.h | sed -n 's/^#define VERSAO "\(.*\)"/\1/p')
           cat prontos/Belero-Stream-*-Windows.exe.parte* > "Belero-Stream-$versao-Windows.exe"
           tr -d '\r' < prontos/SOMAS.txt | grep Windows.exe | sha256sum --strict -c -
@@ -30,8 +36,9 @@ jobs:
       - name: Instalar, abrir, gravar e remover
         shell: bash
         run: |
-          certo=0
-          powershell -NoProfile -ExecutionPolicy Bypass -Command "[Console]::OutputEncoding = [Text.Encoding]::UTF8; & .\\pacotes\\windows\\prova.ps1 (Get-Item Belero-Stream-*-Windows.exe).FullName '$RUNNER_TEMP\\provas'; exit \$LASTEXITCODE" > passeio.txt 2>&1 || certo=$?
+          certo=0; qual=prova.ps1; oque='Belero-Stream-*-Windows.exe'
+          if [ -f Loja.msix ]; then qual=prova-loja.ps1; oque=Loja.msix; fi
+          powershell -NoProfile -ExecutionPolicy Bypass -Command "[Console]::OutputEncoding = [Text.Encoding]::UTF8; & .\\pacotes\\windows\\$qual (Get-Item $oque).FullName '$RUNNER_TEMP\\provas'; exit \$LASTEXITCODE" > passeio.txt 2>&1 || certo=$?
           cat passeio.txt; cp passeio.txt "$RUNNER_TEMP/provas/" || true
           { echo '```'; head -c 200000 passeio.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $certo

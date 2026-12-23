@@ -13,7 +13,7 @@ Nada daqui publica nada: o envio é feito à mão, no Partner Center.
 
 ## Montar o pacote
 
-A loja não aceita versão que começa com 0. Antes do envio, mude `src/versao.h` para 1.0.0 e compile do zero (`cmake --build build --config Release --clean-first`).
+A loja não aceita versão que começa com 0. A 1.0.0 já está em `src/versao.h`. Compile do zero antes do envio (`cmake --build build --config Release --clean-first`).
 
 ```
 python pacotes/windows/junta.py <pasta Release> <pasta do OBS> <pasta do Visual C++> <pasta junta, nova>
@@ -55,5 +55,7 @@ Sem `--nome` e `--editor` sai um pacote de teste. Com `--so-pasta` ele não comp
 ## Conferido em 22/12/2026, com pacote de teste neste PC
 
 Abrir e fechar, codificar pela placa de vídeo, gravar em MKV e salvar clipe (horizontal e vertical), e copiar os ajustes da versão do instalador.
+
+O teste `prova-loja.ps1` roda no GitHub, num Windows sem OBS: instala o pacote, abre com os ajustes da versão do instalador, grava, remove e passa o conferidor da Microsoft. Para usar, ponha o pacote no ramo `pacotes-prontos` como `Loja.msix`, em pedaços de menos de 100 MB, com o `SOMAS.txt`, e rode o fluxo Windows.
 
 Falta testar: webcam, música tocando, captura de jogo e de janela, baixar a IA, um PC sem OBS e o kit de certificação da Microsoft (pede administrador).

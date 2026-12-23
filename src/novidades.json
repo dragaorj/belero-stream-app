@@ -931,5 +931,29 @@
     "en": "In a small window, the color box went behind the bottom bar"
    }
   ]
+ },
+ {
+  "v": "1.0.0",
+  "data": "",
+  "nome": {
+   "pt": "Belero Stream na Microsoft Store",
+   "en": "Belero Stream on the Microsoft Store"
+  },
+  "novo": [
+   {
+    "pt": "Baixe pela Microsoft Store, sem o aviso azul do Windows",
+    "en": "Get it from the Microsoft Store, without the blue Windows warning"
+   },
+   {
+    "pt": "Pela loja, as atualizações chegam sozinhas",
+    "en": "From the Store, updates arrive on their own"
+   },
+   {
+    "pt": "Quem já usava o app abre a versão da loja com os mesmos ajustes",
+    "en": "If you already used the app, the Store version opens with the same settings"
+   }
+  ],
+  "melhor": [],
+  "corrigido": []
  }
 ]
