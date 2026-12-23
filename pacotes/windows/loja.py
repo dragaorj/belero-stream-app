@@ -25,8 +25,12 @@ versao = '.'.join(versao) + '.0' # o quarto número é da loja e fica em 0
 P = o.sai / 'pacote'
 shutil.copytree(o.junto, P)
 
-# ---------- ícones: a logo original, só reduzida ----------
-logo = Image.open(RAIZ / 'pacotes/icones/1024.png').convert('RGBA')
+# ---------- ícones: a marca solta, sem fundo, como no app instalado ----------
+# O 1024.png é a marca verde numa bola preta. O verde de cada ponto diz quanto dele é marca; o resto some.
+marca = Image.open(RAIZ / 'pacotes/icones/1024.png').convert('RGBA').getchannel('G')
+caixa = marca.point(lambda v: 255 if v > 8 else 0).getbbox(); marca = marca.crop(caixa); m = max(marca.size)
+alfa = Image.new('L', (m, m)); alfa.paste(marca, ((m - marca.width) // 2, (m - marca.height) // 2))
+logo = Image.new('RGBA', (m, m), '#C0FF2C'); logo.putalpha(alfa)
 IM = P / 'imagens'; IM.mkdir()
 def icone(nome, w, h, lado):
     im = Image.new('RGBA', (w, h)); q = logo.resize((lado, lado), Image.LANCZOS)
