@@ -130,7 +130,7 @@ static Str Game(const Str &said)
 	X(CreateOfflineTts) X(OfflineTtsGenerate) X(DestroyOfflineTtsGeneratedAudio)
 #define LLAMA(X) X(backend_init) X(model_default_params) X(context_default_params) X(sampler_chain_default_params) X(model_load_from_file) X(init_from_model) X(model_get_vocab) \
 	X(tokenize) X(token_to_piece) X(vocab_is_eog) X(get_memory) X(memory_clear) X(state_seq_get_size) X(state_seq_get_data) X(state_seq_set_data) X(batch_get_one) X(decode) \
-	X(sampler_chain_init) X(sampler_chain_add) X(sampler_init_greedy) X(sampler_init_grammar) X(sampler_sample) X(sampler_free) X(log_set)
+	X(sampler_chain_init) X(sampler_chain_add) X(sampler_init_greedy) X(sampler_init_grammar) X(sampler_sample) X(sampler_free) X(log_set) X(free) X(model_free)
 #define X(n) static decltype(&SherpaOnnx##n) S_##n;
 SHERPA(X)
 #undef X
@@ -205,13 +205,33 @@ static const char *EX[][2] = {
 	{"passa essa música", "musica_proxima"}, {"guarda essa jogada", "clipe"}, {"não grava não", "nada: Tudo bem, não vou gravar."}, {"me empresta dinheiro", "nada: Isso eu não sei fazer."},
 	{"compra esse jogo pra mim", "nada: Isso eu não consigo fazer."}, {"tudo bem com você", "conversar: Tudo ótimo por aqui! E você, bora fazer uma live?"}, {"quanto é dois mais dois", "conversar: Dois mais dois dá quatro."},
 	{"conta uma piada", "conversar: Por que o jogo foi ao médico? Porque estava com bug!"}, {"qual o seu nome", "conversar: Sou a Simone, sua assistente de live."}};
+static std::wstring outDir; // no teste a fala vai para arquivo, sem som
+static double folga = 120; // segundos sem pergunta até soltar a memória
 struct Mind {
 	llama_model *m = nullptr;
 	llama_context *c = nullptr;
 	const llama_vocab *v = nullptr;
 	std::vector<uint8_t> base; // o estado depois de ler as regras: cada pedido parte daqui, sem reler tudo
 	Str grammar;
-	std::vector<Str> scenes;
+	std::vector<Str> scenes, want; // want: as cenas pedidas pelo app
+	std::wstring file;
+	int threads = 2;
+	double used = 0;
+	// Parada, ela devolve uns 3 GB ao PC. As regras já lidas ficam guardadas, então voltar é só abrir o arquivo.
+	void Free()
+	{
+		if (c) L_free(c);
+		if (m) L_model_free(m);
+		c = nullptr; m = nullptr; v = nullptr;
+	}
+	void Rest() { if (m && Now() - used > folga) { Free(); if (!outDir.empty()) Out("teste\tsoltou"); } }
+	bool Ready()
+	{
+		used = Now();
+		if (!m && !Load()) { Free(); return false; }
+		return !base.empty() || Rules(want);
+	}
+	void Scenes(const std::vector<Str> &s) { if (s != want) { want = s; base.clear(); } }
 	std::vector<llama_token> Tok(const Str &s, bool special)
 	{
 		std::vector<llama_token> t(s.size() + 8);
@@ -224,7 +244,7 @@ struct Mind {
 			if (L_decode(c, L_batch_get_one(t.data() + i, (int)std::min<size_t>(256, t.size() - i)))) return false;
 		return true;
 	}
-	bool Load(const std::wstring &file, int threads)
+	bool Load()
 	{
 		auto mp = L_model_default_params();
 		mp.load_mode = LLAMA_LOAD_MODE_NONE; // sem mapear o arquivo: a memória não fica com o modelo duas vezes
@@ -266,6 +286,7 @@ struct Mind {
 	}
 	Str Ask(const Str &said)
 	{
+		if (!Ready()) return "";
 		L_memory_clear(L_get_memory(c), true);
 		if (!L_state_seq_set_data(c, base.data(), base.size(), 0)) return "";
 		auto t = Tok(said.substr(0, 600), false), e = Tok("<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n", true);
@@ -291,7 +312,7 @@ struct Mind {
 };
 
 // ---------- Estado ----------
-static std::wstring dir, micId, outDir; // outDir: no teste a fala vai para arquivo, sem som
+static std::wstring dir, micId;
 static Mind mind;
 static const SherpaOnnxOfflineRecognizer *ear;
 static const SherpaOnnxOfflineTts *mouth;
@@ -356,17 +377,19 @@ static void Think()
 		Job j;
 		{
 			std::unique_lock<std::mutex> l(qM);
-			qC.wait(l, [] { return quit || !jobs.empty(); });
+			const bool some = qC.wait_for(l, std::chrono::seconds(folga < 20 ? 1 : 10), [] { return quit || !jobs.empty(); });
 			if (quit) return;
+			if (!some) { l.unlock(); mind.Rest(); continue; }
 			j = std::move(jobs.front());
 			jobs.pop_front();
 		}
-		if (j.kind == 2) { if (!mind.Rules(j.scenes)) Out("erro\tregras"); continue; }
+		if (j.kind == 2) { mind.Scenes(j.scenes); if (mind.m && !mind.Ready()) Out("erro\tregras"); continue; }
 		const double t0 = Now();
 		const Str t = j.kind ? j.text : Hear(j.pcm);
 		const double t1 = Now();
 		if (!outDir.empty()) Out("teste\touviu\t" + t); // só no teste
 		if (!t.empty()) Heard(t);
+		mind.Rest(); // conversa sem chamar a Simone não segura a memória
 		if (!outDir.empty()) { char b[80]; sprintf_s(b, "teste\ttempo\t%.2f\t%.2f", t1 - t0, Now() - t1); Out(b); }
 	}
 }
@@ -620,7 +643,7 @@ static bool Open(int threads)
 	ear = S_CreateOfflineRecognizer(&rc);
 	mouth = S_CreateOfflineTts(&tc);
 	vad = S_CreateVoiceActivityDetector(&vc, 30);
-	return ear && mouth && vad && mind.Load(dir + L"\\Qwen3.5-4B-Q4_K_M.gguf", threads);
+	return ear && mouth && vad && (mind.file = dir + L"\\Qwen3.5-4B-Q4_K_M.gguf", mind.threads = threads, mind.Load());
 }
 static std::vector<Str> Tabs(const Str &s) { std::vector<Str> v(1); for (char c : s) if (c == '\t') v.emplace_back(); else v.back() += c; return v; }
 int wmain(int n, wchar_t **a)
@@ -658,12 +681,14 @@ int wmain(int n, wchar_t **a)
 	})).detach();
 	if (down) { const int r = Download(); fflush(stdout); _exit(r); }
 	const int cores = (int)std::thread::hardware_concurrency();
+	if (const char *f = outDir.empty() ? nullptr : getenv("FYW_FOLGA")) folga = atof(f);
 	const double t0 = Now();
 	if (!Open(std::clamp(cores / 3, 2, 6))) { Out("erro\tabrir"); _exit(1); }
 	{ // as cenas chegam antes de tudo; sem elas, começa com nenhuma
 		Job j; bool got = false;
 		for (int i = 0; i < 30 && !got; i++) { { std::lock_guard<std::mutex> g(qM); for (auto q = jobs.begin(); q != jobs.end(); ++q) if (q->kind == 2) { j = *q; jobs.erase(q); got = true; break; } } if (!got) Sleep(50); }
-		if (!mind.Rules(j.scenes)) { Out("erro\tregras"); _exit(1); }
+		mind.want = j.scenes;
+		if (!mind.Ready()) { Out("erro\tregras"); _exit(1); }
 	}
 	std::thread(Speak).detach();
 	std::thread(Think).detach();

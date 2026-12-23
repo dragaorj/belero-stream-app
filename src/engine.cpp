@@ -4210,7 +4210,11 @@ static obs_encoder_t *MakeVideo(const char *name, video_t *video, bool up, Qual 
 	obs_data_set_int(v, "bf", bf);
 	if (!nv) obs_data_set_string(v, "x264opts", ("bframes=" + std::to_string(bf)).c_str());
 	static const char *PX[] = {"ultrafast", "superfast", "veryfast", "faster", "veryfast", "fast", "medium"}, *PF[] = {"high", "main", "baseline"};
-	obs_data_set_string(v, "preset", nv ? ("p" + std::to_string(cfg.aPreset + 1)).c_str() : PX[cfg.aPreset]);
+	// Clipes e gravação têm taxa alta de sobra: com menos trabalho por quadro a imagem fica igual, e a placa de vídeo fica livre para o resto do PC.
+	const bool calm = file && nv && cfg.aPreset <= 4;
+	const int ps = calm ? min(cfg.aPreset, 1) : cfg.aPreset;
+	if (calm) { obs_data_set_string(v, "multipass", "disabled"); obs_data_set_bool(v, "lookahead", false); }
+	obs_data_set_string(v, "preset", nv ? ("p" + std::to_string(ps + 1)).c_str() : PX[cfg.aPreset]);
 	if (!codec) obs_data_set_string(v, "profile", PF[cfg.aProf]);
 	static const char *NV[] = {"obs_nvenc_h264_tex", "obs_nvenc_hevc_tex", "obs_nvenc_av1_tex"};
 	obs_encoder_t *e = obs_video_encoder_create(nv ? NV[codec] : "obs_x264", name, v, nullptr);
