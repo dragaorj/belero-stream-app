@@ -3260,10 +3260,12 @@ void EngineTick()
 	CamPoll();
 	int w = (int)obs_source_get_width(cam);
 	// Câmera que não abriu nesse tamanho: tenta 720p e depois o que ela preferir.
+	// Só desiste de um tamanho depois que a câmera respondeu. Antes disso, o Windows pode estar perguntando se o app pode usá-la.
+	static bool tried;
+	if (camTried != tried && (tried = camTried)) camWait = 0;
 	if (!camWarm) camWait = 0;
-	// Só desiste de um tamanho depois que a câmera respondeu. Ocupada, ela leva até 20 segundos, e pedir de novo só atrasa.
 	else if (w) camWait = 0;
-	else if (camFallback < 2 && ++camWait > (camTried ? 12 : 50)) {
+	else if (camFallback < 2 && ++camWait > (camTried ? 12 : 240)) {
 		camWait = 0;
 		CamUpdate(++camFallback);
 	} else if (camFallback == 2 && ++camWait > 40) {
