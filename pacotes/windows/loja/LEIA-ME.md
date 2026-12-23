@@ -58,4 +58,6 @@ Abrir e fechar, codificar pela placa de vídeo, gravar em MKV e salvar clipe (ho
 
 O teste `prova-loja.ps1` roda no GitHub, num Windows sem OBS: instala o pacote, abre com os ajustes da versão do instalador, grava, remove e passa o conferidor da Microsoft. Para usar, ponha o pacote no ramo `pacotes-prontos` como `Loja.msix`, em pedaços de menos de 100 MB, com o `SOMAS.txt`, e rode o fluxo Windows.
 
-Falta testar: webcam, música tocando, captura de jogo e de janela, baixar a IA, um PC sem OBS e o kit de certificação da Microsoft (pede administrador).
+Em 23/12/2026 a 1.0.0 passou nesse teste, com resultado geral PASS no conferidor. O único aviso é opcional (“Blocked executables”): o app abre os próprios programas auxiliares, e isso só importa para o Windows no modo S.
+
+Falta testar: webcam, música tocando, captura de jogo e de janela, baixar a IA.

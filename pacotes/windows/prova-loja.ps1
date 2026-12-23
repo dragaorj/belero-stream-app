@@ -14,7 +14,7 @@ Confere (-not (Test-Path "$env:ProgramFiles\obs-studio")) 'o OBS não está inst
 '', '# 1. Assinar com um certificado que só vale nesta máquina, e instalar'
 # Na loja quem assina é a Microsoft. Aqui o Windows só instala o pacote se ele tiver alguma assinatura aceita.
 $cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=FYW Teste' -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension '2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}'
-Export-Certificate $cert "$env:TEMP\teste.cer" | Out-Null; Import-Certificate "$env:TEMP\teste.cer" -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+Export-Certificate -Cert $cert -FilePath "$env:TEMP\teste.cer" | Out-Null; Import-Certificate -FilePath "$env:TEMP\teste.cer" -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
 $sign = Get-ChildItem "$kits\bin\10.*\x64\signtool.exe" | Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
 & $sign.FullName sign /fd SHA256 /sha1 $cert.Thumbprint $Pacote | Out-Null; Confere (-not $LASTEXITCODE) 'o pacote foi assinado'
 # Os ajustes de quem já usava a versão do instalador.
