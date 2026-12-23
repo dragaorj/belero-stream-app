@@ -51,7 +51,7 @@ static void MenuSnds()
 static void MenuLook()
 {
 	MenuB b;
-	for (int i = OWN_B; i < OWN_B + OWN_N * 2; i += 2) b.add(b.m, BLENDS[i].a, [i] { cfg.sysMode = false; BlendSet(BlendDark(i) == DarkMode() ? i : i + 1); SaveCfg(); }, cfg.blend == i || cfg.blend == i + 1);
+	for (int i = OWN_B; i < OWN_B + OWN_N * 2; i += 2) b.add(b.m, BLENDS[i].a, [i] { cfg.sysMode = false; BlendSet(BlendDark(i) == AppDark() ? i : i + 1); SaveCfg(); }, cfg.blend == i || cfg.blend == i + 1);
 	for (int i = 0; i < MODE_N; i++) b.add(b.m, MODES[i].name, [i] { ThemeSet(i); }, cfg.blend < 0 && cfg.mode == i);
 	b.line();
 	b.add(b.m, L"Temas", [] { Go(PG_LOOK); });

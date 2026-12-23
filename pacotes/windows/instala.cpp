@@ -157,7 +157,7 @@ static wstring Pasta()
 {
 	wchar_t b[2048]; DWORD n = sizeof b;
 	if (!teste && !RegGetValueW(HKEY_CURRENT_USER, CHAVE, L"InstallLocation", RRF_RT_REG_SZ, nullptr, b, &n) && *b) return b;
-	return Local(L"\\Programs\\Belero Stream");
+	return L"";
 }
 static bool Aberto() { return !teste && FindWindowW(L"FywStudio", nullptr); }
 static const wchar_t *Feche() { return T(L"O Belero Stream está aberto. Feche o app e tente de novo.", L"Belero Stream is open. Close it and try again."); }
@@ -212,19 +212,22 @@ static void TiraVazia(const fs::path &p) // confere antes: RemoveDirectoryW tira
 	if (fs::is_empty(p, e) && !e) RemoveDirectoryW(p.c_str());
 }
 static std::atomic<int> andou{0}; // de 0 a 1000
-static void Tira(const fs::path &d, const Nomes &v, bool conta = false) // apaga só o que o instalador pôs, e as pastas que ficarem vazias
+static bool Existe(const fs::path &p) { return GetFileAttributesW(p.c_str()) != INVALID_FILE_ATTRIBUTES; }
+static wstring Tira(const fs::path &d, const Nomes &v, bool conta = false) // apaga só o que o instalador pôs, e as pastas que ficarem vazias. Com "conta", insiste e devolve o primeiro que não saiu
 {
 	std::error_code e;
 	std::set<fs::path> dirs;
+	wstring preso;
 	int i = 0;
 	for (auto &n : v) {
 		fs::remove(d / n, e);
-		if (conta) andou = (int)(950ll * ++i / v.size());
+		for (int t = 0; conta && preso.empty() && Existe(d / n); t++) { if (t == 8) { preso = n; break; } Sleep(150); fs::remove(d / n, e); } // o antivírus às vezes segura um arquivo por um instante
+		if (conta) andou = std::max((int)andou, (int)(950ll * ++i / v.size()));
 		for (fs::path p = fs::path(n).parent_path(); !p.empty(); p = p.parent_path()) dirs.insert(p);
 	}
 	for (auto p = dirs.rbegin(); p != dirs.rend(); ++p) TiraVazia(d / *p);
+	return preso;
 }
-static bool Existe(const fs::path &p) { return GetFileAttributesW(p.c_str()) != INVALID_FILE_ATTRIBUTES; }
 // Muda um arquivo de lugar. O antivírus às vezes segura um arquivo por um instante: tenta de novo.
 // Se a pessoa levou uma pasta do app para outro disco, o Windows copia e depois apaga. Quando não consegue apagar, ele diz que deu certo e o original fica.
 static bool Leva(const fs::path &a, const fs::path &b, DWORD como = 0)
@@ -299,12 +302,20 @@ static bool TemAtalho()
 	CoTaskMemFree(p);
 	return s;
 }
-// Pasta com outras coisas da pessoa: o app fica numa só dele. Se tem a .belero-nova, a pasta já era do app e a instalação parou no meio. Solto na raiz de um disco, nunca.
-static wstring Propria(wstring d)
+// Pasta em que dá para instalar sem tocar no que é da pessoa. Se tem a .belero-nova, ela já era do app e a instalação parou no meio.
+static bool Livre(const fs::path &d)
 {
 	std::error_code e;
+	return !Existe(d) || fs::is_empty(d, e) || Lista(d).count(L"BeleroStream.exe") || Existe(d / NOVA);
+}
+// Pasta com outras coisas da pessoa: o app fica numa só dele. Solto na raiz de um disco, nunca.
+static wstring Propria(wstring d)
+{
 	while (!d.empty() && d.back() == L'\\') d.pop_back();
-	if ((!d.empty() && d.back() == L':') || (fs::exists(d, e) && !fs::is_empty(d, e) && !Lista(d).count(L"BeleroStream.exe") && !Existe(fs::path(d) / NOVA))) d += L"\\Belero Stream";
+	if (d.empty() || (d.back() != L':' && Livre(d))) return d;
+	const wstring b = d + L"\\Belero Stream";
+	d = b;
+	for (int n = 2; !Livre(d); n++) d = b + L" " + std::to_wstring(n);
 	return d;
 }
 static const wchar_t *Preso() { return T(L"Feche o Belero Stream e tente de novo. Arquivo em uso: ", L"Close Belero Stream and try again. File in use: "); }
@@ -444,21 +455,33 @@ static int Some(const fs::path &d, bool ia, wstring &diz)
 {
 	std::error_code e;
 	Sleep(900); // o desinstalar.exe da pasta do app acabou de abrir esta cópia: espera ele sair
-	if (Trava().dele && Aberto()) { diz = PedeFechar(); return 3; } // se o app ainda está fechando, a Trava espera: até terminar, ele segura os arquivos
+	const Trava trava; // vale até o fim: ninguém abre o app no meio da remoção
+	if (trava.dele && Aberto()) { diz = PedeFechar(); return 3; } // se o app ainda está fechando, a Trava espera: até terminar, ele segura os arquivos
 	auto v = Lista(d);
 	Varre(d, NOVA, &v); Varre(d, VELHA, &v); // uma troca interrompida deixa nelas a lista da outra versão
 	if (v.empty()) { // sem a lista não dá para saber o que é do app
 		diz = T(L"Não consegui remover o Belero Stream. Instale de novo e depois remova.", L"Couldn’t remove Belero Stream. Install it again and then remove it.");
 		return 2;
 	}
+	// O desinstalador sai depois do app, e a lista por último: sem os dois não dá para tentar de novo.
+	Nomes fica{L"desinstalar.exe", L"instalado.txt"};
+	for (auto &n : fica) v.erase(n);
+	wstring preso = Tira(d, v, true);
+	if (preso.empty()) preso = Tira(d, {L"desinstalar.exe"}, true);
+	if (!preso.empty()) { // o app continua na lista de programas do Windows, e aqui fica anotado o que falta tirar
+		for (auto &n : v) if (Existe(d / n)) fica.insert(n);
+		Anota(d, fica);
+		diz = Preso() + preso;
+		return 2;
+	}
+	Tira(d, {L"instalado.txt"});
+	TiraVazia(d);
 	if (!teste) {
 		Atalho(FOLDERID_Desktop, d / L"BeleroStream.exe", false);
 		Atalho(FOLDERID_Programs, d / L"BeleroStream.exe", false);
 		const fs::path r = Pasta(); // uma cópia velha não tira da lista do Windows a instalação que vale
 		if (!Existe(r / L"desinstalar.exe") || fs::equivalent(r, d, e)) RegDeleteTreeW(HKEY_CURRENT_USER, CHAVE);
 	}
-	Tira(d, v, true);
-	TiraVazia(d);
 	if (ia) {
 		const fs::path sim = PastaIA();
 		Varre(sim, L""); TiraVazia(sim); TiraVazia(sim.parent_path()); // primeiro o que está dentro: vale também para quem levou a pasta para outro disco
@@ -472,7 +495,17 @@ static int Remove(const fs::path &d) // abre uma cópia na pasta temporária, qu
 	if (mudo && Aberto()) return 3;
 	wchar_t t[MAX_PATH];
 	GetTempPathW(MAX_PATH, t);
-	Varre(t, L"belero-remover-"); // as cópias que sobraram de outras vezes
+	{ // as cópias que sobraram de outras vezes: só arquivos com o nosso nome e um número
+		static const wstring nome = L"belero-remover-";
+		WIN32_FIND_DATAW f; const HANDLE h = FindFirstFileW((t + nome + L"*.exe").c_str(), &f);
+		if (h != INVALID_HANDLE_VALUE) {
+			do {
+				const wstring n = f.cFileName;
+				if (!(f.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) && n.size() > nome.size() + 4 && n.find_first_not_of(L"0123456789", nome.size()) == n.size() - 4) DeleteFileW((t + n).c_str());
+			} while (FindNextFileW(h, &f));
+			FindClose(h);
+		}
+	}
 	const wstring c = wstring(t) + L"belero-remover-" + std::to_wstring(GetCurrentProcessId()) + L".exe";
 	wstring cmd = L"\"" + c + L"\" /remover /filho" + (mudo ? L" /S" : L"") + (teste ? L" /teste" : L"") + (en ? L" /en" : L"") + L" /D=" + d.wstring();
 	STARTUPINFOW si{sizeof si}; PROCESS_INFORMATION pi;
@@ -497,6 +530,7 @@ struct Peca { int id; RectF r; };
 struct Frases { wstring a, b, sub, vai, outro; }; // o título em duas linhas, a explicação e os botões
 static HWND wnd; static int fase = PRONTO, quente, preso, foco, cod; static float k = 1, visto, toque[PECAS], luz[TUBOS], fimSub;
 static bool tira, temIA, levaIA, atual, fixa, calmo, teclado, acabou, quadrada; // calmo: a pessoa desligou as animações do Windows
+static HANDLE abrindo; static int espera; // o app que está abrindo, e há quanto tempo
 static wstring erro, dir; static std::vector<Peca> pecas; static Frases frases; static RectF caminho;
 
 static const void *Recurso(int id, DWORD &z) { HRSRC r = FindResourceW(nullptr, MAKEINTRESOURCEW(id), (LPCWSTR)RT_RCDATA); z = SizeofResource(nullptr, r); return LockResource(LoadResource(nullptr, r)); }
@@ -545,7 +579,7 @@ static Frases Textos()
 		default: return {T(L"Remover o Belero Stream", L"Remove Belero Stream"), T(L"deste PC?", L"from this PC?"), fica, T(L"Remover", L"Remove"), T(L"Cancelar", L"Cancel")};
 	}
 	if (fase == INDO) return {atual ? T(L"Atualizando", L"Updating") : T(L"Instalando", L"Installing"), L"", T(L"Costuma levar menos de um minuto.", L"This usually takes less than a minute.")};
-	if (fase == FEITO) return {T(L"Tudo pronto", L"All set"), T(L"para a sua live", L"for your stream"), T(L"O Belero Stream já está no seu PC.", L"Belero Stream is on your PC."), T(L"Abrir o Belero Stream", L"Open Belero Stream")};
+	if (fase == FEITO) return {T(L"Tudo pronto", L"All set"), T(L"para a sua live", L"for your stream"), T(L"O Belero Stream já está no seu PC.", L"Belero Stream is on your PC."), abrindo ? T(L"Abrindo…", L"Opening…") : T(L"Abrir o Belero Stream", L"Open Belero Stream")};
 	return {T(L"Sua próxima live", L"Your next stream"), T(L"começa aqui", L"starts here"), atual ? fica : T(L"Instale grátis, abra e entre ao vivo.", L"Install it for free, open it and go live."), atual ? T(L"Atualizar", L"Update") : T(L"Instalar", L"Install")};
 }
 static const wchar_t *NaMarca() { return tira ? T(L"Apagar também a IA da Simone, que ocupa até 3,6 GB", L"Delete Simone’s AI too. It uses up to 3.6 GB") : T(L"Atalho na área de trabalho", L"Desktop shortcut"); }
@@ -761,13 +795,34 @@ static void Escolhe()
 	if (SUCCEEDED(d->Show(wnd)) && SUCCEEDED(d->GetResult(&i)) && SUCCEEDED(i->GetDisplayName(SIGDN_FILESYSPATH, &p))) { dir = Propria(p); atual = Lista(dir).count(L"BeleroStream.exe"); Monta(); }
 	CoTaskMemFree(p); if (i) i->Release(); d->Release();
 }
+// O app leva uns segundos para aparecer. Se esta janela saísse antes, outro programa tomaria a frente e ele abriria atrás.
+static void Abre()
+{
+	const wstring exe = dir + L"\\BeleroStream.exe"; SHELLEXECUTEINFOW s{sizeof s};
+	s.fMask = SEE_MASK_NOCLOSEPROCESS; s.hwnd = wnd; s.lpFile = exe.c_str(); s.lpDirectory = dir.c_str(); s.nShow = SW_SHOWNORMAL;
+	if (!ShellExecuteExW(&s) || !s.hProcess) { DestroyWindow(wnd); return; }
+	abrindo = s.hProcess; espera = 0;
+	AllowSetForegroundWindow(GetProcessId(abrindo));
+	SetTimer(wnd, 2, 100, nullptr); Monta(); Ritmo(15);
+}
+static void Abriu()
+{
+	const HWND a = FindWindowW(L"FywStudio", nullptr); DWORD tapada = 0;
+	if (a) DwmGetWindowAttribute(a, DWMWA_CLOAKED, &tapada, sizeof tapada);
+	const bool sim = a && IsWindowVisible(a) && !tapada;
+	if (!sim && ++espera < 300 && WaitForSingleObject(abrindo, 0) == WAIT_TIMEOUT) return;
+	KillTimer(wnd, 2);
+	if (sim) SetForegroundWindow(a);
+	DestroyWindow(wnd);
+}
 static void Aperta(int id)
 {
+	if (abrindo && id == VAI) return;
 	if (std::none_of(pecas.begin(), pecas.end(), [id](const Peca &p) { return p.id == id; })) return;
 	switch (id) {
 	case VAI:
 		if (fase != FEITO) return Comeca();
-		if (!tira) ShellExecuteW(nullptr, L"open", (dir + L"\\BeleroStream.exe").c_str(), nullptr, dir.c_str(), SW_SHOWNORMAL);
+		if (!tira) return Abre();
 		DestroyWindow(wnd); return;
 	case OUTRO: case FECHA: PostMessageW(wnd, WM_CLOSE, 0, 0); return;
 	case MARCA: { bool &m = tira ? levaIA : quer; m = !m; break; }
@@ -823,7 +878,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 #ifdef FOTOS // faz de conta que a janela foi para um monitor com outra escala
 	case WM_APP + 9: { SIZE t; SendMessageW(h, WM_GETDPISCALEDSIZE, w, (LPARAM)&t); RECT r; GetWindowRect(h, &r); r.right = r.left + t.cx; r.bottom = r.top + t.cy; return SendMessageW(h, WM_DPICHANGED, MAKEWPARAM(w, w), (LPARAM)&r); }
 #endif
-	case WM_TIMER: if (ritmo == 5200 && !IsIconic(h)) Pisca(rand() % TUBOS); Passo(); return 0;
+	case WM_TIMER: if (w == 2) { Abriu(); return 0; } if (ritmo == 5200 && !IsIconic(h)) Pisca(rand() % TUBOS); Passo(); return 0;
 	case WM_APP: { auto *e = (wstring *)l; cod = (int)w; erro = *e; delete e; acabou = true; return 0; }
 	case WM_MOUSEMOVE: {
 		const int p = Sob(l); TRACKMOUSEEVENT t{sizeof t, TME_LEAVE, h}; TrackMouseEvent(&t);
@@ -863,7 +918,7 @@ static int Fotos(const fs::path &sai)
 	for (bool i : {false, true}) for (float s : {1.f, 1.25f, 1.5f, 2.f, .8f}) for (auto &c : cenas) {
 		en = i; k = s; tira = temIA = levaIA = c.tira; if (c.tira) levaIA = c.quente != 0;
 		fase = c.fase; visto = c.visto; quente = c.quente; foco = c.foco; teclado = c.foco != 0; atual = fixa = c.atual; quadrada = s == .8f;
-		erro = c.erro == 1 ? Feche() : c.erro == 2 ? wstring(Preso()) + L"motor\\core\\obs-browser\\data\\locale\\obs-browser-page.exe" : c.erro == 3 ? NaoSaiu(L"C:\\Users\\marlo\\AppData\\Local\\Belero Stream\\simone") : c.erro ? wstring(PedeFechar()) : L"";
+		erro = c.erro == 1 ? Feche() : c.erro == 2 ? wstring(Preso()) + L"motor\\core\\obs-browser\\data\\locale\\obs-browser-page.exe" : c.erro == 3 ? NaoSaiu(L"C:\\Users\\ana\\AppData\\Local\\Belero Stream\\simone") : c.erro ? wstring(PedeFechar()) : L"";
 		for (int q = 0; q < PECAS; q++) toque[q] = q == quente ? c.meio ? c.meio : 1 : 0;
 		for (int q = 0; q < TUBOS; q++) luz[q] = fase == INDO ? (tira ? visto * 12.5f < TUBOS - 1 - q : visto > 0 && visto * 12.5f >= q) : fase == ERRO ? tira || !q : !(tira && fase == FEITO);
 		Monta();
@@ -901,7 +956,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
 		if (mudo) { wstring e; const int r = Some(dir, false, e); SaiDepois(); return r; }
 		temIA = TemIA();
 	} else {
-		dir = dir.empty() ? Pasta() : Propria(dir);
+		if (!dir.empty()) dir = Propria(dir);
+		else if ((dir = Pasta()).empty()) dir = Propria(Local(L"\\Programs\\Belero Stream"));
 		if (mudo) {
 			if (Aberto()) return 3;
 			const string e = U8(Instala(dir)); // no modo sem janela, o motivo vai para a saída de erro

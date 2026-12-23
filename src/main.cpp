@@ -96,7 +96,8 @@ static const Mode &M()
 	return m;
 }
 static bool Glass() { return !skin && !cfg.solid && !cfg.contrast && (cfg.mode == 6 || cfg.mode == 7); }
-static bool DarkMode() { return skin ? skin->dark : cfg.mode == 0 || (cfg.mode >= 6 && cfg.mode <= 13); }
+static bool AppDark() { return cfg.mode == 0 || (cfg.mode >= 6 && cfg.mode <= 13); } // o app inteiro
+static bool DarkMode() { return skin ? skin->dark : AppDark(); } // o bloco que está sendo desenhado: a pessoa pode ter pintado ele de outra cor
 static void ThemeSet(int i);
 static bool WinDark();
 static void SysSync();
@@ -1826,7 +1827,7 @@ static void SysSync() { if (cfg.sysMode && WinDark() != DarkMode()) DarkSet(WinD
 static void ThemeSwitch(float right, float y)
 {
 	RectF t(right - THEMEW, y, THEMEW, 46);
-	bool dark = DarkMode();
+	bool dark = AppDark();
 	float v = Anim(L"claro~s", dark ? 1.f : 0.f, 320);
 	Frost(t, 23);
 	Fill(t, 23, M().raised);
@@ -3404,7 +3405,7 @@ static std::vector<Row> grp[5]; // 0 esquerda, 1 e 2 embaixo, 3 direita; 4: a te
 // need: largura em que a página fica boa; high: altura dela inteira; cut: o título de cima, que o painel já mostra.
 struct HostP { int page, tab; float need, high, cut; };
 static const HostP HOSTS[] = {
-	{PG_DECK, -1, 220, 0, 0}, {PG_CLIPS, -1, 360, 928, 56}, {PG_CAM, -1, 372, 790, 6}, {PG_PAUSE, -1, 350, 680, 46}, {PG_LOOK, -1, 360, 1458, 62},
+	{PG_DECK, -1, 220, 0, 0}, {PG_CLIPS, -1, 360, 928, 56}, {PG_CAM, -1, 372, 790, 6}, {PG_PAUSE, -1, 350, 680, 46}, {PG_LOOK, -1, 360, 1474, 62},
 	{PG_LIVE, -1, 400, 1190, 12}, {PG_CONF, 2, 430, 640, 54}, {PG_CONF, 12, 390, 560, 54}, {PG_CONF, 4, 370, 490, 54}, {PG_CONF, 10, 340, 1010, 54},
 	{PG_CONF, 0, 380, 592, 54}, {PG_CONF, 11, 440, 250, 54}, {PG_CONF, 5, 380, 190, 52}, {PG_CONF, 13, 380, 330, 54}, {PG_CONF, 8, 340, 810, 54},
 	{PG_CONF, 9, 340, 140, 54}, {PG_CONF, 7, 440, 740, 54}, {PG_DASH, -1, 720, 1300, 0}, {PG_GUEST, -1, 400, 0, 54}, {PG_CONF, 16, 380, 1300, 54}};
@@ -4661,6 +4662,7 @@ static void TitlePanel(RectF T)
 static int grabKey = -1;
 static bool grabSrv, grabGot; // o servidor e a chave que a pessoa já copiou nesta espera
 static ULONGLONG grabAt;
+static bool GrabOn(int i) { return i >= 0 && grabKey == i && GetTickCount64() - grabAt < 300000; } // o botão mostra a espera enquanto ela dura: o app nunca olha o que você copia sem avisar
 static void GrabKey(int i)
 {
 	static const wchar_t *URL[] = {L"https://dashboard.twitch.tv/settings/stream", L"https://www.youtube.com/live_dashboard", L"https://dashboard.kick.com/channel/stream", L"https://livecenter.tiktok.com/producer", L"https://www.instagram.com/", L"https://www.facebook.com/live/producer", L"https://www.kwai.com/", L"https://studio.x.com/", L"https://www.linkedin.com/events-admin/?ownerType=member", nullptr};
@@ -4916,8 +4918,7 @@ static void TitleOpen(int i)
 }
 static void OnClipboard()
 {
-	if (grabKey < 0) return;
-	if (GetTickCount64() - grabAt > 300000) { grabKey = -1; return; }
+	if (!GrabOn(grabKey)) { grabKey = -1; return; }
 	if (!IsClipboardFormatAvailable(CF_UNICODETEXT) || !OpenClipboard(wnd)) return;
 	std::wstring t;
 	if (HANDLE h = GetClipboardData(CF_UNICODETEXT))
@@ -4930,23 +4931,24 @@ static void OnClipboard()
 	int i = grabKey;
 	static const std::wregex KEY[] = {std::wregex(L"live_[0-9]+_[A-Za-z0-9]+"), std::wregex(L"[a-z0-9]{4}(-[a-z0-9]{4}){3,4}"),
 					  std::wregex(L"sk_[A-Za-z0-9_-]+"), std::wregex(L"stream-[0-9]+\\?[^\\s]+"), std::wregex(L"IG-[^\\s]{12,}|[0-9]{8,}[?-][^\\s]{8,}"), std::wregex(L"FB-[^\\s]{12,}|[0-9]{8,}[?-][^\\s]{8,}")};
-	bool srv = i >= P_KICK && std::regex_match(t, std::wregex(L"rtmps?://[^\\s]+")), key = std::regex_match(t, KEY[i]);
+	// O que já entrou nesta espera não troca mais: o que vem depois pode ser de outra plataforma.
+	const bool srv = i >= P_KICK && !grabSrv && std::regex_match(t, std::wregex(L"rtmps?://[^\\s]+")), key = !grabGot && std::regex_match(t, KEY[i]);
 	if (key) EmptyClipboard(); // a chave não fica solta na área de transferência
 	CloseClipboard();
+	if (!srv && !key) return;
 	if (srv) {
 		SetWindowTextW(edits[SrvEdit(i)], t.c_str());
 		grabSrv = true;
-		if (!grabGot) Say(L"Servidor guardado. Agora copie a chave.");
-	}
-	if (key) {
+	} else {
 		SetWindowTextW(edits[E_KEY0 + i], t.c_str());
 		cfg.plat[i] = true;
 		grabGot = true;
 	}
-	// O que já estava guardado de antes não encerra a espera: a pessoa pode estar trocando os dois.
-	if (grabGot) Say(std::wstring(L"Chave guardada: ") + PLAT[i] + (i < P_KICK || !cfg.server[i].empty() ? L"." : L". Agora copie o servidor."));
-	if (grabGot && (i < P_KICK || grabSrv)) grabKey = -1;
-	if (srv || key) SaveCfg();
+	// Termina quando a chave entrou e há um servidor no campo, o copiado agora ou o de antes. Para trocar também o servidor, copie ele primeiro.
+	const bool fim = grabGot && (i < P_KICK || !cfg.server[i].empty());
+	if (fim) grabKey = -1;
+	Say(grabGot ? std::wstring(L"Chave guardada: ") + PLAT[i] + (fim ? L"." : L". Agora copie o servidor.") : std::wstring(L"Servidor guardado. Agora copie a chave."));
+	SaveCfg();
 }
 static void PlatToggle(int i)
 {
@@ -5102,7 +5104,7 @@ static void PlatSetup(RectF D, int i, std::function<float(int)> show)
 	if (i >= P_KICK) EditAt(SrvEdit(i), at(42, 48));
 	if (i == P_TWITCH) TwitchButton(L"cfentra", at(42, 48));
 	EditAt(E_KEY0 + i, at(42, 48));
-	bool wait = grabKey == i && GetTickCount64() - grabAt < 300000 && !(grabGot && !cfg.server[i].empty());
+	const bool wait = GrabOn(i);
 	if (i != P_OTHER) Button(L"cfpega" + n, at(42, 48), i > P_FACE ? L"Abrir o site" : wait ? L"Esperando você copiar" : L"Pegar minha chave", i != P_TWITCH, [i] { GrabKey(i); }, L"\uE8C8");
 	Seg(L"cfup" + n, at(40, 46), {L"\1Horizontal", L"\2Vertical"}, cfg.up[i], [i](int v) { UpSet(i, v != 0); });
 	if (i == P_TWITCH)
@@ -7478,7 +7480,7 @@ static void LookBlends(float x, float y, float w, float end, int from)
 	const float cw = (w - 14 * (per - 1)) / per, mh = hostOn ? cw * .6f : min(cw * .62f, (end - y) / ((many + per - 1) / per) - 48);
 	for (int n = 0; n < many; n++) {
 		int i = !from ? n : n < 3 ? NEW[n] : from + n - 3; // os mais novos vêm primeiro
-		if (BlendDark(i) != DarkMode()) i = Twin(i); // o sol e a lua trocam todos os cartões de uma vez
+		if (BlendDark(i) != AppDark()) i = Twin(i); // o sol e a lua trocam todos os cartões de uma vez
 		const Blend &q = BLENDS[i];
 		RectF r(x + (n % per) * (cw + 14), y + (n / per) * (mh + 48), cw, mh);
 		const std::wstring id = L"mescla" + std::to_wstring(i);
@@ -7660,10 +7662,12 @@ static void Look(RectF a)
 		y += side ? 190.f : 34 + ((9 + line - 1) / line) * 58.f + 14;
 	}
 	Label(L"Temas", x, y, 300); y += 30;
-	const float cw = (a.Width - 48 - 12 * (per - 1)) / per, chh = hostOn ? 76.f : min(112.f, max(52.f, (a.GetBottom() - y - 28 - 8 / 4 * 48 - 36 - (cfg.accent == 8 ? 150 : 0)) / rows - 12));
+	const float folga = a.GetBottom() - y - 28 - 8 / 4 * 48 - 36; // o que sobra para os cartões e para o quadro da "Sua cor"
+	const bool lado = !hostOn && cfg.accent == 8 && folga - rows * 64 < 90; // janela baixa: o quadro fica ao lado das letras, e não embaixo
+	const float cw = (a.Width - 48 - 12 * (per - 1)) / per, chh = hostOn ? 76.f : min(112.f, max(52.f, (folga - (cfg.accent == 8 && !lado ? 150 : 0)) / rows - 12));
 	auto card = [&](int i, float cx, float cy) {
 		const float w = cw;
-		const int own = i < MODE_N ? -1 : BlendDark(OWN_B + (i - MODE_N) * 2) == DarkMode() ? OWN_B + (i - MODE_N) * 2 : OWN_B + (i - MODE_N) * 2 + 1; // os de nome próprio seguem o sol e a lua
+		const int own = i < MODE_N ? -1 : BlendDark(OWN_B + (i - MODE_N) * 2) == AppDark() ? OWN_B + (i - MODE_N) * 2 : OWN_B + (i - MODE_N) * 2 + 1; // os de nome próprio seguem o sol e a lua
 		std::unique_ptr<Dye> d;
 		if (own >= 0) d = std::make_unique<Dye>(BLENDS[own].c[7], BLENDS[own].accent, true);
 		const Mode &m = own < 0 ? MODES[i] : M();
@@ -7694,10 +7698,21 @@ static void Look(RectF a)
 	for (int k = 0; k < all; k++) card(MO[k], x + (k % per) * (cw + 12), y + (k / per) * (chh + 12));
 	y += rows * (chh + 12) + 6;
 	const int fp = hostOn ? 2 : 4;
-	Label(L"Letra", x, y, 300); y += 28;
+	const float aw = a.Width - 48, lw = lado ? roundf(aw * (aw < 700 ? .62f : .56f)) : aw;
+	Label(L"Letra", x, y, min(lw, 300.f));
+	wchar_t hex[16];
+	swprintf_s(hex, L"#%06X", cfg.accRgb);
+	if (lado) {
+		const float px = x + lw + 24, pw = aw - lw - 24;
+		Label(L"Sua cor", px, y, pw - 70);
+		Txt(hex, RectF(px, y, pw, 20), 13, SEMI, M().soft, 2);
+		hueOf = &cfg.accRgb;
+		HueBox(px, y + 28, pw - 46, 88);
+	}
+	y += 28;
 	int at = 0; // quantas entraram na lista
 	{
-		float fx = x, fw = (a.Width - 48 - 8 * (fp - 1)) / fp;
+		float fx = x, fw = (lw - 8 * (fp - 1)) / fp;
 		for (int i : {1, 0, 2, 3, 4, 5, 6, 7}) { // a Google Sans, que é a do app, vem primeiro
 #ifndef _WIN32
 			static const std::vector<bool> has = [] { std::vector<bool> o; for (auto &q : FACES) o.push_back(q.own || FontFamily(q.reg).IsAvailable()); return o; }();
@@ -7711,7 +7726,8 @@ static void Look(RectF a)
 			if (!on) Hover(id, r, 14);
 			faceNow = i;
 			rawText = true;
-			Txt(FACES[i].name, RectF(r.X + 8, r.Y, r.Width - 16, r.Height), 14, SEMI, on ? SelFg() : M().text, 1);
+			const RectF nr(r.X + 5, r.Y, r.Width - 10, r.Height);
+			Txt(FACES[i].name, nr, FitSize(FACES[i].name, nr, 14, SEMI, false), SEMI, on ? SelFg() : M().text, 1);
 			rawText = false;
 			faceNow = -1;
 			Ring(id, r, 14);
@@ -7720,14 +7736,12 @@ static void Look(RectF a)
 	}
 	y += (at + fp - 1) / fp * 48 + 12;
 	float end = a.GetBottom() - 16;
-	if (cfg.accent == 8 && end - y >= 56) {
+	if (cfg.accent == 8 && !lado && end - y >= 56) {
 		const float ph = min(end - y, 170.f);
 		hueOf = &cfg.accRgb;
 		HueBox(x, y, min(300.f, a.Width - 48 - 42), ph);
-		wchar_t t[16];
-		swprintf_s(t, L"#%06X", cfg.accRgb);
 		if (!hostOn) Fill(RectF(x + 362, y, 120, min(ph, 60.f)), 14, A().bg);
-		if (!hostOn) Txt(t, RectF(x + 362, y, 120, min(ph, 60.f)), 14, SEMI, A().fg, 1);
+		if (!hostOn) Txt(hex, RectF(x + 362, y, 120, min(ph, 60.f)), 14, SEMI, A().fg, 1);
 	}
 }
 static const float TOP = 66; // barra de cima, desenhada pelo app
@@ -8577,7 +8591,7 @@ static void TipNow()
 	else if (at == L"desfaz") t = L"Desfazer (Ctrl+Z)";
 	else if (at == L"dobrat") t = (cfg.fold & 7) == 7 ? L"Abrir os painéis" : L"Recolher os painéis";
 	else if (at == L"naolive") t = cfg.hideApp ? L"Escondido na live" : L"Aparecendo na live";
-	else if (at == L"claro") t = DarkMode() ? L"Escuro" : L"Claro";
+	else if (at == L"claro") t = AppDark() ? L"Escuro" : L"Claro";
 	else if (at == L"enqua") t = L"Enquadrar";
 	else if (at == L"doislados") t = L"Modo estúdio: monte a próxima cena sem mudar o que está no ar.";
 	else if (!at.compare(0, 4, L"gdes")) t = L"Desagrupar";
