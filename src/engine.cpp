@@ -81,6 +81,8 @@ static obs_video_info ovi;
 static bool forceX264;
 static int camFallback; // 0 o melhor tamanho da câmera, 1 o 720p, 2 o que ela preferir
 static int camW, camH, camWait;
+static std::atomic<bool> camTried; // a câmera já respondeu ao último pedido, com imagem ou com recusa
+static int camBack, camTries; // meios segundos na imagem reduzida e quantas vezes já tentou voltar para a melhor
 static void GrpTidy();
 struct Out { obs_output_t *out; obs_service_t *svc; int state; bool cut; }; // cut: já foi cortada, só falta o aviso de que parou
 static Out outs[O_COUNT];
@@ -880,6 +882,7 @@ static void Log(int lvl, const char *fmt, va_list a, void *)
 		}
 		return;
 	}
+	if (strstr(b, "DShow Device: 'Webcam'") || (strstr(b, "Webcam: ") && strstr(b, "failed"))) camTried = true;
 	SYSTEMTIME t;
 	GetLocalTime(&t);
 	fprintf(logf_, "%02d:%02d:%02d.%03d [%d] %s\n", t.wHour, t.wMinute, t.wSecond, t.wMilliseconds, lvl, b);
@@ -1667,6 +1670,7 @@ static void CamUpdate(int back)
 	obs_data_set_int(d, "res_type", back > 1 ? 0 : 1);
 	obs_data_set_string(d, "resolution", back ? "1280x720" : CamSize(cfg.cam4k).c_str());
 	obs_data_set_int(d, "frame_interval", 333333); // 30 por segundo: toda câmera aguenta
+	camTried = false;
 	if (camClosed) {
 		// Desligada: só anota o ajuste e liga. Atualizar e ligar abriria a câmera duas vezes seguidas.
 		obs_data_t *q = obs_source_get_settings(cam);
@@ -1680,7 +1684,7 @@ void ApplyCamera()
 {
 	if (!cam) return;
 	camW = camH = camWait = 0;
-	camFallback = 0;
+	camFallback = camBack = camTries = 0;
 	CamUpdate(0);
 }
 void CamBetter()
@@ -3255,9 +3259,27 @@ void EngineTick()
 	int w = (int)obs_source_get_width(cam);
 	// Câmera que não abriu nesse tamanho: tenta 720p e depois o que ela preferir.
 	if (!camWarm) camWait = 0;
-	else if (!w && camFallback < 2 && ++camWait > 12) {
+	// Só desiste de um tamanho depois que a câmera respondeu. Ocupada, ela leva até 20 segundos, e pedir de novo só atrasa.
+	else if (w) camWait = 0;
+	else if (camFallback < 2 && ++camWait > (camTried ? 12 : 50)) {
 		camWait = 0;
 		CamUpdate(++camFallback);
+	} else if (camFallback == 2 && ++camWait > 40) {
+		// Outro programa está com a câmera: recomeça do melhor tamanho a cada 20 segundos, até ela ficar livre.
+		camWait = camFallback = 0;
+		CamUpdate(0);
+	}
+	// Ficou na imagem reduzida: volta para a melhor sozinha, em 5 segundos, 1 minuto e 5 minutos. Nunca no meio de live ou gravação.
+	bool busy = false;
+	for (int i = 0; i < O_COUNT; i++) busy |= i != O_CLIP && i != O_CLIPV && OutState(i);
+	static const int gap[] = {10, 120, 600};
+	camBack = camWarm && w && camFallback && !busy ? camBack + 1 : 0;
+	if (camTries < 3 && camBack > gap[camTries]) {
+		blog(LOG_INFO, "Webcam em %dx%d; tentando a melhor imagem de novo", w, (int)obs_source_get_height(cam));
+		camTries++;
+		camBack = camWait = camFallback = 0;
+		still = -10;
+		CamUpdate(0);
 	}
 }
 
@@ -3337,6 +3359,7 @@ bool EngineStart(HWND notify)
 		camClosed = true;
 	}
 #ifdef FYW_MEDIR
+	camFallback = GI(L"cam_reduzida", 0); // começa como se a câmera não tivesse aberto na melhor imagem
 	if (GI(L"falsa", 0)) {
 		obs_source_release(cam);
 		obs_data_t *q = obs_data_create();
