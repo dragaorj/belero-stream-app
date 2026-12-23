@@ -81,7 +81,7 @@ static obs_video_info ovi;
 static bool forceX264;
 static int camFallback; // 0 o melhor tamanho da câmera, 1 o 720p, 2 o que ela preferir
 static int camW, camH, camWait;
-static std::atomic<bool> camTried; // a câmera já respondeu ao último pedido, com imagem ou com recusa
+static std::atomic<bool> camTried{true}; // a câmera já respondeu ao último pedido, com imagem ou com recusa
 static int camBack, camTries; // meios segundos na imagem reduzida e quantas vezes já tentou voltar para a melhor
 static void GrpTidy();
 struct Out { obs_output_t *out; obs_service_t *svc; int state; bool cut; }; // cut: já foi cortada, só falta o aviso de que parou
@@ -1670,7 +1670,9 @@ static void CamUpdate(int back)
 	obs_data_set_int(d, "res_type", back > 1 ? 0 : 1);
 	obs_data_set_string(d, "resolution", back ? "1280x720" : CamSize(cfg.cam4k).c_str());
 	obs_data_set_int(d, "frame_interval", 333333); // 30 por segundo: toda câmera aguenta
-	camTried = false;
+#ifdef _WIN32
+	camTried = false; // só no Windows a câmera avisa quando respondeu
+#endif
 	if (camClosed) {
 		// Desligada: só anota o ajuste e liga. Atualizar e ligar abriria a câmera duas vezes seguidas.
 		obs_data_t *q = obs_source_get_settings(cam);
@@ -3248,7 +3250,7 @@ void EngineTick()
 	if (now != scr) { scr = now; grew = true; }
 	if (grew) ApplyScene();
 	bool on = cfg.camOn && camWarm && cfg.scene != 2 && (!paused || cfg.inPause);
-	still = on && camW && !camFrames.exchange(0) ? still + 1 : 0;
+	still = on && camW && !camFrames.exchange(0) && camTried ? still + 1 : 0;
 	if (still == 6) {
 		blog(LOG_WARNING, "Webcam parada; religando");
 		still = -10;
