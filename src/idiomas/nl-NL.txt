@@ -1508,3 +1508,10 @@
 1508|Dit thema is nu van jou.
 1509|Je kunt tot 12 thema's hebben. Verwijder er een om een nieuw te maken.
 1510|Het thema van deze studio past niet in je lijst. Verwijder er een van jezelf en open de studio opnieuw.
+1511|Minder knoppen. Klik om ze allemaal te zien.
+1512|Alle knoppen. Klik om alleen de belangrijkste te houden.
+1513|Eén monitor staat aan: bij minimaliseren blijft het balkje. Klik om uit te zetten.
+1514|De ingebouwde browser ging niet open. Sluit Belero Stream en open het opnieuw.
+1515|Adverteer hier
+1516|Laat je merk zien aan streamers.
+1517|Advertentie

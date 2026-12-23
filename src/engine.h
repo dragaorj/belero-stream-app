@@ -61,6 +61,7 @@ struct Cfg {
 	bool free[2] = {}, freeLock = false; int curZ = 0; int blind = 0, txt = 0, kbZ = 1; bool contrast = false, bold = false, solid = false, calm = false, ring = false, read = false, kb = false; // modo livre, com a janela deitada e em pé
 	std::wstring blockZ; // tamanho de cada bloco da home, em %, quando não é o normal: "bloco tamanho bloco tamanho"
 	int ui = 100; // tamanho da interface inteira, em %
+	std::wstring dotsOff; // a barra do outro jeito: com menos ou com todos os botões
 	std::wstring freeL[2], dots; // onde está cada bloco solto; ordem dos botões da barra (vazio: todos)
 	int nav[2] = {}, navT[2] = {76, 76}, navW[2] = {76, 76}; // barra principal, com a janela deitada e em pé: 0 embaixo, 1 em cima, 2 esquerda, 3 direita, 4 no meio; altura e largura
 	int trans = 1, transMs = 350; // troca de cena: qual transição e quanto dura

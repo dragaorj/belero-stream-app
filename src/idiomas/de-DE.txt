@@ -1508,3 +1508,10 @@
 1508|Dieses Design gehört jetzt dir.
 1509|Du kannst bis zu 12 Designs haben. Lösche eins, um ein neues zu erstellen.
 1510|Das Design dieses Studios passt nicht mehr in deine Liste. Lösche eins von deinen und öffne es noch einmal.
+1511|Weniger Tasten. Klicke, um alle zu sehen.
+1512|Alle Tasten. Klicke, um nur die wichtigsten zu behalten.
+1513|Ein Monitor ist an: Beim Minimieren bleibt die kleine Leiste. Klicke zum Ausschalten.
+1514|Der eingebaute Browser wurde nicht geöffnet. Schließe Belero Stream und öffne es wieder.
+1515|Hier werben
+1516|Zeig deine Marke allen, die streamen.
+1517|Anzeige

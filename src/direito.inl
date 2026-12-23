@@ -103,7 +103,7 @@ static bool MenuHere(const std::wstring &id)
 	if (id == L"pegadeck") { DeckMenu(-1); return true; }
 	if (id == L"dkmais") { DeckNew(-1); return true; }
 	if ((i = num(L"menu")) >= 0) { MenuPage(i); return true; }
-	if (id == L"menuum") {
+	if (id == L"ummon") {
 		MenuB b;
 		b.add(b.m, L"Modo um monitor", OneStart);
 		b.add(b.m, L"Deck flutuante", [] { DeckShow(!cfg.deckOn); }, cfg.deckOn);

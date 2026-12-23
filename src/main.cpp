@@ -1,4 +1,8 @@
 #include <thread>
+#include <mutex>
+#include <memory>
+#include <fstream>
+#include <filesystem>
 #include <atomic>
 #include <array>
 #include <set>
@@ -498,7 +502,15 @@ static void Veil(HWND h)
 }
 static int Px(float v) { return (int)lroundf(v * K); }
 static void Redraw() { InvalidateRect(wnd, nullptr, FALSE); }
-static void Say(const std::wstring &s, bool bad = false) { toast = s; toastBad = bad; Redraw(); }
+static std::wstring noteT; // o aviso grande que está na tela
+static ULONGLONG noteAt;
+static void Say(const std::wstring &s, bool bad = false)
+{
+	toast = s;
+	toastBad = bad;
+	if (bad && !s.empty()) { noteT = s; noteAt = GetTickCount64(); } // erro também aparece grande, perto da barra
+	Redraw();
+}
 
 // ---------- desenho ----------
 static Graphics *G;
@@ -5344,6 +5356,7 @@ static float ChatFoot(RectF H);
 static void ChatSimSet(bool on);
 static bool chatSim;
 static RectF chatR;
+#include "anuncio.inl"
 static void ChatPanel(RectF H)
 {
 	chatR = H;
@@ -5357,6 +5370,7 @@ static void ChatPanel(RectF H)
 	if ((cs || chatSim) && hx - H.X - 26 > TextW(L"Chat da Twitch", 20, SEMI) + 74) Txt(chatSim ? L"Simulando" : cs == 2 ? L"Conectado" : L"Conectando", RectF(H.X + 20, H.Y + 14, hx - 8 - H.X - 20, 26), 12, REG, cs == 2 && !chatSim ? M().ok : M().warn, 2);
 	const float foot = ChatFoot(H);
 	RectF msgsR(H.X + 20, H.Y + 48, rw - 40, foot - 12 - H.Y - 48);
+	AdDraw(msgsR);
 	auto ms = ChatGet();
 	{
 		// A marca grande e bem apagada no fundo; com conversa por cima, mais apagada ainda.
@@ -7974,8 +7988,9 @@ static void BarState(float sx, float sw)
 	}
 	const float stw = TextW(st, 16, SEMI);
 	Txt(st, RectF(sx + in, y, room + 4, 22), stw > room ? max(12.f, 16 * room / stw) : 16.f, SEMI, M().text);
-	const float tw = TextW(toast, 13.5f, REG);
-	Txt(toast, RectF(sx, y + 23, sw + 4, 19), tw > sw ? max(10.5f, 13.5f * sw / tw) : 13.5f, REG, toastBad ? (Glass() ? M().text : M().live) : M().soft);
+	const int thick = toastBad ? SEMI : REG;
+	const float tw = TextW(toast, 14.5f, thick);
+	Txt(toast, RectF(sx, y + 23, sw + 4, 20), tw > sw ? max(11.f, 14.5f * sw / tw) : 14.5f, thick, toastBad ? (Glass() ? M().text : M().live) : M().soft);
 }
 // O menu inteiro em bolinhas, na barra de baixo. O nome aparece ao passar o mouse.
 static const int DOT_ALL[] = {PG_STUDIO, PG_DASH, PG_LIVE, PG_CAM, PG_SOUND, PG_PAUSE, PG_CLIPS, PG_DECK, PG_LOOK, -2, PG_CONF, -1, PG_GUEST, -3}; // a letra salva é a posição: novos só no fim
@@ -7983,10 +7998,10 @@ enum { DOT_MAX = sizeof DOT_ALL / sizeof *DOT_ALL };
 static int DOTS[DOT_MAX], DOTN; // os que a pessoa deixou, na ordem dela; -3 é a foto do perfil
 static int dotDown = -9; // botão da barra sendo segurado (-1 e -2 também são botões)
 static bool dotDrag;
-// No arquivo cada botão é uma letra. O Estúdio, os Temas, as Opções e o Um monitor nunca somem.
-static bool DotCore(int p) { return p == PG_STUDIO || p == PG_DASH || p == PG_CAM || p == PG_SOUND || p == PG_LOOK || p == PG_CONF || p == -1; }
+// No arquivo cada botão é uma letra. O Estúdio, os Temas e as Opções nunca somem. O Um monitor (-1) mora na linha de cima.
+static bool DotCore(int p) { return p == PG_STUDIO || p == PG_DASH || p == PG_CAM || p == PG_SOUND || p == PG_LOOK || p == PG_CONF; }
 static bool DotFixed(int p) { return p == PG_STUDIO || p == PG_LOOK || p == PG_CONF || p == -1 || p == -3; }
-static int DotsAll() { return DOT_MAX - !cfg.faceBar; }
+static int DotsAll() { return DOT_MAX - 1 - !cfg.faceBar; }
 static int DotsN() { return DOTN + (DOTN < DotsAll()); } // com o "Mais", que guarda os outros
 static void MenuDots();
 static void DotsLoad()
@@ -7997,10 +8012,10 @@ static void DotsLoad()
 	// Uma vez só: a prévia ganha o espaço, e as colunas e a parte de baixo voltam ao tamanho automático.
 	if (cfg.layV == 4) { cfg.dock[0] = cfg.dock[1] = cfg.dock[2] = 0; cfg.layV = 5; }
 	for (wchar_t c : cfg.dots) if (c >= L'a' && c < L'a' + DOT_MAX) put(DOT_ALL[c - L'a']);
-	if (!DOTN) for (int p : DOT_ALL) if (p != -3 && (!cfg.lean || DotCore(p))) put(p);
+	DOTN = (int)(std::remove(DOTS, DOTS + DOTN, -1) - DOTS);
+	if (!DOTN) for (int p : DOT_ALL) if (p != -3 && p != -1 && (!cfg.lean || DotCore(p))) put(p);
 	put(PG_STUDIO);
 	put(PG_CONF);
-	put(-1);
 	// Os temas ficam sempre à vista: onde faltarem, entram antes das Opções.
 	if (std::find(DOTS, DOTS + DOTN, (int)PG_LOOK) == DOTS + DOTN) {
 		int *conf = std::find(DOTS, DOTS + DOTN, (int)PG_CONF);
@@ -8522,11 +8537,34 @@ static void Avatar(RectF r);
 static void HomeHead(RectF r);
 // À direita, o que vale para o app inteiro. Cada botão mostra o nome; faltando lugar, os nomes somem um a um e fica o desenho.
 static void MenuTidy();
+static void LeanFlip();
+static void OneToggle();
+// Ligado, o botão fica aceso; outro clique desliga.
+static void OneClick() { if (cfg.one) OneToggle(); else OneStart(); }
+// Menos ou mais botões, do mesmo jeito do claro e escuro. Em janela estreita vira um botão só.
+static void LeanSwitch(float right, float y, float w)
+{
+	const RectF t(right - w, y, w, 46);
+	const float v = Anim(L"leve~s", cfg.lean ? 0.f : 1.f, 320);
+	Frost(t, 23);
+	Fill(t, 23, M().raised);
+	Hover(L"leve", t, 23);
+	if (w > 46) {
+		Icon(L"\uE712", RectF(t.X + 4, t.Y + 4, 38, 38), 18, M().soft);
+		Icon(L"\uE75F", RectF(t.GetRight() - 42, t.Y + 4, 38, 38), 18, M().soft);
+	}
+	const RectF k(t.X + 4 + (w - 46) * v, t.Y + 4, 38, 38);
+	Fill(k, 19, SelBg());
+	Icon(cfg.lean ? L"\uE712" : L"\uE75F", k, 18, SelFg());
+	Ring(L"leve", t, 23);
+	Add(L"leve", t, LeanFlip);
+}
 static float TopTools(float left)
 {
 	const float y = 10, H = 46, gap = 8;
 	struct T { const wchar_t *id, *icon, *t; void (*f)(); bool on, hot; };
 	std::vector<T> v;
+	v.push_back({L"ummon", L"\uE7F4", L"Um monitor", OneClick, true, cfg.one});
 	if (cfg.lean) {
 		if (!undo.empty()) v.push_back({L"desfaz", L"\uE7A7", L"Desfazer", [] { UndoGo(true); }, true});
 		v.push_back({L"arruma", L"\uE8A9", L"Organizar", MenuTidy, true});
@@ -8541,7 +8579,13 @@ static float TopTools(float left)
 	else if (page == PG_STUDIO && !fxOn) v.push_back({L"dobrat", fold ? L"\uE740" : L"\uE73F", fold ? L"Expandir" : L"Recolher", FoldAll, true});
 	v.push_back({L"naolive", cfg.hideApp ? L"\uED1A" : L"\uE7B3", cfg.hideApp ? L"Escondido na live" : L"Aparecendo na live", [] { if (HideApp(!cfg.hideApp)) Say(cfg.hideApp ? L"O Belero Stream não aparece na live." : L"O Belero Stream aparece na live."); }, true});
 	}
-	const float face = cfg.faceBar ? 0.f : H + gap, right = CW - 150 - face - THEMEW - gap, room = right - left - (CW < 1500 ? 210.f : 330.f); // o começo é do estado da live
+	const float face = cfg.faceBar ? 0.f : H + gap, leanW = CW < 1300 ? H : THEMEW, right = CW - 150 - face - THEMEW - gap - leanW - gap;
+	// Janela estreita: o que não cabe vai para o menu Organizar.
+	if (!cfg.lean && v.size() * (H + gap) > right - left - 60) {
+		v.erase(std::remove_if(v.begin(), v.end(), [](const T &q) { return wcscmp(q.id, L"ummon") && (wcscmp(q.id, L"desfaz") || !q.on); }), v.end());
+		v.push_back({L"arruma", L"\uE8A9", L"Organizar", MenuTidy, true});
+	}
+	const float room = right - left - (CW < 1500 ? 210.f : 330.f); // o começo é do estado da live
 	const int n = (int)v.size();
 	std::vector<float> w(n);
 	float all = 0;
@@ -8550,6 +8594,7 @@ static float TopTools(float left)
 	for (int i = 0; i < n; i++) all += (w[i] = wide(v[i]) + 60) + gap;
 	for (int i = n; i-- && all > room;) { all -= w[i] - H; w[i] = H; }
 	ThemeSwitch(CW - 150 - face, y);
+	LeanSwitch(CW - 150 - face - THEMEW - gap, y, leanW);
 	if (face > 0) {
 		// A foto de quem usa, no canto. Na página do perfil, a cor do tema aparece em volta.
 		RectF b(CW - 150 - H, y, H, H);
@@ -8573,6 +8618,7 @@ static float TopTools(float left)
 		Shrink z(q.id, b);
 		Frost(b, H / 2);
 		Fill(b, H / 2, q.hot ? SelBg() : M().raised);
+		if (!wcscmp(q.id, L"ummon") && !q.hot) Stroke(b, H / 2, A().bg, 1.6f); // o do monitor se destaca dos outros
 		if (q.on) Hover(q.id, b, H / 2);
 		Icon(q.icon, full ? RectF(b.X + 16, b.Y, 20, H) : b, full ? 16.f : 18.f, c);
 		if (full) Txt(q.t, RectF(b.X + 43, b.Y, b.Width - 46, H), 15, SEMI, c);
@@ -8645,6 +8691,76 @@ static void Tip()
 	TipNow();
 	if (!tipKept && tipOn) { tipOn = false; ShowWindow(tipW, SW_HIDE); }
 }
+// O erro em letra grande, em cima da barra, por alguns segundos. É uma janelinha para ficar na frente da prévia.
+static HWND noteW;
+static void NoteDraw()
+{
+	static Dib d;
+	static bool up;
+	static std::wstring seen;
+	const double t = (GetTickCount64() - noteAt) / 1000., life = max(7., 4 + noteT.size() * .06);
+	if (noteT.empty() || t > life || IsIconic(wnd) || !IsWindowVisible(wnd)) {
+		if (up) { up = false; ShowWindow(noteW, SW_HIDE); }
+		if (t > life) noteT.clear();
+		return;
+	}
+	const float v = cfg.calm || !motion ? 1.f : (float)min(1., min(t / .18, (life - t) / .3));
+	// Fora do desenho da tela não há onde medir o texto: usa um papel de 1 ponto.
+	Graphics *was = G;
+	Bitmap mb(1, 1, PixelFormat32bppPARGB);
+	Graphics mg(&mb);
+	mg.SetTextRenderingHint(TextRenderingHintAntiAlias);
+	G = &mg;
+	const float full = min(620.f, CW - 48.f), in = 62, one = TextW(noteT, 17, SEMI);
+	const float w = min(full, one + in + 28), tw = w - in - 24;
+	const bool many = one > tw;
+	const float th = many ? TextH(noteT, tw, 17, SEMI) : 24, H = max(60.f, th + 32);
+	G = was;
+	const float base = !NavAt() && navR.Width > 1 ? navR.Y : (float)CH;
+	POINT o{};
+	ClientToScreen(wnd, &o);
+	const int pw = Px(w), ph = Px(H), x = o.x + Px((CW - w) / 2), y = o.y + Px(base - 18 - H);
+	const std::wstring key = noteT + L"/" + std::to_wstring(x) + L"/" + std::to_wstring(y) + L"/" + std::to_wstring(pw) + L"/" + std::to_wstring((int)(v * 100)) + (DarkMode() ? L"e" : L"c");
+	if (up && key == seen) return;
+	seen = key;
+	d.size(pw, ph);
+	memset(d.bits, 0, (size_t)pw * ph * 4);
+	const RectF dw = dirty;
+	dirty = RectF(0, 0, 1e6f, 1e6f);
+	{
+		Bitmap b(pw, ph, pw * 4, PixelFormat32bppPARGB, (BYTE *)d.bits);
+		Graphics g(&b);
+		g.ScaleTransform(K, K);
+		g.SetSmoothingMode(SmoothingModeAntiAlias);
+		g.SetPixelOffsetMode(PixelOffsetModeHalf);
+		g.SetTextRenderingHint(TextRenderingHintAntiAlias);
+		G = &g;
+		const DWORD ink = DarkMode() ? 0xFFFFFFFF : 0xFF17181C;
+		RectF r(1, 1, w - 2, H - 2);
+		Fill(r, 22, DarkMode() ? 0xFF2A1517 : 0xFFFFF1F0);
+		Stroke(r, 22, M().live, 2);
+		const RectF c(16, H / 2 - 15, 30, 30);
+		Fill(c, 15, M().live);
+		Txt(L"!", c, 18, SEMI, 0xFFFFFFFF, 1);
+		Txt(noteT, RectF(in, (H - th) / 2 - (many ? 1 : 0), tw + 8, th + 4), 17, SEMI, ink, 0, many);
+	}
+	G = was;
+	dirty = dw;
+	GdiFlush();
+	POINT p{x, y}, z{};
+	SIZE sz{pw, ph};
+	BLENDFUNCTION bf{AC_SRC_OVER, 0, (BYTE)(255 * max(0.f, v)), AC_SRC_ALPHA};
+	UpdateLayeredWindow(noteW, nullptr, &p, &sz, d.dc, &z, 0, &bf, ULW_ALPHA);
+#ifdef FYW_MEDIR
+	if (v >= 1) { // foto do aviso para os testes
+		Bitmap b(pw, ph, pw * 4, PixelFormat32bppPARGB, (BYTE *)d.bits);
+		const CLSID png = {0x557cf406, 0x1a04, 0x11d3, {0x9a, 0x73, 0, 0, 0xf8, 0x1e, 0xf3, 0x2e}};
+		b.Save((dataDir + L"\\aviso.png").c_str(), &png);
+	}
+#endif
+	if (!up) { Veil(noteW); SetWindowDisplayAffinity(noteW, cfg.hideApp ? 0x11 : 0); SetWindowPos(noteW, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW); }
+	up = true;
+}
 static const wchar_t *MyTip(const std::wstring &id);
 // Nome do botão que só tem desenho.
 static std::wstring DeckName(const DeckKey &k);
@@ -8664,6 +8780,8 @@ static void TipNow()
 	else if (at == L"dobrat") t = (cfg.fold & 7) == 7 ? L"Abrir os painéis" : L"Recolher os painéis";
 	else if (at == L"naolive") t = cfg.hideApp ? L"Escondido na live" : L"Aparecendo na live";
 	else if (at == L"claro") t = AppDark() ? L"Escuro" : L"Claro";
+	else if (at == L"leve") t = cfg.lean ? L"Menos botões. Clique para ver todos." : L"Todos os botões. Clique para deixar só os principais.";
+	else if (at == L"ummon") t = cfg.one ? L"Um monitor está ligado: ao minimizar, fica a barrinha. Clique para desligar." : L"O app vira uma barrinha, para jogar e cuidar da live na mesma tela.";
 	else if (!at.compare(0, 2, L"mt") && MyTip(at)) t = MyTip(at);
 	else if (at == L"enqua") t = L"Enquadrar";
 	else if (at == L"doislados") t = L"Modo estúdio: monte a próxima cena sem mudar o que está no ar.";
@@ -12845,6 +12963,8 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			CamPoll();
 			CoverTick();
 			CursorTick();
+			NoteDraw();
+			AdTick();
 			ReadTick();
 			ZoneTick();
 			{ static int n; if (++n % 3 == 0) LiveIcon(); }
@@ -13462,6 +13582,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	SetWindowLongPtrW(card[1], GWL_EXSTYLE, GetWindowLongPtrW(card[1], GWL_EXSTYLE) | WS_EX_LAYERED);
 	liftW = over(L"Belero painel");
 	// Dona: a janela do app, para a dica ficar sempre logo acima dela e nunca por cima dos outros programas.
+	noteW = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED | WS_EX_TRANSPARENT, L"FywFlutua", L"Belero aviso", WS_POPUP, 0, 0, 10, 10, wnd, nullptr, inst, nullptr);
 	tipW = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED | WS_EX_TRANSPARENT, L"FywFlutua", L"Belero dica", WS_POPUP, 0, 0, 10, 10, wnd, nullptr, inst, nullptr);
 	SetWindowLongPtrW(liftW, GWL_EXSTYLE, GetWindowLongPtrW(liftW, GWL_EXSTYLE) | WS_EX_LAYERED | WS_EX_TRANSPARENT);
 	KbMake(inst);

@@ -1,13 +1,16 @@
 // ---------- a tela leve, a ordem das cenas, os seguidores na live e as boas-vindas ----------
 // O que saiu da vista mora em três menus: Organizar (em cima), Mais (na prévia) e Mais (na barra).
 static void TourStart();
-// Menos botões: ficam os principais na barra. Desligando, os outros voltam para o fim dela.
+// Menos botões: ficam os principais na barra. Cada jeito guarda a sua barra, então ir e voltar não muda a ordem de ninguém.
 static void LeanFlip()
 {
 	StartFade();
+	DotsKeep();
+	std::swap(cfg.dots, cfg.dotsOff);
 	cfg.lean = !cfg.lean;
-	if (cfg.lean) DOTN = (int)(std::remove_if(DOTS, DOTS + DOTN, [](int p) { return !DotCore(p); }) - DOTS);
-	else for (int p : DOT_ALL) if (!DotHas(p)) DOTS[DOTN++] = p;
+	if (!cfg.dots.empty()) DotsLoad();
+	else if (cfg.lean) DOTN = (int)(std::remove_if(DOTS, DOTS + DOTN, [](int p) { return !DotCore(p); }) - DOTS);
+	else for (int p : DOT_ALL) if (p != -1 && (p != -3 || cfg.faceBar) && !DotHas(p)) DOTS[DOTN++] = p;
 	DotsKeep();
 	SaveCfg();
 	Redraw();
@@ -39,7 +42,7 @@ static void MenuTools()
 static void MenuDots()
 {
 	MenuB b;
-	for (int p : DOT_ALL) if (!DotHas(p)) b.add(b.m, DotName(p), [p] { DotGo(p); });
+	for (int p : DOT_ALL) if (p != -1 && !DotHas(p)) b.add(b.m, DotName(p), [p] { DotGo(p); });
 	b.line();
 	b.add(b.m, L"Ver as boas-vindas", TourStart);
 	b.show();

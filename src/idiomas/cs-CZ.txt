@@ -1508,3 +1508,10 @@
 1508|Tento motiv je teď váš.
 1509|Můžete mít až 12 motivů. Smažte jeden a vytvořte další.
 1510|Motiv tohoto studia se do seznamu nevejde. Smažte jeden svůj a otevřete ho znovu.
+1511|Méně tlačítek. Kliknutím zobrazíte všechna.
+1512|Všechna tlačítka. Kliknutím necháte jen hlavní.
+1513|Jeden monitor je zapnutý: po minimalizaci zůstane malá lišta. Kliknutím vypnete.
+1514|Vestavěný prohlížeč se neotevřel. Zavřete a znovu otevřete Belero Stream.
+1515|Inzerujte zde
+1516|Ukažte svou značku streamerům.
+1517|Reklama

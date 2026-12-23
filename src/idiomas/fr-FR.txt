@@ -1508,3 +1508,10 @@
 1508|Ce thème est maintenant le vôtre.
 1509|Vous pouvez avoir jusqu'à 12 thèmes. Supprimez-en un pour en créer un autre.
 1510|Le thème de ce studio ne tient pas dans votre liste. Supprimez un des vôtres et rouvrez-le.
+1511|Moins de boutons. Cliquez pour tous les voir.
+1512|Tous les boutons. Cliquez pour ne garder que les principaux.
+1513|Un seul écran est activé : une fois réduit, il reste la petite barre. Cliquez pour le désactiver.
+1514|Le navigateur intégré ne s'est pas ouvert. Fermez puis rouvrez Belero Stream.
+1515|Annoncez ici
+1516|Montrez votre marque aux streamers.
+1517|Publicité

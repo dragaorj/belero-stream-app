@@ -192,6 +192,7 @@ static void GuestAdd()
 	const std::vector<int> v = GuestIds();
 	if (n.empty()) n = std::wstring(Tr(L"Convidado")) + L" " + std::to_wstring(v.size() + 1);
 	if (cfg.items.size() >= 24) { Say(L"Esta live já tem o máximo de itens. Tire um para chamar mais gente.", true); return; }
+	if (!WebReady()) { Say(L"O navegador interno não abriu. Feche e abra o Belero Stream.", true); return; }
 	const Item *f = v.empty() ? nullptr : ItemOf(v[0]);
 	const std::wstring d = GuestData(f ? GuestArg(*f, L"r") : L"belero" + GuestRnd(20), f ? GuestArg(*f, L"p") : GuestRnd(16));
 	const int e = ItemAdd(IT_WEB, n.substr(0, 40), d);

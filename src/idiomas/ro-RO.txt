@@ -1508,3 +1508,10 @@
 1508|Tema aceasta este acum a ta.
 1509|Poți avea până la 12 teme. Șterge una ca să creezi alta.
 1510|Tema acestui studio nu încape în lista ta. Șterge una dintre ale tale și deschide-l din nou.
+1511|Mai puține butoane. Fă clic ca să le vezi pe toate.
+1512|Toate butoanele. Fă clic ca să rămână doar cele principale.
+1513|Un monitor este pornit: la minimizare rămâne bara mică. Fă clic ca să îl oprești.
+1514|Browserul intern nu s-a deschis. Închide și deschide din nou Belero Stream.
+1515|Fă reclamă aici
+1516|Arată-ți marca celor care fac live.
+1517|Publicitate

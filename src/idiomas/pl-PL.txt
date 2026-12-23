@@ -1508,3 +1508,10 @@
 1508|Ten motyw jest teraz twój.
 1509|Możesz mieć do 12 motywów. Usuń jeden, aby utworzyć kolejny.
 1510|Motyw tego studia nie mieści się na liście. Usuń jeden ze swoich i otwórz je ponownie.
+1511|Mniej przycisków. Kliknij, aby zobaczyć wszystkie.
+1512|Wszystkie przyciski. Kliknij, aby zostawić tylko główne.
+1513|Jeden monitor jest włączony: po zminimalizowaniu zostaje mały pasek. Kliknij, aby wyłączyć.
+1514|Wbudowana przeglądarka się nie otworzyła. Zamknij i otwórz Belero Stream.
+1515|Zareklamuj się tutaj
+1516|Pokaż swoją markę streamerom.
+1517|Reklama

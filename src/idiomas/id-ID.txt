@@ -1508,3 +1508,10 @@
 1508|Tema ini sekarang milikmu.
 1509|Kamu bisa punya hingga 12 tema. Hapus satu untuk membuat yang lain.
 1510|Tema studio ini tidak muat di daftar kamu. Hapus salah satu tema kamu, lalu buka lagi.
+1511|Lebih sedikit tombol. Klik untuk melihat semua.
+1512|Semua tombol. Klik untuk menyisakan yang utama saja.
+1513|Satu monitor aktif: saat diminimalkan, bilah kecil tetap ada. Klik untuk mematikan.
+1514|Peramban bawaan tidak terbuka. Tutup lalu buka lagi Belero Stream.
+1515|Beriklan di sini
+1516|Tunjukkan merekmu kepada para streamer.
+1517|Iklan

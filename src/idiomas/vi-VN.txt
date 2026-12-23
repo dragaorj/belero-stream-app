@@ -1508,3 +1508,10 @@
 1508|Giao diện này giờ là của bạn.
 1509|Bạn có thể có tối đa 12 giao diện. Xóa một cái để tạo cái khác.
 1510|Giao diện của studio này không còn chỗ trong danh sách của bạn. Xóa một giao diện của bạn rồi mở lại.
+1511|Ít nút hơn. Bấm để xem tất cả.
+1512|Tất cả các nút. Bấm để chỉ giữ các nút chính.
+1513|Chế độ một màn hình đang bật: khi thu nhỏ sẽ còn thanh nhỏ. Bấm để tắt.
+1514|Trình duyệt tích hợp không mở được. Hãy đóng rồi mở lại Belero Stream.
+1515|Quảng cáo tại đây
+1516|Giới thiệu thương hiệu của bạn với streamer.
+1517|Quảng cáo

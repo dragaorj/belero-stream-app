@@ -1,11 +1,12 @@
 # Política de privacidade
-Última atualização: 22 de dezembro de 2026
+Última atualização: 23 de dezembro de 2026
 O Belero Stream é um programa de live para Windows, Mac e Linux, feito pela Fyw. Esta página conta o que ele guarda, o que ele envia e como você apaga tudo.
 ## Em resumo
 - O Belero Stream não tem servidor próprio. A Fyw não recebe seus vídeos, suas chaves, seu chat nem suas estatísticas.
-- O app não tem anúncios, não mede o que você faz e não envia relatórios de erro.
+- O app não mede o que você faz e não envia relatórios de erro.
+- Em cima do chat há um espaço de publicidade, só na sua tela. Quem assiste à live não vê. Os anúncios são iguais para todo mundo: o app não usa seus dados para escolher.
 - O que você configura fica no seu computador.
-- Os dados só saem dele quando vão para um serviço que você usa, como a Twitch, para medir a sua conexão ou para o motor do OBS procurar atualizações.
+- Os dados só saem dele quando vão para um serviço que você usa, como a Twitch, para medir a sua conexão, para buscar os anúncios ou para o motor do OBS procurar atualizações.
 ## O que fica no seu computador
 No Windows, os ajustes ficam na pasta %APPDATA%\Belero Stream. No Mac, em Biblioteca/Application Support/Belero Stream. No Linux, em .config/Belero Stream. Na versão da Microsoft Store, ficam na pasta do pacote do app, e desinstalar também apaga esses ajustes. As gravações ficam em Vídeos\Belero Stream, ou na pasta que você escolher. Os clipes ficam sempre em Vídeos\Belero Stream\Clipes.
 - Contas e chaves: as chaves das lives, a autorização da Twitch, o segredo do LivePix e a chave do YouTube ficam protegidos pelo Windows e só abrem no seu usuário deste computador. No Mac e no Linux, ficam cifrados com uma chave que só o seu usuário lê.
@@ -41,6 +42,7 @@ Cada serviço recebe o que precisa para funcionar e também o seu endereço de i
 - Projeto OBS: quando o app abre, o motor do OBS pode procurar atualizações no site obsproject.com, que recebe a versão do motor. Nada da sua live é enviado.
 - YouTube: os números do painel usam os Serviços de API do YouTube, com uma chave criada por você. O app envia a chave e o canal e recebe os números da live, as mensagens do chat com o nome de quem escreveu e os apoios. Das mensagens comuns, ele só conta quantas são e quantas pessoas escreveram. Ao usar essa parte, valem também os Termos do YouTube e a Política de Privacidade do Google.
 - LivePix: o app usa o ID e o segredo criados por você e recebe o nome, o valor e a mensagem de quem apoiou.
+- Publicidade: uma vez a cada abertura, o app baixa a lista de anúncios de belerostream.live. Como em qualquer site, a hospedagem (Vercel) recebe o seu IP para responder. O app não envia nome, conta nem o que você faz, e não conta quantas vezes você viu um anúncio. Se você clicar em um, ele abre no seu navegador, e o site de quem anuncia tem as regras dele.
 - Convidados: a conversa usa o VDO.Ninja, um serviço de outra equipe. A conexão costuma ser direta, então cada pessoa pode ver o IP da outra. Quando ela não funciona, a imagem e o som passam por um servidor usado pelo VDO.Ninja, que pode ficar em outro país. O link leva o nome do convidado, a sala e a senha. Para você falar, o app abre uma aba no seu navegador com o microfone e o nome do seu canal. Feche essa aba no fim: fechar o app não a fecha.
 - Páginas da web que você adicionar e plugins do OBS: seguem as regras de quem os criou. O app abre sozinho os plugins compatíveis já instalados no seu OBS e não controla o que eles enviam.
 @ Termos do YouTube|https://www.youtube.com/t/terms

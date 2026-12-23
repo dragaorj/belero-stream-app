@@ -953,7 +953,33 @@
     "en": "If you already used the app, the Store version opens with the same settings"
    }
   ],
-  "melhor": [],
-  "corrigido": []
+  "melhor": [
+   {
+    "pt": "Menos ou mais botões numa chave ao lado do claro e escuro",
+    "en": "Fewer or more buttons with a switch next to light and dark"
+   },
+   {
+    "pt": "O botão Um monitor fica em destaque no topo, e desliga no mesmo lugar",
+    "en": "The One monitor button stands out at the top and turns off in the same place"
+   },
+   {
+    "pt": "Avisos de erro aparecem grandes, em cima da barra",
+    "en": "Error messages show up large, above the bar"
+   },
+   {
+    "pt": "Um espaço de publicidade em cima do chat, que só você vê",
+    "en": "An ad space above the chat that only you can see"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "O link de convidado abre também em PCs com programas da Elgato",
+    "en": "Guest links now open on PCs with Elgato software too"
+   },
+   {
+    "pt": "A webcam volta sozinha para a imagem inteira",
+    "en": "The webcam goes back to the full picture on its own"
+   }
+  ]
  }
 ]

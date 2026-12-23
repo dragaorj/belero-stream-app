@@ -310,7 +310,7 @@ void LoadCfg()
 	cfg.blind = max(0, min(4, GI(L"daltonismo", 0))); cfg.txt = max(0, min(2, GI(L"texto_tamanho", 0))); cfg.kbZ = max(0, min(3, GI(L"teclado_tamanho", 1)));
 	cfg.contrast = GI(L"alto_contraste", 0) != 0; cfg.bold = GI(L"letra_grossa", 0) != 0; cfg.solid = GI(L"sem_transparencia", 0) != 0; cfg.calm = GI(L"menos_animacao", 0) != 0;
 	cfg.ring = GI(L"contorno_forte", 0) != 0; cfg.read = GI(L"ler_em_voz_alta", 0) != 0; cfg.kb = GI(L"teclado_virtual", 0) != 0;
-	cfg.dots = GS(L"app", L"barra_botoes");
+	cfg.dots = GS(L"app", L"barra_botoes"); cfg.dotsOff = GS(L"app", L"barra_outra");
 	cfg.blockZ = GS(L"app", L"blocos_tamanho");
 	cfg.ui = min(140, max(60, GI(L"interface_tamanho", 100)));
 	cfg.layoutTall = GS(L"app", L"arrumacao_pe");
@@ -750,7 +750,7 @@ static void CfgWrite2()
 	}
 	 PS(L"app", L"arrumacao", cfg.layout); PI(L"arrumacao_versao", cfg.layV); PS(L"app", L"arrumacao_pe", cfg.layoutTall); PI(L"livre_trancado", cfg.freeLock); PI(L"cursor_grande", cfg.curZ);
 	PI(L"daltonismo", cfg.blind); PI(L"texto_tamanho", cfg.txt); PI(L"teclado_tamanho", cfg.kbZ); PI(L"alto_contraste", cfg.contrast); PI(L"letra_grossa", cfg.bold); PI(L"sem_transparencia", cfg.solid);
-	PI(L"menos_animacao", cfg.calm); PI(L"contorno_forte", cfg.ring); PI(L"ler_em_voz_alta", cfg.read); PI(L"teclado_virtual", cfg.kb); PS(L"app", L"barra_botoes", cfg.dots); PS(L"app", L"blocos_tamanho", cfg.blockZ); PI(L"interface_tamanho", cfg.ui);
+	PI(L"menos_animacao", cfg.calm); PI(L"contorno_forte", cfg.ring); PI(L"ler_em_voz_alta", cfg.read); PI(L"teclado_virtual", cfg.kb); PS(L"app", L"barra_botoes", cfg.dots); PS(L"app", L"barra_outra", cfg.dotsOff); PS(L"app", L"blocos_tamanho", cfg.blockZ); PI(L"interface_tamanho", cfg.ui);
 	for (int k = 0; k < 2; k++) {
 		const std::wstring n = std::to_wstring(k);
 		PI((L"livre" + n).c_str(), cfg.free[k]); PS(L"app", (L"livre_blocos" + n).c_str(), cfg.freeL[k]);
@@ -3273,6 +3273,13 @@ void EngineTick()
 		camWait = camFallback = 0;
 		CamUpdate(0);
 	}
+#ifdef FYW_MEDIR
+	// O teste do convidado: cria a página só depois que as câmeras já entraram.
+	if (static int late = GI(L"web_tarde", 0); late && !--late) {
+		const std::wstring u = GS(L"app", L"web_tarde_url");
+		blog(LOG_INFO, "Teste: pagina %d, navegador %d", ItemAdd(IT_WEB, L"Teste", u), (int)webOn);
+	}
+#endif
 	// Ficou na imagem reduzida: volta para a melhor sozinha, em 5 segundos, 1 minuto e 5 minutos. Nunca no meio de live ou gravação.
 	bool busy = false;
 	for (int i = 0; i < O_COUNT; i++) busy |= i != O_CLIP && i != O_CLIPV && OutState(i);
@@ -3320,6 +3327,14 @@ bool EngineStart(HWND notify)
 	vi.scale_type = OBS_SCALE_BICUBIC;
 	ovi = vi;
 	if (obs_reset_video(&vi) != OBS_VIDEO_SUCCESS) return false;
+#ifdef _WIN32
+	// O Elgato Game Capture e outros programas de câmera trazem uma libcef própria. Se ela entrar antes, o nosso navegador não abre mais.
+	{
+		std::wstring cef = W(MotorDir() + "/core/obs-browser/libcef.dll");
+		for (auto &c : cef) if (c == L'/') c = L'\\';
+		if (!LoadLibraryExW(cef.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DEFAULT_DIRS | LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR)) blog(LOG_WARNING, "Belero: libcef nao carregou, erro %lu", GetLastError());
+	}
+#endif
 	for (const char *m : {"win-capture", "win-dshow", "win-wasapi", "obs-x264", "obs-nvenc", "obs-ffmpeg",
 			      "obs-outputs", "rtmp-services", "obs-filters", "obs-text", "image-source"})
 		Load(m);
