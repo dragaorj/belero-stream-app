@@ -936,24 +936,60 @@
   "v": "1.0.0",
   "data": "",
   "nome": {
-   "pt": "Belero Stream na Microsoft Store",
-   "en": "Belero Stream on the Microsoft Store"
+   "pt": "Login, atualização com um clique e modo ultra leve",
+   "en": "Sign-in, one-click updates and ultra light mode"
   },
   "novo": [
    {
-    "pt": "Baixe pela Microsoft Store, sem o aviso azul do Windows",
-    "en": "Get it from the Microsoft Store, without the blue Windows warning"
+    "pt": "Entre com o Google para pôr o seu nome e a sua foto no app",
+    "en": "Sign in with Google to put your name and photo in the app"
    },
    {
-    "pt": "Pela loja, as atualizações chegam sozinhas",
-    "en": "From the Store, updates arrive on their own"
+    "pt": "Atualize com um clique, dentro do app, sem baixar o instalador de novo",
+    "en": "Update with one click inside the app, with no installer to download again"
    },
    {
-    "pt": "Quem já usava o app abre a versão da loja com os mesmos ajustes",
-    "en": "If you already used the app, the Store version opens with the same settings"
+    "pt": "Modo ultra leve para PC fraco, em Geral: 720p a 30 quadros e só o essencial ligado",
+    "en": "Ultra light mode for slow PCs, in General: 720p at 30 fps with only the essentials on"
+   },
+   {
+    "pt": "Veja quantas pessoas estão assistindo em cada plataforma, ao lado do desempenho",
+    "en": "See how many people are watching on each platform, next to the performance bar"
+   },
+   {
+    "pt": "No intervalo, a tela fica escura e embaçada, e você escolhe quanto",
+    "en": "On a break, the screen gets dark and blurred, and you choose how much"
+   },
+   {
+    "pt": "Puxe o canto da prévia para deixar do tamanho que quiser",
+    "en": "Drag the corner of the preview to make it any size you like"
+   },
+   {
+    "pt": "Mande feedback direto do app",
+    "en": "Send feedback straight from the app"
    }
   ],
   "melhor": [
+   {
+    "pt": "Diga “clipa isso” a qualquer hora, sem chamar a Simone antes",
+    "en": "Say “clipa isso” at any time, without calling Simone first"
+   },
+   {
+    "pt": "A Simone responde mais rápido",
+    "en": "Simone answers faster"
+   },
+   {
+    "pt": "O menu da engrenagem já abre inteiro, e a prévia ficou maior",
+    "en": "The settings menu now opens in full, and the preview is bigger"
+   },
+   {
+    "pt": "As telas de ajuste têm um botão de voltar no topo",
+    "en": "Settings screens have a back button at the top"
+   },
+   {
+    "pt": "O botão de esconder o app na live fica sempre à vista e explica o que faz",
+    "en": "The button that hides the app on stream is always visible and explains itself"
+   },
    {
     "pt": "Menos ou mais botões numa chave ao lado do claro e escuro",
     "en": "Fewer or more buttons with a switch next to light and dark"
@@ -975,6 +1011,18 @@
    {
     "pt": "A webcam volta sozinha para a imagem inteira",
     "en": "The webcam goes back to the full picture on its own"
+   },
+   {
+    "pt": "A tela não pisca mais preto na live quando você mexe no app escondido",
+    "en": "The screen no longer flashes black on stream while you use the hidden app"
+   },
+   {
+    "pt": "O chat da sua conta da Twitch abre sozinho",
+    "en": "The chat of your Twitch account opens by itself"
+   },
+   {
+    "pt": "O menu do modo lento não fecha mais na hora em que abre",
+    "en": "The slow mode menu no longer closes the moment it opens"
    }
   ]
  }

@@ -458,7 +458,7 @@ void AppsApply()
 	for (auto &m : mixes) m.second.mus = -1;
 	for (auto &a : cfg.apps) mixes[a.exe].mus = a.mus;
 	Level();
-	sep = cfg.sepSnd;
+	sep = cfg.sepSnd && !cfg.ultra; // no ultra leve, o som do PC vem inteiro
 	for (auto &m : mixes) if (m.second.heard && m.first != WIN) {
 		bool has = false;
 		for (auto &a : cfg.apps) has |= a.exe == m.first;

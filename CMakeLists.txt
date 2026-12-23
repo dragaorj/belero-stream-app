@@ -21,11 +21,16 @@ target_compile_definitions(BeleroStream PRIVATE UNICODE _UNICODE NOMINMAX WIN32_
 target_compile_options(BeleroStream PRIVATE /utf-8 /W3 /wd4996 /EHsc /MP)
 target_link_libraries(BeleroStream PRIVATE "${CMAKE_SOURCE_DIR}/deps/lib/obs.lib"
   delayimp pdh psapi comdlg32 crypt32 dwmapi gdiplus ws2_32 ole32 shell32 shlwapi strmiids windowsapp)
+# O número do Belero Stream no login do Google. Fica num arquivo fora do repositório; sem ele, o botão não aparece.
+include("${CMAKE_SOURCE_DIR}/deps/google.cmake" OPTIONAL)
+if(GOOGLE_ID)
+  target_compile_definitions(BeleroStream PRIVATE GOOGLE_ID="${GOOGLE_ID}" GOOGLE_CHAVE="${GOOGLE_CHAVE}")
+endif()
 # obs.dll só é carregado depois que o app aponta para a pasta do OBS.
 target_link_options(BeleroStream PRIVATE /DELAYLOAD:obs.dll /MAP)
 
 # O OBS procura estes ajudantes ao lado do programa: clipes e codificação na placa de vídeo.
-foreach(helper obs-ffmpeg-mux obs-nvenc-test)
+foreach(helper obs-ffmpeg-mux obs-nvenc-test obs-amf-test obs-qsv-test)
   if(EXISTS "${OBS_DIR}/bin/64bit/${helper}.exe")
     add_custom_command(TARGET BeleroStream POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
       "${OBS_DIR}/bin/64bit/${helper}.exe" "$<TARGET_FILE_DIR:BeleroStream>")

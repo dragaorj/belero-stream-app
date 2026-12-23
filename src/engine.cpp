@@ -446,7 +446,7 @@ void LoadCfg()
 	cfg.oneUse = GI(L"um_consumo", 1);
 	cfg.one = GI(L"um_monitor", 0); cfg.oneCam = GI(L"um_webcam", 1); cfg.oneMini = GI(L"um_miniatura", 1); cfg.oneHide = GI(L"um_recolhida", 0);
 	cfg.guestLay = min(4, max(0, GI(L"convidados", 3))); cfg.guestBig = GI(L"convidado_destaque", -1);
-	cfg.me = GS(L"app", L"meu_nome"); cfg.hello = GI(L"saudacao", 0) != 0; cfg.lookWas = GI(L"tema_antes", -1); cfg.twFace = GI(L"foto_twitch", 1) != 0;
+	cfg.me = GS(L"app", L"meu_nome"); cfg.goName = GS(L"app", L"google_nome"); cfg.chanOff = GI(L"canal_fora", 0) != 0; cfg.hello = GI(L"saudacao", 0) != 0; cfg.lookWas = GI(L"tema_antes", -1); cfg.twFace = GI(L"foto_twitch", 1) != 0;
 	cfg.monName.clear();
 	for (int i = 0; i < 16; i++) {
 		const std::wstring q = std::to_wstring(i), a = GS(L"telas", (L"id" + q).c_str()), b = GS(L"telas", (L"nome" + q).c_str());
@@ -583,7 +583,7 @@ void LoadCfg()
 	cfg.camOn = GI(L"webcam", 0); cfg.micOn = GI(L"mic", 1); cfg.deskOn = GI(L"pc", 1);
 	cfg.denoise = GI(L"ruido", 1); cfg.cursor = GI(L"cursor", 1); cfg.fillScreen = GI(L"preencher", 0);
 	cfg.hideApp = GI(L"esconder", 0); cfg.clips = GI(L"clipes", 0);
-	cfg.pauseMute = GI(L"pausa_mudo", 1); cfg.pauseScreen = GI(L"pausa_fundo", 1); cfg.pauseKey = GI(L"pausa_tecla", 0); cfg.voice = GI(L"voz", 0); cfg.voiceTalk = GI(L"voz_fala", 1) != 0; cfg.voiceAi = GI(L"voz_ia", 0) != 0;
+	cfg.pauseMute = GI(L"pausa_mudo", 1); for (int i = 0; i < 4; i++) cfg.sideW[i] = max(0, GI((L"previa_lado" + std::to_wstring(i)).c_str(), 0)); cfg.ultra = GI(L"ultra_leve", 0) != 0; cfg.ultraWas = GS(L"app", L"ultra_antes"); cfg.verTell = GI(L"avisa_versao", 1) != 0; cfg.verWas = GS(L"app", L"versao"); cfg.pauseScreen = GI(L"pausa_fundo", 1); cfg.pauseDark = min(95, max(0, GI(L"pausa_escuro", 72))); cfg.pauseBlur = min(100, max(0, GI(L"pausa_embacado", 60))); cfg.pauseKey = GI(L"pausa_tecla", 0); cfg.voice = GI(L"voz", 0); cfg.voiceTalk = GI(L"voz_fala", 1) != 0; cfg.voiceAi = GI(L"voz_ia", 0) != 0;
 	cfg.volMic = min(100, GI(L"vol_mic", 100)) / 100.f;
 	for (int i = 0; i < 2; i++) { cfg.so[i] = {}; OptRead(L"app", L"som_ajuste" + std::to_wstring(i), cfg.so[i]); }
 	cfg.volDesk = min(100, GI(L"vol_pc", 100)) / 100.f;
@@ -669,7 +669,7 @@ static void CfgWrite2()
 	PI(L"grav_kbps", cfg.rBit); PI(L"grav_codec", cfg.rCodec); PI(L"grav_formato", cfg.rFmt); PI(L"grav_fps", cfg.rFps); PI(L"grav_dividir", cfg.rCut); PS(L"app", L"grav_pasta", cfg.recDir);
 	PI(L"um_consumo", cfg.oneUse); PI(L"um_monitor", cfg.one); PI(L"um_webcam", cfg.oneCam); PI(L"um_miniatura", cfg.oneMini); PI(L"um_recolhida", cfg.oneHide);
 	PI(L"convidados", cfg.guestLay); PI(L"convidado_destaque", cfg.guestBig);
-	PS(L"app", L"meu_nome", cfg.me); PI(L"saudacao", cfg.hello); PI(L"tema_antes", cfg.lookWas); PI(L"foto_twitch", cfg.twFace);
+	PS(L"app", L"meu_nome", cfg.me); PS(L"app", L"google_nome", cfg.goName); PI(L"canal_fora", cfg.chanOff); PI(L"saudacao", cfg.hello); PI(L"tema_antes", cfg.lookWas); PI(L"foto_twitch", cfg.twFace);
 	for (int i = 0; i < 16; i++) {
 		const std::wstring q = std::to_wstring(i);
 		const bool has = i < (int)cfg.monName.size();
@@ -772,7 +772,7 @@ static void CfgWrite2()
 	PI(L"um_na_live", cfg.showOne); PI(L"duas_versoes", cfg.both); PI(L"clipe_tempo", cfg.clipLen); PI(L"clipe_tecla", cfg.clipKey); PI(L"webcam", cfg.camOn);
 	PI(L"mic", cfg.micOn); PI(L"pc", cfg.deskOn); PI(L"ruido", cfg.denoise); PI(L"cursor", cfg.cursor);
 	PI(L"preencher", cfg.fillScreen); PI(L"esconder", cfg.hideApp); PI(L"clipes", cfg.clips);
-	PI(L"pausa_mudo", cfg.pauseMute); PI(L"pausa_fundo", cfg.pauseScreen); PI(L"pausa_tecla", cfg.pauseKey); PI(L"voz", cfg.voice); PI(L"voz_fala", cfg.voiceTalk); PI(L"voz_ia", cfg.voiceAi);
+	PI(L"pausa_mudo", cfg.pauseMute); for (int i = 0; i < 4; i++) PI((L"previa_lado" + std::to_wstring(i)).c_str(), cfg.sideW[i]); PI(L"ultra_leve", cfg.ultra); PS(L"app", L"ultra_antes", cfg.ultraWas); PI(L"avisa_versao", cfg.verTell); PS(L"app", L"versao", cfg.verWas); PI(L"pausa_fundo", cfg.pauseScreen); PI(L"pausa_escuro", cfg.pauseDark); PI(L"pausa_embacado", cfg.pauseBlur); PI(L"pausa_tecla", cfg.pauseKey); PI(L"voz", cfg.voice); PI(L"voz_fala", cfg.voiceTalk); PI(L"voz_ia", cfg.voiceAi);
 	for (int i = 0; i < 2; i++) PS(L"app", (L"som_ajuste" + std::to_wstring(i)).c_str(), OptText(cfg.so[i]));
 	PI(L"vol_mic", (int)(cfg.volMic * 100 + .5f)); PI(L"vol_pc", (int)(cfg.volDesk * 100 + .5f));
 	PS(L"app", L"camera", cfg.camId); PS(L"app", L"microfone", cfg.micId); PS(L"app", L"saida_som", cfg.deskId); PS(L"app", L"monitor", cfg.monId); PS(L"app", L"janela", cfg.winId);
@@ -1205,6 +1205,22 @@ static void FadeWatch()
 	if (!last.empty() && sets[0].sc && !studio) SceneFade();
 	last = now;
 }
+// Como o monitor é capturado. O jeito antigo (0) se desliga e religa quando uma janela escondida da live abre ou fecha, e quem
+// assiste vê a tela piscar preto. O novo (2) segue sem parar. No Windows 10 ele desenha uma borda amarela no monitor: lá, fica o antigo.
+static void MonHow(obs_data_t *d)
+{
+#ifdef _WIN32
+	static const int how = [] {
+#ifdef FYW_MEDIR
+		if (const wchar_t *p = _wgetenv(L"FYW_TELA")) return _wtoi(p);
+#endif
+		OSVERSIONINFOW v{sizeof v};
+		const auto f = (LONG(WINAPI *)(OSVERSIONINFOW *))GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "RtlGetVersion");
+		return f && !f(&v) && v.dwBuildNumber >= 22000 ? 2 : 0;
+	}();
+	obs_data_set_int(d, "method", how);
+#endif
+}
 static bool curOff; // a pessoa está mexendo no app, que não aparece na live: a setinha some junto
 void ApplyMonitor()
 {
@@ -1222,6 +1238,7 @@ void ApplyMonitor()
 	}
 	obs_data_t *d = obs_data_create();
 	obs_data_set_string(d, "monitor_id", Pick(2, cfg.monId).c_str());
+	MonHow(d);
 	obs_data_set_bool(d, "capture_cursor", false); // quem desenha é o filtro da setinha
 	obs_source_update(screen, d);
 	obs_data_release(d);
@@ -1707,7 +1724,7 @@ static void PauseLook(bool see)
 	};
 	if (back) {
 		obs_data_t *d = obs_data_create();
-		obs_data_set_int(d, "color", see ? abgr(0, 0x99) : abgr(pauseBg, 0xFF));
+		obs_data_set_int(d, "color", see ? abgr(0, (unsigned)min(255, max(0, cfg.pauseDark * 255 / 100))) : abgr(pauseBg, 0xFF));
 		obs_data_set_int(d, "width", BW);
 		obs_data_set_int(d, "height", BH);
 		obs_source_update(back, d);
@@ -1932,6 +1949,7 @@ static obs_data_t *ItemData(const Item &t)
 		obs_data_set_int(d, "priority", 2); // acha pelo programa, mesmo se o título mudar
 	} else if (t.type == IT_MON) {
 		obs_data_set_string(d, "monitor_id", v.c_str());
+		MonHow(d);
 	} else {
 		obs_data_set_string(d, "video_device_id", v.c_str());
 	}
@@ -2559,6 +2577,7 @@ static void Layout(int g)
 	if (!g) { liveSee = s; liveCam = cfg.camOn && cfg.scene < 2; }
 	if (studio) see = cfg.pauseScreen && liveSee;
 	PauseLook(see);
+	SoftSet((studio ? livePaused || paused : paused) && see ? cfg.pauseBlur : 0);
 	if ((cfg.camOn || cfg.camReady) && cam && !camWarm && !Resting()) {
 		camWarm = true;
 		CamUpdate(camFallback);
@@ -2805,7 +2824,18 @@ void ApplyAudio()
 	if (mic) {
 		obs_source_set_muted(mic, !cfg.micOn || (paused && cfg.pauseMute));
 		obs_fader_set_deflection(fMic, cfg.volMic);
-		if (noiseF) obs_source_set_enabled(noiseF, cfg.denoise);
+		if (noiseF) {
+			// Microfone mudo não precisa de limpeza. No ultra leve ela é a mais simples, que quase não gasta.
+			static int way = -1;
+			if (way != (int)cfg.ultra) {
+				way = cfg.ultra;
+				obs_data_t *q = obs_data_create();
+				obs_data_set_string(q, "method", way ? "speex" : "rnnoise");
+				obs_source_update(noiseF, q);
+				obs_data_release(q);
+			}
+			obs_source_set_enabled(noiseF, cfg.denoise && !obs_source_muted(mic));
+		}
 		AudioFrom(mic, cfg.micId);
 	}
 	if (desk) {
@@ -3294,6 +3324,18 @@ void EngineTick()
 	}
 }
 
+static bool HasEncoder(const char *want);
+static void DisplayPace(void *, float);
+// O modo ultra leve monta a imagem 30 vezes por segundo e já entrega em 720p; o normal, 60 vezes em 1080p.
+static void VideoSize(obs_video_info &v)
+{
+	v.fps_num = cfg.ultra ? 30 : 60;
+	v.output_width = cfg.ultra ? 1280 : BW;
+	v.output_height = cfg.ultra ? 720 : BH;
+#ifndef _WIN32
+	if (const char *q = getenv("BELERO_QUADROS")) v.fps_num = min((int)v.fps_num, max(5, atoi(q))); // máquina de teste sem placa de vídeo
+#endif
+}
 bool EngineStart(HWND notify)
 {
 	wnd = notify;
@@ -3313,18 +3355,18 @@ bool EngineStart(HWND notify)
 #else
 	vi.graphics_module = PxGraficos();
 #endif
-	vi.fps_num = 60;
-#ifndef _WIN32
-	if (const char *q = getenv("BELERO_QUADROS")) vi.fps_num = min(60, max(5, atoi(q))); // máquina de teste sem placa de vídeo
-#endif
 	vi.fps_den = 1;
-	vi.base_width = vi.output_width = BW;
-	vi.base_height = vi.output_height = BH;
+	vi.base_width = BW;
+	vi.base_height = BH;
+	VideoSize(vi);
 	vi.output_format = VIDEO_FORMAT_NV12;
 	vi.gpu_conversion = true;
 	vi.colorspace = VIDEO_CS_709;
 	vi.range = VIDEO_RANGE_PARTIAL;
 	vi.scale_type = OBS_SCALE_BICUBIC;
+#ifdef FYW_MEDIR
+	if (_wgetenv(L"FYW_AMD")) vi.adapter = _wtoi(_wgetenv(L"FYW_AMD"));
+#endif
 	ovi = vi;
 	if (obs_reset_video(&vi) != OBS_VIDEO_SUCCESS) return false;
 #ifdef _WIN32
@@ -3338,6 +3380,9 @@ bool EngineStart(HWND notify)
 	for (const char *m : {"win-capture", "win-dshow", "win-wasapi", "obs-x264", "obs-nvenc", "obs-ffmpeg",
 			      "obs-outputs", "rtmp-services", "obs-filters", "obs-text", "image-source"})
 		Load(m);
+#ifdef _WIN32
+	if (!HasEncoder("obs_nvenc_h264_tex")) Load("obs-qsv11"); // sem NVIDIA: a placa da Intel também codifica. A da AMD já vem no obs-ffmpeg
+#endif
 	LoadWeb();
 	if (!InPackage()) LoadPlugins(); // a Microsoft Store não aceita código de fora do pacote
 	obs_post_load_modules();
@@ -3349,6 +3394,7 @@ bool EngineStart(HWND notify)
 	}, nullptr);
 	RegisterCursor();
 	RegisterPedal();
+	RegisterTroca();
 	for (int i = 0; i < 2; i++) {
 		screens[i] = obs_source_create("monitor_capture", i ? "Tela 2" : "Tela", nullptr, nullptr);
 #ifdef FYW_MEDIR
@@ -3366,6 +3412,8 @@ bool EngineStart(HWND notify)
 #endif
 		CursorOn(screens[i]);
 		wins[i] = obs_source_create("window_capture", i ? "Janela 2" : "Janela", nullptr, nullptr);
+		SoftAdd(screens[i]);
+		SoftAdd(wins[i]);
 	}
 	screen = screens[0];
 	winS = wins[0];
@@ -3444,7 +3492,7 @@ bool EngineStart(HWND notify)
 		maskF = obs_source_create_private("mask_filter_v2", "Forma", nullptr);
 		RegisterBack();
 		RegisterMusic();
-		RegisterTroca();
+		// já registrado mais cedo, antes das telas
 		backF = obs_source_create_private("fyw_fundo", "Fundo", nullptr);
 		if (backF) { obs_source_filter_add(cam, backF); obs_source_set_enabled(backF, cfg.bgMode != 0); }
 		RegisterNitido();
@@ -3541,6 +3589,7 @@ bool EngineStart(HWND notify)
 	ballWnd = notify;
 	AppsStart(desk);
 	obs_add_main_rendered_callback(BallFrame, nullptr);
+	obs_add_tick_callback(DisplayPace, nullptr);
 	RegisterCounter();
 	SndApply(-1);
 	SndApply(-2);
@@ -4049,6 +4098,18 @@ void DisplayResize(int k, int w, int h)
 {
 	if (display[k]) obs_display_resize(display[k], max(w, 1), max(h, 1));
 }
+// No ultra leve, a prévia mostra 10 quadros por segundo. A live e a gravação continuam em 30.
+static std::atomic<bool> dispOn[7];
+static void DisplayPace(void *, float)
+{
+	static int n;
+	static bool was;
+	const bool slow = cfg.ultra;
+	if (!slow && !was) return;
+	was = slow;
+	n = (n + 1) % 3;
+	for (int k = 0; k < 7; k++) if (display[k] && dispOn[k]) obs_display_set_enabled(display[k], !slow || !n || drawn[k] < 3);
+}
 void DisplayShow(int k, bool on)
 {
 	static bool cur[7];
@@ -4056,6 +4117,7 @@ void DisplayShow(int k, bool on)
 	cur[k] = on;
 	drawn[k] = 0;
 	shownAt[k] = GetTickCount64();
+	dispOn[k] = on;
 	obs_display_set_enabled(display[k], on);
 	if (k != 1 && k != 5) return;
 	if (on) obs_source_inc_showing(obs_scene_get_source(sets[1].sc));
@@ -4095,9 +4157,23 @@ static bool HasEncoder(const char *want)
 	return false;
 #endif
 }
-static bool UseNvenc() { return !forceX264 && cfg.aEnc != 2 && HasEncoder("obs_nvenc_h264_tex"); }
+#ifdef FYW_MEDIR
+static bool TestAmd() { return _wgetenv(L"FYW_AMD") != nullptr; } // nos testes, como se só houvesse a placa da AMD
+#else
+static bool TestAmd() { return false; }
+#endif
+static bool UseNvenc() { return !TestAmd() && !forceX264 && cfg.aEnc != 2 && HasEncoder("obs_nvenc_h264_tex"); }
+// A placa de vídeo faz o trabalho pesado, seja NVIDIA, AMD ou Intel. Sem nenhuma, fica com o processador.
+const char *HwEncoder()
+{
+	if (UseNvenc()) return "obs_nvenc_h264_tex";
+#ifdef _WIN32
+	if (!forceX264 && cfg.aEnc != 2) for (const char *q : {"h264_texture_amf", "obs_qsv11_v2"}) if (HasEncoder(q)) return q;
+#endif
+	return nullptr;
+}
 bool HasCodec(int c) { return c == 0 || HasEncoder(c == 1 ? "obs_nvenc_hevc_tex" : "obs_nvenc_av1_tex"); }
-std::wstring EncoderName() { return UseNvenc() ? L"placa de vídeo" : L"processador"; }
+std::wstring EncoderName() { return HwEncoder() ? L"placa de vídeo" : L"processador"; }
 
 static obs_encoder_t *vencRV; // arquivos em pé, com a qualidade da gravação
 static video_t *vidV;
@@ -4145,19 +4221,21 @@ static void FreeEncoders()
 Qual LiveQual()
 {
 	static const Qual Q[] = {{720, 30, 3000}, {720, 60, 4500}, {1080, 60, 6000}};
+	if (cfg.ultra) return Q[0];
 	if (cfg.quality < 3) return Q[cfg.quality];
 	static const int RES[] = {720, 1080, 900, 480, 1440, 2160};
 	return {RES[cfg.cRes], cfg.cFps ? 60 : 30, min(60000, max(500, cfg.cBit))};
 }
 Qual RecQual()
 {
-	if (!cfg.recQ) return LiveQual();
+	if (!cfg.recQ || cfg.ultra) return LiveQual();
 	static const int H[] = {1080, 1440, 2160};
 	static const float F[] = {1, 1.75f, 3};
 	int b = cfg.recQ == 3 ? cfg.rBit : (int)((cfg.recQ == 1 ? 20000 : 40000) * F[cfg.rRes]);
 	return {H[cfg.rRes], cfg.rFps ? 60 : 30, b};
 }
 // Desenha a cena de novo no tamanho grande. Como cada peça sai do original, um monitor 4K fica 4K no arquivo.
+static int RecQ() { return cfg.ultra ? 0 : cfg.recQ; } // no ultra leve, live e gravação dividem o mesmo codificador
 static void RegisterBig()
 {
 	obs_source_info i{};
@@ -4199,6 +4277,8 @@ static video_t *BigVideo(int h, int live)
 static obs_encoder_t *MakeVideo(const char *name, video_t *video, bool up, Qual q, bool file)
 {
 	bool nv = UseNvenc();
+	const char *hw = HwEncoder();
+	const bool amd = hw && strstr(hw, "amf"), intel = hw && strstr(hw, "qsv");
 	int codec = file && nv && !forceX264 && HasCodec(cfg.rCodec) ? cfg.rCodec : 0;
 	obs_data_t *v = obs_data_create();
 	// Live pede taxa fixa; arquivo no PC pode variar e gastar só o que precisa.
@@ -4206,28 +4286,29 @@ static obs_encoder_t *MakeVideo(const char *name, video_t *video, bool up, Qual 
 	obs_data_set_int(v, "bitrate", q.kbps);
 	obs_data_set_int(v, "max_bitrate", q.kbps * 3 / 2);
 	obs_data_set_int(v, "keyint_sec", cfg.aKey);
-	int bf = cfg.aProf == 2 && !codec ? 0 : cfg.aBf; // o perfil simples não aceita quadros B
+	int bf = cfg.ultra || (cfg.aProf == 2 && !codec) ? 0 : cfg.aBf; // o perfil simples não aceita quadros B
 	obs_data_set_int(v, "bf", bf);
-	if (!nv) obs_data_set_string(v, "x264opts", ("bframes=" + std::to_string(bf)).c_str());
 	static const char *PX[] = {"ultrafast", "superfast", "veryfast", "faster", "veryfast", "fast", "medium"}, *PF[] = {"high", "main", "baseline"};
 	// Clipes e gravação têm taxa alta de sobra: com menos trabalho por quadro a imagem fica igual, e a placa de vídeo fica livre para o resto do PC.
 	const bool calm = file && nv && cfg.aPreset <= 4;
-	const int ps = calm ? min(cfg.aPreset, 1) : cfg.aPreset;
-	if (calm) { obs_data_set_string(v, "multipass", "disabled"); obs_data_set_bool(v, "lookahead", false); }
-	obs_data_set_string(v, "preset", nv ? ("p" + std::to_string(ps + 1)).c_str() : PX[cfg.aPreset]);
+	const int ps = calm || cfg.ultra ? min(cfg.aPreset, 1) : cfg.aPreset;
+	if (calm || (cfg.ultra && nv)) { obs_data_set_string(v, "multipass", "disabled"); obs_data_set_bool(v, "lookahead", false); }
+	if (!hw) obs_data_set_string(v, "x264opts", ("bframes=" + std::to_string(bf)).c_str());
+	if (intel) { obs_data_set_string(v, "target_usage", ("TU" + std::to_string(7 - ps)).c_str()); obs_data_set_int(v, "bframes", bf); }
+	else obs_data_set_string(v, "preset", nv ? ("p" + std::to_string(ps + 1)).c_str() : amd ? (ps < 2 ? "speed" : ps < 5 ? "balanced" : "quality") : PX[ps]);
 	if (!codec) obs_data_set_string(v, "profile", PF[cfg.aProf]);
 	static const char *NV[] = {"obs_nvenc_h264_tex", "obs_nvenc_hevc_tex", "obs_nvenc_av1_tex"};
-	obs_encoder_t *e = obs_video_encoder_create(nv ? NV[codec] : "obs_x264", name, v, nullptr);
+	obs_encoder_t *e = obs_video_encoder_create(nv ? NV[codec] : hw ? hw : "obs_x264", name, v, nullptr);
 	obs_data_release(v);
 	if (!e) return nullptr;
-	if (q.h < BH) {
+	if (q.h < BH && !(video == obs_get_video() && (int)ovi.output_height == q.h)) {
 		int b = q.h, a = b * 16 / 9;
 		obs_encoder_set_scaled_size(e, up ? b : a, up ? a : b);
 		static const obs_scale_type SC[] = {OBS_SCALE_BILINEAR, OBS_SCALE_BICUBIC, OBS_SCALE_LANCZOS};
 		obs_encoder_set_gpu_scale_type(e, SC[cfg.aScale]);
 	}
 	obs_encoder_set_video(e, video);
-	if (q.fps == 30) obs_encoder_set_frame_rate_divisor(e, 2);
+	if (q.fps == 30 && ovi.fps_num > 30) obs_encoder_set_frame_rate_divisor(e, 2);
 	return e;
 }
 static bool Encoders()
@@ -4239,7 +4320,7 @@ static bool Encoders()
 		venc = MakeVideo("Vídeo", v ? v : obs_get_video(), false, q, false);
 	}
 	// Gravação e clipes têm qualidade própria, bem acima da live.
-	if (!vencR && cfg.recQ) {
+	if (!vencR && RecQ()) {
 		Qual q = RecQual();
 		video_t *v = q.h > BH ? BigVideo(q.h, 0) : nullptr;
 		if (q.h > BH && !v) q.h = BH;
@@ -4291,7 +4372,7 @@ static bool Vertical()
 }
 static bool VerticalFile()
 {
-	if (!cfg.recQ) return Vertical();
+	if (!RecQ()) return Vertical();
 	if (!vencRV && VertView()) vencRV = MakeVideo("Vídeo em pé do arquivo", vidV, true, {BH, cfg.rFps ? 60 : 30, min(RecQual().kbps, 40000)}, true);
 	return vencRV != nullptr;
 }
@@ -4300,6 +4381,19 @@ bool EncoderBusy()
 	for (auto &o : outs)
 		if (o.out) return true;
 	return false;
+}
+bool VideoRedo()
+{
+	if (EncoderBusy()) return false;
+	FreeEncoders();
+	obs_video_info v = ovi;
+	VideoSize(v);
+	if (v.fps_num == ovi.fps_num && v.output_height == ovi.output_height) return true;
+	int r = obs_reset_video(&v);
+	if (r == OBS_VIDEO_CURRENTLY_ACTIVE) return false;
+	if (r == OBS_VIDEO_SUCCESS) ovi = v;
+	else { blog(LOG_WARNING, "Belero: a imagem nao mudou (%d)", r); obs_reset_video(&ovi); }
+	return true;
 }
 void OutputEnded(int i)
 {
@@ -4403,7 +4497,7 @@ static bool Begin(int i, const char *type, obs_data_t *settings, obs_service_t *
 		}
 		FreeEncoders();
 		// A placa de vídeo recusou: tenta de novo pelo processador.
-		if (EncoderBusy() || !UseNvenc()) break;
+		if (EncoderBusy() || !HwEncoder()) break;
 		forceX264 = true;
 	}
 	if (svc) obs_service_release(svc);
@@ -4599,6 +4693,7 @@ void EngineStop()
 	while (cutting) Sleep(20); // ainda conectava quando mandaram encerrar
 	// O motor desenha em outra linha de execução: para de desenhar antes de soltar a webcam.
 	BallSet(false, 0, 0);
+	obs_remove_tick_callback(DisplayPace, nullptr);
 	obs_remove_main_rendered_callback(BallFrame, nullptr);
 	while (!plays.empty()) PlayDrop(plays.begin(), false);
 	while (!vus.empty()) VuDrop(vus.begin()->first);
@@ -4619,6 +4714,7 @@ void EngineStop()
 		obs_fader_destroy(fMic);
 		obs_fader_destroy(fDesk);
 	}
+	SoftEnd();
 	for (obs_source_t *s : {countF, maskF, bigF, backF, colorF, sharpF, greenF, noiseF, duckF, maskE, camE, screens[0], screens[1], wins[0], wins[1], cam, mic, desk, text, back, titleS, clockS, chatS})
 		if (s) obs_source_release(s);
 	// A cena também fica presa ao "canvas" do OBS; sem o remove, ela só seria solta no desligamento.
@@ -4971,7 +5067,7 @@ bool StudioRead(const std::wstring &id, Past &p)
 		}
 	}
 	n.monName = cfg.monName; n.lang = cfg.lang; n.recDir = cfg.recDir; n.channel = cfg.channel; n.twUser = cfg.twUser; n.twPass = cfg.twPass; for (int i = 0; i < 4; i++) n.link[i] = cfg.link[i];
-	n.one = cfg.one; n.oneX = cfg.oneX; n.oneY = cfg.oneY; n.oneW = cfg.oneW; n.me = cfg.me; n.oneBlock = cfg.oneBlock; n.barDock = cfg.barDock; n.dockX = cfg.dockX; n.dockT = cfg.dockT; n.barRes = cfg.barRes; n.blkX = cfg.blkX; n.blkY = cfg.blkY; n.blkS = cfg.blkS; n.tray = cfg.tray;
+	n.one = cfg.one; n.oneX = cfg.oneX; n.oneY = cfg.oneY; n.oneW = cfg.oneW; n.me = cfg.me; n.goName = cfg.goName; n.chanOff = cfg.chanOff; n.oneBlock = cfg.oneBlock; n.barDock = cfg.barDock; n.dockX = cfg.dockX; n.dockT = cfg.dockT; n.barRes = cfg.barRes; n.blkX = cfg.blkX; n.blkY = cfg.blkY; n.blkS = cfg.blkS; n.tray = cfg.tray;
 	n.studio = id;
 	{
 		// Os temas da pessoa são do app, e não do estúdio. Dele só vem o que ele está usando, quando não está mais na lista.

@@ -174,7 +174,8 @@ static void TourDraw()
 	static const wchar_t *PIC[] = {L"", L"\uE8A9", L"\uE7B3", L"\uE767", L"\uE774", L"\uE713", L"\uE93E"};
 	const float ix = first ? 24.f : 92.f; // onde o texto começa: ao lado da bolinha com o desenho
 	const float w = min(first ? 440.f : 400.f, CW - 32), th = TextH(Tr(TOUR[tour].s), w - ix - 24, 15, REG), ex = tour == 4 && cfg.twUser.empty() ? 60.f : 0.f;
-	const float h = first ? 96 + 36 + th + 22 + 48 + 22 : 24 + 28 + th + ex + 18 + 40 + 14;
+	const bool goo = first && GoReady() && cfg.goName.empty(); // na primeira tela dá para entrar já, sem ser obrigatório
+	const float h = first ? 96 + 36 + th + 22 + 48 + 22 + (goo ? 60 : 0) : 24 + 28 + th + ex + 18 + 40 + 14;
 	// O cartão fica do lado que tem lugar. nib: de que lado sai o bico.
 	int nib = -1;
 	RectF c(mx - w / 2, my - h / 2, w, h);
@@ -218,6 +219,7 @@ static void TourDraw()
 		y += 70;
 		Txt(TOUR[tour].t, RectF(c.X + 24, y, w - 48, 30), 24, SEMI, M().text);
 		Txt(TOUR[tour].s, RectF(c.X + 24, y + 36, w - 48, th + 6), 15, REG, M().soft, 0, true);
+		if (goo) GoogleButton(L"tgoo", RectF(c.X + 24, y + 36 + th + 18, w - 48, 46));
 		const float by = c.GetBottom() - 22 - 48, gw = max(118.f, TextW(go, 15, SEMI) + 44);
 const RectF gb(c.GetRight() - 24 - gw, by, gw, 48);
 		{

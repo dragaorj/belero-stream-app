@@ -20,7 +20,7 @@ Sim, sem pagar nada, inclusive em live que dá dinheiro.
 | Peça | Para quê | Licença |
 |---|---|---|
 | libobs, do projeto OBS | cenas, live e gravação | GPL 2 ou posterior |
-| obs-ffmpeg-mux e obs-nvenc-test, do OBS | clipes, gravação e codificação na placa de vídeo | GPL 2 ou posterior |
+| obs-ffmpeg-mux, obs-nvenc-test, obs-amf-test e obs-qsv-test, do OBS | clipes, gravação e codificação na placa de vídeo | GPL 2 ou posterior |
 | MediaPipe Selfie Segmentation, do Google | fundo da webcam, modelo leve | Apache 2.0 |
 | Robust Video Matting (rvm_mobilenetv3_fp32.onnx, v1.0.0), de Peter Lin e outros, github.com/PeterL1n/RobustVideoMatting | fundo da webcam, modelo de vídeo | GPL 3 |
 | Método do FidelityFX Super Resolution 1.0, © 2021 Advanced Micro Devices, escrito de novo em src/nitido.cpp | webcam melhorada para 4K | MIT |
@@ -51,6 +51,7 @@ O instalador leva o motor do OBS Studio 33.0.3 sem nenhuma mudança, para ningu�
 | OBS Studio 33.0.3 (libobs e plugins) | cenas, live e gravação | GPL 2 ou posterior | https://github.com/obsproject/obs-studio |
 | FFmpeg | vídeo e som | LGPL 2.1 / GPL 2 ou posterior | https://ffmpeg.org |
 | libaom, libvpx, SVT-AV1, Opus, Ogg, Vorbis e Theora, dentro do FFmpeg | formatos de vídeo e som | BSD | https://github.com/obsproject/obs-deps |
+| AMF, da AMD, e libvpl, da Intel, dentro dos plugins do OBS | codificação nas placas AMD e Intel | MIT | https://github.com/GPUOpen-LibrariesAndSDKs/AMF e https://github.com/intel/libvpl |
 | x264 | codificação de vídeo no processador | GPL 2 ou posterior | https://www.videolan.org/developers/x264.html |
 | Qt 6 | janelas das fontes de navegador | LGPL 3 | https://code.qt.io |
 | CEF e Chromium | fonte de navegador | BSD 3 cláusulas | https://github.com/chromiumembedded/cef |

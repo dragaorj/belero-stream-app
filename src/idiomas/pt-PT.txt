@@ -1512,3 +1512,49 @@
 1512|Todos os botões. Clique para deixar só os principais.
 1513|Um monitor está ligado: ao minimizar, fica a barrinha. Clique para desligar.
 1514|O navegador interno não abriu. Feche e volte a abrir o Belero Stream.
+1515|Iniciar sessão com o Google
+1516|Sair do Google
+1517|Entraste com o Google.
+1518|Saíste do Google.
+1519|O Google não respondeu. Tenta de novo.
+1520|A entrada demorou demasiado. Tenta de novo.
+1521|Continua no navegador que abriu.
+1522|Pronto! Podes fechar este separador e voltar ao Belero Stream.
+1523|720p a 30 fotogramas, sem animação, clipes nem Simone. Desliga e tudo volta.
+1524|A atualização não abriu. Tenta de novo.
+1525|A abrir a versão nova…
+1526|Carrega em Pausar agora para ver como fica.
+1527|Atualizar
+1528|Atualizar agora
+1529|Avisar quando sair uma versão nova
+1530|A transferir…
+1531|Belero Stream atualizado para a versão
+1532|Belero escondido na live
+1533|Diz “clipa isso” a qualquer hora. Para o resto, chama: “Simone, pausa a live”.
+1534|Desfocar
+1535|Esconder o Belero na live
+1536|Já transferi. Termina a live ou a gravação para atualizar.
+1537|Enviar feedback
+1538|Paga-me um café
+1539|Modo ultraleve
+1540|Modo ultraleve desligado. Tudo voltou como estava.
+1541|Modo ultraleve ligado.
+1542|Não consegui procurar agora. Tenta de novo daqui a pouco.
+1543|O Belero Stream é grátis. Se quiseres ajudar, paga um café.
+1544|A app fecha, atualiza e abre de novo. Os teus ajustes ficam.
+1545|A transferência não terminou. Tenta de novo.
+1546|O modo ultraleve usa 720p a 30 fotogramas. Desliga em Geral para mudar.
+1547|PC lento
+1548|A procurar…
+1549|Procurar atualização
+1550|Puxa para mudar o tamanho da pré-visualização. O botão direito volta ao automático.
+1551|Quem assiste não vê esta janela. Clica para mostrar.
+1552|Quem assiste vê esta janela quando o ecrã dela está na live. Clica para esconder.
+1553|Saiu a versão
+1554|Tamanho da pré-visualização
+1555|Há uma versão nova. Clica para ver.
+1556|Termina a live ou a gravação para atualizar.
+1557|Termina a live ou a gravação para mudar.
+1558|Ver o que mudou
+1559|Já tens a versão mais recente.
+1560|Voltar ao automático

@@ -1512,3 +1512,49 @@
 1512|Minden gomb. Kattints, hogy csak a fontosak maradjanak.
 1513|Az egy monitor mód be van kapcsolva: kis méretnél a kis sáv marad. Kattints a kikapcsoláshoz.
 1514|A beépített böngésző nem nyílt meg. Zárd be, majd nyisd meg újra a Belero Streamet.
+1515|Bejelentkezés Google-fiókkal
+1516|Kijelentkezés a Google-ból
+1517|Bejelentkeztél a Google-fiókoddal.
+1518|Kijelentkeztél a Google-ból.
+1519|A Google nem válaszolt. Próbáld újra.
+1520|A bejelentkezés túl sokáig tartott. Próbáld újra.
+1521|Folytasd a megnyílt böngészőben.
+1522|Kész! Bezárhatod ezt a lapot, és visszatérhetsz a Belero Streamhez.
+1523|720p, 30 képkocka, animációk, klipek és Simone nélkül. Kapcsold ki, és minden visszajön.
+1524|A frissítés nem nyílt meg. Próbáld újra.
+1525|Új verzió megnyitása…
+1526|Nyomd meg a Szünet most gombot, és meglátod, milyen.
+1527|Frissítés
+1528|Frissítés most
+1529|Szóljon, ha új verzió jön
+1530|Letöltés…
+1531|Belero Stream frissítve erre a verzióra:
+1532|A Belero rejtve van az élőben
+1533|Mondd bármikor: “clipa isso”. A többihez szólítsd meg: “Simone, pausa a live”.
+1534|Elmosás
+1535|Belero elrejtése az élőben
+1536|Már letöltve. A frissítéshez fejezd be az élőt vagy a felvételt.
+1537|Visszajelzés küldése
+1538|Hívj meg egy kávéra
+1539|Ultrakönnyű mód
+1540|Ultrakönnyű mód kikapcsolva. Minden olyan, mint előtte.
+1541|Ultrakönnyű mód bekapcsolva.
+1542|Most nem sikerült ellenőrizni. Próbáld újra kicsit később.
+1543|A Belero Stream ingyenes. Ha segítenél, hívj meg egy kávéra.
+1544|Az app bezárul, frissül és újra megnyílik. A beállításaid megmaradnak.
+1545|A letöltés nem fejeződött be. Próbáld újra.
+1546|Az ultrakönnyű mód 720p-t és 30 képkockát használ. A módosításhoz kapcsold ki az Általános részben.
+1547|Gyenge gép
+1548|Keresés…
+1549|Frissítés keresése
+1550|Húzd az előnézet átméretezéséhez. A jobb gomb visszaállítja automatikusra.
+1551|A nézők nem látják ezt az ablakot. Kattints a megjelenítéshez.
+1552|A nézők látják ezt az ablakot, ha a képernyője az élőben van. Kattints az elrejtéshez.
+1553|Új verzió:
+1554|Előnézet mérete
+1555|Van új verzió. Kattints a megtekintéshez.
+1556|A frissítéshez fejezd be az élőt vagy a felvételt.
+1557|A módosításhoz fejezd be az élőt vagy a felvételt.
+1558|Újdonságok megnézése
+1559|Már a legújabb verziód van.
+1560|Vissza automatikusra

@@ -1512,3 +1512,49 @@
 1512|Todos los botones. Haz clic para dejar solo los principales.
 1513|Un monitor está activado: al minimizar queda la barrita. Haz clic para desactivarlo.
 1514|El navegador interno no se abrió. Cierra y vuelve a abrir Belero Stream.
+1515|Iniciar sesión con Google
+1516|Salir de Google
+1517|Entraste con Google.
+1518|Saliste de Google.
+1519|Google no respondió. Inténtalo de nuevo.
+1520|La entrada tardó demasiado. Inténtalo de nuevo.
+1521|Continúa en el navegador que se abrió.
+1522|¡Listo! Puedes cerrar esta pestaña y volver a Belero Stream.
+1523|720p a 30 fps, sin animaciones, clips ni Simone. Desactívalo y todo vuelve.
+1524|La actualización no se abrió. Inténtalo de nuevo.
+1525|Abriendo la versión nueva…
+1526|Pulsa Pausar ahora para ver cómo queda.
+1527|Actualizar
+1528|Actualizar ahora
+1529|Avisar cuando salga una versión nueva
+1530|Descargando…
+1531|Belero Stream actualizado a la versión
+1532|Belero oculto en el directo
+1533|Di “clipa isso” en cualquier momento. Para lo demás, llámala: “Simone, pausa a live”.
+1534|Desenfocar
+1535|Ocultar Belero en el directo
+1536|Ya está descargada. Termina el directo o la grabación para actualizar.
+1537|Enviar comentarios
+1538|Invítame a un café
+1539|Modo ultraligero
+1540|Modo ultraligero desactivado. Todo volvió a como estaba.
+1541|Modo ultraligero activado.
+1542|No pude buscar ahora. Inténtalo de nuevo en un momento.
+1543|Belero Stream es gratis. Si quieres ayudar, invítame a un café.
+1544|La app se cierra, se actualiza y se abre de nuevo. Tus ajustes se conservan.
+1545|La descarga no terminó. Inténtalo de nuevo.
+1546|El modo ultraligero usa 720p a 30 fps. Desactívalo en General para cambiarlo.
+1547|PC lento
+1548|Buscando…
+1549|Buscar actualización
+1550|Arrastra para cambiar el tamaño de la vista previa. El botón derecho vuelve al automático.
+1551|Quien mira no ve esta ventana. Haz clic para mostrarla.
+1552|Quien mira ve esta ventana cuando su pantalla está en el directo. Haz clic para ocultarla.
+1553|Salió la versión
+1554|Tamaño de la vista previa
+1555|Hay una versión nueva. Haz clic para verla.
+1556|Termina el directo o la grabación para actualizar.
+1557|Termina el directo o la grabación para cambiarlo.
+1558|Ver qué cambió
+1559|Ya tienes la versión más nueva.
+1560|Volver al automático

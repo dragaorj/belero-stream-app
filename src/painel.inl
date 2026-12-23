@@ -10,6 +10,15 @@ static int dashSel = -1, dashTw = -1, dashFol = -1, dashMet, dashSpan;
 static float selA, selB; // período escolhido no gráfico, em segundos
 static RectF dashR[8];
 static int DashView() { const int y = NumGet().ytView; return dashTw < 0 && y < 0 ? -1 : max(0, dashTw) + max(0, y); }
+// Quantas pessoas em cada plataforma. -1: ela não informa, ou a conta ainda não foi ligada.
+static int ViewOf(int p)
+{
+#ifdef FYW_MEDIR
+	if (const wchar_t *g = _wgetenv(L"FYW_GENTE")) { for (int i = 0; i < p && g; i++) if ((g = wcschr(g, L','))) g++; return g ? _wtoi(g) : -1; }
+#endif
+	return p == P_TWITCH ? dashTw : p == P_YOUTUBE ? NumGet().ytView : -1;
+}
+static void ViewLink() { dashLink = true; Go(PG_DASH); }
 static std::wstring LogDir() { std::wstring d = dataDir + L"\\lives"; CreateDirectoryW(d.c_str(), nullptr); return d; }
 static bool FolShown();
 static std::wstring Num(long long n)
@@ -127,6 +136,7 @@ static void DashTick()
 	if (liveSince && liveSince != was) {
 		was = liveSince;
 		test = liveTest;
+		if (!test) ChatAuto();
 		logNow = {};
 		logNow.a = _time64(nullptr);
 		logNow.title = cfg.title;

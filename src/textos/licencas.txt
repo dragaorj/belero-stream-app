@@ -3,7 +3,7 @@
 O Belero Stream é um programa livre, sob a GNU GPL, versão 3. Estas são as peças de outras pessoas que ele usa.
 ## Motor e vídeo
 - libobs, do projeto OBS: cenas, live e gravação. GPL 2 ou posterior.
-- obs-ffmpeg-mux e obs-nvenc-test, do projeto OBS: clipes, gravação e codificação. GPL 2 ou posterior.
+- obs-ffmpeg-mux, obs-nvenc-test, obs-amf-test e obs-qsv-test, do projeto OBS: clipes, gravação e codificação. GPL 2 ou posterior.
 - Método do FidelityFX Super Resolution 1.0, © 2021 Advanced Micro Devices: nitidez da webcam. MIT.
 ## Fundo da webcam
 - MediaPipe Selfie Segmentation, do Google. Apache 2.0.

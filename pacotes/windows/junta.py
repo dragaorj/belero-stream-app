@@ -8,12 +8,12 @@ def pasta(de, para, fora=('.pdb', '.map')):
     for f in de.rglob('*'):
         if f.is_file() and f.suffix.lower() not in fora and 'virtualcam' not in f.name: # a câmera virtual pede administrador, e o app não usa
             leva(f, para / f.relative_to(de))
-for n in ('BeleroStream.exe', 'obs-ffmpeg-mux.exe', 'obs-nvenc-test.exe'): leva(app / n, sai / n)
+for n in ('BeleroStream.exe', 'obs-ffmpeg-mux.exe', 'obs-nvenc-test.exe', 'obs-amf-test.exe', 'obs-qsv-test.exe'): leva(app / n, sai / n)
 pasta(app / 'simone', sai / 'simone')
 M = sai / 'motor'
 for n in '''obs obs-frontend-api libobs-d3d11 libobs-winrt w32-pthreads zlib avcodec-62 avdevice-62 avfilter-11 avformat-62 avutil-60
             swresample-6 swscale-9 libx264-164 librist srt libcurl Qt6Core Qt6Gui Qt6Widgets'''.split(): leva(obs / f'bin/64bit/{n}.dll', M / f'bin/64bit/{n}.dll')
-for n in '''win-capture win-dshow win-wasapi obs-x264 obs-nvenc obs-ffmpeg obs-outputs rtmp-services obs-filters obs-text
+for n in '''win-capture win-dshow win-wasapi obs-x264 obs-nvenc obs-qsv11 obs-ffmpeg obs-outputs rtmp-services obs-filters obs-text
             image-source obs-browser'''.split(): pasta(obs / 'core' / n, M / 'core' / n)
 pasta(obs / 'data/libobs', M / 'data/libobs')
 for n in ('msvcp140', 'msvcp140_1', 'msvcp140_2', 'vcruntime140', 'vcruntime140_1'): leva(crt / f'{n}.dll', sai / f'{n}.dll')

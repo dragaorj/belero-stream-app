@@ -1512,3 +1512,49 @@
 1512|Alle Tasten. Klicke, um nur die wichtigsten zu behalten.
 1513|Ein Monitor ist an: Beim Minimieren bleibt die kleine Leiste. Klicke zum Ausschalten.
 1514|Der eingebaute Browser wurde nicht geöffnet. Schließe Belero Stream und öffne es wieder.
+1515|Über Google anmelden
+1516|Von Google abmelden
+1517|Du bist über Google angemeldet.
+1518|Du hast dich von Google abgemeldet.
+1519|Google hat nicht geantwortet. Versuche es noch einmal.
+1520|Die Anmeldung hat zu lange gedauert. Versuche es noch einmal.
+1521|Mach im Browser weiter, der sich geöffnet hat.
+1522|Fertig! Du kannst diesen Tab schließen und zu Belero Stream zurückkehren.
+1523|720p mit 30 Bildern, ohne Animationen, Clips und Simone. Schalt es aus und alles kommt zurück.
+1524|Das Update ging nicht auf. Versuch es noch einmal.
+1525|Neue Version wird geöffnet…
+1526|Drück Jetzt pausieren, um zu sehen, wie es aussieht.
+1527|Aktualisieren
+1528|Jetzt aktualisieren
+1529|Bei neuer Version Bescheid geben
+1530|Wird heruntergeladen…
+1531|Belero Stream aktualisiert auf Version
+1532|Belero im Stream ausgeblendet
+1533|Sag jederzeit “clipa isso”. Für alles andere ruf sie: “Simone, pausa a live”.
+1534|Weichzeichnen
+1535|Belero im Stream ausblenden
+1536|Schon heruntergeladen. Beende den Stream oder die Aufnahme zum Aktualisieren.
+1537|Feedback senden
+1538|Spendier mir einen Kaffee
+1539|Ultraleichter Modus
+1540|Ultraleichter Modus aus. Alles ist wieder wie vorher.
+1541|Ultraleichter Modus an.
+1542|Die Suche klappt gerade nicht. Versuch es gleich noch einmal.
+1543|Belero Stream ist kostenlos. Wenn du helfen willst, spendier mir einen Kaffee.
+1544|Die App schließt, aktualisiert sich und öffnet wieder. Deine Einstellungen bleiben.
+1545|Der Download wurde nicht fertig. Versuch es noch einmal.
+1546|Der ultraleichte Modus nutzt 720p mit 30 Bildern. Schalt ihn unter Allgemein aus, um das zu ändern.
+1547|Langsamer PC
+1548|Wird gesucht…
+1549|Nach Update suchen
+1550|Zieh, um die Vorschaugröße zu ändern. Rechtsklick stellt auf automatisch zurück.
+1551|Zuschauer sehen dieses Fenster nicht. Klick zum Einblenden.
+1552|Zuschauer sehen dieses Fenster, wenn sein Bildschirm im Stream ist. Klick zum Ausblenden.
+1553|Neue Version:
+1554|Größe der Vorschau
+1555|Es gibt eine neue Version. Klick zum Ansehen.
+1556|Beende den Stream oder die Aufnahme zum Aktualisieren.
+1557|Beende den Stream oder die Aufnahme, um das zu ändern.
+1558|Neuerungen ansehen
+1559|Du hast schon die neueste Version.
+1560|Zurück zu automatisch

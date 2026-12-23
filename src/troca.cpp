@@ -192,8 +192,122 @@ obs_source_t *WholeMake(obs_source_t *cam, obs_source_t *mask)
 	return obs_source_create_private("fyw_cam_inteira", "Webcam inteira", nullptr);
 }
 
+// ---------- a tela embaçada atrás do aviso da pausa ----------
+// A imagem encolhe pela metade algumas vezes e volta: fica macia e quase não pesa na placa de vídeo.
+static const char *FXD = R"(
+uniform float4x4 ViewProj;
+uniform texture2d image;
+uniform float2 px;
+sampler_state S { Filter = Linear; AddressU = Clamp; AddressV = Clamp; };
+struct V { float4 pos : POSITION; float2 uv : TEXCOORD0; };
+V Vs(V i) { V o; o.pos = mul(float4(i.pos.xyz, 1.0), ViewProj); o.uv = i.uv; return o; }
+float4 Down(V i) : TARGET
+{
+	float2 p = i.uv;
+	float4 c = image.Sample(S, p) * 4.0;
+	c += image.Sample(S, p - px) + image.Sample(S, p + px);
+	c += image.Sample(S, p + float2(px.x, -px.y)) + image.Sample(S, p + float2(-px.x, px.y));
+	return c / 8.0;
+}
+float4 Up(V i) : TARGET
+{
+	float2 p = i.uv;
+	float4 c = image.Sample(S, p + float2(-px.x * 2.0, 0.0)) + image.Sample(S, p + float2(px.x * 2.0, 0.0));
+	c += image.Sample(S, p + float2(0.0, -px.y * 2.0)) + image.Sample(S, p + float2(0.0, px.y * 2.0));
+	c += (image.Sample(S, p + float2(-px.x, px.y)) + image.Sample(S, p + px)) * 2.0;
+	c += (image.Sample(S, p + float2(px.x, -px.y)) + image.Sample(S, p - px)) * 2.0;
+	return c / 12.0;
+}
+technique TDown { pass { vertex_shader = Vs(i); pixel_shader = Down(i); } }
+technique TUp { pass { vertex_shader = Vs(i); pixel_shader = Up(i); } }
+)";
+struct Soft { obs_source_t *self = nullptr; gs_effect_t *fx = nullptr; gs_texrender_t *t[6] = {}; bool fresh = false; };
+static std::vector<obs_source_t *> softs;
+static std::atomic<int> softBy{0};
+// by: 0 a 100. Desligado, o filtro sai do caminho e não custa nada.
+void SoftSet(int by)
+{
+	softBy = max(0, min(100, by));
+	for (auto *s : softs) if (obs_source_enabled(s) != (by > 0)) obs_source_set_enabled(s, by > 0);
+}
+void SoftAdd(obs_source_t *to)
+{
+	obs_source_t *q = to ? obs_source_create_private("fyw_embaca", "Tela da pausa", nullptr) : nullptr;
+	if (!q) return;
+	obs_source_set_enabled(q, false);
+	obs_source_filter_add(to, q);
+	softs.push_back(q); // fica com o app até o fim
+}
+void SoftEnd() { for (auto *s : softs) obs_source_release(s); softs.clear(); }
+static void SoftDraw(void *p, gs_effect_t *)
+{
+	Soft *f = (Soft *)p;
+	obs_source_t *t = obs_filter_get_target(f->self);
+	const int w = t ? (int)obs_source_get_base_width(t) : 0, h = t ? (int)obs_source_get_base_height(t) : 0, by = softBy;
+	if (!f->fx || by < 1 || w < 64 || h < 64) { obs_source_skip_video_filter(f->self); return; }
+	const float deep = 1 + by / 100.f * 3.99f;
+	const int n = (int)deep;
+	const float off = .7f + .6f * (deep - n);
+	auto par = [&](const char *q) { return gs_effect_get_param_by_name(f->fx, q); };
+	auto pass = [&](gs_texture_t *from, const char *tech, int W, int H) {
+		vec2 d;
+		vec2_set(&d, off / gs_texture_get_width(from), off / gs_texture_get_height(from));
+		gs_effect_set_texture(par("image"), from);
+		gs_effect_set_vec2(par("px"), &d);
+		while (gs_effect_loop(f->fx, tech)) gs_draw_sprite(from, 0, W, H);
+	};
+	if (f->fresh) {
+		f->fresh = false;
+		Shot(f->t[0], t, w, h);
+		gs_blend_state_push();
+		gs_blend_function(GS_BLEND_ONE, GS_BLEND_ZERO);
+		auto to = [&](int i, int from, const char *tech) {
+			gs_texture_t *a = gs_texrender_get_texture(f->t[from]);
+			const int W = max(2, w >> i), H = max(2, h >> i);
+			gs_texrender_reset(f->t[i]);
+			if (!a || !gs_texrender_begin(f->t[i], W, H)) return;
+			gs_ortho(0, (float)W, 0, (float)H, -100, 100);
+			pass(a, tech, W, H);
+			gs_texrender_end(f->t[i]);
+		};
+		for (int i = 1; i <= n; i++) to(i, i - 1, "TDown");
+		for (int i = n - 1; i >= 1; i--) to(i, i + 1, "TUp");
+		gs_blend_state_pop();
+	}
+	if (gs_texture_t *a = gs_texrender_get_texture(f->t[1])) pass(a, "TUp", w, h);
+}
+
 void RegisterTroca()
 {
+	static obs_source_info m{};
+	m.id = "fyw_embaca";
+	m.type = OBS_SOURCE_TYPE_FILTER;
+	m.output_flags = OBS_SOURCE_VIDEO | OBS_SOURCE_CAP_DISABLED;
+	m.get_name = [](void *) { return "Tela da pausa"; };
+	m.create = [](obs_data_t *, obs_source_t *s) -> void * {
+		Soft *f = new Soft;
+		f->self = s;
+		obs_enter_graphics();
+		char *err = nullptr;
+		f->fx = gs_effect_create(FXD, "embaca", &err);
+		if (!f->fx) blog(LOG_WARNING, "Tela da pausa nao compilou: %s", err ? err : "");
+		bfree(err);
+		for (auto *&t : f->t) t = gs_texrender_create(GS_RGBA, GS_ZS_NONE);
+		obs_leave_graphics();
+		return f;
+	};
+	m.destroy = [](void *p) {
+		Soft *f = (Soft *)p;
+		obs_enter_graphics();
+		gs_effect_destroy(f->fx);
+		for (auto *t : f->t) gs_texrender_destroy(t);
+		obs_leave_graphics();
+		delete f;
+	};
+	m.video_tick = [](void *p, float) { ((Soft *)p)->fresh = true; };
+	m.video_render = SoftDraw;
+	obs_register_source(&m);
+
 	static obs_source_info i{};
 	i.id = "fyw_troca";
 	i.type = OBS_SOURCE_TYPE_FILTER;

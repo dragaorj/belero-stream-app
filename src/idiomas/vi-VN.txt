@@ -1512,3 +1512,49 @@
 1512|Tất cả các nút. Bấm để chỉ giữ các nút chính.
 1513|Chế độ một màn hình đang bật: khi thu nhỏ sẽ còn thanh nhỏ. Bấm để tắt.
 1514|Trình duyệt tích hợp không mở được. Hãy đóng rồi mở lại Belero Stream.
+1515|Đăng nhập bằng Google
+1516|Đăng xuất khỏi Google
+1517|Bạn đã đăng nhập bằng Google.
+1518|Bạn đã đăng xuất khỏi Google.
+1519|Google không phản hồi. Hãy thử lại.
+1520|Đăng nhập mất quá nhiều thời gian. Hãy thử lại.
+1521|Hãy tiếp tục trong trình duyệt vừa mở.
+1522|Xong! Bạn có thể đóng thẻ này và quay lại Belero Stream.
+1523|720p 30 khung hình, không hiệu ứng, clip hay Simone. Tắt đi là mọi thứ trở lại.
+1524|Bản cập nhật không mở được. Hãy thử lại.
+1525|Đang mở phiên bản mới…
+1526|Bấm Nghỉ ngay để xem thử.
+1527|Cập nhật
+1528|Cập nhật ngay
+1529|Báo khi có phiên bản mới
+1530|Đang tải…
+1531|Belero Stream đã cập nhật lên phiên bản
+1532|Belero đang ẩn trên live
+1533|Nói “clipa isso” bất cứ lúc nào. Việc khác thì gọi: “Simone, pausa a live”.
+1534|Làm mờ
+1535|Ẩn Belero trên live
+1536|Đã tải xong. Kết thúc live hoặc ghi hình để cập nhật.
+1537|Gửi góp ý
+1538|Mời mình ly cà phê
+1539|Chế độ siêu nhẹ
+1540|Đã tắt chế độ siêu nhẹ. Mọi thứ trở lại như cũ.
+1541|Đã bật chế độ siêu nhẹ.
+1542|Hiện chưa kiểm tra được. Lát nữa hãy thử lại.
+1543|Belero Stream miễn phí. Nếu muốn giúp, hãy mời mình ly cà phê.
+1544|Ứng dụng đóng, cập nhật rồi mở lại. Cài đặt của bạn vẫn còn.
+1545|Tải chưa xong. Hãy thử lại.
+1546|Chế độ siêu nhẹ dùng 720p 30 khung hình. Tắt trong Chung để đổi.
+1547|Máy yếu
+1548|Đang tìm…
+1549|Tìm bản cập nhật
+1550|Kéo để đổi kích thước xem trước. Chuột phải để về tự động.
+1551|Người xem không thấy cửa sổ này. Bấm để hiện.
+1552|Người xem thấy cửa sổ này khi màn hình của nó đang trên live. Bấm để ẩn.
+1553|Có phiên bản
+1554|Kích thước xem trước
+1555|Có phiên bản mới. Bấm để xem.
+1556|Kết thúc live hoặc ghi hình để cập nhật.
+1557|Kết thúc live hoặc ghi hình để đổi.
+1558|Xem có gì mới
+1559|Bạn đang dùng phiên bản mới nhất.
+1560|Về tự động

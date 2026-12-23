@@ -1512,3 +1512,49 @@
 1512|Semua tombol. Klik untuk menyisakan yang utama saja.
 1513|Satu monitor aktif: saat diminimalkan, bilah kecil tetap ada. Klik untuk mematikan.
 1514|Peramban bawaan tidak terbuka. Tutup lalu buka lagi Belero Stream.
+1515|Login dengan Google
+1516|Keluar dari Google
+1517|Kamu sudah login dengan Google.
+1518|Kamu sudah keluar dari Google.
+1519|Google tidak merespons. Coba lagi.
+1520|Login terlalu lama. Coba lagi.
+1521|Lanjutkan di browser yang terbuka.
+1522|Selesai! Kamu bisa menutup tab ini dan kembali ke Belero Stream.
+1523|720p 30 fps, tanpa animasi, klip, atau Simone. Matikan dan semuanya kembali.
+1524|Pembaruan tidak terbuka. Coba lagi.
+1525|Membuka versi baru…
+1526|Tekan Jeda sekarang untuk melihat hasilnya.
+1527|Perbarui
+1528|Perbarui sekarang
+1529|Beri tahu saat ada versi baru
+1530|Mengunduh…
+1531|Belero Stream diperbarui ke versi
+1532|Belero tersembunyi di live
+1533|Ucapkan “clipa isso” kapan saja. Untuk yang lain, panggil: “Simone, pausa a live”.
+1534|Buramkan
+1535|Sembunyikan Belero di live
+1536|Sudah diunduh. Akhiri live atau rekaman untuk memperbarui.
+1537|Kirim masukan
+1538|Traktir aku kopi
+1539|Mode ultra ringan
+1540|Mode ultra ringan mati. Semua kembali seperti semula.
+1541|Mode ultra ringan aktif.
+1542|Tidak bisa memeriksa sekarang. Coba lagi sebentar lagi.
+1543|Belero Stream gratis. Kalau mau membantu, traktir aku kopi.
+1544|Aplikasi menutup, memperbarui, lalu membuka lagi. Pengaturanmu tetap ada.
+1545|Unduhan tidak selesai. Coba lagi.
+1546|Mode ultra ringan memakai 720p 30 fps. Matikan di Umum untuk mengubahnya.
+1547|PC lambat
+1548|Mencari…
+1549|Cari pembaruan
+1550|Tarik untuk mengubah ukuran pratinjau. Klik kanan kembali ke otomatis.
+1551|Penonton tidak melihat jendela ini. Klik untuk menampilkan.
+1552|Penonton melihat jendela ini saat layarnya ada di live. Klik untuk menyembunyikan.
+1553|Versi baru:
+1554|Ukuran pratinjau
+1555|Ada versi baru. Klik untuk melihat.
+1556|Akhiri live atau rekaman untuk memperbarui.
+1557|Akhiri live atau rekaman untuk mengubah.
+1558|Lihat yang berubah
+1559|Kamu sudah punya versi terbaru.
+1560|Kembali ke otomatis

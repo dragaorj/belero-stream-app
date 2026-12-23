@@ -224,7 +224,9 @@ struct Mind {
 		if (m) L_model_free(m);
 		c = nullptr; m = nullptr; v = nullptr;
 	}
-	void Rest() { if (m && Now() - used > folga) { Free(); if (!outDir.empty()) Out("teste\tsoltou"); } }
+	// Com memória sobrando no PC ela fica pronta: abrir de novo demora, e quem chamou espera.
+	static bool Room() { MEMORYSTATUSEX q{sizeof q}; return GlobalMemoryStatusEx(&q) && q.ullAvailPhys > 5ull << 30; }
+	void Rest() { if (m && Now() - used > folga && (folga < 60 || !Room() || Now() - used > folga * 10)) { Free(); if (!outDir.empty()) Out("teste\tsoltou"); } }
 	bool Ready()
 	{
 		used = Now();
@@ -336,8 +338,39 @@ static Str Hear(const std::vector<float> &p)
 	return t;
 }
 static void Tell(int id, bool named, const Str &arg = "") { Out("faz\t" + std::to_string(id) + "\t" + (named ? "1" : "0") + "\t" + arg); }
+// "Clipa isso" no meio de qualquer frase: "nossa, clipa isso aí!". É o pedido que mais importa sair na hora, e um clipe a mais não atrapalha.
+static bool ClipSaid(const std::wstring &p)
+{
+	const auto v = Words(p);
+	auto in = [](const std::wstring &w, std::initializer_list<const wchar_t *> l) { for (auto x : l) if (w == x) return true; return false; };
+	for (size_t i = 0; i < v.size(); i++) {
+		const std::wstring &w = v[i], a = i ? v[i - 1] : L"", b = i + 1 < v.size() ? v[i + 1] : L"", c = i + 2 < v.size() ? v[i + 2] : L"";
+		// O ouvido troca letras: "flipa isso", "klipa isso", "clip eyes" (clipa aí).
+		const bool verb = in(w, {L"clipa", L"clipar", L"clip", L"klipa", L"flipa", L"glipa", L"eclipa", L"clipe", L"clipo", L"clippa", L"clipei"});
+		if (in(w, {L"clipaisso", L"clipaiso", L"clipeisso"})) return true;
+		if (verb && !in(a, {L"nao", L"o", L"um", L"esse", L"este", L"no", L"do", L"meu", L"seu", L"os", L"video"})) {
+			if (v.size() == 1 && w != L"clipe" && w != L"clipei") return true;
+			if (in(b, {L"isso", L"isto", L"iso", L"essa", L"esse", L"esta", L"ai", L"eyes", L"agora", L"la", L"pra", L"tudo", L"simone"})) return true;
+			if (b == L"a" && c == L"live") return true;
+		}
+		if (in(w, {L"faz", L"faca", L"salva", L"cria", L"guarda", L"tira"}) && a != L"nao" && in(b, {L"um", L"o", L"esse", L"este"}) && in(c, {L"clipe", L"clip", L"klipe"})) return true;
+	}
+	return false;
+}
+// "Então", "aí", "por favor": o que sobra em volta de um pedido não muda o pedido.
+static std::wstring Core(const std::wstring &p)
+{
+	auto v = Words(p);
+	auto cut = [](const std::wstring &w) { for (auto x : {L"o", L"oh", L"e", L"ei", L"ai", L"entao", L"ta", L"ah", L"agora", L"beleza", L"gente", L"por", L"favor", L"la"}) if (w == x) return true; return false; };
+	while (v.size() > 2 && cut(v.front())) v.erase(v.begin());
+	while (v.size() > 2 && cut(v.back())) v.pop_back();
+	std::wstring o;
+	for (auto &w : v) o += (o.empty() ? L"" : L" ") + w;
+	return o;
+}
 static void Heard(const Str &raw)
 {
+	Out("escutei\t" + raw); // só para a tela do comando de voz, quando ela está aberta
 	bool named = false;
 	const std::wstring said = DropName(W(raw), named), p = Plain(said);
 	const bool open = named || Now() < armed;
@@ -347,19 +380,24 @@ static void Heard(const Str &raw)
 		for (auto y : Y) if (p == y) { asked = -1e9; Tell(VOICE_YES, true); return; }
 		for (auto n : N) if (p == n) { asked = -1e9; Tell(VOICE_NO, true); return; }
 	}
-	if (p.empty()) { if (named) { armed = Now() + 8; Tell(VOICE_WAKE, true); } return; }
-	for (auto &f : FRASES) for (auto t : f.say) if (t && p == Plain(t)) {
+	if (p.empty()) { if (named) { armed = Now() + 8; Tell(VOICE_WAKE, true); mind.Ready(); } return; } // já vai se preparando para o que vem
+
+	const std::wstring core = Core(p);
+	for (auto &f : FRASES) for (auto t : f.say) if (t && (p == Plain(t) || core == Plain(t))) {
 		// Estas são curtas demais e aparecem em conversa comum: sem o nome, não valem.
 		if ((f.id >= VOICE_WAKE || f.id == VOICE_CAM || f.id == VOICE_SCREEN || f.id == VOICE_BOTH || f.id == VOICE_BACKN) && !open) return;
 		armed = f.id == VOICE_WAKE ? Now() + 8 : -1e9;
 		Tell(f.id, open);
 		return;
 	}
+	if (ClipSaid(p)) { armed = -1e9; Tell(VOICE_CLIP, open); return; }
 	if (!open) return;
 	armed = -1e9;
 	Out("ouvi\t" + U8(said)); // para a pessoa conferir na tela; não fica guardado
 	Out("pensa");
+	SetPriorityClass(GetCurrentProcess(), NORMAL_PRIORITY_CLASS); // quem perguntou está esperando
 	const Str r = mind.Ask(U8(said));
+	SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS);
 	const size_t c = r.find(": ");
 	const Str k = r.substr(0, c);
 	Str a = c == Str::npos ? "" : r.substr(c + 2);
@@ -637,7 +675,7 @@ static bool Open(int threads)
 	tc.model.num_threads = std::min(4, threads); tc.model.provider = "cpu"; tc.max_num_sentences = 1; tc.silence_scale = 1; // as pausas quem ajusta é a fala.h
 	const Str vm = D + "\\silero_vad.onnx";
 	SherpaOnnxVadModelConfig vc{};
-	vc.silero_vad.model = vm.c_str(); vc.silero_vad.threshold = .5f; vc.silero_vad.min_silence_duration = .6f; vc.silero_vad.min_speech_duration = .2f; vc.silero_vad.window_size = 512; vc.silero_vad.max_speech_duration = 14;
+	vc.silero_vad.model = vm.c_str(); vc.silero_vad.threshold = .5f; vc.silero_vad.min_silence_duration = .45f; vc.silero_vad.min_speech_duration = .2f; vc.silero_vad.window_size = 512; vc.silero_vad.max_speech_duration = 14;
 	vc.sample_rate = 16000; vc.num_threads = 1; vc.provider = "cpu";
 	for (auto &f : {enc, dec, joi, tok, km, kv, kt, vm}) if (Size(W(f)) <= 0) { Out("erro\tfalta"); return false; }
 	ear = S_CreateOfflineRecognizer(&rc);

@@ -1512,3 +1512,49 @@
 1512|Toate butoanele. Fă clic ca să rămână doar cele principale.
 1513|Un monitor este pornit: la minimizare rămâne bara mică. Fă clic ca să îl oprești.
 1514|Browserul intern nu s-a deschis. Închide și deschide din nou Belero Stream.
+1515|Conectează-te cu Google
+1516|Deconectează-te de la Google
+1517|Te-ai conectat cu Google.
+1518|Te-ai deconectat de la Google.
+1519|Google nu a răspuns. Încearcă din nou.
+1520|Conectarea a durat prea mult. Încearcă din nou.
+1521|Continuă în browserul care s-a deschis.
+1522|Gata! Poți închide această filă și te poți întoarce la Belero Stream.
+1523|720p la 30 de cadre, fără animații, clipuri sau Simone. Oprește-l și totul revine.
+1524|Actualizarea nu s-a deschis. Încearcă din nou.
+1525|Se deschide versiunea nouă…
+1526|Apasă Pauză acum ca să vezi cum arată.
+1527|Actualizează
+1528|Actualizează acum
+1529|Anunță-mă când apare o versiune nouă
+1530|Se descarcă…
+1531|Belero Stream actualizat la versiunea
+1532|Belero ascuns în live
+1533|Spune “clipa isso” oricând. Pentru restul, cheam-o: “Simone, pausa a live”.
+1534|Estompează
+1535|Ascunde Belero în live
+1536|S-a descărcat. Încheie live-ul sau înregistrarea ca să actualizezi.
+1537|Trimite feedback
+1538|Oferă-mi o cafea
+1539|Mod ultraușor
+1540|Mod ultraușor oprit. Totul e ca înainte.
+1541|Mod ultraușor pornit.
+1542|Nu am putut verifica acum. Încearcă din nou peste puțin timp.
+1543|Belero Stream e gratuit. Dacă vrei să ajuți, oferă-mi o cafea.
+1544|Aplicația se închide, se actualizează și se deschide din nou. Setările tale rămân.
+1545|Descărcarea nu s-a terminat. Încearcă din nou.
+1546|Modul ultraușor folosește 720p la 30 de cadre. Oprește-l în General ca să schimbi.
+1547|PC slab
+1548|Se caută…
+1549|Caută actualizări
+1550|Trage ca să schimbi mărimea previzualizării. Clic dreapta revine la automat.
+1551|Spectatorii nu văd această fereastră. Dă clic ca să o arăți.
+1552|Spectatorii văd această fereastră când ecranul ei e în live. Dă clic ca să o ascunzi.
+1553|A apărut versiunea
+1554|Mărimea previzualizării
+1555|E o versiune nouă. Dă clic ca să o vezi.
+1556|Încheie live-ul sau înregistrarea ca să actualizezi.
+1557|Încheie live-ul sau înregistrarea ca să schimbi.
+1558|Vezi ce s-a schimbat
+1559|Ai deja cea mai nouă versiune.
+1560|Înapoi la automat

@@ -1512,3 +1512,49 @@
 1512|Všechna tlačítka. Kliknutím necháte jen hlavní.
 1513|Jeden monitor je zapnutý: po minimalizaci zůstane malá lišta. Kliknutím vypnete.
 1514|Vestavěný prohlížeč se neotevřel. Zavřete a znovu otevřete Belero Stream.
+1515|Přihlásit se přes Google
+1516|Odhlásit se z Googlu
+1517|Jste přihlášeni přes Google.
+1518|Odhlásili jste se z Googlu.
+1519|Google neodpověděl. Zkuste to znovu.
+1520|Přihlášení trvalo příliš dlouho. Zkuste to znovu.
+1521|Pokračujte v prohlížeči, který se otevřel.
+1522|Hotovo! Tuto kartu můžete zavřít a vrátit se do Belero Stream.
+1523|720p a 30 snímků, bez animací, klipů i Simone. Vypni ho a vše se vrátí.
+1524|Aktualizace se neotevřela. Zkus to znovu.
+1525|Otevírám novou verzi…
+1526|Stiskni Pauza teď a uvidíš, jak to vypadá.
+1527|Aktualizovat
+1528|Aktualizovat teď
+1529|Upozornit na novou verzi
+1530|Stahuji…
+1531|Belero Stream aktualizován na verzi
+1532|Belero je ve streamu skryté
+1533|Kdykoli řekni “clipa isso”. Pro ostatní ji zavolej: “Simone, pausa a live”.
+1534|Rozostřit
+1535|Skrýt Belero ve streamu
+1536|Už je staženo. Ukonči stream nebo nahrávání a aktualizuj.
+1537|Poslat názor
+1538|Kup mi kávu
+1539|Ultralehký režim
+1540|Ultralehký režim vypnut. Vše je jako dřív.
+1541|Ultralehký režim zapnut.
+1542|Teď se to nepodařilo zjistit. Zkus to za chvíli.
+1543|Belero Stream je zdarma. Jestli chceš pomoct, kup mi kávu.
+1544|Aplikace se zavře, aktualizuje a znovu otevře. Tvoje nastavení zůstane.
+1545|Stahování se nedokončilo. Zkus to znovu.
+1546|Ultralehký režim používá 720p a 30 snímků. Pro změnu ho vypni v Obecné.
+1547|Slabý počítač
+1548|Hledám…
+1549|Hledat aktualizaci
+1550|Tažením změníš velikost náhledu. Pravé tlačítko vrátí automatickou.
+1551|Diváci toto okno nevidí. Klikni pro zobrazení.
+1552|Diváci toto okno vidí, když je jeho obrazovka ve streamu. Klikni pro skrytí.
+1553|Nová verze:
+1554|Velikost náhledu
+1555|Je tu nová verze. Klikni a podívej se.
+1556|Pro aktualizaci ukonči stream nebo nahrávání.
+1557|Pro změnu ukonči stream nebo nahrávání.
+1558|Co je nového
+1559|Už máš nejnovější verzi.
+1560|Zpět na automatickou

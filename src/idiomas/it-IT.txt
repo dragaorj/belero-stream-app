@@ -1512,3 +1512,49 @@
 1512|Tutti i pulsanti. Fai clic per tenere solo i principali.
 1513|Un monitor è attivo: riducendo a icona resta la barretta. Fai clic per disattivarlo.
 1514|Il browser interno non si è aperto. Chiudi e riapri Belero Stream.
+1515|Accedi con Google
+1516|Esci da Google
+1517|Hai effettuato l’accesso con Google.
+1518|Sei uscito da Google.
+1519|Google non ha risposto. Riprova.
+1520|L’accesso ha richiesto troppo tempo. Riprova.
+1521|Continua nel browser che si è aperto.
+1522|Fatto! Puoi chiudere questa scheda e tornare a Belero Stream.
+1523|720p a 30 fps, senza animazioni, clip né Simone. Disattivala e torna tutto.
+1524|L’aggiornamento non si è aperto. Riprova.
+1525|Apro la nuova versione…
+1526|Premi Pausa ora per vedere come viene.
+1527|Aggiorna
+1528|Aggiorna ora
+1529|Avvisami quando esce una nuova versione
+1530|Scarico…
+1531|Belero Stream aggiornato alla versione
+1532|Belero nascosto nella live
+1533|Di’ “clipa isso” in qualsiasi momento. Per il resto, chiamala: “Simone, pausa a live”.
+1534|Sfoca
+1535|Nascondi Belero nella live
+1536|Già scaricato. Termina la live o la registrazione per aggiornare.
+1537|Invia feedback
+1538|Offrimi un caffè
+1539|Modalità ultraleggera
+1540|Modalità ultraleggera disattivata. È tornato tutto com’era.
+1541|Modalità ultraleggera attivata.
+1542|Non riesco a controllare ora. Riprova tra poco.
+1543|Belero Stream è gratis. Se vuoi aiutare, offrimi un caffè.
+1544|L’app si chiude, si aggiorna e si riapre. Le tue impostazioni restano.
+1545|Il download non è finito. Riprova.
+1546|La modalità ultraleggera usa 720p a 30 fps. Disattivala in Generali per cambiare.
+1547|PC lento
+1548|Cerco…
+1549|Cerca aggiornamenti
+1550|Trascina per cambiare la dimensione dell’anteprima. Il tasto destro torna in automatico.
+1551|Chi guarda non vede questa finestra. Clicca per mostrarla.
+1552|Chi guarda vede questa finestra quando il suo schermo è nella live. Clicca per nasconderla.
+1553|È uscita la versione
+1554|Dimensione dell’anteprima
+1555|C’è una nuova versione. Clicca per vederla.
+1556|Termina la live o la registrazione per aggiornare.
+1557|Termina la live o la registrazione per cambiare.
+1558|Vedi le novità
+1559|Hai già l’ultima versione.
+1560|Torna in automatico

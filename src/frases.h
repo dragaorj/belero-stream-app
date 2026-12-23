@@ -10,7 +10,7 @@ struct Frase { int id; const wchar_t *say[10]; };
 static const Frase FRASES[] = {
 	{VOICE_PAUSE, {L"modo pausa", L"pausar a live", L"pausa a live"}},
 	{VOICE_BACK, {L"voltei pra live", L"voltei para a live", L"tirar pausa"}},
-	{VOICE_CLIP, {L"clipa isso", L"clipa aí", L"clipar agora", L"clipa agora", L"faz um clipe", L"salva o clipe"}},
+	{VOICE_CLIP, {L"clipa isso", L"clipa aí", L"clipar agora", L"clipa agora", L"faz um clipe", L"salva o clipe", L"clipa isso aí", L"clipar isso", L"clipa essa", L"clipa isso agora"}},
 	{VOICE_REC, {L"gravar agora", L"começar a gravar", L"inicia a gravação"}},
 	{VOICE_RECOFF, {L"parar de gravar", L"para a gravação", L"parar a gravação"}},
 	{VOICE_CAM, {L"só webcam", L"só a webcam", L"mostra só a webcam"}},
@@ -25,7 +25,7 @@ static const Frase FRASES[] = {
 	{VOICE_UNMUTE, {L"ligar microfone", L"liga o microfone", L"abrir microfone"}},
 	{VOICE_MARK, {L"iniciar clipe", L"iniciar o clipe", L"inicia o clipe", L"começar clipe", L"começar o clipe", L"começa o clipe"}},
 	{VOICE_MARKEND, {L"terminar clipe", L"terminar o clipe", L"termina o clipe", L"encerrar clipe", L"encerrar o clipe", L"parar clipe", L"parar o clipe", L"finalizar clipe", L"finalizar o clipe"}},
-	{VOICE_WAKE, {L"oi", L"ei", L"tá me ouvindo", L"você está aí"}},
+	{VOICE_WAKE, {L"oi", L"ei", L"tá me ouvindo", L"você está aí", L"tá aí", L"está aí", L"cê tá aí", L"me ouve", L"acorda"}},
 	{VOICE_PLAY, {L"aperta o play", L"dá o play", L"toca a música", L"pausa a música", L"para a música"}},
 	{VOICE_NEXT, {L"próxima música", L"passa a música", L"pula essa música"}},
 	{VOICE_PREV, {L"música anterior", L"volta a música"}},

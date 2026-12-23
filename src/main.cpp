@@ -497,6 +497,15 @@ static void Veil(HWND h)
 	if (testing && !_wgetenv(L"FYW_AQUI")) DwmSetWindowAttribute(h, 13, &on, sizeof on);
 }
 static int Px(float v) { return (int)lroundf(v * K); }
+#ifdef FYW_MEDIR
+#define SetWindowDisplayAffinity(h, a) (_wgetenv(L"FYW_FOTO") ? TRUE : SetWindowDisplayAffinity(h, a)) // nas fotos de teste a janela escondida sairia preta
+#endif
+// Esconde a janela da live, ou mostra. Só mexe quando muda: repetir o pedido à toa também atrapalha a captura.
+static void HideSet(HWND h, bool on)
+{
+	DWORD was = 0;
+	if (!GetWindowDisplayAffinity(h, &was) || was != (on ? 0x11u : 0u)) SetWindowDisplayAffinity(h, on ? 0x11 : 0);
+}
 static void Redraw() { InvalidateRect(wnd, nullptr, FALSE); }
 static std::wstring noteT; // o aviso grande que está na tela
 static ULONGLONG noteAt;
@@ -795,6 +804,21 @@ static float TextW(const std::wstring &pt, float size, int w)
 static void Icon(const wchar_t *s, RectF r, float size, DWORD c)
 {
 	if (Skip(r)) return;
+	if (*s == 0xE0FF) { // xícara de café, com a fumacinha
+		const float u = size / 24, x = r.X + r.Width / 2 - 12 * u, y = r.Y + r.Height / 2 - 12 * u;
+		Pen p(Color(c), max(1.3f, size * .075f));
+		p.SetStartCap(LineCapRound); p.SetEndCap(LineCapRound); p.SetLineJoin(LineJoinRound);
+		GraphicsPath q;
+		q.AddLine(x + 4 * u, y + 10 * u, x + 17 * u, y + 10 * u);
+		q.AddBezier(x + 17 * u, y + 10 * u, x + 17 * u, y + 17 * u, x + 15.5f * u, y + 20 * u, x + 12.5f * u, y + 20 * u);
+		q.AddLine(x + 12.5f * u, y + 20 * u, x + 8.5f * u, y + 20 * u);
+		q.AddBezier(x + 8.5f * u, y + 20 * u, x + 5.5f * u, y + 20 * u, x + 4 * u, y + 17 * u, x + 4 * u, y + 10 * u);
+		q.CloseFigure();
+		G->DrawPath(&p, &q);
+		G->DrawBezier(&p, x + 17 * u, y + 11.5f * u, x + 22 * u, y + 10.5f * u, x + 21.5f * u, y + 16.5f * u, x + 16 * u, y + 16.5f * u);
+		for (int i = 0; i < 2; i++) { const float a = x + (8.5f + i * 4) * u; G->DrawBezier(&p, a, y + 7 * u, a - 1.6f * u, y + 5.6f * u, a + 1.6f * u, y + 4.6f * u, a, y + 3 * u); }
+		return;
+	}
 	// Voltar e recolher: traço próprio, de pontas redondas, igual em todo lugar.
 	int dir = *s == 0xE72B ? 4 : *s == 0xE76B ? 0 : *s == 0xE76C ? 1 : *s == 0xE70D ? 2 : *s == 0xE70E ? 3 : -1;
 	if (dir >= 0) {
@@ -1339,7 +1363,16 @@ static void Roll(const std::wstring &name, RectF t, float at, float part, std::f
 	};
 	hits.push_back(z);
 }
-static void Title(const std::wstring &s, float x, float y, float w) { const float z = s == L"Prévia" || s == L"Cenas" ? 20.f : 22.f; Txt(s, RectF(x, y, w, 30), z, SEMI, M().text); if (s != L"Prévia" || !liveSince) Help(s, x + min(TextW(s, z, SEMI), w) + 10, y + 16); }
+static bool backTop; // a página ainda não mostrou o nome: o primeiro título leva o botão de voltar do lado
+static void RoundIcon(const std::wstring &id, RectF r, const wchar_t *icon, std::function<void()> fn, bool alert);
+static void Back();
+static void Title(const std::wstring &s, float x, float y, float w)
+{
+	const float z = s == L"Prévia" || s == L"Cenas" ? 20.f : 22.f;
+	if (backTop && s != L"Prévia" && s != L"Cenas") { backTop = false; RoundIcon(L"voltop", RectF(x - 8, y - 1, 32, 32), L"\uE72B", Back, false); x += 36; w -= 36; }
+	Txt(s, RectF(x, y, w, 30), z, SEMI, M().text);
+	if (s != L"Prévia" || !liveSince) Help(s, x + min(TextW(s, z, SEMI), w) + 10, y + 16);
+}
 static void Label(const std::wstring &s, float x, float y, float w)
 {
 	Txt(s, RectF(x, y, w - HelpW(s), 20), 14, SEMI, M().soft);
@@ -1627,6 +1660,8 @@ static std::wstring VoiceOn()
 	return VoiceStart(wnd, VoiceScenes());
 }
 static double voiceHuh = -1e9, voiceGot = -1e9; // ouviu e não entendeu; entendeu
+static std::wstring voiceSaid; // a última frase ouvida: só na memória, para a pessoa conferir na tela
+static double voiceSaidAt = -1e9;
 // O que ainda não existe fora do Windows: a tela diz, em vez de ligar e não fazer nada.
 #ifdef _WIN32
 static bool Falta(const wchar_t *) { return false; }
@@ -1638,6 +1673,7 @@ static void VoiceToggle()
 	if (cfg.voice) { VoiceStop(); if (simGet < 0) SimStop(); cfg.voice = false; Say(L"Comando de voz desligado."); return; }
 	std::wstring e = VoiceOn();
 	cfg.voice = e.empty();
+	if (cfg.voice && !cfg.clips && !Busy()) { cfg.clips = true; Hotkeys(); if (!ClipsOn().empty()) cfg.clips = false; } // "clipa isso" já funciona na primeira vez
 	Err(e, SimUp() ? L"Abrindo a Simone…" : L"Comando de voz ligado. Diga “clipa isso”.");
 	SaveCfg();
 }
@@ -2645,7 +2681,7 @@ static void QualitySeg(const std::wstring &id, RectF r, bool jump)
 		else Redraw();
 	};
 	const wchar_t *N[] = {L"Leve", L"Equilibrado", L"Máximo", L"Personalizado"};
-	if (r.Width > 300) { Seg(id, r, {N[0], N[1], N[2], N[3]}, cfg.quality, pick, !Busy()); return; }
+	if (r.Width > 300) { Seg(id, r, {N[0], N[1], N[2], N[3]}, cfg.quality, pick, !Busy() && !cfg.ultra); return; }
 	// Painel estreito: dois em cima, dois embaixo, com o nome inteiro.
 	float w = (r.Width - 6) / 2;
 	for (int i = 0; i < 4; i++) {
@@ -4765,6 +4801,17 @@ static void ChatModePend(bool ok);
 static bool chatChan; // trocando de canal
 static std::wstring chatOn; // o canal que está aberto no chat
 static void ChatGo() { chatChan = false; chatOn = cfg.channel; ChatConnect(cfg.channel, wnd); }
+// Sem canal escrito, abre o chat da conta da Twitch. Quem apagou o canal de propósito continua sem ele.
+static void ChatAuto()
+{
+	if (!cfg.channel.empty() || cfg.chanOff || cfg.twUser.empty()) return;
+	std::wstring c = cfg.twUser;
+	for (wchar_t &q : c) { if (q > 127 || !(iswalnum(q) || q == L'_')) return; q = towlower(q); }
+	cfg.channel = c;
+	SetWindowTextW(edits[E_CHAN], c.c_str());
+	ChatGo();
+	SaveCfg();
+}
 static void BotGot(const TwResult &r);
 static void BotLeft();
 static void BotPage(float x, float &y, float w);
@@ -4792,16 +4839,17 @@ static void TwitchOff()
 }
 static void TwitchLogin()
 {
-	if (OutState(P_TWITCH)) { Say(L"Encerre a live para mudar isso."); return; }
+	const bool in = !cfg.twUser.empty() && !cfg.twPass.empty(); // só o nome, sem a autorização, ainda não é estar dentro
+	if (OutState(P_TWITCH) && (in || cfg.twUser.empty())) { Say(L"Encerre a live para mudar isso."); return; }
 	if (TwBusy()) { TwStop(); Say(L"Entrada cancelada."); return; }
-	if (!cfg.twUser.empty()) {
+	if (in) {
 		TwitchOff();
 		SetWindowTextW(edits[E_KEY0 + P_TWITCH], L"");
 		SaveCfg();
 		Say(L"Você saiu da Twitch.");
 		return;
 	}
-	twEnter = true;
+	twEnter = !OutState(P_TWITCH); // ao vivo, a autorização vem e a chave que está no ar não muda
 	botWaits = false; // o pedido do bot que ela cancelou antes não conta mais
 	TwStart(wnd);
 	Redraw();
@@ -4906,7 +4954,7 @@ static void OnTwJobDo(TwJob *p)
 }
 static void TwitchButton(const std::wstring &id, RectF r)
 {
-	const bool in = !cfg.twUser.empty(), busy = TwBusy();
+	const bool in = !cfg.twUser.empty() && !cfg.twPass.empty(), busy = TwBusy();
 	Button(id, r, busy ? std::wstring(L"Aprove no navegador") : in ? L"Sair de " + cfg.twUser : std::wstring(L"Entrar com a Twitch"), busy || in ? 0 : 1, TwitchLogin);
 }
 static void OnTwitch()
@@ -5422,6 +5470,22 @@ static void Grip(int i, RectF r, std::function<void(float, float)> fn)
 }
 // Tamanho que a divisória guarda. O painel nunca some: para no menor tamanho em que tudo ainda dá para ler.
 static int Pull(float v, float least) { return (int)max(least, v); }
+// O cantinho da prévia: puxe para mudar o tamanho, botão direito volta ao automático.
+static void Corner(PointF at, std::function<void(float, float)> fn)
+{
+	const std::wstring id = L"cantop";
+	const float t = Anim(id + L"~h", hoverId == id || dragId == id ? 1.f : 0.f, 160), o = 7, n = 18 + 8 * t;
+	Pen p(Color(Mix(M().soft, A().bg, t)), 3 + t);
+	p.SetStartCap(LineCapRound); p.SetEndCap(LineCapRound);
+	GraphicsPath g;
+	g.AddLine(at.X - o, at.Y - n, at.X - o, at.Y - 8);
+	g.AddBezier(at.X - o, at.Y - 8, at.X - o, at.Y + 2, at.X - 2, at.Y + o, at.X + 8, at.Y + o);
+	g.AddLine(at.X + 8, at.Y + o, at.X + n, at.Y + o);
+	G->DrawPath(&p, &g);
+	Hit h{RectF(at.X - 18, at.Y - 26, 46, 44), nullptr, nullptr, 0, id};
+	h.grab = fn;
+	hits.push_back(h);
+}
 static void PreviewBox(RectF r);
 static void ScenesRow(RectF L);
 static void PickPanel(RectF L);
@@ -6195,7 +6259,7 @@ static void Studio(RectF a)
 static void NavPut(int at, int near_, int z);
 static void Advanced(float x, float y, float w, int tab)
 {
-	const bool busy = Busy();
+	const bool busy = Busy() || cfg.ultra;
 	auto pick = [&](const wchar_t *id, const wchar_t *t, std::vector<std::wstring> o, std::vector<int> v, int &val) {
 		int sel = 0;
 		for (int i = 0; i < (int)v.size(); i++) if (v[i] == val) sel = i;
@@ -6236,7 +6300,7 @@ static void Advanced(float x, float y, float w, int tab)
 			pick(L"avpro", L"Perfil", {L"high", L"main", L"baseline"}, {0, 1, 2}, cfg.aProf),
 			pick(L"avbf", L"Quadros B", {L"0", L"1", L"2", L"3", L"4"}, {0, 1, 2, 3, 4}, cfg.aBf)});
 		Group(x, y, w, L"Internet", {pick(L"avrec", L"Tentar reconectar", {L"Não", L"10 vezes", L"20 vezes", L"50 vezes"}, {0, 10, 20, 50}, cfg.aTries)});
-		Txt(busy ? L"Para mudar, encerre a live, a gravação e os clipes." : cfg.quality == 3 && cfg.cRes > 3 ? L"1440p e 4K são para o YouTube. Nas outras plataformas, prefira 1080p." : L"Na dúvida, deixe como está. P1 é mais leve, P7 é mais bonito.", RectF(x + 16, y - 10, w - 32, 36), 13, REG, busy || (cfg.quality == 3 && cfg.cRes > 3) ? M().warn : M().soft, 0, true);
+		Txt(cfg.ultra ? L"O modo ultra leve usa 720p a 30 quadros. Desligue em Geral para mudar." : busy ? L"Para mudar, encerre a live, a gravação e os clipes." : cfg.quality == 3 && cfg.cRes > 3 ? L"1440p e 4K são para o YouTube. Nas outras plataformas, prefira 1080p." : L"Na dúvida, deixe como está. P1 é mais leve, P7 é mais bonito.", RectF(x + 16, y - 10, w - 32, 36), 13, REG, busy || (cfg.quality == 3 && cfg.cRes > 3) ? M().warn : M().soft, 0, true);
 		pageEnd = y + 30;
 		return;
 	}
@@ -6559,9 +6623,9 @@ enum { SEC_N = sizeof SECS / sizeof *SECS };
 static int SecAt() { for (int i = 0; i < SEC_N; i++) if (SECS[i].page == page && (SECS[i].tab < 0 || SECS[i].tab == confTab)) return i; return -1; }
 static void SecGo(int i) { if (page != SECS[i].page || confTab != SECS[i].tab) StartFade(); if (SECS[i].tab >= 0) confTab = SECS[i].tab; Go(SECS[i].page); }
 static bool DotHas(int p);
-static bool secMore;
+static bool secMore, secFits; // secFits: o menu inteiro cabe na altura da janela
 static bool SecRare(int i) { const int t = SECS[i].tab; return SECS[i].page == PG_CONF && (t == 12 || t == 10 || t == 11 || t == 5 || t == 13 || t == 9 || t == 7 || t == 17); }
-static bool SecSee(int i) { return SECS[i].page == PG_CONF ? !cfg.lean || secMore || !SecRare(i) || i == SecAt() : cfg.lean && SECS[i].page == PG_LOOK && !DotHas(PG_LOOK); }
+static bool SecSee(int i) { return SECS[i].page == PG_CONF ? !cfg.lean || secMore || secFits || !SecRare(i) || i == SecAt() : cfg.lean && SECS[i].page == PG_LOOK && !DotHas(PG_LOOK); }
 static void SideNav(RectF L)
 {
 	Dye dye(L"nav");
@@ -6570,13 +6634,18 @@ static void SideNav(RectF L)
 	// As que têm bolinha própria ficam fora daqui; o resto aparece todo, separado por assunto.
 	const wchar_t *head[SEC_N] = {}, *g = nullptr;
 	int n = 0, gs = 0;
+	// Cabendo tudo, o menu já vem aberto. "Mais" só aparece em janela baixa.
+	int every = 0;
+	for (int i = 0; i < SEC_N; i++) every += SECS[i].page == PG_CONF || (SECS[i].page == PG_LOOK && !DotHas(PG_LOOK));
+	secFits = !cfg.lean || (L.Height - 20 - 4 * (L.Height < 640 ? 22.f : 28.f)) / every >= 27;
+	const bool more = cfg.lean && !secFits;
 	for (int i = 0; i < SEC_N; i++) {
 		if (SECS[i].group) g = SECS[i].group;
 		if (!SecSee(i)) continue;
 		n++;
 		if (g) { head[i] = g; g = nullptr; gs++; }
 	}
-	const float hh = L.Height < 640 ? 22.f : 32.f, ch = min(42.f, (L.Height - 20 - gs * hh) / (n + cfg.lean));
+	const float hh = L.Height < 640 ? 22.f : more ? 32.f : 28.f, ch = min(42.f, (L.Height - 20 - gs * hh) / (n + more));
 	float ys[SEC_N] = {}, y = L.Y + 8;
 	for (int i = 0; i < SEC_N; i++) if (SecSee(i)) { if (head[i]) y += hh; ys[i] = y; y += ch; }
 	const float at = Anim(L"sec~y", cur < 0 ? 0 : ys[cur]);
@@ -6593,7 +6662,7 @@ static void SideNav(RectF L)
 		Ring(id, q, 12);
 		Add(id, q, [i] { SecGo(i); });
 	}
-	if (cfg.lean) {
+	if (more) {
 		RectF q(L.X + 10, y + 1, L.Width - 20, ch - 2);
 		Hover(L"secmais", q, 12);
 		Icon(secMore ? L"\uE70E" : L"\uE70D", RectF(q.X + 12, q.Y, 18, q.Height), 11, M().soft);
@@ -6669,10 +6738,14 @@ static void ProfilePage(float x, float y, float w);
 static void AccessPage(float x, float y, float w);
 static int confOff, confMax, confWas = -1;
 #include "sobre.inl"
+#include "nova.inl"
+#include "ultra.inl"
 static void ConfPage(RectF R, float x, float y, float w, float h)
 {
 	switch (confTab) {
 	case 0:
+		VerCard(x, y, w);
+		UltraCard(x, y, w);
 		Group(x, y, w, L"Programa", {
 			Sw(w, L"gban", L"Ao fechar, deixar na bandeja", L"O app continua ligado, do lado do relógio.", cfg.tray, [] { TrayToggle(); SaveCfg(); Redraw(); }),
 			Sw(w, L"ghid", L"Esconder o Belero Stream", L"Esta janela não aparece na live nem na gravação.", cfg.hideApp, [] { HideApp(!cfg.hideApp); SaveCfg(); Redraw(); }),
@@ -6686,12 +6759,19 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 		Group(x, y, w, L"Ajuda", {
 			To(L"glog", L"Ver o registro do app", [] { ShellExecuteW(wnd, L"open", (dataDir + L"\\log.txt").c_str(), nullptr, nullptr, SW_SHOWNORMAL); }),
 			To(L"gpas", L"Abrir a pasta do app", [] { OpenDir(dataDir); }),
+			To(L"gfeed", L"Mandar feedback", Feedback),
+			To(L"gcafe", L"Me pague um café", Coffee, L"\uE0FF"),
 			To(L"gpriv", L"Privacidade e termos", [] { confTab = 17; StartFade(); Redraw(); }),
 			To(L"gzera", L"Redefinir tudo", ResetAsk, L"\uE72C", true),
 			{52, [](RectF r) {
 				Txt(L"Versão", RectF(r.X + 16, r.Y, r.Width - 140, r.Height), 15, SEMI, M().text);
-				Txt(L"" VERSAO, RectF(r.GetRight() - 116, r.Y, 100, r.Height), 14, REG, M().soft, 2);
+				float e = r.GetRight() - 16;
+				if (VerOwn() && !verSt) { const float b = TextW(L"Procurar atualização", 14, SEMI) + 32; Button(L"gproc", RectF(r.GetRight() - 10 - b, r.Y + 8, b, 36), L"Procurar atualização", 0, [] { VerAsk(true); Say(L"Procurando…"); }); e -= b + 6; }
+				Txt(L"" VERSAO, RectF(e - 100, r.Y, 100, r.Height), 14, REG, M().soft, 2);
 			}}});
+		if (VerOwn()) {
+			Group(x, y, w, L"", {Sw(w, L"gavis", L"Avisar quando sair versão nova", L"", cfg.verTell, [] { cfg.verTell = !cfg.verTell; SaveCfg(); Redraw(); })});
+		}
 		pageEnd = y - 22;
 		break;
 	case 2: Advanced(x, y, w, 2); break;
@@ -6708,7 +6788,7 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 	case 5: KeysPage(R); break;
 	case 13:
 	{
-		std::vector<Line> v{Sw(w, L"avo", L"Simone, assistente de voz", L"Diga o nome e o pedido: “Simone, clipa isso”.", cfg.voice, [] { VoiceToggle(); SaveCfg(); Redraw(); })};
+		std::vector<Line> v{Sw(w, L"avo", L"Simone, assistente de voz", L"Diga “clipa isso” a qualquer hora. Para o resto, chame: “Simone, pausa a live”.", cfg.voice, [] { VoiceToggle(); SaveCfg(); Redraw(); })};
 		if (cfg.voice) v.push_back({46, [](RectF s) {
 			// Mostra na hora se a voz está chegando: a pessoa fala e vê.
 			const int q = voiceSt;
@@ -6718,7 +6798,14 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 			const float v = Anim(L"vozbola", q == 2 ? 1.f : 0.f, 200), d = 10 + 6 * v, cy = s.Y + s.Height / 2;
 			SolidBrush b(Color(got ? M().ok : huh || q == 3 ? M().warn : Mix(M().faint, A().bg, q ? 1.f : 0.f)));
 			G->FillEllipse(&b, s.X + 24 - d / 2, cy - d / 2, d, d);
-			Txt(t, RectF(s.X + 42, s.Y, s.Width - 54, s.Height), 14, SEMI, M().text);
+			const float tw = TextW(t, 14, SEMI) + 4;
+			Txt(t, RectF(s.X + 42, s.Y, tw, s.Height), 14, SEMI, M().text);
+			if (SimUp() && !voiceSaid.empty() && Now() - voiceSaidAt < 12000) {
+				moving = true;
+				rawText = true;
+				Txt(Tr(L"Ouvi:") + L" " + voiceSaid, RectF(s.X + 54 + tw, s.Y, s.Width - 70 - tw, s.Height), 14, REG, M().soft, 2);
+				rawText = false;
+			}
 		}});
 		v.push_back(Sw(w, L"avf", L"Responder falando", L"Ao vivo ou gravando, a resposta aparece só na tela.", cfg.voiceTalk, [] { cfg.voiceTalk = !cfg.voiceTalk; SaveCfg(); Redraw(); }));
 		Group(x, y, w, L"", v);
@@ -7034,6 +7121,38 @@ static bool FxBack()
 	else { StartFade(); fxOn = false; Redraw(); }
 	return true;
 }
+// O caminho de volta: cada tela nova guarda a anterior, e o Voltar desfaz um passo por vez até a home.
+static const int NOFX = -99999;
+struct Spot { int page, conf, cam, fx; };
+static std::vector<Spot> trail;
+static Spot spot{PG_STUDIO, 0, 0, NOFX};
+static bool spotBack;
+static bool SpotIs(const Spot &a, const Spot &b) { return a.page == b.page && a.fx == b.fx; }
+static void SpotSee()
+{
+	const Spot now{page, confTab, camTab, fxOn ? fxT : NOFX};
+	if (!SpotIs(now, spot)) {
+		if (!spotBack) trail.push_back(spot);
+		// Voltou para uma tela que já estava no caminho: ele encurta, em vez de dar voltas.
+		for (size_t i = 0; i < trail.size(); i++) if (SpotIs(trail[i], now)) { trail.resize(i); break; }
+		if (now.page == PG_STUDIO && !fxOn) trail.clear();
+	}
+	spotBack = false;
+	spot = now;
+}
+static void Back()
+{
+	if (fxOn && fxView) { FxGo(0); return; }
+	if (trail.empty()) { if (!FxBack()) Go(PG_STUDIO); return; }
+	const Spot s = trail.back();
+	trail.pop_back();
+	spotBack = true;
+	StartFade();
+	confTab = s.conf;
+	camTab = s.cam;
+	Go(s.page);
+	if (s.fx != NOFX) FxOpen(s.fx);
+}
 static void FxSet(int i, double v, const std::wstring &text = L"")
 {
 	if (i >= (int)fxP.size()) return;
@@ -7115,7 +7234,7 @@ static void FxPage(RectF a)
 	bool plug = own && own->type == IT_PLUG;
 	if (fxView == 2 && fxI >= (int)list.size()) fxView = 0;
 	std::wstring who = fxT == 0 ? L"da webcam" : fxT == -1 ? L"do microfone" : fxT == -2 ? L"do som do PC" : fxT == -3 ? L"da tela" : L"de " + SndName(fxT);
-	RoundIcon(L"fxv", RectF(L.X + 16, L.Y + 16, 32, 32), L"\uE72B", [] { FxBack(); });
+	RoundIcon(L"fxv", RectF(L.X + 16, L.Y + 16, 32, 32), L"\uE72B", Back);
 	Txt(fxView == 2 ? fxI < 0 ? own ? own->name : std::wstring() : list[fxI].name : fxView == 1 ? L"Adicionar filtro" : L"Filtros " + who, RectF(L.X + 60, L.Y + 14, w - 50, 36), 18, SEMI, M().text);
 	fxMax = 0;
 	if (fxView == 0) {
@@ -7406,20 +7525,34 @@ static void Pause(RectF a)
 	Label(L"Escreva a sua frase ou escolha uma pronta", x + 8, y, w); y += 26;
 	EditAt(E_PAUSE, RectF(x, y, w, 46)); y += 56;
 	const wchar_t *p[] = {L"Fui no banheiro, já volto!", L"Fui beber água, já volto!", L"Volto em 5 minutos", L"Já volto!"};
-	Rules(x, y, w, std::vector<float>(4, 40.f));
-	flat = true;
-	for (int i = 0; i < 4; i++, y += 40) {
+	const bool tight = L.Height < 850; // janela baixa: as frases ficam duas a duas, para tudo caber
+	if (!tight) Rules(x, y, w, std::vector<float>(4, 40.f));
+	flat = !tight;
+	for (int i = 0; i < 4; i++, y += !tight ? 40 : i % 2 ? 0 : 42) {
 		std::wstring s = Tr(p[i]);
+		if (tight) { Button(L"pt" + std::to_wstring(i), RectF(x + i % 2 * (w / 2 + 3), y, w / 2 - 3, 38), s, cfg.pauseText == s, [s] { SetWindowTextW(edits[E_PAUSE], s.c_str()); }); continue; }
 		Choice(L"pt" + std::to_wstring(i), RectF(x, y, w, 40), s, cfg.pauseText == s, [s] { SetWindowTextW(edits[E_PAUSE], s.c_str()); });
 	}
 	flat = false;
 	y += 12;
 	Seg(L"pfundo", RectF(x, y, w, 44), {L"Tela rolando atrás", L"Fundo liso"}, cfg.pauseScreen ? 0 : 1, [](int i) { cfg.pauseScreen = i == 0; ApplyScene(); Redraw(); });
 	y += 52;
+	if (cfg.pauseScreen) { // o quanto a tela some atrás do aviso
+		auto bar = [&](const wchar_t *id, const wchar_t *t, int v, float top, void (*fn)(float)) {
+			Txt(t, RectF(x + 8, y, 110, 40), 14, SEMI, M().text);
+			Slider(id, RectF(x + 118, y, w - 184, 40), v / top, fn);
+			Txt(std::to_wstring(v) + L"%", RectF(x + w - 62, y, 54, 40), 14, SEMI, M().text, 2);
+			y += tight ? 37 : 42;
+		};
+		bar(L"pescuro", L"Escurecer", cfg.pauseDark, 95, [](float v) { cfg.pauseDark = (int)(v * 95 + .5f); ApplyScene(); Redraw(); });
+		bar(L"pembaca", L"Embaçar", cfg.pauseBlur, 100, [](float v) { cfg.pauseBlur = (int)(v * 100 + .5f); ApplyScene(); Redraw(); });
+		if (!paused && !tight) { Txt(L"Aperte Pausar agora para ver como fica.", RectF(x + 8, y - 4, w - 16, 20), 13, REG, M().soft); y += 22; }
+		y += 8;
+	}
 	Group(x, y, w, L"", {
 		Sw(w, L"pmute", L"Microfone mudo na pausa", L"", cfg.pauseMute, [] { cfg.pauseMute = !cfg.pauseMute; ApplyAudio(); Redraw(); }),
 		{50, [](RectF r) { KeyRow(L"pkey", r, L"Tecla para pausar", DK_PAUSE); }},
-		{62, [](RectF r) { ToggleRow(L"voz", r, L"Comando de voz", L"Diga “modo pausa”, “voltei pra live” ou “clipa isso”.", cfg.voice, VoiceToggle); }}});
+		{tight ? 48.f : 62.f, [tight](RectF r) { ToggleRow(L"voz", r, L"Comando de voz", tight ? L"" : L"Diga “modo pausa”, “voltei pra live” ou “clipa isso”.", cfg.voice, VoiceToggle); }}});
 }
 static void OpenDir(const std::wstring &d)
 {
@@ -8242,6 +8375,8 @@ static void MenuUse();
 static void UseOpen();
 static bool useOn; // o consumo está aberto no meio da tela
 static bool useHid; // algum número não coube: ele aparece no menu do consumo
+static std::vector<int> ViewPlats();
+static void ViewPill(RectF r, bool full);
 // Na lateral: as páginas de cima para baixo e as ações no pé. Larga, a barra mostra os nomes.
 static void NavSide(RectF f)
 {
@@ -8268,9 +8403,11 @@ static void NavSide(RectF f)
 	LiveButton(RectF(f.X + in, y, bw, bh + 4));
 	y -= 12;
 	act(L"grav", rec ? L"Parar" : L"Gravar", rec ? L"\uE71A" : L"\uE7C8", 0, ToggleRec);
+	if (f.Height >= 680) act(L"clipja", L"Clipar", L"\uE8C6", 0, Clip);
 	act(L"pausa", paused ? L"Voltei" : L"Pausar", paused ? L"\uE768" : L"\uE769", paused ? 1 : 0, [] { SetPause(!paused); });
+	if (!ViewPlats().empty()) { y -= bh; ViewPill(RectF(f.X + in, y, bw, bh), false); y -= 8; }
 	if (cfg.use & 1 && !useRow) { useHid = true; act(L"consumo", L"Consumo do PC", L"\uE9D9", 0, UseOpen); }
-	if (page != PG_STUDIO || fxOn) act(L"volta", L"Voltar", L"\uE72B", 0, [] { if (!FxBack()) Go(PG_STUDIO); });
+	if (page != PG_STUDIO || fxOn) act(L"volta", L"Voltar", L"\uE72B", 0, Back);
 	y -= 6;
 	Fill(RectF(f.X + in + 6, y, bw - 12, 1), 0, M().border);
 	const float y0 = f.Y + 26, room = y - 8 - y0, gap = room < 520 ? 4.f : 8.f;
@@ -8307,6 +8444,58 @@ static void NavSide(RectF f)
 }
 static void UseBar(RectF f, float x0, float end);
 static void UseDot(RectF r);
+// ---------- quem está assistindo, em cada plataforma ----------
+static int ViewOf(int p);
+static void ViewLink();
+static std::wstring Num(long long n);
+static std::vector<int> ViewPlats()
+{
+	std::vector<int> v;
+	for (int i = 0; i < P_COUNT; i++) if (OutState(i) == ST_ON) v.push_back(i);
+#ifdef FYW_MEDIR
+	if (_wgetenv(L"FYW_GENTE") && liveSince) v = {P_TWITCH, P_YOUTUBE, P_KICK};
+#endif
+	return v;
+}
+static std::wstring ViewText(int n) { return n < 0 ? L"—" : Num(n); }
+static int ViewAll(const std::vector<int> &v) { int a = -1; for (int p : v) if (const int n = ViewOf(p); n >= 0) a = max(a, 0) + n; return a; }
+static void MenuView();
+// full: uma plataforma ao lado da outra. Sem lugar, só o total.
+static float ViewW(bool full)
+{
+	const auto v = ViewPlats();
+	if (v.empty()) return 0;
+	if (!full) return 48 + TextW(ViewText(ViewAll(v)), 15, SEMI) + 16;
+	float w = 28;
+	for (int p : v) w += 22 + 7 + TextW(ViewText(ViewOf(p)), 15, SEMI) + 16;
+	return w;
+}
+static void ViewPill(RectF r, bool full)
+{
+	const auto v = ViewPlats();
+	if (v.empty()) return;
+	const float q = min(r.Height / 2, 25.f);
+	Fill(r, q, Mix(M().panel, A().bg, DarkMode() ? .2f : .34f));
+	Stroke(r, q, Mix(M().panel, A().bg, DarkMode() ? .6f : .9f), 1.5f);
+	Hover(L"gente", r, q);
+	if (full) {
+		float x = r.X + 16;
+		for (int p : v) {
+			const std::wstring t = ViewText(ViewOf(p));
+			const float tw = TextW(t, 15, SEMI);
+			PlatformBadge(p, x, r.Y + (r.Height - 22) / 2, 22);
+			Txt(t, RectF(x + 29, r.Y, tw + 6, r.Height), 15, SEMI, M().text);
+			x += 29 + tw + 16;
+		}
+	} else {
+		const std::wstring t = ViewText(ViewAll(v));
+		const float tw = TextW(t, 15, SEMI), x = r.X + (r.Width - tw - 26) / 2;
+		if (r.Width >= tw + 40) { Icon(L"\uE716", RectF(x, r.Y, 20, r.Height), 16, M().text); Txt(t, RectF(x + 26, r.Y, tw + 6, r.Height), 15, SEMI, M().text); }
+		else Txt(t, RectF(r.X + 3, r.Y, r.Width - 6, r.Height), min(15.f, 15 * (r.Width - 10) / max(1.f, tw)), SEMI, M().text, 1);
+	}
+	Ring(L"gente", r, q);
+	Add(L"gente", r, MenuView);
+}
 static void MenuUse();
 // A barra principal, em qualquer lugar: uma linha, duas quando falta largura, ou de pé na lateral.
 static void NavBar(RectF f, int rows)
@@ -8322,13 +8511,14 @@ static void NavBar(RectF f, int rows)
 		const float T = (f.Height + 24) / 2, d = T - 30, bh = T - 26, w = f.Width - 28;
 		const bool use = cfg.use & 1 && !useRow;
 		const bool back = page != PG_STUDIO || fxOn;
-		const float one = (w - 16 - (use ? bh + 8 : 0) - (back ? bh + 8 : 0)) / 3.4f;
+		const float vw = useRow ? 0 : ViewW(false), one = (w - 16 - (use ? bh + 8 : 0) - (back ? bh + 8 : 0) - (vw > 0 ? vw + 8 : 0)) / 3.4f;
 		NavGrabAt(RectF(f.X + f.Width / 2 - 20, f.Y, 40, 13), true);
 		DotNav(RectF(f.X + 14, f.Y + 13, w, d), f.GetRight() - 14, d, true);
 		const float y = f.GetBottom() - 12 - bh;
 		float x = f.X + 14;
-		if (back) { RoundIcon(L"volta", RectF(x, y, bh, bh), L"\uE72B", [] { if (!FxBack()) Go(PG_STUDIO); }); x += bh + 8; }
+		if (back) { RoundIcon(L"volta", RectF(x, y, bh, bh), L"\uE72B", Back); x += bh + 8; }
 		if (use) { UseDot(RectF(x, y, bh, bh)); x += bh + 8; }
+		if (vw > 0) { ViewPill(RectF(x, y, vw, bh), false); x += vw + 8; }
 		Button(L"pausa", RectF(x, y, one, bh), paused ? L"Voltei" : L"Pausar", paused ? 1 : 0, [] { SetPause(!paused); }, paused ? L"\uE768" : L"\uE769"); x += one + 8;
 		Button(L"grav", RectF(x, y, one, bh), rec ? L"Parar" : L"Gravar", 0, ToggleRec, rec ? L"\uE71A" : L"\uE7C8"); x += one + 8;
 		LiveButton(RectF(x, y, f.GetRight() - 14 - x, bh));
@@ -8343,18 +8533,29 @@ static void NavBar(RectF f, int rows)
 	bx -= bw + 12;
 	Button(L"grav", RectF(bx, by, bw, bh), rec ? L"Parar" : L"Gravar", 0, ToggleRec, rec ? L"\uE71A" : L"\uE7C8");
 	bx -= bw + 12;
+	if (f.Width >= 1500) { Button(L"clipja", RectF(bx, by, bw, bh), L"Clipar", 0, Clip, L"\uE8C6"); bx -= bw + 12; }
 	Button(L"pausa", RectF(bx, by, bw, bh), paused ? L"Voltei" : L"Pausar", paused ? 1 : 0, [] { SetPause(!paused); }, paused ? L"\uE768" : L"\uE769");
 	// Voltar com o nome só quando sobra espaço; a primeira bolinha sempre volta para o Estúdio.
 	const float big = f.Height - 28;
 	if ((page != PG_STUDIO || fxOn) && bx - f.X > 26 + DotsN() * (big + 8) + 134) {
 		bx -= 134;
-		Button(L"volta", RectF(bx, by, 122, bh), L"Voltar", 0, [] { if (!FxBack()) Go(PG_STUDIO); }, L"\uE72B");
+		Button(L"volta", RectF(bx, by, 122, bh), L"Voltar", 0, Back, L"\uE72B");
 	} else if (page != PG_STUDIO || fxOn) {
 		bx -= bh + 12;
-		RoundIcon(L"volta", RectF(bx, by, bh, bh), L"\uE72B", [] { if (!FxBack()) Go(PG_STUDIO); });
+		RoundIcon(L"volta", RectF(bx, by, bh, bh), L"\uE72B", Back);
 	}
-	const float end = DotNav(RectF(f.X + 26, f.Y, f.Width, f.Height), bx - 12 - (cfg.use & 1 && !useRow ? 62 : 0), big, false); // o ícone do consumo tem lugar garantido
-	if (!useRow) UseBar(RectF(f.X, by - 13, f.Width, 76), end + 4, bx - 12);
+	const float end = DotNav(RectF(f.X + 26, f.Y, f.Width, f.Height), bx - 12 - (cfg.use & 1 && !useRow ? 62 : 0) - (useRow || ViewPlats().empty() ? 0 : ViewW(false) + 10), big, false); // o ícone do consumo e quem assiste têm lugar garantido
+	if (useRow) return;
+	// Quem assiste vem primeiro; o consumo se ajeita no que sobra.
+	float ue = bx - 12;
+	const float dot = cfg.use & 1 ? 60.f : 0.f;
+	if (const float all = ViewW(true); all > 0) {
+		const bool full = ue - end - 4 >= all + dot;
+		const float vw = full ? all : ViewW(false);
+		ViewPill(RectF(ue - vw, by, vw, 50), full);
+		ue -= vw + 10;
+	}
+	UseBar(RectF(f.X, by - 13, f.Width, 76), end + 4, ue);
 }
 static void MenuUse();
 static std::wstring Mbps(float v)
@@ -8422,6 +8623,12 @@ static void UseBar(RectF f, float x0, float end)
 		// Em pé, a barra de baixo não tem lugar: o consumo ganha uma linha só dele, de ponta a ponta.
 		if (c.empty()) return;
 		RectF r(f.X, f.Y, f.Width, f.Height);
+		if (float vw = ViewW(true); vw > 0) {
+			const bool full = vw <= f.Width * .45f;
+			if (!full) vw = ViewW(false);
+			ViewPill(RectF(r.X, r.Y, vw, r.Height), full);
+			r.X += vw + 8; r.Width -= vw + 8;
+		}
 		Panel(r);
 		Hover(L"consumo", r, 20);
 		const float each = r.Width / c.size();
@@ -8506,13 +8713,60 @@ static float BrandName(float x, float y, float h, float size, DWORD c)
 	rawText = raw;
 	return w;
 }
+// Uma onda passa pelo nome: cada letra dá um pulinho e acende na cor do tema. Ao abrir, com o mouse em cima e de vez em quando.
+static double brandAt = -1e9;
+static RectF brandR;
+static const float BRAND_MS = 1500, BRAND_GAP = 12000;
+static bool BrandMoves() { return Now() - brandAt < BRAND_MS; }
+static float BrandWave(float x, float y, float h, float size, DWORD c)
+{
+	const std::wstring s = L"Belero Stream";
+	const float age = (float)(Now() - brandAt);
+	if (age >= BRAND_MS || cfg.calm || !motion) return BrandName(x, y, h, size, c);
+	const int was = faceNow;
+	const bool raw = rawText;
+	faceNow = FACE_MARCA;
+	rawText = true;
+	const float w = TextW(s, size, SEMI);
+	const DWORD lit = DarkMode() ? A().bg | 0xFF000000 : Mix(A().bg | 0xFF000000, 0xFF000000, .45f); // no claro, a cor cheia some no branco
+	auto wide = [&](const std::wstring &q) { RectF o; G->MeasureString(q.c_str(), (int)q.size(), F(size, SEMI), PointF(0, 0), StringFormat::GenericTypographic(), &o); return o.Width; }; // sem arredondar: a letra não treme
+	for (size_t i = 0; i < s.size(); i++) {
+		const float t = (age - i * 70) / 560, k = t <= 0 || t >= 1 ? 0 : sinf(t * 3.1415926f);
+		if (s[i] == L' ') continue;
+		const float at = i ? wide(s.substr(0, i + 1)) - wide(s.substr(i, 1)) : 0;
+		Txt(s.substr(i, 1), RectF(x + at, y - 5 * k * k, size * 1.4f, h), size, SEMI, Mix(c, lit, k));
+	}
+	faceNow = was;
+	rawText = raw;
+	return w;
+}
+static void BrandTick()
+{
+	if (cfg.calm || !motion || brandR.Width < 1 || IsIconic(wnd)) return;
+	static bool over;
+	POINT p{};
+	GetCursorPos(&p);
+	const bool mine = !testing && WindowFromPoint(p) == wnd;
+	ScreenToClient(wnd, &p);
+	const bool in = mine && brandR.Contains(p.x / K, p.y / K);
+	const bool go = in && !over;
+	over = in;
+#ifdef FYW_MEDIR
+	const bool may = !testing || _wgetenv(L"FYW_NOME");
+#else
+	const bool may = true;
+#endif
+	if (may && !BrandMoves() && (go || Now() - brandAt > BRAND_GAP)) { brandAt = Now(); SetTimer(wnd, 6, 16, nullptr); }
+}
 // Na linha de cima: a marca, o estúdio aberto e como está a live.
 static float NavTop()
 {
 	float x = Gap() + 8, lh = 30;
 	logoAt = RectF(x, 18, lh * 1.1f, lh);
 	x += DrawLogo(x, 18, lh) + 11;
-	x += BrandName(x, 14, 36, 22, M().text) + 18;
+	const float bw = BrandWave(x, 14, 36, 22, M().text);
+	brandR = RectF(x - 2, 6, bw + 8, 48);
+	x += bw + 18;
 	const std::wstring n = StudioName(), t = n.empty() ? Tr(L"Meus estúdios") : n;
 	rawText = true;
 	const float tw = min(CW < 1300 ? 130.f : 190.f, TextW(t, 15, SEMI)), H = 46;
@@ -8558,7 +8812,9 @@ static float TopTools(float left)
 	const float y = 10, H = 46, gap = 8;
 	struct T { const wchar_t *id, *icon, *t; void (*f)(); bool on, hot; };
 	std::vector<T> v;
+	if (verSt) v.push_back({L"novav", L"\uE896", L"Atualizar", [] { Go(PG_CONF); confTab = 0; confOff = 0; Redraw(); }, true, true});
 	v.push_back({L"ummon", L"\uE7F4", L"Um monitor", OneClick, true, cfg.one});
+	v.push_back({L"naolive", cfg.hideApp ? L"\uED1A" : L"\uE7B3", cfg.hideApp ? L"Belero escondido na live" : L"Esconder o Belero na live", [] { if (HideApp(!cfg.hideApp)) Say(cfg.hideApp ? L"O Belero Stream não aparece na live." : L"O Belero Stream aparece na live."); }, true, cfg.hideApp});
 	if (cfg.lean) {
 		if (!undo.empty()) v.push_back({L"desfaz", L"\uE7A7", L"Desfazer", [] { UndoGo(true); }, true});
 		v.push_back({L"arruma", L"\uE8A9", L"Organizar", MenuTidy, true});
@@ -8571,12 +8827,12 @@ static float TopTools(float left)
 	// Fora da tela inicial não há painéis para recolher.
 	if (freeOn) v.push_back({L"livretr", cfg.freeLock ? L"\uE72E" : L"\uE785", cfg.freeLock ? L"Destrancar" : L"Trancar", [] { cfg.freeLock = !cfg.freeLock; SaveCfg(); Redraw(); }, true, cfg.freeLock});
 	else if (page == PG_STUDIO && !fxOn) v.push_back({L"dobrat", fold ? L"\uE740" : L"\uE73F", fold ? L"Expandir" : L"Recolher", FoldAll, true});
-	v.push_back({L"naolive", cfg.hideApp ? L"\uED1A" : L"\uE7B3", cfg.hideApp ? L"Escondido na live" : L"Aparecendo na live", [] { if (HideApp(!cfg.hideApp)) Say(cfg.hideApp ? L"O Belero Stream não aparece na live." : L"O Belero Stream aparece na live."); }, true});
 	}
+	v.push_back({L"cafe", L"\uE0FF", L"Me pague um café", Coffee, true});
 	const float face = cfg.faceBar ? 0.f : H + gap, leanW = CW < 1300 ? H : THEMEW, right = CW - 150 - face - THEMEW - gap - leanW - gap;
 	// Janela estreita: o que não cabe vai para o menu Organizar.
 	if (!cfg.lean && v.size() * (H + gap) > right - left - 60) {
-		v.erase(std::remove_if(v.begin(), v.end(), [](const T &q) { return wcscmp(q.id, L"ummon") && (wcscmp(q.id, L"desfaz") || !q.on); }), v.end());
+		v.erase(std::remove_if(v.begin(), v.end(), [](const T &q) { return wcscmp(q.id, L"ummon") && wcscmp(q.id, L"naolive") && wcscmp(q.id, L"novav") && wcscmp(q.id, L"cafe") && (wcscmp(q.id, L"desfaz") || !q.on); }), v.end());
 		v.push_back({L"arruma", L"\uE8A9", L"Organizar", MenuTidy, true});
 	}
 	const float room = right - left - (CW < 1500 ? 210.f : 330.f); // o começo é do estado da live
@@ -8584,7 +8840,7 @@ static float TopTools(float left)
 	std::vector<float> w(n);
 	float all = 0;
 	// Recolher e Expandir ocupam o mesmo lugar, para nada andar embaixo do mouse.
-	auto wide = [&](const T &q) { return wcscmp(q.id, L"dobrat") ? TextW(q.t, 15, SEMI) : max(TextW(L"Recolher", 15, SEMI), TextW(L"Expandir", 15, SEMI)); };
+	auto wide = [&](const T &q) { return !wcscmp(q.id, L"naolive") ? max(TextW(L"Belero escondido na live", 15, SEMI), TextW(L"Esconder o Belero na live", 15, SEMI)) : wcscmp(q.id, L"dobrat") ? TextW(q.t, 15, SEMI) : max(TextW(L"Recolher", 15, SEMI), TextW(L"Expandir", 15, SEMI)); };
 	for (int i = 0; i < n; i++) all += (w[i] = wide(v[i]) + 60) + gap;
 	for (int i = n; i-- && all > room;) { all -= w[i] - H; w[i] = H; }
 	ThemeSwitch(CW - 150 - face, y);
@@ -8674,7 +8930,7 @@ static void TipDraw(const std::wstring &t, RectF at, float v)
 	SIZE sz{pw, ph};
 	BLENDFUNCTION bf{AC_SRC_OVER, 0, (BYTE)(255 * min(1.f, v)), AC_SRC_ALPHA};
 	UpdateLayeredWindow(tipW, nullptr, &p, &sz, d.dc, &z, 0, &bf, ULW_ALPHA);
-	if (!tipOn) { Veil(tipW); SetWindowDisplayAffinity(tipW, cfg.hideApp ? 0x11 : 0); SetWindowPos(tipW, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW); }
+	if (!tipOn) { Veil(tipW); HideSet(tipW, cfg.hideApp); SetWindowPos(tipW, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW); }
 	tipOn = true;
 }
 static void TipNow();
@@ -8752,7 +9008,7 @@ static void NoteDraw()
 		b.Save((dataDir + L"\\aviso.png").c_str(), &png);
 	}
 #endif
-	if (!up) { Veil(noteW); SetWindowDisplayAffinity(noteW, cfg.hideApp ? 0x11 : 0); SetWindowPos(noteW, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW); }
+	if (!up) { Veil(noteW); HideSet(noteW, cfg.hideApp); SetWindowPos(noteW, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW); }
 	up = true;
 }
 static const wchar_t *MyTip(const std::wstring &id);
@@ -8772,7 +9028,10 @@ static void TipNow()
 	else if (at == L"livretr") t = cfg.freeLock ? L"Destrancar" : L"Trancar no lugar";
 	else if (at == L"desfaz") t = L"Desfazer (Ctrl+Z)";
 	else if (at == L"dobrat") t = (cfg.fold & 7) == 7 ? L"Abrir os painéis" : L"Recolher os painéis";
-	else if (at == L"naolive") t = cfg.hideApp ? L"Escondido na live" : L"Aparecendo na live";
+	else if (at == L"cantop" && dragId.empty()) t = L"Puxe para mudar o tamanho da prévia. Botão direito volta ao automático.";
+	else if (at == L"cafe") t = L"O Belero Stream é grátis. Se quiser ajudar, pague um café.";
+	else if (at == L"novav") t = L"Tem versão nova. Clique para ver.";
+	else if (at == L"naolive") t = cfg.hideApp ? L"Quem assiste não vê esta janela. Clique para mostrar." : L"Quem assiste vê esta janela quando a tela dela está na live. Clique para esconder.";
 	else if (at == L"claro") t = AppDark() ? L"Escuro" : L"Claro";
 	else if (at == L"leve") t = cfg.lean ? L"Menos botões. Clique para ver todos." : L"Todos os botões. Clique para deixar só os principais.";
 	else if (at == L"ummon") t = cfg.one ? L"Um monitor está ligado: ao minimizar, fica a barrinha. Clique para desligar." : L"O app vira uma barrinha, para jogar e cuidar da live na mesma tela.";
@@ -8784,6 +9043,7 @@ static void TipNow()
 	else if (at.size() > 3 && !at.compare(0, 3, L"dkb") && _wtoi(at.c_str() + 3) < (int)cfg.deck.size()) t = DeckName(cfg.deck[_wtoi(at.c_str() + 3)]);
 	else if (at == L"pegabarra") t = L"Arraste para mudar a barra de lugar.";
 	else if (navSlim && at == L"live") t = AnyLive() ? liveTest ? L"Encerrar teste" : L"Encerrar live" : liveTest ? L"Testar a live" : L"Entrar ao vivo";
+	else if (navSlim && at == L"clipja") t = L"Clipar";
 	else if (navSlim && at == L"grav") t = OutState(O_REC) ? L"Parar" : L"Gravar";
 	else if (navSlim && at == L"pausa") t = paused ? L"Voltei" : L"Pausar";
 	else if (at == L"barpega") t = L"Arraste para mudar a barra de canto. Arraste um botão para mudar a ordem.";
@@ -8803,7 +9063,7 @@ static void TipNow()
 	else if (at == L"pasta") t = L"Abrir a pasta";
 	else if (at == L"trancac") t = L"Trancar a cena";
 	else if (at == L"ftranca") t = L"Trancar no lugar";
-	else if (at == L"pvolta" || at == L"fxv" || at == L"volta") t = L"Voltar";
+	else if (at == L"pvolta" || at == L"fxv" || at == L"volta" || at == L"voltop") t = L"Voltar";
 	else if (at == L"fechapag") t = L"Fechar";
 	else if (at == L"chatsim") t = chatSim ? L"Parar a simulação" : L"Simular o chat";
 	else if (at == L"chatops") t = L"Opções do chat";
@@ -8815,6 +9075,7 @@ static void TipNow()
 	else if (at.size() > 6 && !at.compare(0, 6, L"dobrai")) t = L"Abrir";
 	else if (at == L"empe") t = L"Versão vertical";
 	else if (at == L"consumo") t = L"Consumo do PC";
+	else if (at == L"gente") t = L"Pessoas na live";
 	else if (at.size() > 4 && !at.compare(0, 3, L"mon") && iswdigit(at[3]) && at.back() == L'n') t = L"Mudar nome";
 	else if (at.size() > 3 && !at.compare(0, 3, L"ord") && (iswdigit(at[3]) || at[3] == L'-')) t = L"Arraste para mudar a ordem. Em cima fica na frente.";
 	else if (at == L"cheiaapp") t = appFull ? L"Sair da tela cheia (F11)" : L"Tela cheia (F11)";
@@ -8934,6 +9195,7 @@ static void Paint()
 	if (Glass()) { G->Clear(Color((DWORD)(glassDark * 255) << 24)); }
 	else if (!Ground()) Fill(RectF(0, 0, CW, CH), 0, M().base);
 
+	SpotSee();
 	bool tall = tallOn = Tall();
 	freeOn = cfg.free[CH > CW] && !cfg.freeL[CH > CW].empty() && page == PG_STUDIO && !fxOn;
 	DotsLoad();
@@ -8970,7 +9232,7 @@ static void Paint()
 	const RectF useAt(all.X, all.GetBottom() - 44, all.Width, 44);
 	if (useRow && !(dashFull && page == PG_DASH && !fxOn)) all.Height -= 44 + e;
 	RectF a = all;
-	if (tall && page != PG_STUDIO && !fxOn && page != PG_CAM && page != PG_PAUSE) a.Height = min(a.Height, 860.f);
+	if (tall && page != PG_STUDIO && !fxOn && page != PG_CAM && page != PG_PAUSE) a.Height = cfg.sideW[3] && page != PG_DASH ? min(a.Height - 320, max(420.f, (float)cfg.sideW[3])) : min(a.Height, 860.f);
 	if (page == PG_DASH && !fxOn) {
 		if (dashFull) {
 			DashBig(RectF(e, TOP, CW - 2 * e, CH - TOP - e));
@@ -8983,7 +9245,7 @@ static void Paint()
 	}
 	if (page == PG_CONF && !fxOn) {
 		const float lw = a.Width < 1100 ? 184.f : 212.f;
-		sideR = RectF(a.X, a.Y, lw, min(a.Height, 860.f));
+		sideR = RectF(a.X, a.Y, lw, a.Height);
 		SideNav(sideR);
 		a.X += lw + e;
 		a.Width -= lw + e;
@@ -8994,14 +9256,33 @@ static void Paint()
 		if (tall) {
 			float y = a.GetBottom() + e;
 			if (navIs == 4) { const float nh = NavH(all.Width); NavBar(RectF(all.X, y, all.Width, nh), NavRows(all.Width)); y += nh + e; }
-			if (all.GetBottom() - y > 200) PreviewArea(RectF(all.X, y, all.Width, all.GetBottom() - y));
+			if (all.GetBottom() - y > 200) {
+				PreviewArea(RectF(all.X, y, all.Width, all.GetBottom() - y));
+				if (navIs != 4) Grip(91, RectF(all.X, a.GetBottom(), all.Width, e), [=](float, float my) { cfg.sideW[3] = (int)min(all.Height - 320, max(420.f, my - e / 2 - all.Y)); });
+			}
 		} else {
-			float sw = min(560.f, max(300.f, a.Width * .34f));
-			if (page == PG_LIVE) sw = min(sw, 320.f); // as chaves precisam de mais lugar
+			// A prévia usa o que sobra da página; o chat guarda pelo menos 300 pontos embaixo dela.
+			float sw = min(860.f, max(300.f, a.Width - e - 700));
+			if (!cfg.view) sw = min(sw, max(300.f, (a.Height - e - 300) * 16 / 9));
+			if (page == PG_LIVE) sw = min(sw, max(320.f, a.Width - e - 960)); // as chaves precisam de mais lugar
 			sw = min(sw, a.Width - e - 640);
+			const int v = min(2, max(0, cfg.view));
+			auto high = [=](float w) { return v == 2 ? (w - 12) / (16 / 9.f + 9 / 16.f) : v ? w * 16 / 9 : w * 9 / 16; };
+			// Do tamanho que a pessoa deixou. A página e o chat sempre ficam com lugar para usar.
+			const float most = a.Height - e - 220, wide = min(a.Width - e - 520, v == 2 ? most * (16 / 9.f + 9 / 16.f) + 12 : v ? most * 9 / 16 : most * 16 / 9), least = v == 1 ? 120.f : 240.f;
+			const bool own = cfg.sideW[v] > 0 && wide > least;
+			float pw = own ? min(wide, max(least, (float)cfg.sideW[v])) : 0;
+			if (own) sw = max(300.f, pw);
 			if (sw >= 250) {
-				float ph = cfg.view == 2 ? (sw - e) / (16 / 9.f + 9 / 16.f) : cfg.view ? min(sw * 16 / 9, a.Height * .62f) : sw * 9 / 16;
+				float ph = own ? high(pw) : v == 1 ? min(sw * 16 / 9, a.Height * .62f) : high(sw);
+				if (!own) pw = v == 1 ? ph * 9 / 16 : sw;
 				PreviewArea(RectF(a.GetRight() - sw, a.Y, sw, ph));
+				const float right = a.GetRight() - (sw - pw) / 2, top = a.Y;
+				Corner(PointF(right - pw, top + ph), [=](float mx, float my) {
+					// Segue o ponto da diagonal mais perto do mouse; com a coluna mais larga que a prévia, só a altura conta.
+					const float asp = v == 2 ? 16 / 9.f + 9 / 16.f : v ? 9 / 16.f : 16 / 9.f, H = my - 7 - top, W = right - mx - 7;
+					cfg.sideW[v] = (int)min(wide, max(least, pw < 300 ? H * asp : (W * asp + H) / (asp * asp + 1) * asp));
+				});
 				float cy = a.Y + ph + e;
 				headPad = 0;
 				if (a.GetBottom() - cy >= 170) ChatPanel(RectF(a.GetRight() - sw, cy, sw, a.GetBottom() - cy));
@@ -9017,7 +9298,11 @@ static void Paint()
 		Dye dye(L"pag");
 		Rise up(0, 14);
 		if (fxOn) FxPage(a);
-		else pages[page](a);
+		else {
+			backTop = page != PG_CONF; // o menu da engrenagem já tem a lista do lado e o X
+			pages[page](a);
+			backTop = false;
+		}
 		pageR = a;
 		if (page == PG_CONF && !fxOn) {
 			pageR = sideR;
@@ -9095,8 +9380,10 @@ static MenuB *menu;
 static bool menuOn;
 static int menuWant, menuLvl;
 static double menuWantAt, menuAim, menuAim0; // menuAim: a última vez que o mouse andou para o submenu; menuAim0: quando começou
+static POINT menuAt0; // onde o mouse estava quando o menu abriu
 static POINT menuFrom, menuAimP, menuLast; // de onde saiu, e onde está
 static std::function<void()> menuPick;
+static bool menuDown; // já apertaram dentro deste menu
 static int menuDrawn[2]; // o item que já está destacado na tela
 static float MenuY(int list, int i)
 {
@@ -9134,6 +9421,7 @@ static void MenuOpen(int n, int list, int x, int y, int flip)
 	GetMonitorInfoW(MonitorFromPoint({x, y}, MONITOR_DEFAULTTONEAREST), &mi);
 	if (x + W > mi.rcWork.right) x = flip - W;
 	x = max((int)mi.rcWork.left, x);
+	if (!n && y + H > mi.rcWork.bottom && y - H >= mi.rcWork.top) y -= H; // sem lugar embaixo, abre para cima: nunca nasce debaixo do mouse
 	y = max((int)mi.rcWork.top, min(y, (int)mi.rcWork.bottom - H));
 	MenuWin &q = mw[n];
 	q.list = list;
@@ -9316,8 +9604,10 @@ static LRESULT CALLBACK MenuProc(HWND h, UINT m, WPARAM w, LPARAM l)
 			}
 			for (int k = 0; k < 2; k++) if (mw[k].h && mw[k].hot != menuDrawn[k]) { InvalidateRect(mw[k].h, nullptr, FALSE); UpdateWindow(mw[k].h); } // desenha já, sem esperar a vez do resto do app
 		} else if (m == WM_LBUTTONDOWN || m == WM_RBUTTONDOWN) {
+			menuDown = true;
 			if (a == -2 && b == -2) menuOn = false;
-		} else if (b >= 0) MenuDo(1, b);
+		} else if (m == WM_LBUTTONUP && !menuDown && abs(p.x - menuAt0.x) < Px(6) && abs(p.y - menuAt0.y) < Px(6)) {} // é o fim do clique que abriu o menu: não escolhe nada
+		else if (b >= 0) MenuDo(1, b);
 		else if (a >= 0) MenuDo(0, a);
 		return 0;
 	}
@@ -9343,6 +9633,8 @@ void MenuB::show()
 	menuDrawn[0] = menuDrawn[1] = -1;
 	menuFrom = p;
 	GetCursorPos(&menuLast);
+	menuAt0 = testing ? p : menuLast;
+	menuDown = false;
 	MenuOpen(0, 0, p.x, p.y, p.x);
 	SetCapture(mw[0].h);
 	menuOn = true;
@@ -10080,10 +10372,10 @@ static void MenuRec()
 	b.add(b.m, L"Abrir a pasta dos vídeos", [] { OpenDir(RecDir()); });
 	int q = b.sub(L"Qualidade da gravação");
 	const wchar_t *n[] = {L"Leve", L"Equilibrado", L"Máximo", L"Personalizado"};
-	for (int i = 0; i < 4; i++) b.add(q, n[i], [i] { cfg.recQ = i; if (!i) cfg.rRes = 0; }, cfg.recQ == i, !Busy());
+	for (int i = 0; i < 4; i++) b.add(q, n[i], [i] { cfg.recQ = i; if (!i) cfg.rRes = 0; }, cfg.recQ == i, !Busy() && !cfg.ultra);
 	int z = b.sub(L"Resolução");
 	const wchar_t *rn[] = {L"1080p", L"1440p", L"4K"};
-	for (int i = 0; i < 3; i++) b.add(z, rn[i], [i] { cfg.rRes = i; if (i && !cfg.recQ) cfg.recQ = 1; Say(i == 2 ? L"Gravação em 4K." : L"Resolução da gravação trocada."); }, cfg.rRes == i, !Busy());
+	for (int i = 0; i < 3; i++) b.add(z, rn[i], [i] { cfg.rRes = i; if (i && !cfg.recQ) cfg.recQ = 1; Say(i == 2 ? L"Gravação em 4K." : L"Resolução da gravação trocada."); }, cfg.rRes == i, !Busy() && !cfg.ultra);
 	b.show();
 }
 static void ScenesReady(MenuB &b, int to)
@@ -10363,6 +10655,18 @@ static void MenuUse()
 	b.add(b.m, L"PC inteiro", [] { cfg.useApp = false; SaveCfg(); Redraw(); }, !cfg.useApp);
 	b.add(b.m, L"Só o Belero Stream", [] { cfg.useApp = true; SaveCfg(); Redraw(); }, cfg.useApp);
 	if (!IsIconic(wnd)) { b.line(); b.add(b.m, L"Mostrar o consumo", UseToggle, (cfg.use & 1) != 0); }
+	b.show();
+}
+static void MenuView()
+{
+	MenuB b;
+	const auto v = ViewPlats();
+	b.head((Tr(L"Pessoas na live") + L": " + ViewText(ViewAll(v))).c_str());
+	bool miss = false;
+	for (int p : v) { b.head((std::wstring(PLAT[p]) + L": " + ViewText(ViewOf(p))).c_str()); miss |= p <= P_YOUTUBE && ViewOf(p) < 0; }
+	b.line();
+	b.add(b.m, L"Painel da live", [] { Go(PG_DASH); });
+	if (miss) b.add(b.m, L"Conectar contas", ViewLink);
 	b.show();
 }
 // Lugar e tamanho da barra principal: entra no fim do menu de tudo que está nela.
@@ -12405,7 +12709,7 @@ static LRESULT CALLBACK EditProc(HWND h, UINT m, WPARAM w, LPARAM l)
 	}
 	if (m == WM_CHAR && (w == VK_TAB || w == VK_RETURN)) {
 		if (w == VK_RETURN) {
-			if (h == edits[E_CHAN]) { ChatGo(); SaveCfg(); }
+			if (h == edits[E_CHAN]) { cfg.chanOff = cfg.channel.empty(); ChatGo(); SaveCfg(); }
 			if (h == edits[E_SAY]) { ChatSay(); return 0; } // o cursor fica para a próxima
 			if (h == edits[E_ADD]) { AddText(); return 0; }
 			if (h == edits[E_NAME]) { NameDone(); return 0; }
@@ -12792,7 +13096,8 @@ static void SimLine(int kind, const std::wstring &l)
 	}
 	if (!SimUp()) return;
 	static int falls;
-	if (v[0] == L"pronta") { falls = 0; voiceSt = 1; Say(L"Simone pronta. Pode chamar."); }
+	if (v[0] == L"escutei") { voiceSaid = at(1).substr(0, 160); voiceSaidAt = Now(); }
+	else if (v[0] == L"pronta") { falls = 0; voiceSt = 1; Say(L"Simone pronta. Pode chamar."); }
 	else if (v[0] == L"ouve") { if (voiceSt != 4) voiceSt = _wtoi(at(1).c_str()); }
 	else if (v[0] == L"ouvi") Say(Tr(L"Ouvi:") + L" " + at(1)); // o que ela entendeu, para a pessoa conferir
 	else if (v[0] == L"pensa") voiceSt = 5;
@@ -12931,6 +13236,13 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 	}
 	case WM_TIMER:
 		if (w == 3) { KillTimer(h, 3); Redraw(); return 0; }
+		if (w == 7) { SetTimer(h, 7, 6 * 3600 * 1000, nullptr); VerAsk(false); return 0; } // ao abrir e a cada 6 horas
+		if (w == 6) { // a onda do nome: só este pedacinho é redesenhado
+			if (!BrandMoves()) KillTimer(h, 6);
+			const RECT q{Px(brandR.X), Px(brandR.Y), Px(brandR.GetRight()), Px(brandR.GetBottom())};
+			InvalidateRect(h, &q, FALSE);
+			return 0;
+		}
 		if (w == 1) {
 			SetPropW(h, L"FywOcupado", (HANDLE)(INT_PTR)(Busy() ? 2 : 1)); // o instalador lê isto e não mexe no app no meio de uma live
 			BoxBeat();
@@ -12971,6 +13283,8 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 				if (now != was) { was = now; Redraw(); }
 			}
 			if (Away()) return 0;
+			if (static int few; cfg.ultra && ++few % 4) return 0; // no ultra leve, a tela mexe menos
+			BrandTick();
 			if (liveSince && !cfg.calm && motion && logoAt.Width > 0) {
 				RECT q{Px(logoAt.X) - 2, Px(logoAt.Y) - 2, Px(logoAt.GetRight()) + 2, Px(logoAt.GetBottom()) + 2};
 				InvalidateRect(h, &q, FALSE);
@@ -12991,6 +13305,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			{ static ULONGLONG sys; if (cfg.sysMode && GetTickCount64() - sys > 2000) { sys = GetTickCount64(); SysSync(); } }
 			UndoWatch();
 			ClipsWatch();
+			UltraTick();
 #ifdef FYW_MEDIR
 			LARGE_INTEGER g0, g1, gf; QueryPerformanceCounter(&g0);
 #endif
@@ -13002,7 +13317,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			if (trayOn && trayText != (AnyLive() ? L"Belero Stream: ao vivo" : OutState(O_REC) ? L"Belero Stream: gravando" : L"Belero Stream")) Tray(NIM_MODIFY);
 			LiveClock(Clock(liveSince ? liveSince : recSince));
 			if (IsIconic(h)) OnePlace();
-			else if (liveSince || recSince || pauseSince || markSince) Redraw();
+			else if (static int half; liveSince || recSince || pauseSince || markSince) { if (!cfg.ultra || ++half % 2 == 0) Redraw(); }
 			else if (static int u; useOn && !Away()) { if (++u % 2 == 0) Redraw(); }
 			else if (static int n; useRect.Width > 0 && !Away() && ++n % 3 == 0) { // só o pedaço do consumo é desenhado de novo
 				RECT q{Px(useRect.X) - 1, Px(useRect.Y) - 1, Px(useRect.GetRight()) + 1, Px(useRect.GetBottom()) + 1};
@@ -13085,6 +13400,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 				const int d = _wtoi(bare.c_str() + bare.find(L'_') + 1);
 				SetCursor(Cur(d == 3 || d == 12 ? IDC_SIZENWSE : d == 6 || d == 9 ? IDC_SIZENESW : d == 1 || d == 4 ? IDC_SIZEWE : IDC_SIZENS));
 			}
+			else if (bare == L"cantop") SetCursor(Cur(IDC_SIZENESW));
 			else SetCursor(Cur(!t ? IDC_ARROW : !t->grab ? IDC_HAND : bare.compare(0, 3, L"cor") == 0 ? IDC_CROSS : t->row ? IDC_SIZENS : IDC_SIZEWE));
 			return TRUE;
 		}
@@ -13134,7 +13450,13 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		navId = id;
 		navAsk = navR.Contains(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K) != 0;
 		dyeHere = navAsk ? L"barra" : page == PG_DASH && !fxOn ? DashAt(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K) : L"fundo";
-		if (page == PG_DASH && !fxOn && id.size() == 8 && !id.compare(0, 7, L"divisa6")) {
+		if (id == L"cantop" || id == L"divisa91") {
+			MenuB b;
+			b.head(L"Tamanho da prévia");
+			b.add(b.m, L"Voltar ao automático", [] { cfg.sideW[CH > CW ? 3 : min(2, max(0, cfg.view))] = 0; SaveCfg(); Redraw(); });
+			b.show();
+		}
+		else if (page == PG_DASH && !fxOn && id.size() == 8 && !id.compare(0, 7, L"divisa6")) {
 			MenuB b;
 			b.head(L"Tamanho do bloco");
 			b.add(b.m, L"Voltar ao padrão", DashReset);
@@ -13246,7 +13568,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 	case WM_APP + 78: ShowWindow(edits[E_CHAN], SW_SHOWNA); SetFocus(edits[E_CHAN]); SendMessageW(edits[E_CHAN], EM_SETSEL, 0, -1); return 0;
 	case WM_APP + 77: SetFocus(wnd); return 0; // o campo rolou para fora do painel
 	case WM_XBUTTONUP: if (framing) FrameEnd();
-		else if (!FxBack() && !ClosePick() && page != PG_STUDIO) Go(PG_STUDIO); return TRUE;
+		else if (fxOn || (!ClosePick() && page != PG_STUDIO)) Back(); return TRUE;
 	case WM_KEYDOWN: {
 		if (w == VK_ESCAPE && grabDown) { GrabStop(); ReleaseCapture(); Redraw(); return 0; }
 		if (w == VK_ESCAPE && tour >= 0) { TourEnd(); return 0; }
@@ -13255,7 +13577,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		if (w == VK_ESCAPE && byeOn) { ByeEnd(false); return 0; }
 		if (w == VK_ESCAPE && dashFull) { dashFull = false; StartFade(); Redraw(); return 0; }
 		if (w == VK_ESCAPE) { if (framing) FrameEnd();
-		else if (!FxBack() && !ClosePick()) { if (page != PG_STUDIO) Go(PG_STUDIO); else if (appFull) AppFull(false); } return 0; }
+		else if (fxOn) Back(); else if (!ClosePick()) { if (page != PG_STUDIO) Back(); else if (appFull) AppFull(false); } return 0; }
 		if (w == VK_TAB) {
 			bool back = GetKeyState(VK_SHIFT) < 0;
 			// No fim dos botões, passa para o primeiro campo de texto da tela.
@@ -13282,7 +13604,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		return 0;
 	case WM_VOICE: if (!SimUp()) VoiceHeard((int)w, l != 0); return 0;
 	case WM_SIMONE: { std::wstring *p = (std::wstring *)l; const std::wstring s = *p; delete p; SimLine((int)w, s); return 0; }
-	case WM_TWITCH: if (w == 1) OnTwJob((TwJob *)l); else OnTwitch(); return 0;
+	case WM_TWITCH: if (w == 3) OnVer((NewVer *)l); else if (w == 4) OnVerGot(l != 0); else if (w == 2) OnGoogle((GoResult *)l); else if (w == 1) OnTwJob((TwJob *)l); else OnTwitch(); return 0;
 	case WM_CHAT: {
 		BotRun(); // antes de mostrar: o que não pode nem chega a aparecer na live
 		std::wstring t;
@@ -13585,6 +13907,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	cardView[0] = CreateWindowExW(0, L"FywFlutua", L"", WS_CHILD, 0, 0, 160, 90, card[0], nullptr, inst, nullptr);
 	DisplayCreate(2, cardView[0]);
 	ready = true;
+	VerBoot();
 	if (IsIconic(wnd)) OneShow(cfg.one); // minimizado enquanto ainda abria
 	fade = 0;
 	SetMode(cfg.mode, -1);
@@ -13603,7 +13926,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	Hotkeys();
 	DeckHotkeys(true);
 	DeckPlace();
-	if (!cfg.channel.empty()) ChatGo();
+	if (!cfg.channel.empty()) ChatGo(); else ChatAuto();
 	NumKeys(cfg.link, wnd);
 	Tray(NIM_ADD);
 	SetTimer(wnd, 1, 66, nullptr);

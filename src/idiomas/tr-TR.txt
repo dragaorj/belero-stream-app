@@ -1512,3 +1512,49 @@
 1512|Tüm düğmeler. Yalnızca ana düğmeleri bırakmak için tıkla.
 1513|Tek monitör açık: simge durumuna küçültünce küçük çubuk kalır. Kapatmak için tıkla.
 1514|Dahili tarayıcı açılmadı. Belero Stream'i kapatıp yeniden aç.
+1515|Google ile oturum aç
+1516|Google oturumunu kapat
+1517|Google ile oturum açtın.
+1518|Google oturumunu kapattın.
+1519|Google yanıt vermedi. Tekrar dene.
+1520|Oturum açma çok uzun sürdü. Tekrar dene.
+1521|Açılan tarayıcıda devam et.
+1522|Tamam! Bu sekmeyi kapatıp Belero Stream’e dönebilirsin.
+1523|720p ve 30 kare; animasyon, klip ve Simone yok. Kapatınca her şey geri gelir.
+1524|Güncelleme açılmadı. Yeniden dene.
+1525|Yeni sürüm açılıyor…
+1526|Nasıl göründüğünü görmek için Şimdi mola ver’e bas.
+1527|Güncelle
+1528|Şimdi güncelle
+1529|Yeni sürüm çıkınca haber ver
+1530|İndiriliyor…
+1531|Belero Stream güncellendi, sürüm
+1532|Belero yayında gizli
+1533|İstediğin an “clipa isso” de. Diğerleri için seslen: “Simone, pausa a live”.
+1534|Bulanıklaştır
+1535|Belero’yu yayında gizle
+1536|İndirildi. Güncellemek için yayını veya kaydı bitir.
+1537|Geri bildirim gönder
+1538|Bana bir kahve ısmarla
+1539|Ultra hafif mod
+1540|Ultra hafif mod kapandı. Her şey eskisi gibi.
+1541|Ultra hafif mod açık.
+1542|Şu an kontrol edilemedi. Biraz sonra yeniden dene.
+1543|Belero Stream ücretsiz. Yardım etmek istersen bir kahve ısmarla.
+1544|Uygulama kapanır, güncellenir ve yeniden açılır. Ayarların kalır.
+1545|İndirme tamamlanmadı. Yeniden dene.
+1546|Ultra hafif mod 720p ve 30 kare kullanır. Değiştirmek için Genel’den kapat.
+1547|Yavaş bilgisayar
+1548|Aranıyor…
+1549|Güncelleme ara
+1550|Önizleme boyutu için sürükle. Sağ tuş otomatiğe döndürür.
+1551|İzleyenler bu pencereyi görmüyor. Göstermek için tıkla.
+1552|Ekranı yayındayken izleyenler bu pencereyi görür. Gizlemek için tıkla.
+1553|Yeni sürüm:
+1554|Önizleme boyutu
+1555|Yeni sürüm var. Görmek için tıkla.
+1556|Güncellemek için yayını veya kaydı bitir.
+1557|Değiştirmek için yayını veya kaydı bitir.
+1558|Yenilikleri gör
+1559|En yeni sürüm zaten sende.
+1560|Otomatiğe dön

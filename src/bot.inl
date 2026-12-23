@@ -274,8 +274,7 @@ static void BotTick()
 // ---------- permissão ----------
 static void BotAsk()
 {
-	if (OutState(P_TWITCH) && cfg.twPass.empty()) { Say(L"Encerre a live para mudar isso."); return; }
-	botWaits = true;
+	botWaits = true; // ao vivo também pode: a chave que está no ar não muda
 	TwChat(true);
 	TwStart(wnd);
 	Say(L"Autorize a Twitch no navegador para o bot escrever no chat.");

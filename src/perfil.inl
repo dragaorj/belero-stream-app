@@ -11,7 +11,60 @@ static void TwFaceGot(const std::string &pic)
 	meVer++;
 	Redraw();
 }
-static std::wstring MeName() { return cfg.me.empty() ? cfg.twUser : cfg.me; }
+static std::wstring MeName() { return !cfg.me.empty() ? cfg.me : cfg.goName.empty() ? cfg.twUser : cfg.goName; }
+static std::wstring GoPic() { return dataDir + L"\\foto_google.img"; }
+static void GoogleLogin()
+{
+	if (GoBusy()) { GoStop(); Say(L"Entrada cancelada."); Redraw(); return; }
+	if (!cfg.goName.empty()) { cfg.goName.clear(); DeleteFileW(GoPic().c_str()); meVer++; SaveCfg(); Say(L"Você saiu do Google."); Redraw(); return; }
+	GoStart(wnd, "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><title>Belero Stream</title><body style='margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0d0c;color:#fff;font:500 22px/1.5 system-ui,sans-serif;text-align:center'><div style='padding:24px'><div style='width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:#C0FF2C;color:#0b0d0c;display:grid;place-items:center;font-size:32px'>&#10003;</div>" + U8(Tr(L"Pronto! Pode fechar esta aba e voltar para o Belero Stream.")) + "</div>");
+	Say(L"Continue no navegador que abriu.");
+	Redraw();
+}
+static void OnGoogle(GoResult *p)
+{
+	const std::unique_ptr<GoResult> r(p);
+	if (r->state != GO_OK) {
+		if (r->state == GO_NO) Say(L"Entrada cancelada."); else Say(r->state == GO_LATE ? L"A entrada demorou demais. Tente de novo." : L"O Google não respondeu. Tente de novo.", true);
+	} else {
+		cfg.goName = r->name.empty() ? L"Google" : r->name.substr(0, 40);
+		if (r->pic.empty()) DeleteFileW(GoPic().c_str());
+		else if (FILE *f = _wfopen(GoPic().c_str(), L"wb")) { fwrite(r->pic.data(), 1, r->pic.size(), f); fclose(f); }
+		meVer++;
+		SaveCfg();
+		Say(L"Você entrou com o Google.");
+	}
+	if (IsWindowVisible(wnd)) SetForegroundWindow(wnd);
+	Redraw();
+}
+// O botão segue o desenho que o Google pede: o G colorido, sem mudar as cores, num fundo claro ou escuro.
+static void GoogleButton(const std::wstring &id, RectF r)
+{
+	if (GoBusy() || !cfg.goName.empty()) { Button(id, r, GoBusy() ? L"Aprove no navegador" : L"Sair do Google", 0, GoogleLogin); return; }
+	const bool dark = DarkMode();
+	const std::wstring t = Tr(L"Entrar com o Google");
+	Shrink z(id, r);
+	Fill(r, r.Height / 2, dark ? 0xFF131314 : 0xFFFFFFFF);
+	Stroke(r, r.Height / 2, dark ? 0xFF8E918F : 0xFF747775, 1);
+	Hover(id, r, r.Height / 2);
+	const float tw = min(TextW(t, 15, SEMI) + 4, r.Width - 60), x = r.X + (r.Width - tw - 32) / 2, s = 20 / 48.f;
+	static const struct { DWORD c; const wchar_t *d; } G4[] = {
+		{0xFFEA4335, L"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"},
+		{0xFF4285F4, L"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"},
+		{0xFFFBBC05, L"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59 0-1.6.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"},
+		{0xFF34A853, L"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"}};
+	for (auto &g : G4) {
+		GraphicsPath p(FillModeWinding);
+		SvgPath(p, g.d);
+		Matrix m(s, 0, 0, s, x, r.Y + (r.Height - 20) / 2);
+		p.Transform(&m);
+		SolidBrush b((Color(g.c)));
+		G->FillPath(&b, &p);
+	}
+	Txt(t, RectF(x + 32, r.Y, tw + 4, r.Height), 15, SEMI, dark ? 0xFFE3E3E3 : 0xFF1F1F1F);
+	Ring(id, r, r.Height / 2);
+	Add(id, r, GoogleLogin);
+}
 static Bitmap *MeFace()
 {
 	static std::unique_ptr<Bitmap> pic;
@@ -20,7 +73,7 @@ static Bitmap *MeFace()
 	seen = meVer;
 	pic.reset();
 	const auto is = [](const std::wstring &p) { return GetFileAttributesW(p.c_str()) != INVALID_FILE_ATTRIBUTES; };
-	const std::wstring from = is(MePic()) ? MePic() : cfg.twFace && !cfg.twUser.empty() && is(TwPic()) ? TwPic() : L"";
+	const std::wstring from = is(MePic()) ? MePic() : !cfg.goName.empty() && is(GoPic()) ? GoPic() : cfg.twFace && !cfg.twUser.empty() && is(TwPic()) ? TwPic() : L"";
 	if (from.empty()) return nullptr;
 	Bitmap f(from.c_str()); // copiada para a memória, para o arquivo ficar livre
 	if (f.GetLastStatus() != Ok || !f.GetWidth() || !f.GetHeight()) return nullptr;
@@ -119,13 +172,19 @@ static void ProfilePage(float x, float y, float w)
 	const bool has = MeFace() != nullptr;
 	std::vector<Line> v{To(L"mepega", L"Escolher foto", MePick)};
 	if (has) v.push_back(To(L"metira", L"Remover foto", [] {
-		if (!DeleteFileW(MePic().c_str())) { cfg.twFace = false; SaveCfg(); } // era a da Twitch
+		if (!DeleteFileW(MePic().c_str()) && !DeleteFileW(GoPic().c_str())) { cfg.twFace = false; SaveCfg(); } // era a da Twitch
 		meVer++;
 		Redraw();
 	}));
 	v.push_back(To(L"menome", L"Mudar nome", [] { NameStart(6000, MeName()); }));
 	Group(x, y, w, L"", v);
-	TwitchButton(L"metw", RectF(x, y, w, 46));
+	if (GoReady()) {
+		// Lado a lado quando cabe; estreito, um embaixo do outro.
+		const bool two = w >= 440;
+		const float bw = two ? (w - 12) / 2 : w;
+		GoogleButton(L"mego", RectF(x, y, bw, 46));
+		if (two) TwitchButton(L"metw", RectF(x + bw + 12, y, bw, 46)); else { y += 56; TwitchButton(L"metw", RectF(x, y, w, 46)); }
+	} else TwitchButton(L"metw", RectF(x, y, w, 46));
 	y += 68;
 	Group(x, y, w, L"", {
 		Pick(w, L"menova", L"Interface", {L"Original", L"Névoa", L"Simples"}, LookNow(), NewLook),

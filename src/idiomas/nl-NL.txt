@@ -1512,3 +1512,49 @@
 1512|Alle knoppen. Klik om alleen de belangrijkste te houden.
 1513|Eén monitor staat aan: bij minimaliseren blijft het balkje. Klik om uit te zetten.
 1514|De ingebouwde browser ging niet open. Sluit Belero Stream en open het opnieuw.
+1515|Inloggen met Google
+1516|Uitloggen bij Google
+1517|Je bent ingelogd met Google.
+1518|Je bent uitgelogd bij Google.
+1519|Google reageerde niet. Probeer het opnieuw.
+1520|Het inloggen duurde te lang. Probeer het opnieuw.
+1521|Ga verder in de browser die is geopend.
+1522|Klaar! Je kunt dit tabblad sluiten en teruggaan naar Belero Stream.
+1523|720p met 30 beelden, zonder animaties, clips of Simone. Zet het uit en alles komt terug.
+1524|De update ging niet open. Probeer het opnieuw.
+1525|Nieuwe versie openen…
+1526|Druk op Nu pauzeren om te zien hoe het eruitziet.
+1527|Bijwerken
+1528|Nu bijwerken
+1529|Melden als er een nieuwe versie is
+1530|Downloaden…
+1531|Belero Stream bijgewerkt naar versie
+1532|Belero verborgen in de live
+1533|Zeg op elk moment “clipa isso”. Roep haar voor de rest: “Simone, pausa a live”.
+1534|Vervagen
+1535|Belero verbergen in de live
+1536|Al gedownload. Stop de live of opname om bij te werken.
+1537|Feedback sturen
+1538|Trakteer me op koffie
+1539|Ultralichte modus
+1540|Ultralichte modus uit. Alles is weer zoals het was.
+1541|Ultralichte modus aan.
+1542|Zoeken lukt nu niet. Probeer het zo nog eens.
+1543|Belero Stream is gratis. Wil je helpen? Trakteer me op koffie.
+1544|De app sluit, werkt bij en opent weer. Je instellingen blijven.
+1545|De download is niet voltooid. Probeer het opnieuw.
+1546|De ultralichte modus gebruikt 720p met 30 beelden. Zet hem uit bij Algemeen om dit te wijzigen.
+1547|Trage pc
+1548|Zoeken…
+1549|Zoeken naar update
+1550|Sleep om het voorbeeld groter of kleiner te maken. Rechtsklik zet het terug op automatisch.
+1551|Kijkers zien dit venster niet. Klik om het te tonen.
+1552|Kijkers zien dit venster als het scherm in de live is. Klik om het te verbergen.
+1553|Nieuwe versie:
+1554|Grootte van het voorbeeld
+1555|Er is een nieuwe versie. Klik om te bekijken.
+1556|Stop de live of opname om bij te werken.
+1557|Stop de live of opname om dit te wijzigen.
+1558|Bekijk wat er nieuw is
+1559|Je hebt al de nieuwste versie.
+1560|Terug naar automatisch

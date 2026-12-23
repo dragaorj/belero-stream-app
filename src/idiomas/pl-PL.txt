@@ -1512,3 +1512,49 @@
 1512|Wszystkie przyciski. Kliknij, aby zostawić tylko główne.
 1513|Jeden monitor jest włączony: po zminimalizowaniu zostaje mały pasek. Kliknij, aby wyłączyć.
 1514|Wbudowana przeglądarka się nie otworzyła. Zamknij i otwórz Belero Stream.
+1515|Zaloguj się przez Google
+1516|Wyloguj się z Google
+1517|Zalogowano przez Google.
+1518|Wylogowano z Google.
+1519|Google nie odpowiada. Spróbuj ponownie.
+1520|Logowanie trwało zbyt długo. Spróbuj ponownie.
+1521|Kontynuuj w otwartej przeglądarce.
+1522|Gotowe! Możesz zamknąć tę kartę i wrócić do Belero Stream.
+1523|720p i 30 klatek, bez animacji, klipów i Simone. Wyłącz, a wszystko wróci.
+1524|Aktualizacja się nie otworzyła. Spróbuj ponownie.
+1525|Otwieranie nowej wersji…
+1526|Naciśnij Zrób przerwę, aby zobaczyć efekt.
+1527|Aktualizuj
+1528|Aktualizuj teraz
+1529|Powiadom, gdy wyjdzie nowa wersja
+1530|Pobieranie…
+1531|Belero Stream zaktualizowany do wersji
+1532|Belero ukryty w transmisji
+1533|Powiedz “clipa isso” w dowolnej chwili. W innych sprawach zawołaj: “Simone, pausa a live”.
+1534|Rozmycie
+1535|Ukryj Belero w transmisji
+1536|Już pobrane. Zakończ transmisję lub nagranie, aby zaktualizować.
+1537|Wyślij opinię
+1538|Postaw mi kawę
+1539|Tryb ultralekki
+1540|Tryb ultralekki wyłączony. Wszystko jest jak wcześniej.
+1541|Tryb ultralekki włączony.
+1542|Nie udało się teraz sprawdzić. Spróbuj ponownie za chwilę.
+1543|Belero Stream jest darmowy. Jeśli chcesz pomóc, postaw mi kawę.
+1544|Aplikacja zamknie się, zaktualizuje i otworzy ponownie. Ustawienia zostaną.
+1545|Pobieranie się nie zakończyło. Spróbuj ponownie.
+1546|Tryb ultralekki używa 720p i 30 klatek. Wyłącz go w Ogólne, aby to zmienić.
+1547|Słaby komputer
+1548|Szukanie…
+1549|Szukaj aktualizacji
+1550|Przeciągnij, aby zmienić rozmiar podglądu. Prawy przycisk wraca do automatycznego.
+1551|Widzowie nie widzą tego okna. Kliknij, aby pokazać.
+1552|Widzowie widzą to okno, gdy jego ekran jest w transmisji. Kliknij, aby ukryć.
+1553|Nowa wersja:
+1554|Rozmiar podglądu
+1555|Jest nowa wersja. Kliknij, aby zobaczyć.
+1556|Zakończ transmisję lub nagranie, aby zaktualizować.
+1557|Zakończ transmisję lub nagranie, aby to zmienić.
+1558|Zobacz, co nowego
+1559|Masz już najnowszą wersję.
+1560|Wróć do automatycznego

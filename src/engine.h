@@ -89,6 +89,12 @@ struct Cfg {
 	std::vector<SceneFold> scFold; // pastas de cenas: in são as letras de quem está dentro
 	bool bgZone = false, platHide[P_COUNT] = {false, false, false, false, false, false, false, true, true, true}; // um pedaço sempre nítido; plataformas fora da lista
 	float bgZ[4] = {.36f, .55f, .64f, 1.f}; // esquerda, alto, direita, baixo, na imagem da câmera
+	int sideW[4] = {}; // a prévia ao lado das páginas, do tamanho que a pessoa deixou: largura dela com a live deitada, em pé e nas duas; e a altura da página, com a janela em pé. 0 é automático
+	bool ultra = false; // modo ultra leve, para PC fraco
+	std::wstring ultraWas; // como estava antes dele, para voltar igual
+	bool verTell = true; // avisar quando sair versão nova
+	std::wstring verWas; // a versão que abriu da última vez
+	int pauseDark = 72, pauseBlur = 60; // a tela atrás do aviso da pausa: quanto escurece e quanto embaça
 	int bgMode = 0, bgBlur = 55; // fundo da webcam: 0 normal, 1 desfocado, 2 recortado
 	bool showOne = false; // a barrinha e a miniatura aparecem na live
 	bool both = true; // gravação e clipes saem na horizontal e na vertical
@@ -146,6 +152,8 @@ struct Cfg {
 	std::wstring me; // o nome da pessoa no perfil; vazio usa o da Twitch. A foto é o perfil.png da pasta do app
 	int layV = 2; // a versão da arrumação da home
 	std::vector<std::pair<std::wstring, std::wstring>> monName; // o nome que a pessoa deu para cada tela, pelo id dela
+	bool chanOff = false; // a pessoa apagou o canal do chat de propósito
+	std::wstring goName; // o nome que veio do Google; vazio, não entrou
 	bool twFace = true; // sem foto própria, usa a da Twitch
 	int lookWas = -1; // o tema de antes da interface nova, para poder voltar: mescla + 1, cor e modo
 	bool hello = false; // saudação e números em cima dos painéis da home
@@ -407,6 +415,8 @@ bool SaveClip();
 std::wstring MarkOn(); // clipe com começo e fim escolhidos
 void MarkOff();
 void BothSet(bool on);
+bool VideoRedo(); // refaz a imagem depois de ligar ou desligar o modo ultra leve; false: ainda há vídeo saindo
+const char *HwEncoder(); // o codificador da placa de vídeo, ou nulo
 void OutputEnded(int idx);
 bool OutLate(int idx, int run); // aviso atrasado, de uma vez que já acabou
 int OutState(int idx);
@@ -456,6 +466,18 @@ void TwStart(HWND notify); // avisa com WM_TWITCH a cada mudança
 void TwStop();
 int TwState();
 TwResult TwGet();
+// Entrar com o Google: só o nome e a foto. Volta em WM_TWITCH com w = 2; quem recebe apaga.
+enum { GO_OK, GO_FAIL, GO_LATE, GO_NO };
+struct GoResult { int state = GO_FAIL; std::wstring name; std::string pic; };
+// Versão nova: pergunta ao GitHub, que é onde ficam os downloads. Volta em WM_TWITCH com w = 3 (achou; quem recebe apaga) ou 4 (o download acabou: l diz se deu certo).
+struct NewVer { std::wstring v, url; std::string sha; long long size = 0; };
+void VerCheck(HWND notify, bool asked); // asked: a pessoa pediu, então responde mesmo sem novidade
+void VerGet(HWND notify, const NewVer &n, const std::wstring &file);
+extern std::atomic<int> verPart; // 0 a 1000 enquanto baixa
+bool GoReady(); // esta versão tem o número do app no Google
+bool GoBusy();
+void GoStart(HWND notify, const std::string &page); // page: o que o navegador mostra no fim
+void GoStop();
 
 std::wstring VoiceStart(HWND notify, const std::vector<std::wstring> &scenes = {}); // devolve o erro, ou vazio
 void VoiceSay(const std::wstring &t); // a Simone fala
@@ -507,6 +529,11 @@ bool Playing(const std::wstring &file);
 void PlayTick();
 void SceneFade();
 void RegisterTroca();
+struct obs_source;
+void SoftAdd(struct obs_source *to); // a tela embaçada atrás do aviso da pausa
+void SoftSet(int by);
+void SoftEnd();
+
 void TrocaAdd(int k, obs_source *scene);
 obs_source *WholeMake(obs_source *cam, obs_source *mask);
 void WholeMask(bool want);

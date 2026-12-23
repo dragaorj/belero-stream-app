@@ -1512,3 +1512,49 @@
 1512|Todos os botões. Clique para deixar só os principais.
 1513|Um monitor está ligado: ao minimizar, fica a barrinha. Clique para desligar.
 1514|O navegador interno não abriu. Feche e abra o Belero Stream.
+1515|Entrar com o Google
+1516|Sair do Google
+1517|Você entrou com o Google.
+1518|Você saiu do Google.
+1519|O Google não respondeu. Tente de novo.
+1520|A entrada demorou demais. Tente de novo.
+1521|Continue no navegador que abriu.
+1522|Pronto! Pode fechar esta aba e voltar para o Belero Stream.
+1523|720p a 30 quadros, sem animação, clipes nem Simone. Desligue e tudo volta.
+1524|A atualização não abriu. Tente de novo.
+1525|Abrindo a versão nova…
+1526|Aperte Pausar agora para ver como fica.
+1527|Atualizar
+1528|Atualizar agora
+1529|Avisar quando sair versão nova
+1530|Baixando…
+1531|Belero Stream atualizado para a versão
+1532|Belero escondido na live
+1533|Diga “clipa isso” a qualquer hora. Para o resto, chame: “Simone, pausa a live”.
+1534|Embaçar
+1535|Esconder o Belero na live
+1536|Já baixei. Termine a live ou a gravação para atualizar.
+1537|Mandar feedback
+1538|Me pague um café
+1539|Modo ultra leve
+1540|Modo ultra leve desligado. Tudo voltou como estava.
+1541|Modo ultra leve ligado.
+1542|Não consegui procurar agora. Tente de novo daqui a pouco.
+1543|O Belero Stream é grátis. Se quiser ajudar, pague um café.
+1544|O app fecha, atualiza e abre de novo. Seus ajustes ficam.
+1545|O download não terminou. Tente de novo.
+1546|O modo ultra leve usa 720p a 30 quadros. Desligue em Geral para mudar.
+1547|PC fraco
+1548|Procurando…
+1549|Procurar atualização
+1550|Puxe para mudar o tamanho da prévia. Botão direito volta ao automático.
+1551|Quem assiste não vê esta janela. Clique para mostrar.
+1552|Quem assiste vê esta janela quando a tela dela está na live. Clique para esconder.
+1553|Saiu a versão
+1554|Tamanho da prévia
+1555|Tem versão nova. Clique para ver.
+1556|Termine a live ou a gravação para atualizar.
+1557|Termine a live ou a gravação para mudar.
+1558|Ver o que mudou
+1559|Você já tem a versão mais nova.
+1560|Voltar ao automático

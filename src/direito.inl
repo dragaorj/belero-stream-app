@@ -125,7 +125,7 @@ static bool MenuHere(const std::wstring &id)
 	}
 	if (id == L"claro" || num(L"modo") >= 0) { MenuLook(); return true; }
 	if (id == L"estabre") { MenuStudios(); return true; }
-	if (id == L"clipar") { MenuClips(); return true; }
+	if (id == L"clipar" || id == L"clipja") { MenuClips(); return true; }
 	if ((i = num(L"campo")) >= 0 && i < E_COUNT) { MenuField(i); return true; }
 	if ((i = num(L"est")) >= 0 && i < (int)StudioAll().size()) {
 		const StudioInfo s = StudioAll()[i];

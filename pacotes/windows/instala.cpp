@@ -1,6 +1,7 @@
 // Instalador do Belero Stream para Windows. Um arquivo só: o programa e, colado no fim dele, o app comprimido.
 //   instala.exe                      abre a janela
 //   instala.exe /S [/D=pasta]        instala sem perguntar
+//   instala.exe /atualiza            o app abre assim: espera ele fechar, atualiza e abre de novo
 //   desinstalar.exe [/remover [/S]]  tira o app. Os ajustes e as gravações ficam; a IA da Simone só sai se a pessoa disser sim (com /S, fica)
 //   instala.exe /empacota <pasta> <saída.exe>   monta o instalador (só para quem faz o app)
 //   instala.exe /en                  em inglês, seja qual for a língua do Windows
@@ -744,6 +745,8 @@ static float Luz(int i, double t) // ao acender, a mesma piscada do site; ao apa
 }
 static void Ritmo(int ms) { if (ms == ritmo) return; ritmo = ms; if (ms) SetTimer(wnd, 1, ms, nullptr); else KillTimer(wnd, 1); }
 static void Pisca(int i) { if (!calmo && tubo[i].aceso) { pisca = i; piscaT = Agora(); Ritmo(15); } }
+static bool sozinho; static int esperou; // aberto pelo próprio app: espera ele fechar, atualiza e abre de novo
+static void Abre();
 static ITaskbarList3 *barra; // o andamento também aparece no ícone da barra de tarefas
 static void Muda(int f)
 {
@@ -771,7 +774,7 @@ static void Passo() // um quadro
 	}
 	if (pisca >= 0 && t - piscaT > 200) pisca = -1;
 	for (int i = 0; i < TUBOS; i++) { luz[i] = Luz(i, t); if (!calmo && t - tubo[i].t < 240) parado = false; }
-	if (acabou && (cod ? t - t0 > 700 : visto >= 1 && parado && tubo[0].aceso != tira)) { acabou = false; Muda(cod ? ERRO : FEITO); return Passo(); }
+	if (acabou && (cod ? t - t0 > 700 : visto >= 1 && parado && tubo[0].aceso != tira)) { acabou = false; Muda(cod ? ERRO : FEITO); if (sozinho && !cod) { sozinho = false; Abre(); } return Passo(); }
 	InvalidateRect(wnd, nullptr, FALSE);
 	Ritmo(anda || !parado || pisca >= 0 ? 15 : calmo ? 0 : 5200); // parado, só acorda para uma piscada de vez em quando
 }
@@ -878,7 +881,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 #ifdef FOTOS // faz de conta que a janela foi para um monitor com outra escala
 	case WM_APP + 9: { SIZE t; SendMessageW(h, WM_GETDPISCALEDSIZE, w, (LPARAM)&t); RECT r; GetWindowRect(h, &r); r.right = r.left + t.cx; r.bottom = r.top + t.cy; return SendMessageW(h, WM_DPICHANGED, MAKEWPARAM(w, w), (LPARAM)&r); }
 #endif
-	case WM_TIMER: if (w == 2) { Abriu(); return 0; } if (ritmo == 5200 && !IsIconic(h)) Pisca(rand() % TUBOS); Passo(); return 0;
+	case WM_TIMER: if (w == 2) { Abriu(); return 0; } if (w == 3) { if (fase != PRONTO) KillTimer(h, 3); else if (!Aberto() || ++esperou > 200) { KillTimer(h, 3); Comeca(); } return 0; } if (ritmo == 5200 && !IsIconic(h)) Pisca(rand() % TUBOS); Passo(); return 0;
 	case WM_APP: { auto *e = (wstring *)l; cod = (int)w; erro = *e; delete e; acabou = true; return 0; }
 	case WM_MOUSEMOVE: {
 		const int p = Sob(l); TRACKMOUSEEVENT t{sizeof t, TME_LEAVE, h}; TrackMouseEvent(&t);
@@ -943,7 +946,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
 	for (int i = 1; i < n; i++) {
 		const wstring s = a[i];
 		if (s == L"/empacota" && i + 2 < n) return Empacota(a[i + 1], a[i + 2]);
-		if (s == L"/S") mudo = true; else if (s == L"/teste") teste = true; else if (s == L"/remover") tira = true; else if (s == L"/filho") filho = true; else if (s == L"/en") en = true;
+		if (s == L"/S") mudo = true; else if (s == L"/teste") teste = true; else if (s == L"/remover") tira = true; else if (s == L"/filho") filho = true; else if (s == L"/en") en = true; else if (s == L"/atualiza") sozinho = true;
 	}
 	if (const wchar_t *d = wcsstr(GetCommandLineW(), L"/D=")) { // sempre o último; aspas sobrando não contam
 		dir = d + 3;
@@ -991,6 +994,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
 	const SIZE t = Tamanho(GetDpiForWindow(wnd), mon);
 	SetWindowPos(wnd, nullptr, (mi.rcWork.left + mi.rcWork.right - t.cx) / 2, (mi.rcWork.top + mi.rcWork.bottom - t.cy) / 2, t.cx, t.cy, SWP_NOZORDER | SWP_FRAMECHANGED);
 	srand(GetTickCount()); SendMessageW(wnd, WM_SETTINGCHANGE, 0, 0); Muda(PRONTO); Passo();
+	if (tira) sozinho = false;
+	if (sozinho) SetTimer(wnd, 3, 200, nullptr);
 	ShowWindow(wnd, teste ? SW_SHOWNOACTIVATE : SW_SHOW); UpdateWindow(wnd);
 	if (tira && !teste) SetForegroundWindow(wnd);
 	for (MSG m; GetMessageW(&m, nullptr, 0, 0) > 0;) { TranslateMessage(&m); DispatchMessageW(&m); }

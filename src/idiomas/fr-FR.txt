@@ -1512,3 +1512,49 @@
 1512|Tous les boutons. Cliquez pour ne garder que les principaux.
 1513|Un seul écran est activé : une fois réduit, il reste la petite barre. Cliquez pour le désactiver.
 1514|Le navigateur intégré ne s'est pas ouvert. Fermez puis rouvrez Belero Stream.
+1515|Se connecter avec Google
+1516|Se déconnecter de Google
+1517|Vous êtes connecté avec Google.
+1518|Vous êtes déconnecté de Google.
+1519|Google n’a pas répondu. Réessayez.
+1520|La connexion a pris trop de temps. Réessayez.
+1521|Continuez dans le navigateur qui s’est ouvert.
+1522|C’est prêt ! Vous pouvez fermer cet onglet et revenir à Belero Stream.
+1523|720p à 30 images/s, sans animations, clips ni Simone. Désactive-le et tout revient.
+1524|La mise à jour ne s’est pas ouverte. Réessaie.
+1525|Ouverture de la nouvelle version…
+1526|Appuie sur Pause maintenant pour voir le résultat.
+1527|Mettre à jour
+1528|Mettre à jour maintenant
+1529|Prévenir quand une nouvelle version sort
+1530|Téléchargement…
+1531|Belero Stream mis à jour vers la version
+1532|Belero masqué dans le live
+1533|Dis “clipa isso” à tout moment. Pour le reste, appelle-la : “Simone, pausa a live”.
+1534|Flouter
+1535|Masquer Belero dans le live
+1536|C’est téléchargé. Termine le live ou l’enregistrement pour mettre à jour.
+1537|Envoyer un avis
+1538|Offre-moi un café
+1539|Mode ultra léger
+1540|Mode ultra léger désactivé. Tout est revenu comme avant.
+1541|Mode ultra léger activé.
+1542|Impossible de vérifier pour l’instant. Réessaie dans un moment.
+1543|Belero Stream est gratuit. Si tu veux aider, offre-moi un café.
+1544|L’appli se ferme, se met à jour et se rouvre. Tes réglages restent.
+1545|Le téléchargement ne s’est pas terminé. Réessaie.
+1546|Le mode ultra léger utilise 720p à 30 images/s. Désactive-le dans Général pour changer.
+1547|PC lent
+1548|Recherche…
+1549|Rechercher une mise à jour
+1550|Tire pour changer la taille de l’aperçu. Le clic droit revient en automatique.
+1551|Les spectateurs ne voient pas cette fenêtre. Clique pour l’afficher.
+1552|Les spectateurs voient cette fenêtre quand son écran est dans le live. Clique pour la masquer.
+1553|Nouvelle version :
+1554|Taille de l’aperçu
+1555|Il y a une nouvelle version. Clique pour la voir.
+1556|Termine le live ou l’enregistrement pour mettre à jour.
+1557|Termine le live ou l’enregistrement pour changer.
+1558|Voir les nouveautés
+1559|Tu as déjà la dernière version.
+1560|Revenir en automatique

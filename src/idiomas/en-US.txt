@@ -1512,3 +1512,49 @@
 1512|All buttons. Click to keep only the main ones.
 1513|One monitor is on: minimizing leaves the small bar. Click to turn it off.
 1514|The built-in browser didn't open. Close Belero Stream and open it again.
+1515|Sign in with Google
+1516|Sign out of Google
+1517|You signed in with Google.
+1518|You signed out of Google.
+1519|Google did not respond. Try again.
+1520|Signing in took too long. Try again.
+1521|Continue in the browser that opened.
+1522|Done! You can close this tab and go back to Belero Stream.
+1523|720p at 30 fps, with no animations, clips or Simone. Turn it off and everything comes back.
+1524|The update didn’t open. Try again.
+1525|Opening the new version…
+1526|Press Break now to see how it looks.
+1527|Update
+1528|Update now
+1529|Tell me when a new version is out
+1530|Downloading…
+1531|Belero Stream updated to version
+1532|Belero hidden on stream
+1533|Say “clipa isso” at any time. For the rest, call her: “Simone, pausa a live”.
+1534|Blur
+1535|Hide Belero on stream
+1536|Downloaded. End the stream or recording to update.
+1537|Send feedback
+1538|Buy me a coffee
+1539|Ultra light mode
+1540|Ultra light mode is off. Everything is back as it was.
+1541|Ultra light mode is on.
+1542|Couldn’t check right now. Try again in a moment.
+1543|Belero Stream is free. If you want to help, buy me a coffee.
+1544|The app closes, updates and opens again. Your settings stay.
+1545|The download didn’t finish. Try again.
+1546|Ultra light mode uses 720p at 30 fps. Turn it off in General to change this.
+1547|Slow PC
+1548|Checking…
+1549|Check for updates
+1550|Drag to resize the preview. Right-click to go back to automatic.
+1551|Viewers don’t see this window. Click to show it.
+1552|Viewers see this window when its screen is on stream. Click to hide it.
+1553|New version:
+1554|Preview size
+1555|There’s a new version. Click to see it.
+1556|End the stream or recording to update.
+1557|End the stream or recording to change this.
+1558|See what changed
+1559|You already have the latest version.
+1560|Back to automatic
