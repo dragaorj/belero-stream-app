@@ -73,7 +73,7 @@ O Belero Stream junta num programa só o que você precisa para fazer live: cena
     <td width="50%" valign="top">
       <img src=".github/pagina/temas.webp" width="100%" alt="Temas claros e escuros">
       <h3>A sua cara</h3>
-      <p>56 temas, cor em cada bloco, painéis que você arrasta para onde quiser e 25 idiomas.</p>
+      <p>60 temas, cor em cada bloco, painéis que você arrasta para onde quiser e 25 idiomas.</p>
     </td>
   </tr>
 </table>

@@ -64,7 +64,7 @@ Quem usa o instalador não precisa do OBS Studio, porque o motor já vai junto. 
 - **Pausa:** a sua frase com a tela rolando atrás ou com fundo liso. Liga pelo botão, por F8 (se você ativar) ou por voz: "modo pausa", "voltei pra live".
 - **Clipes:** guarda os últimos 15, 30 ou 60 s na memória e salva com F9, Ctrl + Shift + C, pelo botão ou por voz: "clipa isso".
 - **Simone, assistente de voz:** em Opções > Comando de voz. Diga o nome e o pedido: "Simone, clipa isso", "Simone, próxima música", "Simone, que horas são", "Simone, abaixa o som do PC", "Simone, tela cheia", "Simone, muda para" e o nome de uma cena sua. Dizendo só "Simone", ela espera o pedido por 8 segundos. Responde falando com a voz do Windows; ao vivo ou gravando, só na tela. Escuta o microfone padrão do Windows, entende só português e só as frases da lista, e nada sai do computador. Ela não entra ao vivo por voz.
-- **Temas:** 56 temas (18 de uma cor ou de vidro e 38 mesclados), oito letras e a cor de destaque, com a opção "Sua cor" para escolher qualquer uma. Os de vidro mostram, embaçadas, as janelas que estão atrás.
+- **Temas:** 60 temas (18 de uma cor ou de vidro, 38 mesclados e o par claro e escuro de Ladrão de Carro e Exílio), oito letras e a cor de destaque, com a opção "Sua cor" para escolher qualquer uma. Os de vidro mostram, embaçadas, as janelas que estão atrás.
 
 - **Bandeja:** fechar no X fecha o app de vez (ao vivo ou gravando, ele pergunta antes). Em Opções > Geral dá para trocar: "Ao fechar, deixar na bandeja" mantém o app nos ícones do lado do relógio, e a live ou a gravação continua. Clique no ícone para abrir. Para sair, botão direito no ícone e "Sair do Belero Stream". Guardado sem live nem gravação, o app solta a câmera em 2 minutos.
 

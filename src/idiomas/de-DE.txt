@@ -1276,7 +1276,7 @@
 1276|Was du zum Streamen brauchst
 1277|Twitch kann die Zwei-Faktor-Authentifizierung für dein Konto verlangen.
 1278|Mindestens 16 Jahre und ein per Telefon bestätigter Kanal. Beim ersten Mal kann die Freischaltung dauern.
-1279|Mindestens 18 Jahre, etwa 1.000 Follower und ein von TikTok freigegebener Key. Der Key ändert sich bei jedem Stream.
+1279|Mindestens 18 Jahre, die Mindestzahl an Followern für deine Region und ein von TikTok freigegebener Key. Der Key ändert sich bei jedem Stream.
 1280|Öffentliches Konto mit mindestens 1.000 Followern. Den Key gibt es auf der Website am Computer.
 1281|Konto, das mindestens 60 Tage alt ist. Seite oder professionelles Profil mit mindestens 100 Followern.
 1282|Mindestens 500 Follower und die bei Kwai beantragte Live-Erlaubnis.
@@ -1485,3 +1485,5 @@
 1485|Öffne den Chat deines Kanals, um das zu ändern.
 1486|Mein Studio
 1487|Der Stream-Key gehört zu einem anderen Konto. Wechsle im Browser das Konto und versuch es noch einmal.
+1488|Autodieb
+1489|Exil

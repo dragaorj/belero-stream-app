@@ -1276,7 +1276,7 @@
 1276|O que precisa para fazer live
 1277|A Twitch pode pedir a verificação em duas etapas da sua conta.
 1278|Ter 16 anos e o canal verificado por telefone. Na primeira vez, a liberação pode demorar.
-1279|Ter 18 anos, cerca de 1.000 seguidores e a chave liberada pelo TikTok. A chave muda a cada live.
+1279|Ter 18 anos, o mínimo de seguidores da sua região e a chave liberada pelo TikTok. A chave muda a cada live.
 1280|Conta pública com pelo menos 1.000 seguidores. A chave fica no site, pelo computador.
 1281|Conta com 60 dias ou mais. Página ou perfil profissional com pelo menos 100 seguidores.
 1282|Pelo menos 500 seguidores e a permissão de live pedida ao Kwai.
@@ -1485,3 +1485,5 @@
 1485|Abra o chat do seu canal para mudar isso.
 1486|Meu estúdio
 1487|A chave da live é de outra conta. Troque de conta no navegador e tente de novo.
+1488|Ladrão de Carro
+1489|Exílio

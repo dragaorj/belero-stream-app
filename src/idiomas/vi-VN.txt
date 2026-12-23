@@ -1276,7 +1276,7 @@
 1276|Cần gì để phát trực tiếp
 1277|Twitch có thể yêu cầu xác thực hai bước cho tài khoản.
 1278|Đủ 16 tuổi và kênh đã xác minh bằng điện thoại. Lần đầu có thể mất thời gian.
-1279|Đủ 18 tuổi, khoảng 1.000 người theo dõi và khóa do TikTok cấp. Khóa thay đổi sau mỗi buổi phát.
+1279|Đủ 18 tuổi, đủ số người theo dõi tối thiểu ở khu vực của bạn và khóa do TikTok cấp. Khóa thay đổi sau mỗi buổi phát.
 1280|Tài khoản công khai có ít nhất 1.000 người theo dõi. Khóa nằm trên trang web, dùng máy tính.
 1281|Tài khoản từ 60 ngày trở lên. Trang hoặc hồ sơ chuyên nghiệp có ít nhất 100 người theo dõi.
 1282|Ít nhất 500 người theo dõi và quyền phát trực tiếp do Kwai cấp.
@@ -1485,3 +1485,5 @@
 1485|Mở chat của kênh bạn để thay đổi mục này.
 1486|Studio của tôi
 1487|Khóa live thuộc về tài khoản khác. Hãy đổi tài khoản trong trình duyệt rồi thử lại.
+1488|Trộm xe
+1489|Lưu đày

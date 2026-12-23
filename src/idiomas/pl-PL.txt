@@ -1276,7 +1276,7 @@
 1276|Czego potrzeba, aby nadawać
 1277|Twitch może wymagać weryfikacji dwuetapowej konta.
 1278|Ukończone 16 lat i kanał zweryfikowany telefonicznie. Za pierwszym razem może to potrwać.
-1279|Ukończone 18 lat, około 1000 obserwujących i klucz udostępniony przez TikTok. Klucz zmienia się przy każdej transmisji.
+1279|Ukończone 18 lat, minimalna liczba obserwujących dla twojego regionu i klucz udostępniony przez TikTok. Klucz zmienia się przy każdej transmisji.
 1280|Konto publiczne z co najmniej 1000 obserwujących. Klucz jest na stronie, na komputerze.
 1281|Konto mające co najmniej 60 dni. Strona lub profil profesjonalny z co najmniej 100 obserwującymi.
 1282|Co najmniej 500 obserwujących i zgoda na transmisje od Kwai.
@@ -1485,3 +1485,5 @@
 1485|Aby to zmienić, otwórz czat swojego kanału.
 1486|Moje studio
 1487|Klucz transmisji należy do innego konta. Przełącz konto w przeglądarce i spróbuj ponownie.
+1488|Złodziej samochodów
+1489|Wygnanie

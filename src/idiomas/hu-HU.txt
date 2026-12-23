@@ -1276,7 +1276,7 @@
 1276|Mi kell az élő adáshoz
 1277|A Twitch kétlépcsős azonosítást kérhet a fiókodhoz.
 1278|16 éves kor és telefonnal igazolt csatorna. Első alkalommal az engedélyezés eltarthat egy ideig.
-1279|18 éves kor, körülbelül 1000 követő és a TikTok által engedélyezett kulcs. A kulcs minden adásnál változik.
+1279|18 éves kor, a régiódban előírt legkevesebb követő és a TikTok által engedélyezett kulcs. A kulcs minden adásnál változik.
 1280|Nyilvános fiók legalább 1000 követővel. A kulcs a webhelyen van, számítógépen.
 1281|Legalább 60 napos fiók. Oldal vagy professzionális profil legalább 100 követővel.
 1282|Legalább 500 követő és a Kwaitól kért élő engedély.
@@ -1485,3 +1485,5 @@
 1485|Ehhez nyisd meg a saját csatornád chatjét.
 1486|Stúdióm
 1487|Az élő kulcsa egy másik fiókhoz tartozik. Válts fiókot a böngészőben, és próbáld újra.
+1488|Autótolvaj
+1489|Száműzetés

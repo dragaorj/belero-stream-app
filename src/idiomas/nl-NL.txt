@@ -1276,7 +1276,7 @@
 1276|Wat je nodig hebt om live te gaan
 1277|Twitch kan tweestapsverificatie voor je account vragen.
 1278|16 jaar of ouder en een kanaal bevestigd per telefoon. De eerste keer kan het even duren.
-1279|18 jaar of ouder, ongeveer 1.000 volgers en een sleutel die TikTok heeft vrijgegeven. De sleutel verandert bij elke stream.
+1279|18 jaar of ouder, het minimale aantal volgers voor jouw regio en een sleutel die TikTok heeft vrijgegeven. De sleutel verandert bij elke stream.
 1280|Openbaar account met minstens 1.000 volgers. De sleutel staat op de website, op een computer.
 1281|Account van minstens 60 dagen oud. Pagina of professioneel profiel met minstens 100 volgers.
 1282|Minstens 500 volgers en bij Kwai aangevraagde toestemming om live te gaan.
@@ -1485,3 +1485,5 @@
 1485|Open de chat van je eigen kanaal om dit te wijzigen.
 1486|Mijn studio
 1487|De streamsleutel hoort bij een ander account. Wissel van account in de browser en probeer het opnieuw.
+1488|Autodief
+1489|Ballingschap

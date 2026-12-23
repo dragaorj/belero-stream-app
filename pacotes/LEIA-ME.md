@@ -10,7 +10,7 @@ A versão vem de `src/versao.h`. Os ícones em `icones/` são a logo original ("
 
 ## Linux
 
-- Instalar: `sudo apt install ./belero-stream_0.9.1_amd64.deb`. O apt traz o que faltar. Remover: `sudo apt remove belero-stream`.
+- Instalar: `sudo apt install ./belero-stream_0.9.2_amd64.deb`. O apt traz o que faltar. Remover: `sudo apt remove belero-stream`.
 - O motor é o OBS do próprio sistema (`obs-studio` 32.1 ou mais novo), que não vai dentro do pacote.
 - Serve para o Ubuntu em que foi montado e para os mais novos com as mesmas bibliotecas. Para outra versão, monte nela.
 - Antes de publicar, defina o contato do pacote: `MANTENEDOR="Nome <email>"`.

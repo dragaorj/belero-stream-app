@@ -73,6 +73,8 @@ static const Accent ACCENTS[] = {
 	{L"Areia", 0xFF7A5A17, 0xFFFFFFFF},
 	{L"Sol", 0xFFFFD02E, 0xFF1B1505},
 	{L"Laranja", 0xFFFF6B1A, 0xFF1F0B00},
+	{L"Ladrão de Carro", 0xFFDB2479, 0xFFFFFFFF}, {L"Ladrão de Carro", 0xFFFF5FA8, 0xFF2B0718},
+	{L"Exílio", 0xFF8E2F1B, 0xFFFFFFFF}, {L"Exílio", 0xFFC79A55, 0xFF1C1104},
 };
 static_assert(sizeof ACCENTS / sizeof *ACCENTS == ACC_N);
 // A cor de destaque que cada tema já traz; -1 fica com a que a pessoa escolheu.
@@ -166,10 +168,17 @@ static const Blend BLENDS[] = {
 	// Laranja e cinza: blocos brancos, pretos e um laranja forte. O par claro e escuro fica junto, como na Névoa.
 	{L"Laranja", L"Cinza", 1, 20, {0xE4E4E6, 0x1B1B1D, 0xFFFFFF, 0x1B1B1D, 0xFF6B1A, 0xFFFFFF, 0x1F3A30, 0xFFFFFF, 0x1B1B1D}},
 	{L"Laranja", L"Cinza", 0, 20, {0x0C0C0D, 0x1A1A1C, 0x1A1A1C, 0x1A1A1C, 0xFF6B1A, 0x1A1A1C, 0x1F3A30, 0x1A1A1C, 0x1A1A1C}},
+	// Os temas com nome próprio, também em par: ficam na primeira página dos temas, junto com os de uma cor só.
+	{L"Ladrão de Carro", L"", 1, 21, {0xF9D0E2, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xFF86B8, 0xFFFFFF, 0x9CCBFF, 0xFFFFFF, 0xFFFFFF}, {0xFF7DB6, 0xFFBB88, 0x62A8F7}},
+	{L"Ladrão de Carro", L"", 0, 22, {0x1A0A2A, 0x1D0F32, 0x1D0F32, 0x1D0F32, 0xC92F76, 0x1D0F32, 0x1D3F9C, 0x1D0F32, 0x1D0F32}, {0xC22F78, 0xA34438, 0x2559D0}},
+	{L"Exílio", L"", 1, 23, {0xDAD6D0, 0xF7F4EF, 0xF7F4EF, 0xF7F4EF, 0x6A2015, 0xF7F4EF, 0xF7F4EF, 0xF7F4EF, 0xF7F4EF}, {0xA8A49E, 0xE8B48A, 0x8C8A8C}},
+	{L"Exílio", L"", 0, 24, {0x08080A, 0x131215, 0x131215, 0x131215, 0x6E1F14, 0x131215, 0x131215, 0x131215, 0x131215}, {0x50545D, 0x9A3A12, 0x1A1512}},
 };
 static_assert(sizeof BLENDS / sizeof *BLENDS == BLEND_N);
 // A outra versão do mesmo tema: clara vira escura e o contrário.
 static int Twin(int b) { return b >= 36 ? b ^ 1 : b < NEVOA ? b + 20 : b < 20 ? b ^ 1 : b - 20; }
+static std::wstring BlendName(int b) { const Blend &q = BLENDS[b]; return *q.b ? Tr(q.a) + L" + " + Tr(q.b) : Tr(q.a); }
+enum { OWN_B = 36 + 2, OWN_N = 2 }; // onde começam os pares de nome próprio e quantos são
 static bool BlendDark(int b) { const int m = BLENDS[b].mode; return m == 0 || (m >= 6 && m <= 13); }
 static float Lumi(DWORD c)
 {
@@ -240,7 +249,7 @@ static Accent CareA(Accent a)
 	return a;
 }
 // De uma cor só saem todas as outras do bloco, sempre com o texto legível.
-static void SkinMake(Skin &s, unsigned rgb, int accent, bool airy = false)
+static void SkinMake(Skin &s, unsigned rgb, int accent, bool airy = false, DWORD light = 0) // light: a luz mais forte que passa atrás do texto
 {
 	if (cfg.blind == 4) rgb = Gray(rgb);
 	if (cfg.solid || cfg.contrast) airy = false;
@@ -263,7 +272,7 @@ static void SkinMake(Skin &s, unsigned rgb, int accent, bool airy = false)
 		m.border = s.dark ? 0x26FFFFFF : 0x17000000;
 		m.edit = Mix(c, s.dark ? white : black, s.dark ? .1f : .03f);
 	}
-	const DWORD worst = Mix(c, s.dark ? white : black, .16f);
+	const DWORD worst = airy && light ? light : Mix(c, s.dark ? white : black, .16f);
 	auto dim = [&](float t, float need) { for (; t > .05f; t -= .05f) { DWORD q = Mix(m.text, c, t); if ((airy ? Contrast(q, worst) : min(Contrast(q, c), min(Contrast(q, m.block), Contrast(q, m.raised) + .6f))) >= need) return q; } return m.text; };
 	m.soft = dim(.4f, 4.5f);
 	m.faint = dim(.6f, 2.6f);
@@ -286,7 +295,9 @@ struct Dye {
 		skin = nullptr;
 		const int c = DyeOf(k);
 		if (c < 0) return;
-		SkinMake(s, c, cfg.accent, cfg.blend >= 0 && !cfg.contrast && !cfg.solid && BLENDS[cfg.blend].g[0] && Dyes().find(L"fundo") == Dyes().end() && (k == L"fundo" || c == (int)BLENDS[cfg.blend].c[7]));
+		DWORD light = 0;
+		if (cfg.blend >= OWN_B && k == L"fundo") for (unsigned g : BLENDS[cfg.blend].g) if (!light || (Lumi(g) > Lumi(light)) == BlendDark(cfg.blend)) light = 0xFF000000 | g;
+		SkinMake(s, c, cfg.accent, cfg.blend >= 0 && !cfg.contrast && !cfg.solid && BLENDS[cfg.blend].g[0] && Dyes().find(L"fundo") == Dyes().end() && (k == L"fundo" || c == (int)BLENDS[cfg.blend].c[7]), light);
 		skin = &s;
 	}
 	Dye(unsigned c, int accent, bool airy = false) { skin = nullptr; SkinMake(s, c, accent, airy); skin = &s; }
@@ -449,7 +460,15 @@ static float Near(int p)
 	if (!Lean() || showFocus || p < 0) return 1;
 	return Anim(L"perto" + std::to_wstring(p), overPan == p || !dragId.empty() ? 1.f : 0.f, 200);
 }
-static DWORD SelBg() { return Lean() ? Mix(M().raised, A().bg, DarkMode() ? .26f : .42f) : A().bg; }
+// Mistura uma cor transparente com uma cheia sem puxar para o cinza: cada uma pesa pelo que cobre.
+static DWORD MixSee(DWORD a, DWORD b, float t)
+{
+	const float x = (a >> 24) / 255.f * (1 - t), y = (b >> 24) / 255.f * t, s = max(.001f, x + y);
+	DWORD o = (DWORD)lroundf(s * 255) << 24;
+	for (int i = 0; i < 24; i += 8) o |= (DWORD)lroundf(((a >> i & 255) * x + (b >> i & 255) * y) / s) << i;
+	return o;
+}
+static DWORD SelBg() { if (Lean() && cfg.blend >= OWN_B) return MixSee(M().raised, A().bg, DarkMode() ? .3f : .34f); return Lean() ? Mix(M().raised, A().bg, DarkMode() ? .26f : .42f) : A().bg; }
 static DWORD SelFg() { return Lean() ? M().text : A().fg; }
 static bool Skip(const RectF &r) { return !dirty.IntersectsWith(r); }
 // Luz na beirada do vidro: vem do canto de cima à esquerda, some no meio e volta fraquinha no canto oposto.
@@ -645,17 +664,19 @@ static float FitSize(const std::wstring &s, RectF r, float size, int w, bool wra
 static bool rawText; // o que a pessoa digitou não é traduzido
 static std::map<std::pair<int, int>, std::wstring> said; // o que está escrito na tela e onde, para ler em voz alta
 static std::wstring tipSaid;
-static void Txt(const std::wstring &pt, RectF r, float size, int w, DWORD c, int ax = 0, bool wrap = false)
+static std::wstring Nome(const std::wstring &pt, bool raw = false)
 {
-	if (Skip(r)) return;
 #ifdef FYW_MEDIR
 	// Só no teste: nomes de aparelhos e programas deste PC saem trocados nas fotos ("de=para|de=para").
 	static const std::map<std::wstring, std::wstring> swap = [] { std::map<std::wstring, std::wstring> m; const wchar_t *e = _wgetenv(L"FYW_TROCA"); std::wstringstream in(e ? e : L""); for (std::wstring l; std::getline(in, l, L'|');) if (const size_t q = l.find(L'='); q != std::wstring::npos) m[l.substr(0, q)] = l.substr(q + 1); return m; }();
-	const auto hit = swap.find(pt);
-	const std::wstring s = hit != swap.end() ? hit->second : rawText ? pt : Tr(pt);
-#else
-	const std::wstring s = rawText ? pt : Tr(pt);
+	if (const auto hit = swap.find(pt); hit != swap.end()) return hit->second;
 #endif
+	return raw ? pt : Tr(pt);
+}
+static void Txt(const std::wstring &pt, RectF r, float size, int w, DWORD c, int ax = 0, bool wrap = false)
+{
+	if (Skip(r)) return;
+	const std::wstring s = Nome(pt, rawText);
 	if (lang || cfg.txt || cfg.bold || FaceAt()) { RectF q = r; if (cfg.txt && ax == 1 && q.Width > 40) q.Width -= 12; size = FitSize(s, q, size, w, wrap); }
 	if (cfg.read && onMain && G) { Matrix m; G->GetTransform(&m); PointF p(ax == 1 ? r.X + r.Width / 2 : ax ? r.GetRight() - 6 : r.X + 6, r.Y + min(r.Height / 2, 14.f)); m.TransformPoints(&p); said[{(int)p.Y, (int)p.X}] = s; }
 	StringFormat f(StringFormat::GenericTypographic());
@@ -689,7 +710,7 @@ static float TextH(const std::wstring &pt, float width, float size, int w)
 }
 static float TextW(const std::wstring &pt, float size, int w)
 {
-	const std::wstring s = Tr(pt);
+	const std::wstring s = Nome(pt);
 	RectF o;
 	G->MeasureString(s.c_str(), (int)s.size(), F(size, w), PointF(0, 0), StringFormat::GenericTypographic(), &o);
 	return ceilf(o.Width);
@@ -3383,7 +3404,7 @@ static std::vector<Row> grp[5]; // 0 esquerda, 1 e 2 embaixo, 3 direita; 4: a te
 // need: largura em que a página fica boa; high: altura dela inteira; cut: o título de cima, que o painel já mostra.
 struct HostP { int page, tab; float need, high, cut; };
 static const HostP HOSTS[] = {
-	{PG_DECK, -1, 220, 0, 0}, {PG_CLIPS, -1, 360, 928, 56}, {PG_CAM, -1, 372, 790, 6}, {PG_PAUSE, -1, 350, 680, 46}, {PG_LOOK, -1, 360, 1370, 62},
+	{PG_DECK, -1, 220, 0, 0}, {PG_CLIPS, -1, 360, 928, 56}, {PG_CAM, -1, 372, 790, 6}, {PG_PAUSE, -1, 350, 680, 46}, {PG_LOOK, -1, 360, 1458, 62},
 	{PG_LIVE, -1, 400, 1190, 12}, {PG_CONF, 2, 430, 640, 54}, {PG_CONF, 12, 390, 560, 54}, {PG_CONF, 4, 370, 490, 54}, {PG_CONF, 10, 340, 1010, 54},
 	{PG_CONF, 0, 380, 592, 54}, {PG_CONF, 11, 440, 250, 54}, {PG_CONF, 5, 380, 190, 52}, {PG_CONF, 13, 380, 330, 54}, {PG_CONF, 8, 340, 810, 54},
 	{PG_CONF, 9, 340, 140, 54}, {PG_CONF, 7, 440, 740, 54}, {PG_DASH, -1, 720, 1300, 0}, {PG_GUEST, -1, 400, 0, 54}, {PG_CONF, 16, 380, 1300, 54}};
@@ -4638,14 +4659,16 @@ static void TitlePanel(RectF T)
 }
 // "Pegar minha chave": abre o site da plataforma. Só enquanto espera, o app olha o que você copia e guarda a chave.
 static int grabKey = -1;
+static bool grabSrv, grabGot; // o servidor e a chave que a pessoa já copiou nesta espera
 static ULONGLONG grabAt;
 static void GrabKey(int i)
 {
-	static const wchar_t *URL[] = {L"https://dashboard.twitch.tv/settings/stream", L"https://www.youtube.com/live_dashboard", L"https://kick.com/dashboard/settings/stream", L"https://livecenter.tiktok.com/producer", L"https://www.instagram.com/", L"https://www.facebook.com/live/producer", L"https://www.kwai.com/", L"https://studio.x.com/", L"https://www.linkedin.com/events-admin/?ownerType=member", nullptr};
+	static const wchar_t *URL[] = {L"https://dashboard.twitch.tv/settings/stream", L"https://www.youtube.com/live_dashboard", L"https://dashboard.kick.com/channel/stream", L"https://livecenter.tiktok.com/producer", L"https://www.instagram.com/", L"https://www.facebook.com/live/producer", L"https://www.kwai.com/", L"https://studio.x.com/", L"https://www.linkedin.com/events-admin/?ownerType=member", nullptr};
 	if (!URL[i]) return;
 	// A chave destas não tem um desenho certo: pegar sozinho poderia guardar outra coisa que a pessoa copiou.
 	const bool own = i > P_FACE;
 	grabKey = own ? -1 : i;
+	grabSrv = grabGot = false;
 	grabAt = GetTickCount64();
 	if (!testing) ShellExecuteW(wnd, L"open", URL[i], nullptr, nullptr, SW_SHOWNORMAL);
 	Say(own ? L"No site, copie o servidor e a chave. Depois, cole os dois aqui." : i == P_INSTA ? L"No Instagram, clique em Criar e em Vídeo ao vivo. Depois copie o servidor e a chave." : i < P_KICK ? L"No site, clique em copiar a chave. Ela entra aqui sozinha." : L"No site, copie o servidor e depois a chave. Eles entram aqui sozinhos.");
@@ -4858,7 +4881,7 @@ static void OnTwitch()
 }
 static void TitleSite(int i)
 {
-	static const wchar_t *URL[] = {L"https://dashboard.twitch.tv/stream-manager", L"https://studio.youtube.com", L"https://kick.com/dashboard/stream", L"https://livecenter.tiktok.com/producer", L"https://www.instagram.com/", L"https://www.facebook.com/live/producer", L"https://www.kwai.com/", L"https://studio.x.com/", L"https://www.linkedin.com/events-admin/?ownerType=member", nullptr};
+	static const wchar_t *URL[] = {L"https://dashboard.twitch.tv/stream-manager", L"https://studio.youtube.com", L"https://dashboard.kick.com/stream", L"https://livecenter.tiktok.com/producer", L"https://www.instagram.com/", L"https://www.facebook.com/live/producer", L"https://www.kwai.com/", L"https://studio.x.com/", L"https://www.linkedin.com/events-admin/?ownerType=member", nullptr};
 	if (!testing && URL[i]) ShellExecuteW(wnd, L"open", URL[i], nullptr, nullptr, SW_SHOWNORMAL);
 }
 // Essas plataformas só deixam trocar no site delas: o texto já vai copiado.
@@ -4912,15 +4935,17 @@ static void OnClipboard()
 	CloseClipboard();
 	if (srv) {
 		SetWindowTextW(edits[SrvEdit(i)], t.c_str());
-		Say(L"Servidor guardado. Agora copie a chave.");
+		grabSrv = true;
+		if (!grabGot) Say(L"Servidor guardado. Agora copie a chave.");
 	}
 	if (key) {
 		SetWindowTextW(edits[E_KEY0 + i], t.c_str());
 		cfg.plat[i] = true;
-		if (i < P_KICK || !cfg.server[i].empty()) grabKey = -1;
-		Say(std::wstring(L"Chave guardada: ") + PLAT[i] + (grabKey < 0 ? L"." : L". Agora copie o servidor."));
+		grabGot = true;
 	}
-	if (srv && !cfg.key[i].empty()) grabKey = -1;
+	// O que já estava guardado de antes não encerra a espera: a pessoa pode estar trocando os dois.
+	if (grabGot) Say(std::wstring(L"Chave guardada: ") + PLAT[i] + (i < P_KICK || !cfg.server[i].empty() ? L"." : L". Agora copie o servidor."));
+	if (grabGot && (i < P_KICK || grabSrv)) grabKey = -1;
 	if (srv || key) SaveCfg();
 }
 static void PlatToggle(int i)
@@ -5009,7 +5034,7 @@ static float PlatNeed(int i, RectF q, bool draw)
 		L"A Twitch pode pedir a verificação em duas etapas da sua conta.",
 		L"Ter 16 anos e o canal verificado por telefone. Na primeira vez, a liberação pode demorar.",
 		L"A Kick pode pedir a verificação em duas etapas da sua conta.",
-		L"Ter 18 anos, cerca de 1.000 seguidores e a chave liberada pelo TikTok. A chave muda a cada live.",
+		L"Ter 18 anos, o mínimo de seguidores da sua região e a chave liberada pelo TikTok. A chave muda a cada live.",
 		L"Conta pública com pelo menos 1.000 seguidores. A chave fica no site, pelo computador.",
 		L"Conta com 60 dias ou mais. Página ou perfil profissional com pelo menos 100 seguidores.",
 		L"Pelo menos 500 seguidores e a permissão de live pedida ao Kwai.",
@@ -5077,7 +5102,7 @@ static void PlatSetup(RectF D, int i, std::function<float(int)> show)
 	if (i >= P_KICK) EditAt(SrvEdit(i), at(42, 48));
 	if (i == P_TWITCH) TwitchButton(L"cfentra", at(42, 48));
 	EditAt(E_KEY0 + i, at(42, 48));
-	bool wait = grabKey == i && GetTickCount64() - grabAt < 300000;
+	bool wait = grabKey == i && GetTickCount64() - grabAt < 300000 && !(grabGot && !cfg.server[i].empty());
 	if (i != P_OTHER) Button(L"cfpega" + n, at(42, 48), i > P_FACE ? L"Abrir o site" : wait ? L"Esperando você copiar" : L"Pegar minha chave", i != P_TWITCH, [i] { GrabKey(i); }, L"\uE8C8");
 	Seg(L"cfup" + n, at(40, 46), {L"\1Horizontal", L"\2Vertical"}, cfg.up[i], [i](int v) { UpSet(i, v != 0); });
 	if (i == P_TWITCH)
@@ -7431,6 +7456,19 @@ static void DyePick(const std::wstring &k)
 	dyePick = c >= 0 ? c : k == L"fundo" ? MODES[cfg.mode].base & 0xFFFFFF : MODES[cfg.mode].panel & 0xFFFFFF;
 	hueWas = 0xFFFFFFFF;
 }
+// O fundo do cartão de um tema com degradê.
+static void GroundCard(int i, RectF r)
+{
+	static std::unique_ptr<Bitmap> pic[BLEND_N]; // pequena; esticada fica lisa
+	static std::vector<DWORD> dots[BLEND_N];
+	if (!pic[i]) { dots[i].resize(96 * 60); GroundMake(dots[i].data(), 96, 60, BLENDS[i]); pic[i] = std::make_unique<Bitmap>(96, 60, 96 * 4, PixelFormat32bppRGB, (BYTE *)dots[i].data()); }
+	GraphicsPath p;
+	ShapePath(p, r, SHAPE_SOFT);
+	TextureBrush tb(pic[i].get(), WrapModeTileFlipXY);
+	tb.TranslateTransform(r.X, r.Y);
+	tb.ScaleTransform(r.Width / 96, r.Height / 60);
+	G->FillPath(&tb, &p);
+}
 // Os temas em que cada bloco tem a sua cor: o cartão é uma miniatura da home.
 static void LookBlends(float x, float y, float w, float end, int from)
 {
@@ -7444,17 +7482,8 @@ static void LookBlends(float x, float y, float w, float end, int from)
 		const Blend &q = BLENDS[i];
 		RectF r(x + (n % per) * (cw + 14), y + (n / per) * (mh + 48), cw, mh);
 		const std::wstring id = L"mescla" + std::to_wstring(i);
-		if (q.g[0]) {
-			static std::unique_ptr<Bitmap> pic[BLEND_N]; // pequena; esticada fica lisa
-			static std::vector<DWORD> dots[BLEND_N];
-			if (!pic[i]) { dots[i].resize(96 * 60); GroundMake(dots[i].data(), 96, 60, q); pic[i] = std::make_unique<Bitmap>(96, 60, 96 * 4, PixelFormat32bppRGB, (BYTE *)dots[i].data()); }
-			GraphicsPath p;
-			ShapePath(p, r, SHAPE_SOFT);
-			TextureBrush tb(pic[i].get(), WrapModeTileFlipXY);
-			tb.TranslateTransform(r.X, r.Y);
-			tb.ScaleTransform(r.Width / 96, r.Height / 60);
-			G->FillPath(&tb, &p);
-		} else Fill(r, 16, 0xFF000000 | q.c[0]);
+		if (q.g[0]) GroundCard(i, r);
+		else Fill(r, 16, 0xFF000000 | q.c[0]);
 		const float g = 5, X = r.X + 8, Y = r.Y + 8, W = r.Width - 16, H = r.Height - 16, bh = H * .16f, h = H - bh - g, lw = W * .23f, rw = W * .25f, mw = W - lw - rw - 2 * g, ph = h * .58f;
 		auto box = [&](int n, RectF b) {
 			Dye d(q.c[n], q.accent, q.g[0] && q.c[n] == q.c[7]);
@@ -7474,7 +7503,7 @@ static void LookBlends(float x, float y, float w, float end, int from)
 		Hover(id, r, 16);
 		if (cfg.blend == i) { RectF o = r; o.Inflate(4, 4); Stroke(o, 20, M().text, 3); }
 		rawText = true;
-		Txt(Tr(q.a) + L" + " + Tr(q.b), RectF(r.X + 2, r.GetBottom() + 9, cw - 4, 22), 14, SEMI, M().text);
+		Txt(BlendName(i), RectF(r.X + 2, r.GetBottom() + 9, cw - 4, 22), 14, SEMI, M().text);
 		rawText = false;
 		Ring(id, r, 16);
 		Add(id, r, [i] { cfg.sysMode = false; BlendSet(i); SaveCfg(); });
@@ -7565,11 +7594,12 @@ static void Look(RectF a)
 	if (lookTab == 1 || lookTab == 2) { LookBlends(x, y + 6, a.Width - 48, a.GetBottom() - 20, lookTab == 2 ? 8 : 0); return; }
 	if (lookTab == 3) { LookBlocks(x, y, a.Width - 48, a.GetBottom() - 20); return; }
 	// Claro e escuro são o padrão, com cor de destaque à escolha. Os temas já vêm com a cor deles.
-	const int per = hostOn ? 2 : a.Width < 760 ? 4 : 8;
-	const bool side = !hostOn && a.Width >= 860;
+	const int per = hostOn ? 2 : 6, all = MODE_N - 2 + OWN_N, rows = (all + per - 1) / per;
+	const bool side = !hostOn && a.Width >= 760;
+	const bool tight = !hostOn && !side && a.GetBottom() - y < 760; // janela pequena: a aparência encolhe para as letras não ficarem atrás da barra
 	{
 		// Claro, escuro ou como o Windows: três telinhas.
-		const float gw = side ? min(440.f, a.Width * .44f) : a.Width - 48, mw3 = (gw - 24) / 3, mh3 = 92;
+		const float gw = side ? min(440.f, a.Width * .44f) : a.Width - 48, mw3 = (gw - 24) / 3, mh3 = tight ? 58.f : 92.f;
 		Label(L"Aparência", x, y, gw);
 		const int now = cfg.sysMode ? 2 : cfg.blend < 0 && cfg.mode < 2 ? cfg.mode == 1 ? 0 : 1 : -1;
 		for (int i = 0; i < 3; i++) {
@@ -7582,8 +7612,8 @@ static void Look(RectF a)
 				G->SetClip(clip, CombineModeIntersect);
 				Fill(r, 20, m.raised);
 				Fill(RectF(r.X + 14, r.Y + 12, r.Width - 28, 8), 4, Mix(m.raised, m.text, .22f));
-				Fill(RectF(r.X + r.Width * .3f, r.Y + 28, r.Width * .4f, 8), 4, Mix(m.raised, m.text, .22f));
-				Fill(RectF(r.X + 10, r.Y + 46, r.Width - 20, mh3 - 56), 11, m.panel | 0xFF000000);
+				if (!tight) Fill(RectF(r.X + r.Width * .3f, r.Y + 28, r.Width * .4f, 8), 4, Mix(m.raised, m.text, .22f));
+				if (!tight) Fill(RectF(r.X + 10, r.Y + 46, r.Width - 20, mh3 - 56), 11, m.panel | 0xFF000000);
 				G->SetClip(&was);
 			};
 			if (i != 1) half(MODES[1], i ? RectF(r.X, r.Y, r.Width / 2, r.Height) : r);
@@ -7593,11 +7623,11 @@ static void Look(RectF a)
 			if (on > .01f) { RectF o = r; o.Inflate(4, 4); Stroke(o, 24, Fade(A().bg, on), 2.5f); }
 			const wchar_t *N[] = {L"Claro", L"Escuro", L"Automático"};
 			const float tw = TextW(N[i], 13, SEMI) + 24;
-			const RectF chip(r.X + (r.Width - tw) / 2, r.GetBottom() + 12, tw, 26);
-			Fill(chip, 13, Mix(M().block, A().bg, on));
+			const RectF chip(r.X + (r.Width - tw) / 2, r.GetBottom() + (tight ? -32.f : 12.f), tw, 26);
+			Fill(chip, 13, Mix(tight ? Over(MODES[cfg.mode].base, M().panel) : M().block, A().bg, on));
 			Txt(N[i], chip, 13, SEMI, Mix(M().text, A().fg, on), 1);
 			Ring(id, r, 20);
-			Add(id, RectF(r.X, r.Y, r.Width, r.Height + 38), [i] {
+			Add(id, RectF(r.X, r.Y, r.Width, r.Height + (tight ? 0 : 38)), [i] {
 				if (i == 2) { StartFade(); cfg.sysMode = true; if (cfg.blend < 0 && cfg.mode > 1) ThemeSet(WinDark() ? 0 : 1); cfg.sysMode = true; SysSync(); }
 				else ThemeSet(i ? 0 : 1);
 				SaveCfg();
@@ -7608,7 +7638,7 @@ static void Look(RectF a)
 	// A cor de destaque, do lado quando cabe.
 	{
 		const float ax = side ? x + min(440.f, a.Width * .44f) + 36 : x, aw = side ? a.GetRight() - 24 - ax : a.Width - 48;
-		if (!side) y += 184;
+		if (!side) y += tight ? 104.f : 184.f;
 		Label(L"Cor de destaque", ax, y, aw);
 		static const int ORDER[] = {6, 0, 1, 2, 3, 4, 5, 7, 8};
 		const int line = side || hostOn ? 5 : 9;
@@ -7630,12 +7660,17 @@ static void Look(RectF a)
 		y += side ? 190.f : 34 + ((9 + line - 1) / line) * 58.f + 14;
 	}
 	Label(L"Temas", x, y, 300); y += 30;
-	const float cw = (a.Width - 48 - 12 * (per - 1)) / per, chh = hostOn ? 76.f : min(112.f, max(56.f, (a.GetBottom() - y - 28 - 8 / 4 * 48 - 36 - (cfg.accent == 8 ? 150 : 0)) / (16 / per) - 12));
+	const float cw = (a.Width - 48 - 12 * (per - 1)) / per, chh = hostOn ? 76.f : min(112.f, max(52.f, (a.GetBottom() - y - 28 - 8 / 4 * 48 - 36 - (cfg.accent == 8 ? 150 : 0)) / rows - 12));
 	auto card = [&](int i, float cx, float cy) {
-		const Mode &m = MODES[i];
-		RectF r(cx, cy, cw, chh);
+		const float w = cw;
+		const int own = i < MODE_N ? -1 : BlendDark(OWN_B + (i - MODE_N) * 2) == DarkMode() ? OWN_B + (i - MODE_N) * 2 : OWN_B + (i - MODE_N) * 2 + 1; // os de nome próprio seguem o sol e a lua
+		std::unique_ptr<Dye> d;
+		if (own >= 0) d = std::make_unique<Dye>(BLENDS[own].c[7], BLENDS[own].accent, true);
+		const Mode &m = own < 0 ? MODES[i] : M();
+		RectF r(cx, cy, w, chh);
 		std::wstring id = L"modo" + std::to_wstring(i);
-		if (i == 6 || i == 7) {
+		if (own >= 0) GroundCard(own, r);
+		else if (i == 6 || i == 7) {
 			LinearGradientBrush gb(r, Color(0xFF2EB8C9), Color(0xFF8A4FD8), LinearGradientModeForwardDiagonal);
 			GraphicsPath p;
 			ShapePath(p, r, SHAPE_SOFT);
@@ -7646,15 +7681,18 @@ static void Look(RectF a)
 		const bool low = chh < 70; // baixinho: só cabe um traço
 		Fill(RectF(r.X + 20, r.Y + (low ? 8 + (chh - 42) / 2 - 4 : 17), min(r.Width * .36f, r.Width - 84), low ? 7.f : 9.f), 5, m.text);
 		if (!low) Fill(RectF(r.X + 20, r.Y + 31, r.Width * .24f, 7), 4, m.soft);
-		Fill(RectF(r.GetRight() - 56, r.Y + 8 + (chh - 42) / 2 - (low ? 5 : 9), 36, low ? 10.f : 18.f), 10, DEF[i] >= 0 ? ACCENTS[DEF[i]].bg : cfg.accent == 6 ? (i == 1 ? 0xFF0E0F1A : 0xFFF4F4F5) : A().bg);
-		Txt(m.name, RectF(r.X + 12, r.GetBottom() - 31, r.Width - 20, 28), 13, SEMI, m.text);
-		if (cfg.mode == i && cfg.blend < 0) { RectF o = r; o.Inflate(4, 4); Stroke(o, 20, A().bg, 3); }
+		Fill(RectF(r.GetRight() - 56, r.Y + 8 + (chh - 42) / 2 - (low ? 5 : 9), 36, low ? 10.f : 18.f), 10, own >= 0 ? A().bg : DEF[i] >= 0 ? ACCENTS[DEF[i]].bg : cfg.accent == 6 ? (i == 1 ? 0xFF0E0F1A : 0xFFF4F4F5) : A().bg);
+		const RectF nr(r.X + (w < 110 ? 9 : 12), r.GetBottom() - 31, r.Width - (w < 110 ? 14 : 20), 28);
+		const wchar_t *nome = own >= 0 ? BLENDS[own].a : m.name;
+		Txt(nome, nr, FitSize(Tr(nome), nr, 13, SEMI, false), SEMI, m.text);
+		d.reset();
+		if (own >= 0 ? cfg.blend == own : cfg.mode == i && cfg.blend < 0) { RectF o = r; o.Inflate(4, 4); Stroke(o, 20, A().bg, 3); }
 		Ring(id, r, 16);
-		Add(id, r, [i] { ThemeSet(i); });
+		Add(id, r, [i, own] { if (own < 0) { ThemeSet(i); return; } cfg.sysMode = false; BlendSet(own); SaveCfg(); });
 	};
-	static const int MO[MODE_N - 2] = {4, 17, 16, 3, 2, 5, 14, 15, 6, 7, 12, 8, 9, 10, 11, 13};
-	for (int k = 0; k < MODE_N - 2; k++) card(MO[k], x + (k % per) * (cw + 12), y + (k / per) * (chh + 12));
-	y += (MODE_N - 2) / per * (chh + 12) + 6;
+	static const int MO[MODE_N - 2 + OWN_N] = {MODE_N, MODE_N + 1, 4, 17, 16, 3, 2, 5, 14, 15, 6, 7, 12, 8, 9, 10, 11, 13};
+	for (int k = 0; k < all; k++) card(MO[k], x + (k % per) * (cw + 12), y + (k / per) * (chh + 12));
+	y += rows * (chh + 12) + 6;
 	const int fp = hostOn ? 2 : 4;
 	Label(L"Letra", x, y, 300); y += 28;
 	int at = 0; // quantas entraram na lista

@@ -1276,7 +1276,7 @@
 1276|Ce qu'il faut pour passer en direct
 1277|Twitch peut demander la validation en deux étapes de votre compte.
 1278|Avoir 16 ans et une chaîne validée par téléphone. La première fois, l'activation peut prendre du temps.
-1279|Avoir 18 ans, environ 1 000 abonnés et une clé autorisée par TikTok. La clé change à chaque direct.
+1279|Avoir 18 ans, le minimum d’abonnés pour ta région et une clé autorisée par TikTok. La clé change à chaque direct.
 1280|Compte public avec au moins 1 000 abonnés. La clé se trouve sur le site, depuis un ordinateur.
 1281|Compte de 60 jours ou plus. Page ou profil professionnel avec au moins 100 abonnés.
 1282|Au moins 500 abonnés et l'autorisation de direct demandée à Kwai.
@@ -1485,3 +1485,5 @@
 1485|Ouvre le chat de ta chaîne pour changer ça.
 1486|Mon studio
 1487|La clé du direct appartient à un autre compte. Change de compte dans le navigateur et réessaie.
+1488|Voleur de voitures
+1489|Exil

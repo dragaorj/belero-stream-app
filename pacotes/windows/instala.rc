@@ -3,7 +3,20 @@
 1 ICON "../../assets/belero1.ico"
 10 RCDATA "../../assets/GoogleSans-Regular.ttf"
 11 RCDATA "../../assets/GoogleSans-SemiBold.ttf"
-12 RCDATA "logo.png"
+100 RCDATA "letreiro/00.jpg"
+101 RCDATA "letreiro/01.jpg"
+102 RCDATA "letreiro/02.jpg"
+103 RCDATA "letreiro/03.jpg"
+104 RCDATA "letreiro/04.jpg"
+105 RCDATA "letreiro/05.jpg"
+106 RCDATA "letreiro/06.jpg"
+107 RCDATA "letreiro/07.jpg"
+108 RCDATA "letreiro/08.jpg"
+109 RCDATA "letreiro/09.jpg"
+110 RCDATA "letreiro/10.jpg"
+111 RCDATA "letreiro/11.jpg"
+112 RCDATA "letreiro/12.jpg"
+113 RCDATA "letreiro/13.jpg"
 1 VERSIONINFO
 FILEVERSION VERSAO_NUM
 PRODUCTVERSION VERSAO_NUM

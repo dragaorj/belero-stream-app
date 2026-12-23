@@ -1276,7 +1276,7 @@
 1276|Canlı yayın için gerekenler
 1277|Twitch, hesabın için iki adımlı doğrulama isteyebilir.
 1278|16 yaşında olmak ve telefonla doğrulanmış kanal. İlk seferde etkinleştirme zaman alabilir.
-1279|18 yaşında olmak, yaklaşık 1.000 takipçi ve TikTok'un açtığı anahtar. Anahtar her yayında değişir.
+1279|18 yaşında olmak, bölgen için gereken en az takipçi sayısı ve TikTok’un açtığı anahtar. Anahtar her yayında değişir.
 1280|En az 1.000 takipçili herkese açık hesap. Anahtar, bilgisayardan web sitesinde.
 1281|En az 60 günlük hesap. En az 100 takipçili sayfa veya profesyonel profil.
 1282|En az 500 takipçi ve Kwai'den istenen canlı yayın izni.
@@ -1485,3 +1485,5 @@
 1485|Bunu değiştirmek için kendi kanalının sohbetini aç.
 1486|Stüdyom
 1487|Yayın anahtarı başka bir hesaba ait. Tarayıcıda hesap değiştir ve tekrar dene.
+1488|Araba Hırsızı
+1489|Sürgün

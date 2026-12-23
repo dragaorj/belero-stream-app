@@ -1,0 +1,68 @@
+# Instala, abre, grava e remove o app num Windows limpo, sem OBS. Só roda quando alguém aperta "Run workflow".
+# O instalador vem do ramo temporário "pacotes-prontos", o mesmo que o lancar.yml usa: este teste vem antes de lançar.
+# As fotos da tela ficam no ramo temporário "provas-windows". Depois de olhar, apague o ramo.
+name: Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: pacotes-prontos
+          path: prontos
+      - name: Juntar o instalador
+        shell: bash
+        run: |
+          set -euo pipefail
+          versao=$(tr -d '\r' < src/versao.h | sed -n 's/^#define VERSAO "\(.*\)"/\1/p')
+          cat prontos/Belero-Stream-*-Windows.exe.parte* > "Belero-Stream-$versao-Windows.exe"
+          tr -d '\r' < prontos/SOMAS.txt | grep Windows.exe | sha256sum --strict -c -
+      # Vermelho aqui quer dizer que alguma coisa do passeio não funcionou.
+      - name: Instalar, abrir, gravar e remover
+        shell: bash
+        run: |
+          certo=0
+          powershell -NoProfile -ExecutionPolicy Bypass -Command "[Console]::OutputEncoding = [Text.Encoding]::UTF8; & .\\pacotes\\windows\\prova.ps1 (Get-Item Belero-Stream-*-Windows.exe).FullName '$RUNNER_TEMP\\provas'; exit \$LASTEXITCODE" > passeio.txt 2>&1 || certo=$?
+          cat passeio.txt; cp passeio.txt "$RUNNER_TEMP/provas/" || true
+          { echo '```'; head -c 200000 passeio.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $certo
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: provas-windows
+          path: ${{ runner.temp }}/provas/
+          if-no-files-found: ignore
+  fotos:
+    needs: prova
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Conferir o vídeo e guardar as fotos
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" -n provas-windows -D tudo
+          mkdir fotos; cp tudo/*.png tudo/*.txt fotos/ || true
+          if ls tudo/gravacao.* > /dev/null 2>&1; then
+            sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
+            ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames,duration -of compact tudo/gravacao.* | tee fotos/video.txt >> "$GITHUB_STEP_SUMMARY"
+            ffmpeg -v error -sseof -4 -i tudo/gravacao.* -frames:v 1 fotos/7-dentro-do-video.png
+          fi
+          cd fotos; git init -q -b provas-windows .; git add .
+          git -c user.name=FYW -c user.email=belerostream@gmail.com commit -qm "Fotos do teste no Windows, rodada $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO.git" provas-windows

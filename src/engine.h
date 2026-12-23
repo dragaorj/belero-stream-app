@@ -475,8 +475,8 @@ struct Past { Cfg c; std::string fx; std::map<std::wstring, std::wstring> m; };
 void PastTake(Past &p);
 void PastGo(const Past &p);
 // Estúdios da pessoa: um arquivo para cada, na pasta do app.
-enum { MODE_N = 18, ACC_N = 21 }; // temas e cores de destaque
-static const int BLEND_N = 38; // temas mesclados
+enum { MODE_N = 18, ACC_N = 25 }; // temas e cores de destaque
+static const int BLEND_N = 42; // temas mesclados
 struct StudioInfo { std::wstring id, name; int mode = 0, accent = 0; };
 std::vector<StudioInfo> Studios();
 std::wstring StudioFile(const std::wstring &id);

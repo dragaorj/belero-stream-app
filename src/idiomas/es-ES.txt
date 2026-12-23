@@ -1276,7 +1276,7 @@
 1276|Qué necesitas para hacer directos
 1277|Twitch puede pedir la verificación en dos pasos de tu cuenta.
 1278|Tener 16 años y el canal verificado por teléfono. La primera vez, la activación puede tardar.
-1279|Tener 18 años, unos 1.000 seguidores y la clave habilitada por TikTok. La clave cambia en cada directo.
+1279|Tener 18 años, el mínimo de seguidores de tu región y la clave habilitada por TikTok. La clave cambia en cada directo.
 1280|Cuenta pública con al menos 1.000 seguidores. La clave está en la web, desde el ordenador.
 1281|Cuenta con 60 días o más. Página o perfil profesional con al menos 100 seguidores.
 1282|Al menos 500 seguidores y el permiso de directo solicitado a Kwai.
@@ -1485,3 +1485,5 @@
 1485|Abre el chat de tu canal para cambiar esto.
 1486|Mi estudio
 1487|La clave del directo es de otra cuenta. Cambia de cuenta en el navegador e inténtalo de nuevo.
+1488|Ladrón de coches
+1489|Exilio

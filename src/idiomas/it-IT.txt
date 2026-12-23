@@ -1276,7 +1276,7 @@
 1276|Cosa serve per andare in diretta
 1277|Twitch può chiedere la verifica in due passaggi del tuo account.
 1278|Avere 16 anni e il canale verificato per telefono. La prima volta l'attivazione può richiedere tempo.
-1279|Avere 18 anni, circa 1.000 follower e la chiave abilitata da TikTok. La chiave cambia a ogni diretta.
+1279|Avere 18 anni, il minimo di follower per la tua zona e la chiave abilitata da TikTok. La chiave cambia a ogni diretta.
 1280|Account pubblico con almeno 1.000 follower. La chiave è sul sito, da computer.
 1281|Account con almeno 60 giorni. Pagina o profilo professionale con almeno 100 follower.
 1282|Almeno 500 follower e il permesso per le dirette richiesto a Kwai.
@@ -1485,3 +1485,5 @@
 1485|Apri la chat del tuo canale per cambiarlo.
 1486|Il mio studio
 1487|La chiave della diretta è di un altro account. Cambia account nel browser e riprova.
+1488|Ladro d'auto
+1489|Esilio

@@ -835,5 +835,51 @@
     "en": "With no internet, the app froze for a few seconds when ending a stream"
    }
   ]
+ },
+ {
+  "v": "0.9.2",
+  "data": "2026-12-22",
+  "nome": {
+   "pt": "Dois temas novos",
+   "en": "Two new themes"
+  },
+  "novo": [
+   {
+    "pt": "Use o tema Ladrão de Carro, com o rosa e o azul de um pôr do sol na praia",
+    "en": "Use the Car Thief theme, with the pink and blue of a beach sunset"
+   },
+   {
+    "pt": "Use o tema Exílio, com cores de ferro escuro, brasa e ouro velho",
+    "en": "Use the Exile theme, in dark iron, ember and old gold"
+   },
+   {
+    "pt": "Troque os dois entre claro e escuro no botão de sol e lua",
+    "en": "Switch both between light and dark with the sun and moon button"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "No Windows, o letreiro do Belero acende na janela enquanto o app instala",
+    "en": "On Windows, the Belero sign lights up in the window as the app installs"
+   },
+   {
+    "pt": "A página de temas cabe inteira numa janela pequena",
+    "en": "The whole themes page fits in a small window"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "A chave nova de uma plataforma não entrava sozinha quando já havia uma guardada",
+    "en": "A platform’s new stream key wasn’t filled in when an old one was already saved"
+   },
+   {
+    "pt": "O botão de pegar a chave do Kick abria um endereço antigo",
+    "en": "The button to get your Kick key opened an old address"
+   },
+   {
+    "pt": "O aviso do TikTok citava 1.000 seguidores, mas o mínimo muda em cada região",
+    "en": "The TikTok notice said 1,000 followers, but the minimum depends on your region"
+   }
+  ]
  }
 ]

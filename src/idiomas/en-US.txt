@@ -1276,7 +1276,7 @@
 1276|What you need to go live
 1277|Twitch may ask for two-factor authentication on your account.
 1278|Be 16 or older and have a channel verified by phone. The first time, access can take a while.
-1279|Be 18 or older, have about 1,000 followers and a key enabled by TikTok. The key changes with every stream.
+1279|Be 18 or older, have the minimum followers for your region and a key enabled by TikTok. The key changes with every stream.
 1280|A public account with at least 1,000 followers. The key is on the website, on a computer.
 1281|An account at least 60 days old. A Page or professional profile with at least 100 followers.
 1282|At least 500 followers and live permission requested from Kwai.
@@ -1485,3 +1485,5 @@
 1485|Open your own channel’s chat to change this.
 1486|My studio
 1487|The stream key belongs to another account. Switch accounts in the browser and try again.
+1488|Car Thief
+1489|Exile

@@ -1276,7 +1276,7 @@
 1276|Ce îți trebuie ca să transmiți live
 1277|Twitch poate cere verificarea în doi pași a contului.
 1278|Să ai 16 ani și canalul verificat prin telefon. Prima dată, activarea poate dura.
-1279|Să ai 18 ani, circa 1.000 de urmăritori și cheia activată de TikTok. Cheia se schimbă la fiecare live.
+1279|Să ai 18 ani, numărul minim de urmăritori pentru regiunea ta și cheia activată de TikTok. Cheia se schimbă la fiecare live.
 1280|Cont public cu cel puțin 1.000 de urmăritori. Cheia este pe site, de pe computer.
 1281|Cont de cel puțin 60 de zile. Pagină sau profil profesional cu cel puțin 100 de urmăritori.
 1282|Cel puțin 500 de urmăritori și permisiunea de live cerută la Kwai.
@@ -1485,3 +1485,5 @@
 1485|Deschide chatul canalului tău ca să schimbi asta.
 1486|Studioul meu
 1487|Cheia live-ului este a altui cont. Schimbă contul în browser și încearcă din nou.
+1488|Hoț de mașini
+1489|Exil

@@ -38,7 +38,7 @@ DECK
 Até 24 botões para trocar de cena, tocar um som, clipar, gravar e abrir programas.
 
 A SUA CARA
-56 temas, cor em cada bloco, painéis que você arrasta para onde quiser e 25 idiomas.
+60 temas, cor em cada bloco, painéis que você arrasta para onde quiser e 25 idiomas.
 
 ONDE DÁ PARA FAZER LIVE
 Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X, LinkedIn e qualquer site que dê servidor e chave. Você precisa de uma conta em cada plataforma, e cada uma tem as próprias regras para liberar a live.
@@ -59,7 +59,7 @@ O Belero Stream usa o motor do OBS Studio e é distribuído pela licença GPL 3.
 - Clipes de 15, 30 ou 60 segundos
 - Pausa com aviso na tela
 - Deck com até 24 botões
-- 56 temas e 25 idiomas
+- 60 temas e 25 idiomas
 - Sem plano pago e sem anúncio
 
 ### Palavras de busca
@@ -103,7 +103,7 @@ DECK
 Up to 24 buttons to switch scenes, play a sound, clip, record and open programs.
 
 MAKE IT YOURS
-56 themes, a color for each block, panels you can drag anywhere and 25 languages.
+60 themes, a color for each block, panels you can drag anywhere and 25 languages.
 
 VOICE COMMANDS IN BRAZILIAN PORTUGUESE
 Say "Simone, clipa isso" and the last few seconds become a video, once clips are turned on. The optional AI understands requests in your own words, runs inside your PC and does not send your voice to the internet. It needs 12 GB of memory and downloads 3.6 GB of files.
@@ -127,7 +127,7 @@ Belero Stream uses the OBS Studio engine and is distributed under the GPL 3 lice
 - Clips of 15, 30 or 60 seconds
 - Break screen with your own message
 - Deck with up to 24 buttons
-- 56 themes and 25 languages
+- 60 themes and 25 languages
 - No paid plan and no ads
 
 ### Palavras de busca

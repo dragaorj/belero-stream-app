@@ -1276,7 +1276,7 @@
 1276|Det här behövs för att sända live
 1277|Twitch kan kräva tvåstegsverifiering för ditt konto.
 1278|Vara 16 år och ha en kanal verifierad via telefon. Första gången kan det dröja.
-1279|Vara 18 år, ha cirka 1 000 följare och en nyckel som TikTok har aktiverat. Nyckeln ändras vid varje sändning.
+1279|Vara 18 år, ha det minsta antalet följare för din region och en nyckel som TikTok har aktiverat. Nyckeln ändras vid varje sändning.
 1280|Offentligt konto med minst 1 000 följare. Nyckeln finns på webbplatsen, på en dator.
 1281|Konto som är minst 60 dagar gammalt. Sida eller professionell profil med minst 100 följare.
 1282|Minst 500 följare och livetillstånd begärt från Kwai.
@@ -1485,3 +1485,5 @@
 1485|Öppna chatten i din egen kanal för att ändra detta.
 1486|Min studio
 1487|Sändningsnyckeln hör till ett annat konto. Byt konto i webbläsaren och försök igen.
+1488|Biltjuv
+1489|Exil

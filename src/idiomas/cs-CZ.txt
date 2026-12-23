@@ -1276,7 +1276,7 @@
 1276|Co je potřeba k vysílání
 1277|Twitch může vyžadovat dvoufázové ověření účtu.
 1278|Mít 16 let a kanál ověřený telefonem. Poprvé může aktivace chvíli trvat.
-1279|Mít 18 let, asi 1 000 sledujících a klíč povolený TikTokem. Klíč se mění při každém vysílání.
+1279|Mít 18 let, minimální počet sledujících pro tvůj region a klíč povolený TikTokem. Klíč se mění při každém vysílání.
 1280|Veřejný účet s nejméně 1 000 sledujícími. Klíč je na webu, na počítači.
 1281|Účet starý alespoň 60 dní. Stránka nebo profesionální profil s nejméně 100 sledujícími.
 1282|Nejméně 500 sledujících a povolení k vysílání od Kwai.
@@ -1485,3 +1485,5 @@
 1485|Pokud to chceš změnit, otevři chat svého kanálu.
 1486|Moje studio
 1487|Klíč vysílání patří k jinému účtu. Přepni účet v prohlížeči a zkus to znovu.
+1488|Zloděj aut
+1489|Vyhnanství
