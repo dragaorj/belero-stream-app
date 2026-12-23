@@ -23,7 +23,8 @@ open -n -a "$app" --env FYW_DADOS="$d/primeira" --stdout "$d/primeira/saida.txt"
 p=; for i in $(seq 20); do p=$(pgrep -f "$app/Contents/MacOS/Belero Stream" | head -1); [ -n "$p" ] && break; sleep .5; done
 [ -n "$p" ] || { echo "FALHOU: não abriu"; exit 1; }
 sleep 6
-for i in 1 2 3; do "$d/prova" clica "$d/pedido$i.png" '^(Allow|OK|Permitir)$' || break; sleep 2; done # microfone
+# microfone; quando não acha mais nenhum pedido, segue
+for i in 1 2 3; do "$d/prova" clica "$d/pedido$i.png" '^(Allow|OK|Permitir)$' | sed 's/^FALHOU: não achei .*/nenhum outro pedido de permissão/' || break; sleep 2; done
 passo 1-boas-vindas "" 6
 passo 2-pulou '^(Pular|Skip)$' 3
 passo 2-vertical '^.{0,3}Vertical$' 3
@@ -49,6 +50,15 @@ find "$d/dados" -newer "$d/prova" -type f \( -name '*.mp4' -o -name '*.mov' -o -
 [ -s "$d/videos.txt" ] || { echo "FALHOU: nenhum vídeo"; ruim=1; }
 while read -r f; do ls -l "$f"; "$d/prova" video "$f" $minimo || ruim=1; done < "$d/videos.txt"
 fecha
+
+echo "# 3. Tema feito pela pessoa, no escuro e no claro"
+meu='7|1|FFE1E2 FFFFFF F43F5E FF9EA5 FAA7EA C8BDFF 0|1D0305 2B1012 F43F5E 962D39 792669 543890 0 p1=*FFD23F|Chá das cinco'
+for t in "115 0" "114 1"; do set -- $t # 100 + 2 x número do tema, + 1 no escuro
+	mkdir -p "$d/tema-$1"; printf '[app]\ntemas_meus=1\ntema_meu0=%s\nminha_cor=16007006\nmescla=%s\nmodo=%s\ntema=8\nidioma=pt-BR\nduas_versoes=0\ntela_leve=1\n' "$meu" "$1" "$2" > "$d/tema-$1/config.ini"
+	BELERO_QUADROS=10 FYW_DADOS="$d/tema-$1" "$app/Contents/MacOS/Belero Stream" > "$d/saida.txt" 2>&1 & p=$!
+	passo "7-tema-$1" "" 14; "$d/prova" cores "$d/7-tema-$1.png"; fecha
+	if [ "$(tr -d '\r' < "$d/tema-$1/config.ini" | grep -cxF -e "tema_meu0=$meu" -e "mescla=$1")" = 2 ]; then echo "tema $1: continua guardado e em uso"; else echo "FALHOU: o tema $1 não ficou guardado"; ruim=1; fi
+done
 for q in primeira dados; do
 	echo "## diário: $q"; head -c 300 "$d/$q/travadas.txt" 2>/dev/null
 	grep -E '\[(100|200)\]|lagged|drawn|Tela|initialized' "$d/$q/log.txt" | head -c 12000
