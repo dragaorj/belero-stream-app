@@ -1568,3 +1568,18 @@
 1568|Náhodný motiv
 1569|Průhlednost
 1570|Jedna barva
+1571|Hotovo, webkamera je vidět.
+1572|Hotovo, webkamera je skrytá.
+1573|Hotovo, pozadí je rozmazané.
+1574|Hotovo, pozadí je pryč.
+1575|Hotovo, pozadí je zase normální.
+1576|Mikrofon je ztlumený.
+1577|Mikrofon je zapnutý.
+1578|Hotovo, poslední změna je vrácená.
+1579|A je to.
+1580|Zvuk PC na {} %.
+1581|Ahoj! Poslouchám.
+1582|Hotovo.
+1583|Je {}.
+1584|Vysíláš už {} minut.
+1585|Umím dělat klipy, nahrávat, měnit scény, pozastavit vysílání, ovládat zvuk, webkameru a hudbu a říct, kolik je hodin.

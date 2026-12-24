@@ -64,11 +64,14 @@ void ReadSay(const std::wstring &t, const std::wstring &lang)
 	if (!t.empty()) talking = GetTickCount64() + 600 + t.size() * 75; // a Simone não obedece a esta voz
 	v->Speak(t.c_str(), SPF_ASYNC | SPF_PURGEBEFORESPEAK | SPF_IS_NOT_XML, nullptr);
 }
-// Fala com uma voz em português que já vem no Windows.
+std::wstring voiceLang = L"pt-BR";
+// Fala com a voz da Simone ou, nos idiomas que ela não fala, com uma voz do Windows.
 void VoiceSay(const std::wstring &t)
 {
 	if (t.empty()) return;
-	if (SimUp()) { std::wstring q = t; for (auto &c : q) if (c < 32) c = L' '; SimSend(L"diz\t" + q); return; }
+	bool hers = false;
+	for (auto l : {L"pt", L"en", L"es", L"fr", L"it", L"hi"}) hers |= !voiceLang.compare(0, 2, l);
+	if (hers && SimUp()) { std::wstring q = t; for (auto &c : q) if (c < 32) c = L' '; SimSend(L"diz\t" + q); return; }
 	talking = GetTickCount64() + 15000;
 	std::thread([t] {
 		CoInitializeEx(nullptr, COINIT_MULTITHREADED);
@@ -83,11 +86,11 @@ void VoiceSay(const std::wstring &t)
 				DWORD c = 256, z = sizeof l;
 				if (RegEnumKeyExW(key, i, n, &c, nullptr, nullptr, nullptr, nullptr)) break;
 				RegGetValueW(key, (std::wstring(n) + L"\\Attributes").c_str(), L"Language", RRF_RT_REG_SZ, nullptr, l, &z);
-				if (!wcsncmp(l, L"416", 3) && (best.empty() || wcsstr(n, L"Maria"))) best = n;
+				if (PRIMARYLANGID(wcstoul(l, nullptr, 16)) == PRIMARYLANGID(LocaleNameToLCID(voiceLang.c_str(), 0)) && (best.empty() || wcsstr(n, L"Maria"))) best = n;
 			}
 			RegCloseKey(key);
 		}
-		// Sem voz em português, a resposta fica só na tela.
+		// Sem voz neste idioma, a resposta fica só na tela.
 		if (!best.empty() && SUCCEEDED(CoCreateInstance(CLSID_SpObjectToken, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&k))) &&
 		    SUCCEEDED(k->SetId(nullptr, (L"HKEY_LOCAL_MACHINE\\" + root + L"\\" + best).c_str(), FALSE)) &&
 		    SUCCEEDED(CoCreateInstance(CLSID_SpVoice, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&v))) && SUCCEEDED(v->SetVoice(k))) {
@@ -305,6 +308,7 @@ std::wstring SimStart(HWND h, const std::vector<std::wstring> &scenes, const std
 #ifdef FYW_MEDIR
 	if (const wchar_t *d = _wgetenv(L"FYW_DADOS")) a = L" --teste \"" + std::wstring(d) + L"\""; // no teste: sem microfone e sem som
 #endif
+	a += L" --idioma " + voiceLang;
 	voiceSt = 4;
 	if (!SimOpen(0, h, a)) { voiceSt = 0; return L"A Simone não abriu. Tente de novo."; }
 	std::wstring c = L"cenas";

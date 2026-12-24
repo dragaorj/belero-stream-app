@@ -490,6 +490,7 @@ bool SimHas();   // o programa veio junto com o app
 bool SimReady(bool now = false); // a IA já foi baixada
 bool SimFits();  // este PC tem memória para ela
 bool SimUp();    // está aberta
+extern std::wstring voiceLang; // o idioma do app, em que a Simone responde: "pt-BR", "en-US"…
 std::wstring SimStart(HWND notify, const std::vector<std::wstring> &scenes, const std::wstring &mic);
 void SimSend(const std::wstring &line);
 void SimGet(HWND notify); // baixa a IA; se parar no meio, continua de onde estava

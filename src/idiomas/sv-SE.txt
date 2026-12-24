@@ -1568,3 +1568,18 @@
 1568|Slumpa tema
 1569|Genomskinlighet
 1570|En färg
+1571|Klart, din webbkamera syns.
+1572|Klart, din webbkamera är dold.
+1573|Klart, din bakgrund är suddig.
+1574|Klart, din bakgrund är borttagen.
+1575|Klart, din bakgrund är som vanligt igen.
+1576|Din mikrofon är tystad.
+1577|Din mikrofon är på.
+1578|Klart, den senaste ändringen är ångrad.
+1579|Allt klart.
+1580|Datorljud på {} %.
+1581|Hej! Jag lyssnar.
+1582|Klart.
+1583|Klockan är {}.
+1584|Du har varit live i {} minuter.
+1585|Jag kan klippa, spela in, byta scen, pausa sändningen, sköta ljud, webbkamera och musik och säga vad klockan är.

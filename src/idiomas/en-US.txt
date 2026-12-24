@@ -1568,3 +1568,18 @@
 1568|Shuffle theme
 1569|Transparency
 1570|One color
+1571|Done, your webcam is showing.
+1572|Done, I hid your webcam.
+1573|Done, I blurred your background.
+1574|Done, I removed your background.
+1575|Done, your background is back to normal.
+1576|Your microphone is muted.
+1577|Your microphone is on.
+1578|Done, I undid the last change.
+1579|All done.
+1580|PC sound at {}%.
+1581|Hi! Go ahead.
+1582|Done.
+1583|It’s {}.
+1584|You’ve been live for {} minutes.
+1585|I can clip, record, switch scenes, pause the stream, handle the sound, webcam and music, and tell you the time.

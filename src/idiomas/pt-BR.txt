@@ -1568,3 +1568,18 @@
 1568|Sortear tema
 1569|Transparência
 1570|Uma cor
+1571|Pronto, sua webcam está aparecendo.
+1572|Pronto, escondi a sua webcam.
+1573|Pronto, desfoquei o seu fundo.
+1574|Pronto, tirei o seu fundo.
+1575|Pronto, o seu fundo voltou ao normal.
+1576|Seu microfone está mudo.
+1577|Seu microfone está ligado.
+1578|Pronto, desfiz a última mudança.
+1579|Prontinho, já fiz.
+1580|Som do PC em {}%.
+1581|Oi! Pode falar.
+1582|Pronto.
+1583|São {}.
+1584|Você está ao vivo há {} minutos.
+1585|Eu clipo, gravo, troco de cena, pauso a live, cuido do som, da webcam e da música, e digo as horas.

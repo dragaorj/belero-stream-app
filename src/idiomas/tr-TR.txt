@@ -1568,3 +1568,18 @@
 1568|Rastgele tema
 1569|Saydamlık
 1570|Tek renk
+1571|Tamam, web kameran görünüyor.
+1572|Tamam, web kameranı gizledim.
+1573|Tamam, arka planını bulanıklaştırdım.
+1574|Tamam, arka planını kaldırdım.
+1575|Tamam, arka planın normale döndü.
+1576|Mikrofonun kapalı.
+1577|Mikrofonun açık.
+1578|Tamam, son değişikliği geri aldım.
+1579|Tamamdır.
+1580|Bilgisayar sesi: %{}.
+1581|Merhaba! Dinliyorum.
+1582|Tamam.
+1583|Saat {}.
+1584|{} dakikadır yayındasın.
+1585|Klip alabilir, kayıt yapabilir, sahne değiştirebilir, yayını duraklatabilir, sesi, web kamerasını ve müziği yönetebilir ve saati söyleyebilirim.

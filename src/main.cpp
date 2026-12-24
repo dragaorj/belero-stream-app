@@ -1725,6 +1725,7 @@ static std::vector<std::wstring> VoiceScenes();
 static std::vector<std::wstring> SimScenes();
 static std::wstring VoiceOn()
 {
+	voiceLang = LANGS[lang].code;
 	if (cfg.voiceAi && SimHas() && SimReady()) return SimStart(wnd, SimScenes(), cfg.micId);
 	return VoiceStart(wnd, VoiceScenes());
 }
@@ -13078,7 +13079,7 @@ static std::wstring voiceArg; // o que veio junto do pedido: o jogo, o título, 
 static std::function<void()> voiceAsk; // só acontece se a pessoa disser "sim"
 static double voiceAskAt = -1e9;
 // Ao vivo ou gravando, a resposta fica só na tela, para a voz dela não entrar no vídeo.
-static void VoiceTalk(const std::wstring &t) { if (cfg.voiceTalk && !AnyLive() && !OutState(O_REC) && !OutState(O_MARK)) VoiceSay(t); }
+static void VoiceTalk(const std::wstring &t) { if (cfg.voiceTalk && !AnyLive() && !OutState(O_REC) && !OutState(O_MARK)) VoiceSay(Tr(t)); }
 static void VoiceSure(const std::wstring &q, std::function<void()> fn)
 {
 	voiceAsk = fn;
@@ -13150,10 +13151,10 @@ static void VoiceDo(int w)
 			if (!testing) VoiceMedia(w == VOICE_PLAY ? VK_MEDIA_PLAY_PAUSE : w == VOICE_NEXT ? VK_MEDIA_NEXT_TRACK : VK_MEDIA_PREV_TRACK);
 			Say(L"Pronto.");
 			return;
-		case VOICE_TIME: { SYSTEMTIME t; GetLocalTime(&t); Say((t.wHour == 1 ? L"É " : L"São ") + std::to_wstring(t.wHour) + (t.wMinute ? (t.wMinute < 10 ? L":0" : L":") + std::to_wstring(t.wMinute) : t.wHour == 1 ? L" hora" : L" horas") + L"."); return; }
+		case VOICE_TIME: { SYSTEMTIME t; GetLocalTime(&t); Say((t.wHour == 1 && !lang ? L"É " : L"São ") + std::to_wstring(t.wHour) + (t.wMinute ? (t.wMinute < 10 ? L":0" : L":") + std::to_wstring(t.wMinute) : lang ? L":00" : t.wHour == 1 ? L" hora" : L" horas") + L"."); return; }
 		case VOICE_LIVE: {
 			const ULONGLONG m = liveSince ? (GetTickCount64() - liveSince) / 60000 : 0;
-			Say(AnyLive() ? L"Você está ao vivo há " + std::to_wstring(m) + (m == 1 ? L" minuto." : L" minutos.") : OutState(O_REC) ? L"Você não está ao vivo, mas está gravando." : L"Você não está ao vivo.");
+			Say(AnyLive() ? L"Você está ao vivo há " + std::to_wstring(m) + (m == 1 && !lang ? L" minuto." : L" minutos.") : OutState(O_REC) ? L"Você não está ao vivo, mas está gravando." : L"Você não está ao vivo.");
 			return;
 		}
 		case VOICE_PCDOWN: case VOICE_PCUP: {
@@ -13385,7 +13386,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 				static std::wstring simMic;
 				if (SimUp()) {
 					const auto s = SimScenes();
-					if (simMic != cfg.micId && !sim.empty()) { sim = s; SimStart(wnd, s, cfg.micId); }
+					if ((simMic != cfg.micId || voiceLang != LANGS[lang].code) && !sim.empty()) { voiceLang = LANGS[lang].code; sim = s; SimStart(wnd, s, cfg.micId); }
 					else if (s != sim) { if (!sim.empty()) { std::wstring c = L"cenas"; for (auto &q : s) c += L"\t" + q; SimSend(c); } sim = s; }
 					simMic = cfg.micId;
 				} else sim.clear();

@@ -1568,3 +1568,18 @@
 1568|Losuj motyw
 1569|Przezroczystość
 1570|Jeden kolor
+1571|Gotowe, kamera jest widoczna.
+1572|Gotowe, kamera jest ukryta.
+1573|Gotowe, tło jest rozmyte.
+1574|Gotowe, tło usunięte.
+1575|Gotowe, tło wróciło do normy.
+1576|Mikrofon jest wyciszony.
+1577|Mikrofon jest włączony.
+1578|Gotowe, ostatnia zmiana cofnięta.
+1579|Zrobione.
+1580|Dźwięk komputera na {}%.
+1581|Cześć! Słucham.
+1582|Gotowe.
+1583|Jest {}.
+1584|Nadajesz od {} minut.
+1585|Mogę robić klipy, nagrywać, zmieniać sceny, wstrzymywać transmisję, sterować dźwiękiem, kamerą i muzyką oraz podać godzinę.

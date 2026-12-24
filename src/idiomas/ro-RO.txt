@@ -1568,3 +1568,18 @@
 1568|Temă la întâmplare
 1569|Transparență
 1570|O culoare
+1571|Gata, camera ta se vede.
+1572|Gata, ți-am ascuns camera.
+1573|Gata, ți-am estompat fundalul.
+1574|Gata, ți-am scos fundalul.
+1575|Gata, fundalul tău a revenit la normal.
+1576|Microfonul tău este oprit.
+1577|Microfonul tău este pornit.
+1578|Gata, am anulat ultima modificare.
+1579|Gata, am făcut.
+1580|Sunetul PC-ului la {}%.
+1581|Bună! Te ascult.
+1582|Gata.
+1583|Este {}.
+1584|Ești în direct de {} minute.
+1585|Pot să fac clipuri, să înregistrez, să schimb scena, să pun live-ul pe pauză, să mă ocup de sunet, cameră și muzică și să-ți spun ora.

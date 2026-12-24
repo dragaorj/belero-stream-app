@@ -1568,3 +1568,18 @@
 1568|Zufallsdesign
 1569|Transparenz
 1570|Eine Farbe
+1571|Fertig, deine Webcam ist zu sehen.
+1572|Fertig, deine Webcam ist ausgeblendet.
+1573|Fertig, dein Hintergrund ist unscharf.
+1574|Fertig, dein Hintergrund ist entfernt.
+1575|Fertig, dein Hintergrund ist wieder normal.
+1576|Dein Mikrofon ist stumm.
+1577|Dein Mikrofon ist an.
+1578|Fertig, die letzte Änderung ist rückgängig gemacht.
+1579|Alles erledigt.
+1580|PC-Ton bei {} %.
+1581|Hallo! Ich höre.
+1582|Fertig.
+1583|Es ist {}.
+1584|Du bist seit {} Minuten live.
+1585|Ich kann Clips machen, aufnehmen, Szenen wechseln, den Stream pausieren, Ton, Webcam und Musik steuern und dir die Uhrzeit sagen.

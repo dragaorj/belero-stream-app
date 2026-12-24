@@ -1568,3 +1568,18 @@
 1568|Tema al azar
 1569|Transparencia
 1570|Un color
+1571|Listo, tu cámara ya se ve.
+1572|Listo, he ocultado tu cámara.
+1573|Listo, he desenfocado tu fondo.
+1574|Listo, he quitado tu fondo.
+1575|Listo, tu fondo ha vuelto a la normalidad.
+1576|Tu micrófono está silenciado.
+1577|Tu micrófono está encendido.
+1578|Listo, he deshecho el último cambio.
+1579|Listo, ya está.
+1580|Sonido del PC al {}%.
+1581|¡Hola! Dime.
+1582|Listo.
+1583|Son las {}.
+1584|Llevas {} minutos en directo.
+1585|Puedo hacer clips, grabar, cambiar de escena, pausar el directo, controlar el sonido, la cámara y la música, y decirte la hora.

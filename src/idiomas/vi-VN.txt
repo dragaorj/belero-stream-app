@@ -1568,3 +1568,18 @@
 1568|Chủ đề ngẫu nhiên
 1569|Độ trong suốt
 1570|Một màu
+1571|Xong, webcam của bạn đang hiện.
+1572|Xong, đã ẩn webcam của bạn.
+1573|Xong, đã làm mờ nền của bạn.
+1574|Xong, đã xóa nền của bạn.
+1575|Xong, nền của bạn đã trở lại bình thường.
+1576|Micro của bạn đang tắt.
+1577|Micro của bạn đang bật.
+1578|Xong, đã hoàn tác thay đổi cuối.
+1579|Xong rồi.
+1580|Âm thanh PC ở mức {}%.
+1581|Chào bạn! Mời bạn nói.
+1582|Xong.
+1583|Bây giờ là {}.
+1584|Bạn đã phát trực tiếp được {} phút.
+1585|Tôi có thể cắt clip, ghi hình, đổi cảnh, tạm dừng buổi phát, chỉnh âm thanh, webcam và nhạc, và báo giờ.

@@ -1568,3 +1568,18 @@
 1568|Acak tema
 1569|Transparansi
 1570|Satu warna
+1571|Selesai, webcam kamu sudah tampil.
+1572|Selesai, webcam kamu disembunyikan.
+1573|Selesai, latar kamu diburamkan.
+1574|Selesai, latar kamu dihapus.
+1575|Selesai, latar kamu kembali normal.
+1576|Mikrofon kamu bisu.
+1577|Mikrofon kamu menyala.
+1578|Selesai, perubahan terakhir dibatalkan.
+1579|Beres.
+1580|Suara PC {}%.
+1581|Hai! Silakan bicara.
+1582|Selesai.
+1583|Sekarang pukul {}.
+1584|Kamu sudah live selama {} menit.
+1585|Aku bisa membuat klip, merekam, ganti adegan, menjeda live, mengatur suara, webcam, dan musik, serta memberi tahu jam.

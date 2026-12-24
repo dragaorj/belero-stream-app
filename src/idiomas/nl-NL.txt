@@ -1568,3 +1568,18 @@
 1568|Willekeurig thema
 1569|Transparantie
 1570|Eén kleur
+1571|Klaar, je webcam is te zien.
+1572|Klaar, je webcam is verborgen.
+1573|Klaar, je achtergrond is vervaagd.
+1574|Klaar, je achtergrond is weg.
+1575|Klaar, je achtergrond is weer normaal.
+1576|Je microfoon is gedempt.
+1577|Je microfoon staat aan.
+1578|Klaar, de laatste wijziging is ongedaan gemaakt.
+1579|Helemaal klaar.
+1580|Pc-geluid op {}%.
+1581|Hoi! Zeg het maar.
+1582|Klaar.
+1583|Het is {}.
+1584|Je bent al {} minuten live.
+1585|Ik kan clips maken, opnemen, van scène wisselen, de stream pauzeren, geluid, webcam en muziek regelen en de tijd zeggen.

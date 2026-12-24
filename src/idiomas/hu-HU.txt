@@ -1568,3 +1568,18 @@
 1568|Véletlen téma
 1569|Átlátszóság
 1570|Egy szín
+1571|Kész, a webkamerád látszik.
+1572|Kész, elrejtettem a webkamerádat.
+1573|Kész, elhomályosítottam a hátteredet.
+1574|Kész, eltávolítottam a hátteredet.
+1575|Kész, a háttered újra a régi.
+1576|A mikrofonod némítva van.
+1577|A mikrofonod be van kapcsolva.
+1578|Kész, visszavontam az utolsó módosítást.
+1579|Kész is van.
+1580|A PC hangja: {}%.
+1581|Szia! Hallgatlak.
+1582|Kész.
+1583|Az idő {}.
+1584|{} perce vagy élőben.
+1585|Tudok klipet készíteni, felvenni, jelenetet váltani, szüneteltetni az adást, kezelni a hangot, a webkamerát és a zenét, és megmondom az időt.

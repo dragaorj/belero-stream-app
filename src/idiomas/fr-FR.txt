@@ -1568,3 +1568,18 @@
 1568|Thème au hasard
 1569|Transparence
 1570|Une couleur
+1571|C’est fait, ta webcam est visible.
+1572|C’est fait, ta webcam est cachée.
+1573|C’est fait, ton fond est flouté.
+1574|C’est fait, ton fond est retiré.
+1575|C’est fait, ton fond est redevenu normal.
+1576|Ton micro est coupé.
+1577|Ton micro est activé.
+1578|C’est fait, j’ai annulé la dernière modification.
+1579|Voilà, c’est fait.
+1580|Son du PC à {} %.
+1581|Salut ! Je t’écoute.
+1582|C’est fait.
+1583|Il est {}.
+1584|Tu es en direct depuis {} minutes.
+1585|Je peux faire des clips, enregistrer, changer de scène, mettre le live en pause, gérer le son, la webcam et la musique, et donner l’heure.
