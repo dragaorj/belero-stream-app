@@ -3,7 +3,7 @@ static NewVer verNew;
 static int verSt; // 0 nada, 1 saiu, 2 baixando, 3 fechando para atualizar
 static const wchar_t *SITE = L"https://belerostream.live/";
 static void Web(const wchar_t *path) { if (!testing) ShellExecuteW(wnd, L"open", (std::wstring(SITE) + path).c_str(), nullptr, nullptr, SW_SHOWNORMAL); }
-static void News() { Web(lang ? L"en/whats-new.html" : L"novidades.html"); }
+static void News() { Web(lang ? L"en/novidades.html" : L"novidades.html"); }
 static void Coffee() { Web(lang ? L"coffee" : L"cafe"); }
 // O endereço leva a versão, para a resposta já saber de qual app veio.
 static void Feedback() { Web(lang ? L"en/feedback.html?v=" VERSAO : L"feedback.html?v=" VERSAO); }

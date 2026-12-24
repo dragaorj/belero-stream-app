@@ -1558,3 +1558,13 @@
 1558|Vezi ce s-a schimbat
 1559|Ai deja cea mai nouă versiune.
 1560|Înapoi la automat
+1561|Deschide site-ul Belero Stream
+1562|Două culori
+1563|Creează o temă cu culori potrivite
+1564|Nu-ți place? Încearcă din nou sau apasă Anulează.
+1565|Prima culoare
+1566|Cât din fundal se vede prin bloc
+1567|A doua culoare
+1568|Temă la întâmplare
+1569|Transparență
+1570|O culoare

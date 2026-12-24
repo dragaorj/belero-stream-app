@@ -1558,3 +1558,13 @@
 1558|Neuerungen ansehen
 1559|Du hast schon die neueste Version.
 1560|Zurück zu automatisch
+1561|Website von Belero Stream öffnen
+1562|Zwei Farben
+1563|Erstellt ein Design mit passenden Farben
+1564|Gefällt dir nicht? Noch mal mischen oder Rückgängig drücken.
+1565|Erste Farbe
+1566|Wie viel Hintergrund durch den Block scheint
+1567|Zweite Farbe
+1568|Zufallsdesign
+1569|Transparenz
+1570|Eine Farbe

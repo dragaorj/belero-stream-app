@@ -1558,3 +1558,13 @@
 1558|Ver o que mudou
 1559|Já tens a versão mais recente.
 1560|Voltar ao automático
+1561|Abrir o site do Belero Stream
+1562|Duas cores
+1563|Cria um tema com cores que combinam
+1564|Não gostou? Sorteie outra vez ou prima Desfazer.
+1565|Primeira cor
+1566|Quanto do fundo se vê através do bloco
+1567|Segunda cor
+1568|Sortear tema
+1569|Transparência
+1570|Uma cor

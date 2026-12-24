@@ -1558,3 +1558,13 @@
 1558|Co je nového
 1559|Už máš nejnovější verzi.
 1560|Zpět na automatickou
+1561|Otevřít web Belero Stream
+1562|Dvě barvy
+1563|Vytvoří motiv z ladících barev
+1564|Nelíbí se? Zkuste to znovu nebo stiskněte Zpět.
+1565|První barva
+1566|Kolik pozadí je vidět skrz blok
+1567|Druhá barva
+1568|Náhodný motiv
+1569|Průhlednost
+1570|Jedna barva

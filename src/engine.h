@@ -45,8 +45,8 @@ struct DeckKey { int act = 0; std::wstring arg, name; int vk = 0, mod = 0; };
 // Cena criada pela pessoa: guarda o que aparece e onde.
 struct MyScene { std::wstring name, mon, win, look, gone, lay; }; // gone: o que o botão de esconder tudo escondeu
 // Um tema que a pessoa criou, com o lado claro (0) e o escuro (1). O que ela não escolheu num lado acompanha o outro sozinho.
-enum { MY_B = 100, MY_MAX = 12, MY_HOLD = 18, MY_HAND = 0x1000000, MY_BG = 1, MY_BLOCK = 2, MY_ACC = 4, MY_LIGHT = 8 }; // em cfg.blend: MY_B + 2 x id, mais 1 no lado escuro
-struct MySide { unsigned bg = 0, block = 0, acc = 0, g[3] = {}, own = 0; std::map<std::wstring, unsigned> dye; }; // own: o que foi escolhido à mão neste lado; dye: os blocos de cor própria, com MY_HAND quando à mão
+enum { MY_B = 100, MY_MAX = 12, MY_HOLD = 18, MY_HAND = 0x1000000, MY_TWO = 0x1000000, MY_BG = 1, MY_BLOCK = 2, MY_ACC = 4, MY_LIGHT = 8 }; // em cfg.blend: MY_B + 2 x id, mais 1 no lado escuro
+struct MySide { unsigned bg = 0, block = 0, acc = 0, g[3] = {}, own = 0; std::map<std::wstring, unsigned> dye, fx; }; // fx: o efeito de um bloco, com a transparência (0 a 100) em cima, MY_TWO se tem segunda cor, e a segunda cor; own: o que foi escolhido à mão neste lado; dye: os blocos de cor própria, com MY_HAND quando à mão
 struct MyLook { int id = 0; bool grad = false; std::wstring name; MySide s[2]; };
 struct Cfg {
 	int tab = 0; // cena do app que está aberta; scene é o jeito dela: 0 os dois, 1 webcam grande, 2 sem webcam

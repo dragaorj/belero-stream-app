@@ -1558,3 +1558,13 @@
 1558|Lihat yang berubah
 1559|Kamu sudah punya versi terbaru.
 1560|Kembali ke otomatis
+1561|Buka situs Belero Stream
+1562|Dua warna
+1563|Membuat tema dengan warna yang serasi
+1564|Kurang suka? Acak lagi atau tekan Urungkan.
+1565|Warna pertama
+1566|Seberapa banyak latar terlihat lewat blok
+1567|Warna kedua
+1568|Acak tema
+1569|Transparansi
+1570|Satu warna

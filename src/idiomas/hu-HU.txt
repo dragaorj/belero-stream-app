@@ -1558,3 +1558,13 @@
 1558|Újdonságok megnézése
 1559|Már a legújabb verziód van.
 1560|Vissza automatikusra
+1561|A Belero Stream webhelyének megnyitása
+1562|Két szín
+1563|Összeillő színekből készít témát
+1564|Nem tetszik? Próbáld újra, vagy nyomd meg: Visszavonás.
+1565|Első szín
+1566|Mennyire látszik át a háttér a blokkon
+1567|Második szín
+1568|Véletlen téma
+1569|Átlátszóság
+1570|Egy szín

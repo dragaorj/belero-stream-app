@@ -1558,3 +1558,13 @@
 1558|Se vad som är nytt
 1559|Du har redan den senaste versionen.
 1560|Tillbaka till automatiskt
+1561|Öppna Belero Streams webbplats
+1562|Två färger
+1563|Skapar ett tema med färger som passar ihop
+1564|Gillar du det inte? Slumpa igen eller tryck på Ångra.
+1565|Första färgen
+1566|Hur mycket av bakgrunden som syns genom blocket
+1567|Andra färgen
+1568|Slumpa tema
+1569|Genomskinlighet
+1570|En färg

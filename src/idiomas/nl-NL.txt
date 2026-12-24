@@ -1558,3 +1558,13 @@
 1558|Bekijk wat er nieuw is
 1559|Je hebt al de nieuwste versie.
 1560|Terug naar automatisch
+1561|Website van Belero Stream openen
+1562|Twee kleuren
+1563|Maakt een thema met passende kleuren
+1564|Niet mooi? Probeer opnieuw of druk op Ongedaan.
+1565|Eerste kleur
+1566|Hoeveel achtergrond door het blok schijnt
+1567|Tweede kleur
+1568|Willekeurig thema
+1569|Transparantie
+1570|Eén kleur

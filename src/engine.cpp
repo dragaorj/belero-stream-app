@@ -219,6 +219,7 @@ static std::wstring MyText(const MyLook &t)
 		swprintf_s(n, L"|%06X %06X %06X %06X %06X %06X %X", s.bg, s.block, s.acc, s.g[0], s.g[1], s.g[2], s.own);
 		o += n;
 		for (auto &q : s.dye) { swprintf_s(n, L"%06X", q.second & 0xFFFFFF); o += L" " + q.first + (q.second & MY_HAND ? L"=*" : L"=") + n; }
+		for (auto &q : s.fx) if (q.second & 0xFF000000) { swprintf_s(n, L"%08X", q.second); o += L" " + q.first + L":=" + n; }
 	}
 	return o + L"|" + t.name;
 }
@@ -237,8 +238,11 @@ static bool MyRead(const std::wstring &s, MyLook &t)
 		for (std::wstring w; d.dye.size() < 80 && q >> w;) {
 			const size_t e = w.find(L'=');
 			if (e == w.npos) continue;
-			const std::wstring b = w.substr(0, e);
-			if (b != L"barra" && b != L"pag" && b != L"nav" && !(e > 1 && e < 4 && (b[0] == L'p' || b[0] == L'd') && b.find_first_not_of(L"0123456789", 1) == b.npos)) continue;
+			std::wstring b = w.substr(0, e);
+			const bool fx = !b.empty() && b.back() == L':';
+			if (fx) b.pop_back();
+			if (!(fx && b == L"blocos") && b != L"barra" && b != L"pag" && b != L"nav" && !(b.size() > 1 && b.size() < 4 && (b[0] == L'p' || b[0] == L'd') && b.find_first_not_of(L"0123456789", 1) == b.npos)) continue;
+			if (fx) { const unsigned v = wcstoul(w.c_str() + e + 1, nullptr, 16); if (v >> 25 <= 100) d.fx[b] = v; continue; }
 			const bool hand = w[e + 1] == L'*';
 			d.dye[b] = (unsigned)(wcstoul(w.c_str() + e + 1 + hand, nullptr, 16) & 0xFFFFFF) | (hand ? MY_HAND : 0);
 		}

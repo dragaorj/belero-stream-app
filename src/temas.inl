@@ -64,7 +64,10 @@ static unsigned AccSee(unsigned c, unsigned block)
 // De uma cor só saem o fundo, os blocos, o destaque e as três luzes.
 static void MyFill(MySide &s, unsigned c, bool dark)
 {
+	auto fx = s.fx; // a transparência que a pessoa pôs continua; a segunda cor era do tema antigo
+	for (auto &q : fx) q.second &= 0xFE000000;
 	s = {};
+	s.fx = fx;
 	s.bg = dark ? Tone(c, .155f, .05f) : Tone(c, .935f, .04f);
 	s.block = dark ? Tone(c, .215f, .045f) : 0xFFFFFF;
 	s.acc = c;
@@ -161,6 +164,12 @@ static void MySet(const std::wstring &k, int c)
 	MyLook *t = MyAt(cfg.blend);
 	if (!t || (c < 0 && (k == L"tudo" || k == L"fundo" || k == L"blocos" || k == L"cor" || k[0] == L'l'))) return; // só um bloco pode ficar sem cor própria
 	bool d = cfg.blend & 1;
+	if (k.back() == L':') { // a segunda cor de um bloco
+		const std::wstring b = k.substr(0, k.size() - 1);
+		if (c >= 0) for (int i = 0; i < 2; i++) t->s[i].fx[b] = (MyFx(t->s[i], b) & 0xFE000000) | MY_TWO | (i == d ? (unsigned)c : FlipDye(c));
+		MyShow(false);
+		return;
+	}
 	if (k == L"tudo") {
 		const Lab q = LabOf(c);
 		if (Chroma(q) < .04f && (q.l < .3f || q.l > .9f)) d = q.l < .3f; // preto ou branco: o tema inteiro vai para esse lado
@@ -267,6 +276,78 @@ static void MyGrad(bool on)
 	DyePick(dyeKey);
 	SaveCfg();
 }
+// Os efeitos de um bloco. "Tema inteiro" vale para todos os blocos.
+static std::wstring FxKey() { std::wstring k = dyeKey; if (k.back() == L':') k.pop_back(); return k == L"tudo" ? L"blocos" : k; }
+static bool FxCan() { const std::wstring k = FxKey(); return k != L"fundo" && k != L"cor" && k[0] != L'l'; }
+static unsigned FxNow()
+{
+	const MyLook *t = MyAt(cfg.blend);
+	if (!t) return 0;
+	const MySide &s = t->s[cfg.blend & 1];
+	const std::wstring k = FxKey();
+	if (s.fx.count(k) || s.fx.count(L"blocos")) return MyFx(s, k);
+	return t->grad && MyColor(s, k) == s.block && Airy(Bl(cfg.blend)) ? 40u << 25 : 0; // no degradê, os blocos já deixam passar um pouco da luz
+}
+static void FxClear(int pc) // quanto do fundo passa através do bloco, de 0 a 100
+{
+	if (!MyOwn()) return;
+	MyLook *t = MyAt(cfg.blend);
+	const std::wstring k = FxKey();
+	for (MySide &s : t->s) {
+		s.fx[k] = (MyFx(s, k) & 0x1FFFFFF) | (unsigned)pc << 25;
+		if (k == L"blocos") for (auto &q : s.fx) q.second = (q.second & 0x1FFFFFF) | (unsigned)pc << 25;
+	}
+	MyShow(false);
+}
+static void FxTwo(bool on) // o bloco com uma cor ou com duas
+{
+	if (!MyOwn()) return;
+	MyLook *t = MyAt(cfg.blend);
+	const std::wstring k = FxKey();
+	for (int i = 0; i < 2; i++) {
+		MySide &s = t->s[i];
+		const unsigned c = MyColor(s, k == L"blocos" ? L"pag" : k), keep = MyFx(s, k) & 0xFE000000;
+		const Lab q = LabOf(c);
+		const unsigned to = Chroma(q) > .05f ? Tone(c, q.l, .2f, 60) : Tone(s.acc, i ? min(.46f, q.l + .2f) : max(.8f, q.l - .14f), .13f);
+		s.fx[k] = keep | (on ? MY_TWO | to : 0);
+	}
+	DyePick(on ? k + L":" : k);
+	MyShow(true);
+	SaveCfg();
+}
+// Um tema sorteado: as cores combinam entre si, mas cada bloco pode sair de um jeito.
+static void MyLuck()
+{
+	if (!MyOwn()) return;
+	static std::mt19937 r{std::random_device{}()};
+	auto any = [&](float a, float b) { return a + (b - a) * (r() % 1000) / 999.f; };
+	static float last = -1;
+	float h;
+	do h = any(0, 360); while (last >= 0 && fabsf(h - last) < 50);
+	last = h;
+	auto dot = [&](float l, float f, float at) { const float t = at * 3.14159265f / 180; return RgbOf({l, cosf(t) * f, sinf(t) * f}); };
+	MyLook *t = MyAt(cfg.blend);
+	const float step = r() % 2 ? any(35, 70) : any(110, 150);
+	const unsigned c = dot(any(.68f, .84f), .2f, h);
+	for (int i = 0; i < 2; i++) { t->s[i].fx.clear(); MyFill(t->s[i], c, i == 1); for (int n = 1; n < 3; n++) t->s[i].g[n] = dot(i ? .42f : .83f, i ? .15f : .11f, h + step * n); }
+	t->grad = r() % 4 != 0;
+	const unsigned clear = t->grad ? 25 + r() % 45 : 0;
+	std::vector<std::wstring> k;
+	for (int p = 0; p < 5; p++) if ((hostOn ? slotWas : slotR)[p].Width > 1) k.push_back(PKey(p));
+	k.push_back(L"barra");
+	std::shuffle(k.begin(), k.end(), r);
+	for (int i = 0; i < 2; i++) if (clear) t->s[i].fx[L"blocos"] = clear << 25;
+	for (size_t n = 0; n < min<size_t>(k.size(), 2); n++) {
+		const float at = h + step * (n + 1), hue = fmodf(at + 720, 360), l = hue > 55 && hue < 140 ? any(.8f, .88f) : any(.5f, .66f); // amarelo escuro vira cor de lama
+		const unsigned a = dot(l, .19f, at), b = dot(l, .19f, at + 50);
+		const bool two = n == 0 || r() % 2;
+		for (MySide &s : t->s) { s.dye[k[n]] = a | MY_HAND; s.fx[k[n]] = (two ? MY_TWO | b : 0u) | (n ? clear / 2 << 25 : 0u); }
+	}
+	DyePick(L"tudo");
+	MyShow(true);
+	SaveCfg();
+	Say(L"Não gostou? Sorteie de novo ou aperte Desfazer.");
+}
 static void MyUse(int id)
 {
 	if (!MyAt(MY_B + 2 * id)) return;
@@ -334,7 +415,7 @@ static const wchar_t *LUZ[] = {L"Cor do fundo", L"Luz de cima", L"Luz do lado", 
 static const wchar_t *MyTip(const std::wstring &id)
 {
 	if (!id.compare(0, 5, L"mtluz")) return LUZ[_wtoi(id.c_str() + 5) & 3];
-	return id == L"mtnome" ? L"Mudar o nome" : id == L"mtcopia" ? L"Duplicar" : id == L"mtapaga" ? L"Apagar" : id == L"mtcodigo" ? L"Código da cor" : nullptr;
+	return id == L"mtnome" ? L"Mudar o nome" : id == L"mtcopia" ? L"Duplicar" : id == L"mtapaga" ? L"Apagar" : id == L"mtcodigo" ? L"Código da cor" : id == L"mtclaro" ? L"Quanto do fundo aparece através do bloco" : id == L"mtsorte" ? L"Monta um tema com cores que combinam" : nullptr;
 }
 // O cartão pequeno de um tema: o fundo dele, um bloco com letra e a cor de destaque.
 static void LookCard(const std::wstring &id, const Blend &q, RectF r, const std::wstring &name, bool on, bool raw)
@@ -359,6 +440,116 @@ static void LookCard(const std::wstring &id, const Blend &q, RectF r, const std:
 	rawText = false;
 	if (on) { RectF o = r; o.Inflate(4, 4); Stroke(o, 20, A().bg, 3); }
 	Ring(id, r, 16);
+}
+static void HexField(RectF r, unsigned now) // o código da cor, que dá para escrever
+{
+	if (naming == NAME_HEX) { EditAt(E_NAME, r); return; }
+	wchar_t hex[16];
+	swprintf_s(hex, L"#%06X", now);
+	Fill(r, 12, M().block);
+	Hover(L"mtcodigo", r, 12);
+	Fill(RectF(r.X + 10, r.Y + 10, 22, 22), 11, 0xFF000000 | now);
+	Stroke(RectF(r.X + 10, r.Y + 10, 22, 22), 11, M().border, 1);
+	Txt(hex, RectF(r.X + 42, r.Y, r.Width - 48, 42), 14, SEMI, M().text);
+	Ring(L"mtcodigo", r, 12);
+	Add(L"mtcodigo", r, [t = std::wstring(hex)] { NameStart(NAME_HEX, t); });
+}
+// O que aparece dentro de cada bloco da miniatura: um desenho simples do bloco de verdade, com as cores dele.
+static void MiniIn(const std::wstring &k, RectF r, float z)
+{
+	if (r.Width < 26 || r.Height < 14) return;
+	Region was;
+	G->GetClip(&was);
+	G->SetClip(r, CombineModeIntersect);
+	const DWORD soft = Fade(M().soft, .55f), faint = Fade(M().soft, .3f);
+	const float u = max(3.f, 9 * z), pad = max(5.f, 20 * z), x = r.X + pad, w = r.Width - 2 * pad, e = r.GetBottom();
+	auto line = [&](float lx, float ly, float lw, DWORD c, float h = 0) { h = h ? h : u; if (lw > 1) Fill(RectF(lx, ly, lw, h), h / 2, c); };
+	if (k == L"barra") {
+		const float d = r.Height * .56f, y = r.Y + (r.Height - d) / 2;
+		const int n = (int)min(7.f, r.Width * .3f / (d * 1.2f));
+		for (int i = 0; i < n; i++) Fill(RectF(x + i * d * 1.2f, y, d, d), d / 2, i == 1 ? SelBg() : M().raised);
+		const float go = r.Width * .125f, right = r.GetRight() - r.Height * .2f;
+		const RectF b(right - go, r.Y + r.Height * .18f, go, r.Height * .64f);
+		Fill(b, 99, A().bg);
+		line(b.X + go * .22f, b.Y + b.Height / 2 - u * .45f, go * .56f, A().fg, u * .9f);
+		for (int i = 0; i < 3; i++) { const RectF q(b.X - (i + 1) * (r.Width * .083f), y, r.Width * .075f, d); Fill(q, 99, M().raised); line(q.X + q.Width * .25f, q.Y + d / 2 - u * .4f, q.Width * .5f, soft, u * .8f); }
+	} else {
+		const float th = max(12.f, 34 * z);
+		float y = r.Y + max(3.f, 12 * z);
+		if (r.Width > 54) Txt(DyeName(k), RectF(r.X + pad * .8f, y, r.Width - pad, th), min(18.f, max(11.f, 22 * z)), SEMI, M().text);
+		y += th + 10 * z;
+		if (k == L"p0") {
+			const float h = 60 * z, st = 66 * z;
+			for (int i = 0; i < 4 && y + h < e; i++, y += st) {
+				if (!i) Fill(RectF(r.X + pad * .6f, y, r.Width - pad * 1.2f, h), 16 * z, SelBg());
+				Fill(RectF(x, y + 11 * z, 56 * z, 38 * z), 8 * z, i ? M().raised : Fade(SelFg(), .3f));
+				line(x + 68 * z, y + 15 * z, min(w * .42f, w - 74 * z), i ? M().text : SelFg());
+				line(x + 68 * z, y + 34 * z, min(w * .3f, w - 74 * z), i ? soft : Fade(SelFg(), .6f), u * .8f);
+			}
+			y += 34 * z; for (int i = 0; i < 3 && y + 20 * z < e; i++, y += 44 * z) { line(x, y, w * .45f, soft); Fill(RectF(r.GetRight() - pad - 18 * z, y - 4 * z, 17 * z, 17 * z), 9 * z, faint); }
+		} else if (k == L"p1") {
+			const int n = max(1, (int)(w / (100 * z)));
+			const float st = w / n;
+			for (int i = 0; i < n; i++) {
+				const RectF q(x + i * st, y, st - 8 * z, e - y - pad * .7f);
+				if (q.Height < 12) break;
+				Fill(q, 14 * z, M().block);
+				const float top = q.Y + 18 * z, hh = q.Height - 36 * z, lx = q.X + q.Width * .36f, at = hh * (.18f + .16f * (i % 3));
+				line(q.X + q.Width * .62f, top, 8 * z, faint, hh);
+				line(q.X + q.Width * .62f, top + hh * .45f, 8 * z, M().ok, hh * .55f);
+				line(lx, top, 6 * z, M().raised, hh);
+				line(lx, top + at, 6 * z, A().bg, hh - at);
+				Fill(RectF(lx - 7 * z, top + at - 10 * z, 20 * z, 20 * z), 10 * z, DarkMode() ? 0xFFFFFFFF : A().bg);
+			}
+		} else if (k == L"p2") {
+			for (int i = 0; i < 2 && y + 40 * z < e; i++, y += 50 * z) { Fill(RectF(x, y, w - 50 * z, 42 * z), 12 * z, M().block); line(x + 14 * z, y + 17 * z, w * .4f, faint); Fill(RectF(r.GetRight() - pad - 42 * z, y, 42 * z, 42 * z), 21 * z, M().raised); }
+		} else if (k == L"p3") {
+			static const DWORD dot[] = {0xFF9146FF, 0xFFFF3B30, 0xFF53FC18};
+			for (int i = 0; i < 3 && y + 30 * z < e; i++, y += 50 * z) {
+				Fill(RectF(x, y + 3 * z, 24 * z, 24 * z), 7 * z, dot[i]);
+				line(x + 36 * z, y + 11 * z, w * .24f, M().text);
+				const RectF t(r.GetRight() - pad - 44 * z, y + 2 * z, 44 * z, 26 * z);
+				Fill(t, 13 * z, i < 2 ? A().bg : M().raised);
+				Fill(RectF(i < 2 ? t.GetRight() - 23 * z : t.X + 3 * z, t.Y + 3 * z, 20 * z, 20 * z), 10 * z, i < 2 ? A().fg : 0xFFFFFFFF);
+			}
+		} else {
+			static const DWORD who[] = {0xFF4DA8FF, 0xFFFF7AB8, 0xFF4BD27A, 0xFFFFB13D};
+			const bool chat = k == L"p4";
+			const float foot = e - pad * .7f - 44 * z;
+			for (int i = 0; y + 16 * z < (chat ? foot - 8 * z : e); i++, y += 34 * z) {
+				const float a = w * (.16f + .05f * (i % 3));
+				line(x, y, a, chat ? who[i % 4] : M().text);
+				line(x + a + 8 * z, y, min(w - a - 8 * z, w * (.3f + .13f * (i * 7 % 4))), soft);
+			}
+			if (chat && foot > r.Y + 40 * z) { Fill(RectF(x, foot, w - 52 * z, 44 * z), 12 * z, M().block); line(x + 14 * z, foot + 18 * z, w * .34f, faint); Fill(RectF(r.GetRight() - pad - 44 * z, foot, 44 * z, 44 * z), 22 * z, M().raised); }
+		}
+	}
+	G->SetClip(&was);
+}
+// A prévia da live na miniatura: uma cena colorida com a webcam no canto.
+static void MiniLive(RectF r, float z)
+{
+	if (r.Width < 8 || Skip(r)) return;
+	const float rad = 14 * z;
+	GraphicsPath p;
+	RoundPath(p, r, rad);
+	LinearGradientBrush b(PointF(r.X, r.Y - 1), PointF(r.X, r.GetBottom() + 1), Color(0xFF2B2350), Color(0xFFE08A5E));
+	Color c[] = {Color(0xFF1C1A3C), Color(0xFF5B3F86), Color(0xFFD9738A), Color(0xFFF0A766)};
+	REAL at[] = {0, .45f, .8f, 1};
+	b.SetInterpolationColors(c, at, 4);
+	G->FillPath(&b, &p);
+	Region was;
+	G->GetClip(&was);
+	G->SetClip(&p, CombineModeIntersect);
+	const float s = r.Height * .2f;
+	Fill(RectF(r.X + r.Width * .62f, r.Y + r.Height * .34f, s, s), s / 2, 0xFFFFE3B0);
+	auto hill = [&](float a, float t, float e, DWORD k) { PointF q[] = {{r.X + r.Width * a, r.GetBottom() + 1}, {r.X + r.Width * (a + e) / 2, r.Y + r.Height * t}, {r.X + r.Width * e, r.GetBottom() + 1}}; SolidBrush f((Color(k))); G->FillPolygon(&f, q, 3); };
+	hill(.3f, .46f, .98f, 0xFF4A2F63); hill(-.15f, .38f, .56f, 0xFF33224F); hill(.52f, .66f, 1.2f, 0xFF231939);
+	G->SetClip(&was);
+	const RectF cam(r.X + r.Width * .04f, r.GetBottom() - r.Height * .32f - r.Width * .03f, r.Height * .32f * 16 / 9, r.Height * .32f);
+	Fill(cam, 10 * z, 0xFF15161A);
+	Icon(L"\uE77B", cam, cam.Height * .5f, 0xFFE8E8EC);
+	Stroke(cam, 10 * z, 0x66FFFFFF, 1);
 }
 // Os temas da pessoa em cima; embaixo, uma miniatura do app para clicar e as cores da parte escolhida. Devolve onde terminou.
 static float LookMine(float x, float y, float w, float end)
@@ -410,90 +601,105 @@ static float LookMine(float x, float y, float w, float end)
 		} else if (bw > 0) Button(L"bllimpa", RectF(x + w - bw, y, bw, 42), L"Tirar as cores dos blocos", 0, [] { StartFade(); cfg.dye.clear(); DyePick(dyeKey); SaveCfg(); Redraw(); });
 	}
 	y += 54;
-	// As partes, em botões que passam para a linha de baixo quando não cabem.
+	// As partes. Com espaço, a miniatura fica grande, as partes numa lista do lado e as cores embaixo dela.
 	static const wchar_t *PART[] = {L"tudo", L"fundo", L"blocos", L"cor", L"barra", L"pag", L"nav"};
-	float cx[7], cy[7], cz[7], lw = side ? min(760.f, roundf(w * .5f)) : w, mw = lw, mh = 0, chips = 0;
-	for (int i = 0; i < 7; i++) cz[i] = TextW(DyeName(PART[i]), 13, SEMI) + 40;
-	for (int again = 0; again < 2; again++) {
-		float used[7] = {};
-		int last = 0;
-		for (int i = 0; i < 7; i++) {
-			int l = 0;
-			while (used[l] > 0 && used[l] + cz[i] > lw) l++; // cada um entra na primeira linha em que cabe
-			cx[i] = used[l]; cy[i] = l * 42.f;
-			used[l] += min(cz[i], lw) + 6;
-			last = max(last, l);
+	const bool stage = !hostOn && w >= 760 && end - y >= 470;
+	const float under = stage ? 226.f : side ? 62.f : 0.f; // o que fica guardado embaixo da miniatura
+	RectF part[7];
+	float lw = stage ? w : side ? min(760.f, roundf(w * .5f)) : w, mw = lw, mh = 0, chips = 0;
+	if (stage) {
+		mh = min(end - y - under, (w - 16 - 190) * slotH / slotW);
+		mw = mh * slotW / slotH;
+		const float px = x + mw + 16, pw = min(300.f, w - mw - 16), st = min(50.f, (mh + 6) / 8); // a oitava linha é o botão de sortear
+		for (int i = 0; i < 7; i++) part[i] = RectF(px, y + i * st, pw, st - 6);
+	} else {
+		float cz[7];
+		for (int i = 0; i < 7; i++) cz[i] = TextW(DyeName(PART[i]), 13, SEMI) + 40;
+		for (int again = 0; again < 2; again++) {
+			float used[7] = {};
+			int last = 0;
+			for (int i = 0; i < 7; i++) {
+				int l = 0;
+				while (used[l] > 0 && used[l] + cz[i] > lw) l++; // cada um entra na primeira linha em que cabe
+				part[i] = RectF(x + used[l], l * 42.f, min(cz[i], lw), 36);
+				used[l] += min(cz[i], lw) + 6;
+				last = max(last, l);
+			}
+			chips = last * 42.f + 36;
+			mw = lw;
+			mh = mw * slotH / slotW;
+			const float most = side ? max(130.f, end - y - chips - 12 - under) : 260.f;
+			if (mh > most) { mw = most * slotW / slotH; mh = most; }
+			if (side) lw = max(mw, min(lw, 340.f)); // a miniatura parou de crescer: o resto da largura vai para as cores
 		}
-		chips = last * 42.f + 36;
-		mw = lw;
-		mh = mw * slotH / slotW;
-		const float most = side ? max(130.f, end - y - chips - 12) : 260.f;
-		if (mh > most) { mw = most * slotW / slotH; mh = most; }
-		if (side) lw = max(mw, min(lw, 340.f)); // a miniatura parou de crescer: o resto da largura vai para as cores
+		for (RectF &r : part) r.Y += y + mh + 12;
 	}
 	const float z = mw / slotW;
 	const bool picking = dyeKey[0] == L'l';
+	const std::wstring key = dyeKey.back() == L':' ? dyeKey.substr(0, dyeKey.size() - 1) : dyeKey; // a parte, também quando a segunda cor dela está aberta
 	auto pick = [&](const std::wstring &k, RectF r, float rad) {
 		const std::wstring id = L"blo" + k;
 		{
 			Dye d(k);
-			if (k != L"fundo") Fill(r, rad, M().panel);
+			if (k != L"fundo") Body(r, rad);
 			else if (const Blend q = Bl(max(0, cfg.blend)); cfg.blend >= 0 && q.g[0] && !cfg.solid && !cfg.contrast && Dyes().find(k) == Dyes().end()) GroundCard(q, r);
 			else Fill(r, rad, M().base | 0xFF000000);
-			if (k == L"barra") Fill(RectF(r.GetRight() - r.Width * .2f - r.Height * .2f, r.Y + r.Height * .2f, r.Width * .2f, r.Height * .6f), 99, A().bg);
-			if (k != L"fundo" && r.Height > 20 && r.Width > 40) Txt(DyeName(k), RectF(r.X + 8, r.Y + min(5.f, (r.Height - 18) / 2), r.Width * (k == L"barra" ? .7f : 1.f) - 12, 18), 12, SEMI, M().text);
+			if (k != L"fundo") MiniIn(k, r, z);
 		}
 		Hover(id, r, rad);
-		if (dyeKey == k || (picking && k == L"fundo")) Stroke(r, rad, A().bg, 2.5f);
+		if (key == k || (picking && k == L"fundo")) Stroke(r, rad, A().bg, 2.5f);
 		Ring(id, r, rad);
 		Add(id, r, [k] { DyePick(k); Redraw(); });
 	};
 	auto at = [&](RectF r) { return RectF(x + r.X * z, y + r.Y * z, r.Width * z, r.Height * z); };
 	pick(L"fundo", RectF(x, y, mw, mh), 16);
 	Stroke(RectF(x, y, mw, mh), 16, M().border, 1);
-	if (prevR.Width > 1) Fill(at(prevR), 8, 0xFF15161A);
+	if (prevR.Width > 1) MiniLive(at(prevR), z);
+	if (cafeR.Width > 1) { const RectF c = at(cafeR); Fill(c, 22 * z, Mix(PartColor(L"p4") | 0xFF000000, CafeTone(), .3f)); Fill(RectF(c.X + c.Width * .3f, c.Y + c.Height / 2 - 4 * z, c.Width * .4f, 9 * z), 5 * z, Mix(CafeTone(), 0xFFFFFFFF, .4f)); }
+	{ // o nome do app e os botões de cima, que ficam direto no fundo
+		Dye d(L"fundo");
+		Fill(at(RectF(24, 22, 26, 22)), 6 * z, A().bg);
+		Fill(at(RectF(68, 26, 144, 13)), 7 * z, M().text);
+		for (int i = 0; i < 3; i++) Fill(at(RectF(slotW - 560 + i * 150, 14, 136, 38)), 19 * z, M().raised);
+	}
 	const RectF *slot = hostOn ? slotWas : slotR;
 	for (int p = 0; p < PAN_N; p++) if (slot[p].Width > 1) pick(PKey(p), at(slot[p]), 8);
 	const float e = Gap();
-	const RectF bar = at(navHome.Width > 1 ? navHome : RectF(e, slotH - e - 76, slotW - 2 * e, 76)), pill(bar.GetRight() - bar.Width * .2f - bar.Height * .2f, bar.Y + bar.Height * .2f, bar.Width * .2f, bar.Height * .6f);
+	const RectF bar = at(navHome.Width > 1 ? navHome : RectF(e, slotH - e - 76, slotW - 2 * e, 76)), pill(bar.GetRight() - bar.Width * .125f - bar.Height * .2f, bar.Y + bar.Height * .18f, bar.Width * .125f, bar.Height * .64f);
 	pick(L"barra", bar, 8);
 	if (dyeKey == L"cor") { RectF o = pill; o.Inflate(3, 3); Stroke(o, 99, M().text, 2); }
 	Add(L"blocor", pill, [] { DyePick(L"cor"); Redraw(); }); // o botão colorido da miniatura é a cor de destaque
 	const float below = y + mh + 12;
 	for (int i = 0; i < 7; i++) {
 		const std::wstring k = PART[i], id = L"mtp" + k;
-		RectF r(x + cx[i], below + cy[i], min(cz[i], lw), 36);
-		const bool on = dyeKey == k || (picking && k == L"fundo");
-		Fill(r, 99, M().raised);
-		Hover(id, r, 99);
-		const RectF dot(r.X + 9, r.Y + 11, 14, 14);
-		Fill(dot, 7, 0xFF000000 | PartColor(k));
-		Stroke(dot, 7, M().faint, 1);
-		Txt(DyeName(k), RectF(r.X + 29, r.Y, r.Width - 35, r.Height), 13, SEMI, M().text);
-		if (on) Stroke(r, 18, A().bg, 2.5f);
-		Ring(id, r, 18);
+		const RectF r = part[i];
+		const bool on = key == k || (picking && k == L"fundo");
+		const float rad = min(18.f, r.Height / 2);
+		Fill(r, rad, stage && on ? SelBg() : M().raised);
+		Hover(id, r, rad);
+		const float d = stage ? min(22.f, r.Height - 14) : 14, lead = stage ? 12.f : 9.f;
+		const RectF dot(r.X + lead, r.Y + (r.Height - d) / 2, d, d);
+		Fill(dot, d / 2, 0xFF000000 | PartColor(k));
+		Stroke(dot, d / 2, M().faint, 1);
+		Txt(DyeName(k), RectF(dot.GetRight() + (stage ? 11 : 6), r.Y, r.GetRight() - dot.GetRight() - (stage ? 17 : 12), r.Height), stage ? 14.f : 13.f, SEMI, stage && on ? SelFg() : M().text);
+		if (on && !stage) Stroke(r, 18, A().bg, 2.5f);
+		Ring(id, r, rad);
 		Add(id, r, [k] { DyePick(k); Redraw(); });
 	}
-	// As cores da parte escolhida.
-	const float px = side ? x + lw + 28 : x, pw = side ? w - lw - 28 : w;
-	float py = side ? y : below + chips + 16;
-	const bool all = dyeKey == L"tudo", base = dyeKey == L"fundo" || picking;
-	Txt(DyeName(dyeKey), RectF(px, py - 3, pw, 26), 18, SEMI, M().text);
+	const bool all = dyeKey == L"tudo", base = dyeKey == L"fundo" || picking, can = FxCan();
 	const wchar_t *hint = !my ? L"Mude uma cor e este tema vira seu." : all ? L"Escolha uma cor e o tema inteiro combina com ela." : L"O claro e o escuro combinam sozinhos: mude um, e o outro acompanha.";
-	const float hh = min(38.f, TextH(hint, pw, 13, REG) + 2);
-	Txt(hint, RectF(px, py + 26, pw, hh), 13, REG, M().soft, 0, true);
-	py += 26 + hh + 12;
-	if (all || base) {
-		const bool grad = GradOn();
-		const bool below = base && grad && pw < 400 && (!side || end - py > 330); // estreito: as bolinhas descem, com o nome da luz do lado
-		const float ds = pw < 330 && !below ? 34.f : 40.f, dots = base && grad ? 4 * ds : 0.f;
-		const float sw = below || !dots ? min(230.f, pw) : min(230.f, pw - dots - 8);
-		Seg(L"mtgrad", RectF(px, py, sw, 38), {L"Cor lisa", L"Degradê"}, grad, [](int i) { MyGrad(i != 0); });
-		if (below) py += 48;
-		const float dx = below ? px : px + sw + 12;
-		for (int i = 0; dots && i < 4; i++) {
-			const std::wstring k = i ? L"luz" + std::to_wstring(i - 1) : L"fundo", id = L"mtluz" + std::to_wstring(i);
-			const RectF r(dx + i * ds, py + 23 - ds / 2, ds - 8, ds - 8);
+	// Fundo: liso ou com as três luzes. Bloco: uma cor ou duas. Do lado, as bolinhas de cada cor. Devolve a altura.
+	auto kinds = [&](float px, float py, float pw, bool drop) {
+		if (dyeKey == L"cor") return 0.f;
+		const bool fund = all || base, two = fund ? GradOn() : (FxNow() & MY_TWO) != 0;
+		const int n = !two || all ? 0 : fund ? 4 : 2;
+		const float ds = pw < 330 && !drop ? 34.f : 40.f, dots = n * ds, sw = drop || !n ? min(260.f, pw) : min(230.f, pw - dots - 8);
+		if (fund) Seg(L"mtgrad", RectF(px, py, sw, 38), {L"Cor lisa", L"Degradê"}, two, [](int i) { MyGrad(i != 0); });
+		else Seg(L"mtduas", RectF(px, py, sw, 38), {L"Uma cor", L"Duas cores"}, two, [](int i) { FxTwo(i != 0); });
+		const float top = drop && n ? py + 46 : py, dx = drop ? px : px + sw + 12;
+		for (int i = 0; i < n; i++) {
+			const std::wstring k = !fund ? key + (i ? L":" : L"") : i ? L"luz" + std::to_wstring(i - 1) : L"fundo", id = (fund ? L"mtluz" : L"mtbol") + std::to_wstring(i);
+			const RectF r(dx + 4 + i * ds, top + 23 - ds / 2, ds - 8, ds - 8);
 			const float rad = r.Width / 2;
 			Fill(r, rad, 0xFF000000 | PartColor(k));
 			Stroke(r, rad, M().border, 1);
@@ -501,8 +707,62 @@ static float LookMine(float x, float y, float w, float end)
 			Ring(id, r, rad);
 			Add(id, r, [k] { DyePick(k); Redraw(); });
 		}
-		if (const float tx = dx + dots + 4; dots && px + pw - tx > 80) Txt(LUZ[picking ? 1 + (dyeKey[3] - L'0') % 3 : 0], RectF(tx, py, px + pw - tx, 38), 13, REG, M().soft);
-		py += 50;
+		if (const float tx = dx + dots + 8; n && px + pw - tx > 80) Txt(fund ? LUZ[picking ? 1 + (dyeKey[3] - L'0') % 3 : 0] : dyeKey.back() == L':' ? L"Segunda cor" : L"Primeira cor", RectF(tx, top, px + pw - tx, 38), 13, REG, M().soft);
+		return top - py + 38;
+	};
+	auto clear = [&](RectF r) { // quanto do fundo passa através do bloco
+		const float v = min(100u, FxNow() >> 25) / 100.f;
+		Txt(L"Transparência", RectF(r.X, r.Y, r.Width - 50, 20), 13, SEMI, M().text);
+		Txt(std::to_wstring((int)roundf(v * 100)) + L"%", RectF(r.GetRight() - 50, r.Y, 50, 20), 13, REG, M().soft, 2);
+		Slider(L"mtclaro", RectF(r.X, r.Y + 20, r.Width, 24), v, [](float q) { FxClear((int)roundf(q * 20) * 5); });
+	};
+	auto luck = [&](RectF r) { Button(L"mtsorte", r, L"Sortear tema", 0, [] { MyLuck(); }, L"\uE8B1"); };
+	if (stage) {
+		const float top = y + mh + 16, cy = top + 32, room3 = end - cy;
+		const float tw = min(w * .4f, TextW(DyeName(dyeKey), 18, SEMI) + 4);
+		Txt(DyeName(dyeKey), RectF(x, top - 3, tw, 26), 18, SEMI, M().text);
+		Txt(hint, RectF(x + tw + 14, top - 2, w - tw - 14, 26), 13, REG, M().soft);
+		const unsigned now = PartColor(dyeKey);
+		if (dragId.empty()) dyePick = now;
+		const float qw = w * .27f, x2 = x + qw + 66, st = min(40.f, w * .33f / 8), d = min(34.f, st - 6), x3 = x2 + st * 8 + 20, w3 = x + w - x3;
+		hueOf = &dyePick;
+		HueBox(x, cy, qw, room3);
+		for (int i = 0; i < 16; i++) {
+			const RectF r(x2 + (i % 8) * st, cy + (i / 8) * (d + 9), d, d);
+			const std::wstring id = L"amostra" + std::to_wstring(i);
+			Fill(r, 99, 0xFF000000 | SWATCH[i].c);
+			Stroke(r, d / 2, M().border, 1);
+			if (now == SWATCH[i].c) { RectF o = r; o.Inflate(3.5f, 3.5f); Stroke(o, d / 2 + 3.5f, M().text, 2.2f); }
+			Ring(id, r, d / 2);
+			Add(id, r, [i] { StartFade(); PartSet((int)SWATCH[i].c); DyePick(dyeKey); SaveCfg(); Redraw(); });
+		}
+		const float hy = cy + 2 * (d + 9) + 6, hw = st * 8 - (st - d);
+		const bool his = my ? my->s[cfg.blend & 1].dye.count(dyeKey) != 0 : Dyes().find(dyeKey) != Dyes().end();
+		HexField(RectF(x2, hy, his ? hw / 2 - 4 : hw, 42), now);
+		if (his) Button(L"bltema", RectF(x2 + hw / 2 + 4, hy, hw / 2 - 4, 42), L"Cor do tema", 0, [] { StartFade(); DyeSet(dyeKey, -1); DyePick(dyeKey); SaveCfg(); Redraw(); });
+		float py = cy;
+		if (const float h = kinds(x3, py, w3, (base && GradOn() && w3 < 400) || (can && !all && w3 < 300))) py += h + 14;
+		if (can) { clear(RectF(x3, py, w3, 44)); py += 56; }
+		luck(RectF(part[0].X, y + mh - 44, part[0].Width, 44));
+		return end;
+	}
+	// As cores da parte escolhida.
+	const float px = side ? x + lw + 28 : x, pw = side ? w - lw - 28 : w;
+	float py = side ? y : below + chips + 16;
+	Txt(DyeName(dyeKey), RectF(px, py - 3, pw, 26), 18, SEMI, M().text);
+	const float hh = min(38.f, TextH(hint, pw, 13, REG) + 2);
+	Txt(hint, RectF(px, py + 26, pw, hh), 13, REG, M().soft, 0, true);
+	py += 26 + hh + 12;
+	if (const float h = kinds(px, py, pw, base && GradOn() && pw < 400 && (!side || end - py > 330))) py += h + 12; // estreito: as bolinhas descem, com o nome da luz do lado
+	if (side) {
+		const float fy = below + chips + 14, half = can ? (lw - 16) * .5f : lw;
+		if (can) clear(RectF(x, fy, half, 44));
+		luck(RectF(can ? x + half + 16 : x, fy + 2, half, 42));
+	} else {
+		const float half = can ? (w - 16) * .5f : w;
+		if (can) clear(RectF(x, py, half, 44));
+		luck(RectF(can ? x + half + 16 : x, py + 2, half, 42));
+		py += 58;
 	}
 	const unsigned now = PartColor(dyeKey);
 	if (dragId.empty()) dyePick = now; // desfazer, sol e lua ou outro tema: o quadro acompanha
@@ -524,21 +784,7 @@ static float LookMine(float x, float y, float w, float end)
 	HueBox(px, py, qw, ph);
 	const float hx = wide ? px + qw + 62 : px, hw = wide ? min(200.f, px + pw - hx) : min(pw, 342.f);
 	float hy = wide ? py : py + ph + 14;
-	{
-		const RectF r(hx, hy, hw, 42);
-		wchar_t hex[16];
-		swprintf_s(hex, L"#%06X", now);
-		if (naming == NAME_HEX) EditAt(E_NAME, r);
-		else {
-			Fill(r, 12, M().block);
-			Hover(L"mtcodigo", r, 12);
-			Fill(RectF(r.X + 10, r.Y + 10, 22, 22), 11, 0xFF000000 | now);
-			Stroke(RectF(r.X + 10, r.Y + 10, 22, 22), 11, M().border, 1);
-			Txt(hex, RectF(r.X + 42, r.Y, hw - 48, 42), 14, SEMI, M().text);
-			Ring(L"mtcodigo", r, 12);
-			Add(L"mtcodigo", r, [t = std::wstring(hex)] { NameStart(NAME_HEX, t); });
-		}
-	}
+	HexField(RectF(hx, hy, hw, 42), now);
 	hy += 50;
 	if (my ? my->s[cfg.blend & 1].dye.count(dyeKey) != 0 : Dyes().find(dyeKey) != Dyes().end()) { Button(L"bltema", RectF(hx, hy, hw, 42), L"Cor do tema", 0, [] { StartFade(); DyeSet(dyeKey, -1); DyePick(dyeKey); SaveCfg(); Redraw(); }); hy += 50; }
 	return max(below + chips, max(py + ph, hy));

@@ -1558,3 +1558,13 @@
 1558|Xem có gì mới
 1559|Bạn đang dùng phiên bản mới nhất.
 1560|Về tự động
+1561|Mở trang web Belero Stream
+1562|Hai màu
+1563|Tạo chủ đề với các màu hài hòa
+1564|Chưa ưng? Thử lại hoặc nhấn Hoàn tác.
+1565|Màu thứ nhất
+1566|Mức nền hiện qua khối
+1567|Màu thứ hai
+1568|Chủ đề ngẫu nhiên
+1569|Độ trong suốt
+1570|Một màu

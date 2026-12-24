@@ -1558,3 +1558,13 @@
 1558|Voir les nouveautés
 1559|Tu as déjà la dernière version.
 1560|Revenir en automatique
+1561|Ouvrir le site de Belero Stream
+1562|Deux couleurs
+1563|Crée un thème aux couleurs assorties
+1564|Pas convaincu ? Relancez ou appuyez sur Annuler.
+1565|Première couleur
+1566|Part du fond visible à travers le bloc
+1567|Deuxième couleur
+1568|Thème au hasard
+1569|Transparence
+1570|Une couleur

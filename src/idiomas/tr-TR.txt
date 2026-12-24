@@ -1558,3 +1558,13 @@
 1558|Yenilikleri gör
 1559|En yeni sürüm zaten sende.
 1560|Otomatiğe dön
+1561|Belero Stream sitesini aç
+1562|İki renk
+1563|Uyumlu renklerle bir tema oluşturur
+1564|Beğenmedin mi? Yeniden dene veya Geri al düğmesine bas.
+1565|Birinci renk
+1566|Arka planın bloktan ne kadar göründüğü
+1567|İkinci renk
+1568|Rastgele tema
+1569|Saydamlık
+1570|Tek renk

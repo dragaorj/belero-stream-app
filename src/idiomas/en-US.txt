@@ -1558,3 +1558,13 @@
 1558|See what changed
 1559|You already have the latest version.
 1560|Back to automatic
+1561|Open the Belero Stream website
+1562|Two colors
+1563|Builds a theme with matching colors
+1564|Don’t like it? Shuffle again or press Undo.
+1565|First color
+1566|How much of the background shows through the block
+1567|Second color
+1568|Shuffle theme
+1569|Transparency
+1570|One color

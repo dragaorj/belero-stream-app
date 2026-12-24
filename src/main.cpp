@@ -80,7 +80,7 @@ static_assert(sizeof ACCENTS / sizeof *ACCENTS == ACC_N);
 // A cor de destaque que cada tema já traz; -1 fica com a que a pessoa escolheu.
 static const int DEF[MODE_N] = {-1, -1, 4, 5, 6, 7, -1, -1, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
 // O que está sendo desenhado agora num bloco com cor própria; nulo é a cor do tema.
-struct Skin { Mode m; bool dark; Accent a; };
+struct Skin { Mode m; bool dark; Accent a; DWORD to = 0; }; // to: a segunda cor de um bloco em degradê
 static const Skin *skin;
 static void Care(Mode &m, bool dark);
 static Accent CareA(Accent a);
@@ -186,8 +186,15 @@ static std::wstring BlendName(int b) { if (const MyLook *t = MyAt(b)) return t->
 enum { OWN_B = 36 + 2, OWN_N = 2 }; // onde começam os pares de nome próprio e quantos são
 static bool BlendDark(int b) { if (b >= MY_B) return b & 1; const int m = BLENDS[b].mode; return m == 0 || (m >= 6 && m <= 13); }
 // A cor de uma parte num lado de um tema da pessoa. Bloco sem cor própria usa a dos blocos.
+static unsigned MyFx(const MySide &s, const std::wstring &k) // o efeito de um bloco; sem um próprio, vale o de todos os blocos
+{
+	auto i = s.fx.find(k);
+	if (i == s.fx.end()) i = s.fx.find(L"blocos");
+	return i == s.fx.end() || k == L"fundo" || k == L"cor" || k == L"tudo" || k[0] == L'l' ? 0 : i->second;
+}
 static unsigned MyColor(const MySide &s, const std::wstring &k)
 {
+	if (k.back() == L':') return MyFx(s, k.substr(0, k.size() - 1)) & 0xFFFFFF; // a segunda cor do bloco
 	if (k == L"fundo") return s.bg;
 	if (k == L"cor" || k == L"tudo") return s.acc;
 	if (!k.compare(0, 3, L"luz")) return s.g[(k[3] - L'0') % 3];
@@ -282,13 +289,50 @@ static Accent CareA(Accent a)
 	return a;
 }
 // De uma cor só saem todas as outras do bloco, sempre com o texto legível.
-static void SkinMake(Skin &s, unsigned rgb, int accent, bool airy = false, DWORD light = 0) // light: a luz mais forte que passa atrás do texto
+// O efeito de um bloco pronto para usar: transparência, segunda cor, a cor da letra e a pior cor que passa atrás dela.
+struct FxLook { bool on = false, white = false; BYTE a = 255; unsigned to = 0; DWORD light = 0; };
+static const FxLook &FxAt(const std::wstring &k, unsigned c)
+{
+	static std::map<std::wstring, FxLook> kept;
+	static int seq = -1, at = -1, flat = -1;
+	if (const int f = cfg.solid + cfg.contrast * 2; seq != lookSeq || at != cfg.blend || flat != f) { kept.clear(); seq = lookSeq; at = cfg.blend; flat = f; }
+	auto i = kept.find(k);
+	if (i != kept.end()) return i->second;
+	FxLook &o = kept[k];
+	const MyLook *t = MyAt(cfg.blend);
+	if (!t || cfg.contrast) return o;
+	const MySide &s = t->s[cfg.blend & 1];
+	const unsigned v = MyFx(s, k);
+	const bool two = v & MY_TWO;
+	int a = cfg.solid ? 255 : 255 * (100 - min(100, (int)(v >> 25))) / 100;
+	if (!two && a == 255) return o;
+	std::vector<DWORD> back{0xFF000000 | s.bg};
+	if (t->grad) for (unsigned g : s.g) back.push_back(0xFF000000 | g);
+	unsigned to = two ? v & 0xFFFFFF : c;
+	DWORD worst = 0;
+	auto low = [&](int alpha, DWORD ink) { // o pior contraste da letra em qualquer ponto do bloco
+		float m = 99;
+		for (DWORD b : back) for (unsigned q : {c, to}) { const DWORD z = Over(b, q | (DWORD)alpha << 24); if (const float n = Contrast(z, ink); n < m) m = n, worst = z; }
+		return m;
+	};
+	const DWORD W = 0xFFFFFFFF, B = 0xFF111216;
+	const DWORD own = Contrast(0xFF000000 | c, W) >= Contrast(0xFF000000 | c, B) ? W : B;
+	for (int n = 0; n < 12 && two && max(low(255, W), low(255, B)) < 4.6f; n++) to = Mix(0xFF000000 | to, 0xFF000000 | c, .2f) & 0xFFFFFF; // a segunda cor só vai até onde a letra continua legível
+	DWORD ink = own;
+	for (;; a = min(255, a + 6)) { ink = low(a, W) >= low(a, B) ? W : B; if (a == 255 || low(a, ink) >= 4.6f) break; } // e a transparência também
+	low(a, ink);
+	o.on = true; o.white = ink == W; o.a = (BYTE)a; o.to = two ? to : 0; o.light = worst;
+	if (two) o.to |= 0xFF000000;
+	return o;
+}
+static void SkinMake(Skin &s, unsigned rgb, int accent, bool airy = false, DWORD light = 0, const FxLook *fx = nullptr) // light: a luz mais forte que passa atrás do texto
 {
 	if (cfg.blind == 4) rgb = Gray(rgb);
 	if (cfg.solid || cfg.contrast) airy = false;
 	const DWORD c = 0xFF000000 | rgb, ink = 0xFF111216, white = 0xFFFFFFFF, black = 0xFF000000;
 	const float l = Lumi(c);
 	s.dark = Contrast(c, white) >= Contrast(c, ink);
+	if (fx) { s.dark = fx->white; airy = true; light = fx->light; }
 	s.m = MODES[s.dark ? 0 : 1];
 	Mode &m = s.m;
 	m.base = m.panel = c;
@@ -305,6 +349,12 @@ static void SkinMake(Skin &s, unsigned rgb, int accent, bool airy = false, DWORD
 		m.border = s.dark ? 0x26FFFFFF : 0x17000000;
 		m.edit = Mix(c, s.dark ? white : black, s.dark ? .1f : .03f);
 	}
+	s.to = 0;
+	if (fx) {
+		m.panel = (c & 0xFFFFFF) | (DWORD)fx->a << 24;
+		if (fx->to) s.to = ((cfg.blind == 4 ? Gray(fx->to) : fx->to) & 0xFFFFFF) | (DWORD)fx->a << 24;
+		m.edit = Mix(fx->light, s.dark ? white : black, s.dark ? .1f : .3f) | 0xFF000000;
+	}
 	const DWORD worst = airy && light ? light : Mix(c, s.dark ? white : black, .16f);
 	auto dim = [&](float t, float need) { for (; t > .05f; t -= .05f) { DWORD q = Mix(m.text, c, t); if ((airy ? Contrast(q, worst) : min(Contrast(q, c), min(Contrast(q, m.block), Contrast(q, m.raised) + .6f))) >= need) return q; } return m.text; };
 	m.soft = dim(.4f, 4.5f);
@@ -317,7 +367,7 @@ static void SkinMake(Skin &s, unsigned rgb, int accent, bool airy = false, DWORD
 	// A cor de destaque que sumiria no bloco vira preto ou branco.
 	const int hi = max(c >> 16 & 255, max(c >> 8 & 255, c & 255)), lo = min(c >> 16 & 255, min(c >> 8 & 255, c & 255));
 	const bool vivid = hi - lo > 40;
-	if (Contrast(s.a.bg, c) < (vivid ? 2.4f : s.dark ? 1.8f : 1.08f)) s.a = {s.a.name, m.text, s.dark ? ink : white};
+	if (Contrast(s.a.bg, fx ? fx->light : c) < (vivid ? 2.4f : s.dark ? 1.8f : 1.08f)) s.a = {s.a.name, m.text, s.dark ? ink : white};
 }
 // Num tema da pessoa as luzes e os blocos podem ter qualquer cor: esta é a pior luz para a letra, vista através do bloco.
 static DWORD WorstLight(const Blend &q, unsigned c)
@@ -345,6 +395,7 @@ struct Dye {
 		if (c < 0) return;
 		DWORD light = 0;
 		bool airy = false;
+		if (cfg.blend >= MY_B) if (const FxLook &fx = FxAt(k, (unsigned)c); fx.on) { SkinMake(s, c, cfg.accent, true, 0, &fx); skin = &s; return; }
 		if (cfg.blend >= 0) {
 			const Blend q = Bl(cfg.blend);
 			auto worst = [&](unsigned g, bool dark) { if (!light || (Lumi(g) > Lumi(light)) == dark) light = 0xFF000000 | g; };
@@ -1009,11 +1060,27 @@ static RectF hostView;
 static std::wstring Bare(const std::wstring &id) { size_t n; return id.empty() || id[0] != L'@' || (n = id.find(L'|')) == id.npos ? id : id.substr(n + 1); }
 static void Frost(RectF r, float rad) { if (Glass()) Fill(r, rad, GlassTint()); }
 static void PanelGlass(RectF r);
+static void Body(RectF r, float rad) // o fundo de um bloco: liso ou com as duas cores dele
+{
+	if (!skin || !skin->to) { Fill(r, rad, M().panel); return; }
+	if (Skip(r)) return;
+	GraphicsPath p;
+	const float d = max(1.f, min(rad * 2, min(r.Width, r.Height)));
+	p.AddArc(r.X, r.Y, d, d, 180, 90);
+	p.AddArc(r.GetRight() - d, r.Y, d, d, 270, 90);
+	p.AddArc(r.GetRight() - d, r.GetBottom() - d, d, d, 0, 90);
+	p.AddArc(r.X, r.GetBottom() - d, d, d, 90, 90);
+	p.CloseFigure();
+	const float lean = min(r.Width, r.Height) * .5f; // na diagonal, sem virar risco num bloco comprido
+	LinearGradientBrush b(r.Width > r.Height ? PointF(r.X - 1, r.Y) : PointF(r.X, r.Y - 1), r.Width > r.Height ? PointF(r.GetRight() + 1, r.Y + lean) : PointF(r.X + lean, r.GetBottom() + 1), Color(M().panel), Color(skin->to));
+	b.SetWrapMode(WrapModeTileFlipXY);
+	G->FillPath(&b, &p);
+}
 static void Panel(RectF r)
 {
 	if (hostOn || zoneOn) return; // o fundo do painel já foi desenhado
 	float q = cfg.tight ? 10.f : 22.f;
-	if (!Glass()) { Fill(r, q, M().panel); if (cfg.contrast) Stroke(RectF(r.X + .5f, r.Y + .5f, r.Width - 1, r.Height - 1), q, M().border, 1); return; }
+	if (!Glass()) { Body(r, q); if (cfg.contrast) Stroke(RectF(r.X + .5f, r.Y + .5f, r.Width - 1, r.Height - 1), q, M().border, 1); return; }
 	if (Skip(r)) return;
 	// Vidro: uma camada lisa e fina, e o que está atrás aparece embaçado através dela.
 	if (tiles) { Tile(0, r, 0, PanelGlass); return; }
@@ -1061,7 +1128,9 @@ static void Button(const std::wstring &id, RectF r, const std::wstring &s, int k
 	Shrink z(id, r);
 	Fill(r, 99, bg);
 	Hover(id, r, 99);
-	float tw = TextW(s, 15, SEMI);
+	float tw = TextW(s, 15, SEMI), ts = 15;
+	if (icon && tw + 24 > r.Width - 16) icon = nullptr; // não coube: sai o desenho e, se precisar, a letra diminui
+	if (!icon) while (ts > 11 && tw > r.Width - 16) tw = TextW(s, --ts, SEMI);
 	if (icon) {
 		float x = r.X + (r.Width - tw - 24) / 2;
 		// Com o "?" no canto, o nome vai um pouco para a esquerda para os dois respirarem.
@@ -1069,7 +1138,7 @@ static void Button(const std::wstring &id, RectF r, const std::wstring &s, int k
 		Icon(icon, RectF(x, r.Y, 16, r.Height), 15, fg);
 		Txt(s, RectF(x + 24, r.Y, tw + 4, r.Height), 15, SEMI, fg);
 	} else
-		Txt(s, r, 15, SEMI, fg, 1);
+		Txt(s, r, ts, SEMI, fg, 1);
 	Ring(id, r, r.Height / 2);
 	Add(id, r, fn);
 	if (HelpW(s) && r.Width > tw + (icon ? 24 : 0) + 64) Help(s, r.GetRight() - 30, r.Y + r.Height / 2, M().block);
@@ -1329,7 +1398,7 @@ static float Glide(const wchar_t *name, int off) { return roundf(Anim(std::wstri
 // As linhas somem aos poucos na beirada quando a lista continua para aquele lado.
 static void Veil(RectF v, bool up, bool down)
 {
-	if (Glass() || (skin && M().panel >> 24 < 0xFF)) return; // no vidro e no degradê o fundo não é uma cor só: viraria uma faixa
+	if (Glass() || (skin && (skin->to || M().panel >> 24 < 0xFF))) return; // no vidro e no degradê o fundo não é uma cor só: viraria uma faixa
 	const float h = min(22.f, v.Height / 4);
 	const Color a(0xFF000000 | (M().panel & 0xFFFFFF)), b(M().panel & 0xFFFFFF);
 	for (int k = 0; k < 2; k++) if (k ? down : up) {
@@ -6110,6 +6179,54 @@ static void FreeStudio(RectF a)
 	for (RectF q : guides) Fill(q, 0, A().bg);
 }
 static bool freeSeed; // a próxima pintura guarda onde está cada bloco
+// O café mora em cima da coluna do chat, com um tom que não é o do tema. Sem essa coluna na tela, ele fica na linha de cima.
+static void Coffee();
+static int CafeCol()
+{
+	if (page != PG_STUDIO || fxOn || tallOn || freeOn) return -1;
+	GrpLoad();
+	int s, q, c;
+	for (int p : {4, 2}) if (GrpIn(0, 4, p, s, q, c) && (s == 0 || s == 3)) return s == 0 && picker ? -1 : cfg.fold & (s ? 4 : 1) ? -1 : s;
+	return grp[3].empty() || cfg.fold & 4 ? -1 : 3;
+}
+static float Hue(DWORD c, float &sat)
+{
+	const float r = (c >> 16 & 255) / 255.f, g = (c >> 8 & 255) / 255.f, b = (c & 255) / 255.f, hi = max(r, max(g, b)), lo = min(r, min(g, b)), d = hi - lo;
+	sat = hi > 0 ? d / hi : 0;
+	if (d < .001f) return 0;
+	const float h = hi == r ? (g - b) / d : hi == g ? 2 + (b - r) / d : 4 + (r - g) / d;
+	return h < 0 ? h * 60 + 360 : h * 60;
+}
+// Âmbar, que é cor de café. Se o tema já for quente, entra um lilás ou um verde-água: sempre dá para notar, sem gritar.
+static DWORD CafeTone()
+{
+	auto far_ = [](DWORD a, DWORD b) { float sa, sb; const float d = fabsf(Hue(a, sa) - Hue(b, sb)); return sb < .22f ? 180.f : min(d, 360 - d); };
+	DWORD best = 0;
+	float most = -1;
+	for (DWORD t : {0xFFF0A23Cu, 0xFFB69CFFu, 0xFF52C9C0u}) {
+		const float d = min(far_(t, A().bg), far_(t, M().panel));
+		if (d > 36) return t;
+		if (d > most) most = d, best = t;
+	}
+	return best;
+}
+static RectF cafeR; // onde ela está na home, para a miniatura dos temas
+static void CafeStrip(RectF r)
+{
+	cafeR = r;
+	const float rad = cfg.tight ? 10.f : 22.f;
+	const DWORD t = CafeTone();
+	Shrink z(L"cafe", r);
+	Panel(r);
+	Fill(r, rad, (t & 0xFFFFFF) | (DarkMode() ? 0x2E000000 : 0x52000000));
+	Hover(L"cafe", r, rad);
+	const wchar_t *n = L"Me pague um café";
+	const float w = min(TextW(n, 16, SEMI), r.Width - 62), x = r.X + (r.Width - w - 30) / 2;
+	Icon(L"\uE0FF", RectF(x, r.Y, 20, r.Height), 18, DarkMode() ? t : Mix(t, 0xFF000000, .55f));
+	Txt(n, RectF(x + 30, r.Y, w + 6, r.Height), 16, SEMI, M().text);
+	Ring(L"cafe", r, rad);
+	Add(L"cafe", r, Coffee);
+}
 static void Studio(RectF a)
 {
 	platSide = platRoom = false;
@@ -6201,9 +6318,12 @@ static void Studio(RectF a)
 		HitClip(from, seen);
 		G->SetClip(&was);
 	};
+	const int cafeAt = CafeCol();
+	cafeR = RectF();
+	auto cafe = [&](int s, RectF &q) { if (cafeAt != s) return; CafeStrip(RectF(q.X, q.Y, q.Width, 48)); q.Y += 48 + g; q.Height -= 48 + g; };
 	if (picker) PickPanel(L);
 	else if (fl) FoldCol(L, true);
-	else if (!le) part(L, RectF(L.X, L.Y, lfull, L.Height), [&](RectF q) { GrpDraw(0, Ll, q, L"\uE76B", 1); });
+	else if (!le) part(L, RectF(L.X, L.Y, lfull, L.Height), [&](RectF q) { cafe(0, q); GrpDraw(0, Ll, q, L"\uE76B", 1); });
 	prevR = RectF(C.X, C.Y, C.Width, C.Height - sh - gb - nb);
 	PreviewBox(prevR);
 	if (mid) {
@@ -6248,7 +6368,7 @@ static void Studio(RectF a)
 	});
 	if (platSide && platCfg >= 0) PlatSide(R);
 	else if (fr) FoldCol(R, false);
-	else if (!re) part(R, RectF(R.X, R.Y, rfull, R.Height), [&](RectF q) { GrpDraw(3, Rr, q, L"\uE76C", 4); });
+	else if (!re) part(R, RectF(R.X, R.Y, rfull, R.Height), [&](RectF q) { cafe(3, q); GrpDraw(3, Rr, q, L"\uE76C", 4); });
 	if (!fl && !le) Grip(0, RectF(C.X - g, a.Y, g, a.Height), [a, D, g, lmin](float x, float) { D[0] = Pull(x - a.X - g / 2, lmin); });
 	if (!fr && !re) Grip(1, RectF(R.X - g, a.Y, g, a.Height), [a, D, g, rmin](float x, float) { D[1] = Pull(a.GetRight() - x - g / 2, rmin); });
 	if (!fb && !be) Grip(2, RectF(C.X, top - g, C.Width, g), [C, D, g, zb](float, float y) { D[2] = Pull(C.GetBottom() - y - g / 2, 270 * zb); SndBaseSet(true); });
@@ -7666,6 +7786,7 @@ static const struct { const wchar_t *name; unsigned c; } SWATCH[] = {
 static const wchar_t *DASHN[] = {L"Painel da live", L"Câmera", L"Som", L"Pessoas na live", L"Números", L"Acontecendo agora", L"Saúde da live"};
 static const wchar_t *DyeName(const std::wstring &k)
 {
+	if (k.back() == L':') return DyeName(k.substr(0, k.size() - 1));
 	return k == L"fundo" || k[0] == L'l' ? L"Fundo do app" : k == L"tudo" ? L"Tema inteiro" : k == L"blocos" ? L"Blocos" : k == L"cor" ? L"Cor de destaque" : k == L"barra" ? L"Barra principal" : k == L"pag" ? L"Páginas" : k == L"nav" ? L"Opções" : k[0] == L'd' ? DASHN[_wtoi(k.c_str() + 1) % 7] : PanName(_wtoi(k.c_str() + 1));
 }
 static unsigned PartColor(const std::wstring &k);
@@ -8766,6 +8887,7 @@ static float NavTop()
 	x += DrawLogo(x, 18, lh) + 11;
 	const float bw = BrandWave(x, 14, 36, 22, M().text);
 	brandR = RectF(x - 2, 6, bw + 8, 48);
+	Add(L"marca", RectF(logoAt.X - 4, 10, brandR.GetRight() - logoAt.X + 4, 46), [] { Web(lang ? L"en/" : L""); });
 	x += bw + 18;
 	const std::wstring n = StudioName(), t = n.empty() ? Tr(L"Meus estúdios") : n;
 	rawText = true;
@@ -8828,7 +8950,7 @@ static float TopTools(float left)
 	if (freeOn) v.push_back({L"livretr", cfg.freeLock ? L"\uE72E" : L"\uE785", cfg.freeLock ? L"Destrancar" : L"Trancar", [] { cfg.freeLock = !cfg.freeLock; SaveCfg(); Redraw(); }, true, cfg.freeLock});
 	else if (page == PG_STUDIO && !fxOn) v.push_back({L"dobrat", fold ? L"\uE740" : L"\uE73F", fold ? L"Expandir" : L"Recolher", FoldAll, true});
 	}
-	v.push_back({L"cafe", L"\uE0FF", L"Me pague um café", Coffee, true});
+	if (CafeCol() < 0) v.push_back({L"cafe", L"\uE0FF", L"Me pague um café", Coffee, true});
 	const float face = cfg.faceBar ? 0.f : H + gap, leanW = CW < 1300 ? H : THEMEW, right = CW - 150 - face - THEMEW - gap - leanW - gap;
 	// Janela estreita: o que não cabe vai para o menu Organizar.
 	if (!cfg.lean && v.size() * (H + gap) > right - left - 60) {
@@ -8868,6 +8990,7 @@ static float TopTools(float left)
 		Shrink z(q.id, b);
 		Frost(b, H / 2);
 		Fill(b, H / 2, q.hot ? SelBg() : M().raised);
+		if (!wcscmp(q.id, L"cafe")) Fill(b, H / 2, (CafeTone() & 0xFFFFFF) | (DarkMode() ? 0x2E000000 : 0x52000000));
 		if (!wcscmp(q.id, L"ummon") && !q.hot) Stroke(b, H / 2, A().bg, 1.6f); // o do monitor se destaca dos outros
 		if (q.on) Hover(q.id, b, H / 2);
 		Icon(q.icon, full ? RectF(b.X + 16, b.Y, 20, H) : b, full ? 16.f : 18.f, c);
@@ -9026,6 +9149,7 @@ static void TipNow()
 	else if (at == L"painelmais") t = L"Adicionar painel";
 	else if (at == L"livre") t = L"Modo livre: arraste qualquer bloco e puxe pelas beiradas.";
 	else if (at == L"livretr") t = cfg.freeLock ? L"Destrancar" : L"Trancar no lugar";
+	else if (at == L"marca") t = L"Abrir o site do Belero Stream";
 	else if (at == L"desfaz") t = L"Desfazer (Ctrl+Z)";
 	else if (at == L"dobrat") t = (cfg.fold & 7) == 7 ? L"Abrir os painéis" : L"Recolher os painéis";
 	else if (at == L"cantop" && dragId.empty()) t = L"Puxe para mudar o tamanho da prévia. Botão direito volta ao automático.";

@@ -1558,3 +1558,13 @@
 1558|Zobacz, co nowego
 1559|Masz już najnowszą wersję.
 1560|Wróć do automatycznego
+1561|Otwórz stronę Belero Stream
+1562|Dwa kolory
+1563|Tworzy motyw z pasujących kolorów
+1564|Nie podoba się? Wylosuj ponownie lub naciśnij Cofnij.
+1565|Pierwszy kolor
+1566|Ile tła widać przez blok
+1567|Drugi kolor
+1568|Losuj motyw
+1569|Przezroczystość
+1570|Jeden kolor
