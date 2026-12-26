@@ -14296,7 +14296,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	if (const wchar_t *z = _wgetenv(L"FYW_ESCALA")) dpiK = K = (float)wcstod(z, nullptr); // fotografa em alta mesmo num monitor comum
 #endif
 	for (HWND &pv : preview) pv = CreateWindowExW(0, L"FywPrevia", L"", WS_CHILD, 0, 0, 640, 360, wnd, nullptr, inst, nullptr);
-	const std::wstring val[] = {cfg.channel, cfg.pauseText, cfg.title, std::to_wstring(cfg.cBit), L"", L"", cfg.game, cfg.link[0], cfg.link[1], cfg.link[2], cfg.link[3], L"", L"", L"", L""};
+	const std::wstring val[E_COUNT - E_CHAN] = {cfg.channel, cfg.pauseText, cfg.title, std::to_wstring(cfg.cBit), L"", L"", cfg.game, cfg.link[0], cfg.link[1], cfg.link[2], cfg.link[3], L"", L"", L"", L""};
 	for (int i = 0; i < E_COUNT; i++) {
 		edits[i] = CreateWindowExW(0, L"EDIT", (i < P_COUNT ? cfg.key[i] : i < E_CHAN ? cfg.server[P_KICK + i - E_SRV_KICK] : val[i - E_CHAN]).c_str(), WS_CHILD | ES_AUTOHSCROLL | (i < P_COUNT || i == E_PIXKEY || i == E_YTKEY ? ES_PASSWORD : i == E_BIT ? ES_NUMBER : 0), 0, 0, 10, 10, wnd, (HMENU)(INT_PTR)(100 + i), inst, nullptr);
 		SetWindowLongPtrW(edits[i], GWLP_USERDATA, SetWindowLongPtrW(edits[i], GWLP_WNDPROC, (LONG_PTR)EditProc));
