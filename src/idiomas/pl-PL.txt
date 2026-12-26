@@ -1583,3 +1583,10 @@
 1583|Jest {}.
 1584|Nadajesz od {} minut.
 1585|Mogę robić klipy, nagrywać, zmieniać sceny, wstrzymywać transmisję, sterować dźwiękiem, kamerą i muzyką oraz podać godzinę.
+1586|Portret
+1587|Ścięta
+1588|Zmień rogi
+1589|Rogi
+1590|Kliknij róg, aby zmienić tylko ten. Środek zmienia wszystkie.
+1591|Prosty
+1592|Okrągły

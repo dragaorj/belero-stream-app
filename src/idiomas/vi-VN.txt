@@ -1583,3 +1583,10 @@
 1583|Bây giờ là {}.
 1584|Bạn đã phát trực tiếp được {} phút.
 1585|Tôi có thể cắt clip, ghi hình, đổi cảnh, tạm dừng buổi phát, chỉnh âm thanh, webcam và nhạc, và báo giờ.
+1586|Dọc
+1587|Cắt góc
+1588|Đổi các góc
+1589|Góc
+1590|Bấm vào một góc để chỉ đổi góc đó. Bấm giữa để đổi tất cả.
+1591|Vuông
+1592|Tròn

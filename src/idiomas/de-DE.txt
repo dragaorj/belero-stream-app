@@ -1583,3 +1583,10 @@
 1583|Es ist {}.
 1584|Du bist seit {} Minuten live.
 1585|Ich kann Clips machen, aufnehmen, Szenen wechseln, den Stream pausieren, Ton, Webcam und Musik steuern und dir die Uhrzeit sagen.
+1586|Hochformat
+1587|Abgeschnitten
+1588|Ecken ändern
+1589|Ecken
+1590|Klick auf eine Ecke ändert nur diese. In der Mitte alle.
+1591|Gerade
+1592|Rund

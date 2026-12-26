@@ -2566,8 +2566,8 @@ static int confTab;
 static int srcOpen; // 1 tela aberta, 2 webcam aberta
 // A ordem em que os formatos aparecem; o número guardado de cada um não muda.
 static const struct { int id; const wchar_t *name; } SHAPES[] = {{SHAPE_ROUND, L"Redonda"}, {SHAPE_SOFT, L"Arredondada"}, {SHAPE_SQUARE, L"Quadrada"}, {SHAPE_RECT, L"Retangular"},
-	{SHAPE_PLAY, L"Play"}, {SHAPE_TV, L"TV"}, {SHAPE_HEX, L"Hexágono"}};
-static int camTab; // 0 formato, 1 filtros, 2 câmera
+	{SHAPE_TALL, L"Retrato"}, {SHAPE_CUTS, L"Recortada"}, {SHAPE_PLAY, L"Play"}, {SHAPE_TV, L"TV"}, {SHAPE_HEX, L"Hexágono"}};
+static int camTab; // 0 formato, 1 filtros, 2 câmera, 3 fundo, 4 cantos (dentro do formato)
 static void FxOpen(int t);
 std::wstring TrOut(const std::wstring &s) { return Tr(s); }
 static const int NOGRIP = -99;
@@ -7264,6 +7264,7 @@ static void SpotSee()
 static void Back()
 {
 	if (fxOn && fxView) { FxGo(0); return; }
+	if (!fxOn && page == PG_CAM && camTab == 4) { StartFade(); camTab = 0; Redraw(); return; }
 	if (trail.empty()) { if (!FxBack()) Go(PG_STUDIO); return; }
 	const Spot s = trail.back();
 	trail.pop_back();
@@ -7488,6 +7489,84 @@ static void ZonePick(RectF r)
 		put((L"nitc" + std::to_wstring(c)).c_str(), RectF(p.X - 14, p.Y - 14, 28, 28), c);
 	}
 }
+// Cantos da webcam: cada um pode ser reto, cortado na diagonal ou redondo, com o tamanho que quiser.
+static void Corners(float x, float y, float w, float bottom)
+{
+	static int sel = -1; // -1: todos
+	const int s = cfg.shape - SHAPE_TALL;
+	static const int PRE[5][8] = {{0, 0, 1, 9, 0, 0, 1, 9}, {1, 12, 1, 12, 1, 12, 1, 12}, {1, 24, 0, 0, 1, 24, 0, 0}, {1, 8, 1, 28, 1, 8, 1, 28}, {1, 20, 1, 20, 2, 16, 2, 16}};
+	static const auto put = [](int s, const int *v) { for (int i = 0; i < 4; i++) { cfg.cornK[s][i] = v[i * 2]; cfg.cornN[s][i] = v[i * 2 + 1]; } sel = -1; ApplyScene(); Redraw(); };
+	RoundIcon(L"cnvolta", RectF(x, y, 32, 32), L"\uE72B", Back);
+	Txt(L"Cantos", RectF(x + 44, y, w - 44, 32), 18, SEMI, M().text);
+	y += 44;
+	const float pw = (w - 32) / 5;
+	for (int k = 0; k < 5; k++) {
+		RectF r(x + k * (pw + 8), y, pw, 56);
+		std::wstring id = L"cnp" + std::to_wstring(k);
+		bool on = true;
+		int keepK[4], keepN[4];
+		for (int i = 0; i < 4; i++) {
+			keepK[i] = cfg.cornK[s][i]; keepN[i] = cfg.cornN[s][i];
+			on = on && keepK[i] == PRE[k][i * 2] && (!keepK[i] || keepN[i] == PRE[k][i * 2 + 1]);
+		}
+		Bloom(id, r, 14, on, SelBg(), M().block);
+		if (!on) Hover(id, r, 14);
+		for (int i = 0; i < 4; i++) { cfg.cornK[s][i] = PRE[k][i * 2]; cfg.cornN[s][i] = PRE[k][i * 2 + 1]; }
+		GraphicsPath p;
+		const float ih = 32, iw = min(ih * 16 / 9, pw - 14);
+		ShapePath(p, RectF(r.X + (pw - iw) / 2, r.Y + 12, iw, ih), cfg.shape);
+		for (int i = 0; i < 4; i++) { cfg.cornK[s][i] = keepK[i]; cfg.cornN[s][i] = keepN[i]; }
+		SolidBrush b(Color(on ? SelFg() : M().soft));
+		G->FillPath(&b, &p);
+		Ring(id, r, 14);
+		Add(id, r, [k, s] { put(s, PRE[k]); });
+	}
+	y += 72;
+	// O desenho grande: clicar num canto escolhe só ele.
+	const float ph = min(220.f, bottom - y - 220);
+	if (ph >= 80) {
+		const RectF box(x, y, w, ph);
+		Fill(box, 16, M().block);
+		float h = ph - 40, sw = h * (s ? 16 / 9.f : TALL);
+		if (sw > w - 60) { h *= (w - 60) / sw; sw = w - 60; }
+		const RectF r(x + (w - sw) / 2, y + (ph - h) / 2, sw, h);
+		GraphicsPath p;
+		ShapePath(p, r, cfg.shape);
+		SolidBrush b(Color(M().raised));
+		G->FillPath(&b, &p);
+		Add(L"cntodos", r, [] { sel = -1; Redraw(); });
+		for (int i = 0; i < 4; i++) {
+			const float cx = i == 1 || i == 2 ? r.GetRight() : r.X, cy = i > 1 ? r.GetBottom() : r.Y;
+			std::wstring id = L"cnc" + std::to_wstring(i);
+			const RectF t(cx - 22, cy - 22, 44, 44), dot(cx - 9, cy - 9, 18, 18);
+			const bool on = sel < 0 || sel == i;
+			Fill(dot, 9, on ? SelBg() : M().soft);
+			if (!on) Hover(id, dot, 9);
+			Ring(id, dot, 9);
+			Add(id, t, [i] { sel = sel == i ? -1 : i; Redraw(); });
+		}
+		y += ph + 10;
+		Txt(L"Clique num canto para mudar só ele. No meio, muda todos.", RectF(x + 8, y, w - 16, 20), 13, REG, M().soft);
+		y += 30;
+	}
+	const int a = max(0, sel);
+	Seg(L"cntipo", RectF(x, y, w, 42), {L"Reto", L"Diagonal", L"Redondo"}, cfg.cornK[s][a], [s](int v) {
+		for (int i = 0; i < 4; i++) if (sel < 0 || sel == i) { cfg.cornK[s][i] = v; if (v && cfg.cornN[s][i] < 4) cfg.cornN[s][i] = 12; }
+		ApplyScene(); Redraw();
+	});
+	y += 54;
+	if (cfg.cornK[s][a]) {
+		Label(L"Tamanho", x + 8, y, w);
+		Txt(std::to_wstring(cfg.cornN[s][a]) + L"%", RectF(x, y, w - 8, 20), 14, SEMI, M().text, 2);
+		Slider(L"cntam", RectF(x + 8, y + 24, w - 16, 30), min(1.f, max(0.f, (cfg.cornN[s][a] - 2) / 48.f)), [s](float v) {
+			bool was = false;
+			for (int i = 0; i < 4; i++) if (sel < 0 || sel == i) { const int n = 2 + (int)lroundf(v * 48); was = was || cfg.cornN[s][i] != n; cfg.cornN[s][i] = n; }
+			if (was) ApplyScene();
+		});
+	}
+	y += 66;
+	if (y + 40 <= bottom) Button(L"cnpadrao", RectF(x, y, w, 40), L"Voltar ao padrão", 0, [s] { put(s, PRE[s ? 3 : 0]); });
+}
 static void Cam(RectF a)
 {
 	RectF L = Split(a, 420);
@@ -7499,10 +7578,12 @@ static void Cam(RectF a)
 	Ring(L"cOn", RectF(x + w - 52, y + 2, 44, 26), 13);
 	Add(L"cOn", t, CamToggle);
 	y += 44;
-	static const int CT[] = {0, 3, 1, 2}, CB[] = {0, 2, 3, 1};
+	static const int CT[] = {0, 3, 1, 2}, CB[] = {0, 2, 3, 1, 0};
 	Seg(L"ctab", RectF(x, y, w, 42), {L"Formato", L"Fundo", L"Filtros", L"Câmera"}, CB[camTab], [](int i) { camTab = CT[i]; Redraw(); });
 	y += 56;
 	if (camTab == 1) { Filters(x, y, w); return; }
+	if (camTab == 4 && cfg.shape < SHAPE_TALL) camTab = 0; // desfazer trocou o formato
+	if (camTab == 4) { Corners(x, y, w, L.GetBottom() - 16); return; }
 	if (camTab == 3) {
 		const wchar_t *n[] = {L"Normal", L"Desfocado", L"Recortado"}, *d[] = {L"", L"Você nítido e o resto embaçado.", L"Só você na live. Não precisa de pano verde."}, *ic[] = {L"\uE714", L"\uE706", L"\uE8C6"};
 		const float ch = cfg.bgZone && cfg.bgMode ? 50.f : 64.f; // com o quadro aberto, os três ficam mais baixos
@@ -7550,7 +7631,7 @@ static void Cam(RectF a)
 	const int per = w >= 400 ? 4 : 3;
 	const int rows = (SHAPE_COUNT + per - 1) / per;
 	// Janela baixa: os formatos encolhem para as duas versões caberem embaixo.
-	float cw = (w - (per - 1) * 8) / per, st = min(88.f, max(60.f, (L.GetBottom() - y - 376) / rows)), sh = min(34.f, st - 38);
+	float cw = (w - (per - 1) * 8) / per, st = min(88.f, max(60.f, (L.GetBottom() - y - (cfg.shape >= SHAPE_TALL ? 432 : 376)) / rows)), sh = min(34.f, st - 38);
 	for (int k = 0; k < SHAPE_COUNT; k++) {
 		const int i = SHAPES[k].id;
 		RectF r(x + (k % per) * (cw + 8), y + (k / per) * st, cw, st - 8);
@@ -7567,6 +7648,7 @@ static void Cam(RectF a)
 		Add(id, r, [i] { cfg.shape = i; ApplyScene(); Redraw(); });
 	}
 	y += rows * st + 8;
+	if (cfg.shape >= SHAPE_TALL) { Button(L"cantos", RectF(x, y, w, 40), L"Mudar os cantos", 0, [] { StartFade(); camTab = 4; Redraw(); }, L"\uE7A8"); y += 56; }
 	// Uma coluna para cada versão: o que se muda numa não mexe na outra.
 	float half = (w - 24) / 2;
 	for (int k : {0, 1}) {

@@ -1583,3 +1583,10 @@
 1583|São {}.
 1584|Você está ao vivo há {} minutos.
 1585|Eu clipo, gravo, troco de cena, pauso a live, cuido do som, da webcam e da música, e digo as horas.
+1586|Retrato
+1587|Recortada
+1588|Mudar os cantos
+1589|Cantos
+1590|Clique num canto para mudar só ele. No meio, muda todos.
+1591|Reto
+1592|Redondo

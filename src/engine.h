@@ -13,7 +13,7 @@ enum { WM_ENGINE = WM_APP + 1, WM_CHAT = WM_APP + 2, WM_VOICE = WM_APP + 3, WM_T
 enum { P_TWITCH, P_YOUTUBE, P_KICK, P_TIKTOK, P_INSTA, P_FACE, P_KWAI, P_X, P_LINKED, P_OTHER, P_COUNT, O_REC = P_COUNT, O_CLIP, O_RECV, O_CLIPV, O_MARK, O_MARKV, O_COUNT }; // V: a mesma coisa, em pé
 enum { EV_START = 1, EV_STOP, EV_RECONNECT, EV_BACK, EV_SAVED };
 enum { ST_OFF, ST_CONNECTING, ST_ON, ST_RECONNECTING };
-enum { SHAPE_ROUND, SHAPE_SOFT, SHAPE_SQUARE, SHAPE_PLAY, SHAPE_TV, SHAPE_HEX, SHAPE_RECT, SHAPE_COUNT };
+enum { SHAPE_ROUND, SHAPE_SOFT, SHAPE_SQUARE, SHAPE_PLAY, SHAPE_TV, SHAPE_HEX, SHAPE_RECT, SHAPE_TALL, SHAPE_CUTS, SHAPE_COUNT }; // TALL: em pé; CUTS: retangular. Nas duas, cada canto tem o seu corte
 #include "frases.h"
 
 // O que a pessoa adiciona na cena, além das peças prontas.
@@ -51,6 +51,7 @@ struct MyLook { int id = 0; bool grad = false; std::wstring name; MySide s[2]; }
 struct Cfg {
 	int tab = 0; // cena do app que está aberta; scene é o jeito dela: 0 os dois, 1 webcam grande, 2 sem webcam
 	MyScene pad[4]; // o que cada cena do app guarda; da quarta, só o nome
+	int cornK[2][4] = {{0, 1, 0, 1}, {1, 1, 1, 1}}, cornN[2][4] = {{0, 9, 0, 9}, {8, 28, 8, 28}}; // cantos da webcam (em pé, retangular), em volta desde cima à esquerda: 0 reto, 1 diagonal, 2 redondo; tamanho em % do lado menor
 	int scene = 0, shape = SHAPE_SOFT, quality = 1, delay = 0;
 	int lockS = 0; // cenas trancadas: 1, 2 e 4 são as do app; 16 em diante, as da pessoa
 	int wcZ[2] = {100, 100}; // enquadramento da webcam em tela inteira
@@ -386,6 +387,7 @@ void CamPoll(); // roda rápido: mostra a webcam no primeiro quadro
 extern bool camRest; // app guardado na bandeja: sem live nem gravação, a câmera descansa
 std::vector<Dev> Devices(int what); // 0 webcam, 1 microfone, 2 monitor, 3 janela, 4 saída de som
 bool CamHasImage();
+static const float TALL = .845f; // largura pela altura da webcam em pé
 float CamAspect();
 float CamRaw(); // o formato da imagem que a câmera manda
 float *ElCut(int e, int k); // nulo quando a peça não pode ser cortada

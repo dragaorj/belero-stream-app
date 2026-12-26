@@ -1583,3 +1583,10 @@
 1583|Klockan är {}.
 1584|Du har varit live i {} minuter.
 1585|Jag kan klippa, spela in, byta scen, pausa sändningen, sköta ljud, webbkamera och musik och säga vad klockan är.
+1586|Porträtt
+1587|Avskuren
+1588|Ändra hörnen
+1589|Hörn
+1590|Klicka på ett hörn för att bara ändra det. I mitten ändras alla.
+1591|Rakt
+1592|Runt

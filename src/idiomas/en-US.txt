@@ -1583,3 +1583,10 @@
 1583|It’s {}.
 1584|You’ve been live for {} minutes.
 1585|I can clip, record, switch scenes, pause the stream, handle the sound, webcam and music, and tell you the time.
+1586|Portrait
+1587|Cut corners
+1588|Change corners
+1589|Corners
+1590|Click a corner to change only that one. Click the middle for all.
+1591|Square
+1592|Round

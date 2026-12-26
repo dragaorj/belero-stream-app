@@ -280,6 +280,7 @@ static std::wstring Unseal(const std::wstring &hex)
 	return W(s);
 }
 static const wchar_t *SEC[P_COUNT] = {L"twitch", L"youtube", L"kick", L"tiktok", L"instagram", L"facebook", L"kwai", L"x", L"linkedin", L"outra"};
+static std::wstring CornText(int s);
 static int Clamp(int v, int n) { return v < 0 || v >= n ? 0 : v; }
 
 void LoadCfg()
@@ -289,6 +290,12 @@ void LoadCfg()
 		if (FILE *f = _wfopen(Ini().c_str(), L"wb")) { fwrite("\xFF\xFE", 1, 2, f); fclose(f); }
 	cfg.scene = Clamp(GI(L"cena", 0), 3);
 	cfg.shape = Clamp(GI(L"forma", SHAPE_SOFT), SHAPE_COUNT);
+	for (int s = 0; s < 2; s++) {
+		std::wstring t = GS(L"app", (L"cam_cantos" + std::to_wstring(s)).c_str());
+		int v[8];
+		if (swscanf(t.c_str(), L"%d-%d-%d-%d-%d-%d-%d-%d", v, v + 1, v + 2, v + 3, v + 4, v + 5, v + 6, v + 7) == 8)
+			for (int i = 0; i < 4; i++) { cfg.cornK[s][i] = Clamp(v[i * 2], 3); cfg.cornN[s][i] = min(50, max(0, v[i * 2 + 1])); }
+	}
 	for (int k = 0; k < 2; k++) {
 		std::wstring n = std::to_wstring(k);
 		cfg.camX[k] = GI((L"cam_x" + n).c_str(), (int)(cfg.camX[k] * 1000)) / 1000.f;
@@ -631,6 +638,7 @@ static void CfgWrite()
 static void CfgWrite2()
 {
 	PI(L"cena", cfg.scene); PI(L"forma", cfg.shape);
+	for (int s = 0; s < 2; s++) PS(L"app", (L"cam_cantos" + std::to_wstring(s)).c_str(), CornText(s));
 	for (int k = 0; k < 2; k++) {
 		std::wstring n = std::to_wstring(k);
 		PI((L"cam_x" + n).c_str(), (int)(cfg.camX[k] * 1000 + .5f));
@@ -791,6 +799,22 @@ static void CfgWrite2()
 }
 
 // ---------- formas da webcam ----------
+static void CornerPath(Gdiplus::GraphicsPath &p, const Gdiplus::RectF &r, const int *kind, const int *size, bool flip)
+{
+	using namespace Gdiplus;
+	const float X[] = {r.X, r.GetRight(), r.GetRight(), r.X}, Y[] = {r.Y, r.Y, r.GetBottom(), r.GetBottom()}, m = min(r.Width, r.Height) / 100;
+	const float U[] = {0, 1, 0, -1}, V[] = {-1, 0, 1, 0}; // por onde o contorno chega em cada canto
+	p.StartFigure();
+	for (int i = 0; i < 4; i++) {
+		const int q = flip ? i ^ 1 : i; // imagem espelhada: esquerda e direita trocam
+		const float d = kind[q] ? size[q] * m : 0;
+		if (d < .5f) { p.AddLine(X[i], Y[i], X[i], Y[i]); continue; }
+		const PointF a(X[i] - U[i] * d, Y[i] - V[i] * d), b(X[i] + U[(i + 1) % 4] * d, Y[i] + V[(i + 1) % 4] * d);
+		if (kind[q] == 1) p.AddLine(a, b);
+		else p.AddArc(RectF(X[i] - (i == 1 || i == 2 ? 2 * d : 0), Y[i] - (i > 1 ? 2 * d : 0), 2 * d, 2 * d), 180.f + 90 * i, 90);
+	}
+	p.CloseFigure();
+}
 void ShapePath(Gdiplus::GraphicsPath &p, const Gdiplus::RectF &r, int shape)
 {
 	using namespace Gdiplus;
@@ -808,6 +832,10 @@ void ShapePath(Gdiplus::GraphicsPath &p, const Gdiplus::RectF &r, int shape)
 		p.AddRectangle(RectF(cx - m / 2, cy - m / 2, m, m));
 	} else if (shape == SHAPE_RECT) {
 		p.AddRectangle(r);
+	} else if (shape >= SHAPE_TALL) {
+		const int s = shape - SHAPE_TALL;
+		const float w = s ? r.Width : min(r.Width, r.Height * TALL);
+		CornerPath(p, RectF(cx - w / 2, r.Y, w, r.Height), cfg.cornK[s], cfg.cornN[s], false);
 	} else if (shape == SHAPE_HEX) {
 		PointF q[6];
 		for (int i = 0; i < 6; i++) {
@@ -826,20 +854,44 @@ void ShapePath(Gdiplus::GraphicsPath &p, const Gdiplus::RectF &r, int shape)
 		p.AddPolygon(q.data(), (int)q.size());
 	}
 }
+static std::wstring CornText(int s)
+{
+	std::wstring o;
+	for (int i = 0; i < 4; i++) o += (i ? L"-" : L"") + std::to_wstring(cfg.cornK[s][i]) + L"-" + std::to_wstring(cfg.cornN[s][i]);
+	return o;
+}
 static bool Squareish(int s) { return s == SHAPE_ROUND || s == SHAPE_SQUARE || s == SHAPE_HEX; }
 
+static float *CamCut(int k);
+static float CutW(const float *c);
+static float CutH(const float *c);
 static std::wstring MaskFile(int w, int h, int shape)
 {
 	using namespace Gdiplus;
 	std::wstring f = dataDir + L"\\forma_" + std::to_wstring(shape) + L"_" + std::to_wstring(w) + L"x" +
-			 std::to_wstring(h) + L".png";
+			 std::to_wstring(h);
+	// Nos cantos à escolha, o corte vale para a parte da câmera que aparece, do jeito que a pessoa vê.
+	RectF part(0, 0, (float)w, (float)h);
+	if (shape >= SHAPE_TALL) {
+		static const float NONE[4] = {};
+		const float *c = CamCut(0), *d = CamCut(1);
+		for (int i = 0; i < 4; i++) if (fabsf(c[i] - d[i]) > .002f) { c = NONE; break; }
+		if (shape == SHAPE_TALL && w > h * TALL) { part.Width = h * TALL; part.X = (w - part.Width) / 2; }
+		const float W = part.Width;
+		part.X += W * c[cfg.mirror ? 2 : 0]; part.Width = W * CutW(c);
+		part.Y = h * c[1]; part.Height = h * CutH(c);
+		f += L"_" + CornText(shape - SHAPE_TALL) + (cfg.mirror ? L"e" : L"");
+		for (int i = 0; i < 4; i++) f += L"_" + std::to_wstring(lroundf(c[i] * 1000));
+	}
+	f += L".png";
 	if (GetFileAttributesW(f.c_str()) != INVALID_FILE_ATTRIBUTES) return f;
 	Bitmap b(w, h, PixelFormat32bppARGB);
 	Graphics g(&b);
 	g.SetSmoothingMode(SmoothingModeAntiAlias);
 	g.Clear(Color(0, 255, 255, 255));
 	GraphicsPath p;
-	ShapePath(p, RectF(0, 0, (float)w, (float)h), shape);
+	if (shape >= SHAPE_TALL) CornerPath(p, part, cfg.cornK[shape - SHAPE_TALL], cfg.cornN[shape - SHAPE_TALL], cfg.mirror);
+	else ShapePath(p, part, shape);
 	SolidBrush br(Color(255, 255, 255, 255));
 	g.FillPath(&br, &p);
 	CLSID png;
@@ -1753,7 +1805,7 @@ GuestCam guestCam[2];
 static float *CamCut(int k) { return guestCam[k].on && guestCam[k].crop ? guestCam[k].cut : cfg.camCut[k]; }
 float *ElCut(int e, int k) { if (!e) return CamCut(k); Item *t = e >= 10 ? ItemOf(e) : nullptr; return t ? t->cut[k] : nullptr; }
 float CamRaw() { return camW ? camW / (float)camH : 16 / 9.f; }
-float CamAspect() { return Squareish(cfg.shape) ? 1 : camW ? camW / (float)camH : 16 / 9.f; }
+float CamAspect() { return Squareish(cfg.shape) ? 1 : cfg.shape == SHAPE_TALL ? min(TALL, CamRaw()) : CamRaw(); }
 void CamRect(int k, float &x, float &y, float &w, float &h)
 {
 	const GuestCam q = guestCam[k].on ? guestCam[k] : GuestCam{true, cfg.camX[k], cfg.camY[k], cfg.camS[k]};
@@ -2577,7 +2629,7 @@ static void Region(obs_sceneitem_t *it, int k, int part, float y, float h)
 static void Layout(int g)
 {
 	const bool paused = Resting2();
-	bool s = cfg.scene != 1 && cfg.screenOn, full = cfg.scene == 1 && !guestCam[0].on, see = cfg.pauseScreen && s, sq = Squareish(cfg.shape);
+	bool s = cfg.scene != 1 && cfg.screenOn, full = cfg.scene == 1 && !guestCam[0].on, see = cfg.pauseScreen && s;
 	if (!g) { liveSee = s; liveCam = cfg.camOn && cfg.scene < 2; }
 	if (studio) see = cfg.pauseScreen && liveSee;
 	PauseLook(see);
@@ -2593,13 +2645,17 @@ static void Layout(int g)
 		std::wstring &last = lasts[g != 0];
 		std::wstring file = on ? MaskFile(w, h, cfg.shape) : last;
 		if (on && file != last) {
-			last = file;
+			std::wstring old = file;
+			std::swap(old, last);
 			obs_data_t *d = obs_data_create();
 			obs_data_set_string(d, "type", "mask_alpha_filter.effect");
 			obs_data_set_string(d, "image_path", U8(file).c_str());
 			obs_data_set_bool(d, "stretch", true);
 			obs_source_update(mk, d);
 			obs_data_release(d);
+			// Puxar o tamanho de um canto faz um desenho por passo: o anterior não fica no disco.
+			if (old.find(L"\\forma_" + std::to_wstring(SHAPE_TALL)) != std::wstring::npos || old.find(L"\\forma_" + std::to_wstring(SHAPE_CUTS)) != std::wstring::npos)
+				if (old != lasts[g == 0]) DeleteFileW(old.c_str());
 		}
 		if (g) obs_source_set_enabled(mk, on); else WholeMask(on);
 	}
@@ -2690,7 +2746,7 @@ static void Layout(int g)
 			Mirror(t.cam, W);
 			continue;
 		}
-		if (sq && w > h) crop.left = crop.right = (w - h) / 2;
+		if (const float a = CamAspect(); w > h * a + 1) crop.left = crop.right = (int)lroundf((w - h * a) / 2);
 		{
 			// O corte é guardado como a pessoa vê; com a imagem espelhada, os lados trocam.
 			const float *c = CamCut(k), ew = (float)(w - crop.left - crop.right);
@@ -3825,6 +3881,7 @@ void LockSpot(float x, float y, float w, float h, float s, float &lx, float &ly)
 	bool r = cfg.shape == SHAPE_ROUND || cfg.shape == SHAPE_HEX;
 	lx = r ? x + w * .85f - s / 2 : x + w - s * 1.35f;
 	ly = r ? y + h * .85f - s / 2 : y + h - s * 1.35f;
+	if (cfg.shape >= SHAPE_TALL && cfg.cornK[cfg.shape - SHAPE_TALL][2]) { const float d = cfg.cornN[cfg.shape - SHAPE_TALL][2] * min(w, h) / 250; lx -= d; ly -= d; }
 }
 static void DrawLock(int k, float px)
 {

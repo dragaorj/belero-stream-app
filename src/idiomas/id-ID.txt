@@ -1583,3 +1583,10 @@
 1583|Sekarang pukul {}.
 1584|Kamu sudah live selama {} menit.
 1585|Aku bisa membuat klip, merekam, ganti adegan, menjeda live, mengatur suara, webcam, dan musik, serta memberi tahu jam.
+1586|Potret
+1587|Terpotong
+1588|Ubah sudut
+1589|Sudut
+1590|Klik satu sudut untuk mengubah yang itu saja. Di tengah, semuanya.
+1591|Lurus
+1592|Bulat

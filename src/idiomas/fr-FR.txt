@@ -1583,3 +1583,10 @@
 1583|Il est {}.
 1584|Tu es en direct depuis {} minutes.
 1585|Je peux faire des clips, enregistrer, changer de scène, mettre le live en pause, gérer le son, la webcam et la musique, et donner l’heure.
+1586|Portrait
+1587|Coins coupés
+1588|Modifier les coins
+1589|Coins
+1590|Clique sur un coin pour ne changer que lui. Au milieu, tous.
+1591|Droit
+1592|Rond

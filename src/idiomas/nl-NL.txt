@@ -1583,3 +1583,10 @@
 1583|Het is {}.
 1584|Je bent al {} minuten live.
 1585|Ik kan clips maken, opnemen, van scène wisselen, de stream pauzeren, geluid, webcam en muziek regelen en de tijd zeggen.
+1586|Portret
+1587|Afgesneden
+1588|Hoeken wijzigen
+1589|Hoeken
+1590|Klik op een hoek om alleen die te wijzigen. In het midden alle.
+1591|Recht
+1592|Rond

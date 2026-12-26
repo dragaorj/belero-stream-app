@@ -1583,3 +1583,10 @@
 1583|Je {}.
 1584|Vysíláš už {} minut.
 1585|Umím dělat klipy, nahrávat, měnit scény, pozastavit vysílání, ovládat zvuk, webkameru a hudbu a říct, kolik je hodin.
+1586|Na výšku
+1587|Seříznutá
+1588|Změnit rohy
+1589|Rohy
+1590|Kliknutím na roh změníš jen ten. Uprostřed všechny.
+1591|Rovný
+1592|Kulatý

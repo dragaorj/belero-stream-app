@@ -1583,3 +1583,10 @@
 1583|Az idő {}.
 1584|{} perce vagy élőben.
 1585|Tudok klipet készíteni, felvenni, jelenetet váltani, szüneteltetni az adást, kezelni a hangot, a webkamerát és a zenét, és megmondom az időt.
+1586|Álló
+1587|Levágott
+1588|Sarkok módosítása
+1589|Sarkok
+1590|Kattints egy sarokra, ha csak azt módosítanád. Középen mindet.
+1591|Egyenes
+1592|Kerek

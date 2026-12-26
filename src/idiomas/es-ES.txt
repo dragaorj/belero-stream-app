@@ -1583,3 +1583,10 @@
 1583|Son las {}.
 1584|Llevas {} minutos en directo.
 1585|Puedo hacer clips, grabar, cambiar de escena, pausar el directo, controlar el sonido, la cámara y la música, y decirte la hora.
+1586|Retrato
+1587|Recortada
+1588|Cambiar esquinas
+1589|Esquinas
+1590|Haz clic en una esquina para cambiar solo esa. En el centro, todas.
+1591|Recta
+1592|Redonda

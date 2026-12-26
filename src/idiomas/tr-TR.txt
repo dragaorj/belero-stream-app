@@ -1583,3 +1583,10 @@
 1583|Saat {}.
 1584|{} dakikadır yayındasın.
 1585|Klip alabilir, kayıt yapabilir, sahne değiştirebilir, yayını duraklatabilir, sesi, web kamerasını ve müziği yönetebilir ve saati söyleyebilirim.
+1586|Dikey
+1587|Kesik
+1588|Köşeleri değiştir
+1589|Köşeler
+1590|Yalnızca birini değiştirmek için köşeye tıkla. Ortası hepsini değiştirir.
+1591|Düz
+1592|Yuvarlak

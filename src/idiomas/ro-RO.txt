@@ -1583,3 +1583,10 @@
 1583|Este {}.
 1584|Ești în direct de {} minute.
 1585|Pot să fac clipuri, să înregistrez, să schimb scena, să pun live-ul pe pauză, să mă ocup de sunet, cameră și muzică și să-ți spun ora.
+1586|Portret
+1587|Decupată
+1588|Schimbă colțurile
+1589|Colțuri
+1590|Clic pe un colț ca să-l schimbi doar pe el. La mijloc, toate.
+1591|Drept
+1592|Rotund

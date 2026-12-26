@@ -1583,3 +1583,10 @@
 1583|Sono le {}.
 1584|Sei in diretta da {} minuti.
 1585|Posso fare clip, registrare, cambiare scena, mettere in pausa la live, gestire suono, webcam e musica, e dirti l’ora.
+1586|Ritratto
+1587|Tagliata
+1588|Cambia gli angoli
+1589|Angoli
+1590|Clicca un angolo per cambiare solo quello. Al centro, tutti.
+1591|Retto
+1592|Tondo
