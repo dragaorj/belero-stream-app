@@ -1590,3 +1590,82 @@
 1590|Kliknutím na roh změníš jen ten. Uprostřed všechny.
 1591|Rovný
 1592|Kulatý
+1593|10 min
+1594|3 min
+1595|Sleduje webkameru v jakémkoli tvaru.
+1596|Přidat síť
+1597|Nastavení
+1598|Právě živě
+1599|Zobrazit a skrýt
+1600|Houpání
+1601|Záře
+1602|Padání
+1603|Kometa
+1604|Jak přijde
+1605|Odpočítávání
+1606|Barva písma
+1607|Hlavní barva
+1608|Barvy
+1609|Barvy každého motivu
+1610|Zvětšování
+1611|Vznikla pro to scéna. Vyber ji, až to budeš chtít ukázat.
+1612|Zaostření
+1613|Klouzání
+1614|Psaní
+1615|Vlna
+1616|V jiné scéně
+1617|Dostane vlastní scénu.
+1618|Je ve vysílání. Změň si tu, co chceš.
+1619|Hvězdy
+1620|Pruhy
+1621|Zůstane osm sekund a zmizí do příště.
+1622|Vznášení
+1623|Oheň
+1624|Text pod tím
+1625|Pozadí za písmem
+1626|Otáčení
+1627|Tloušťka
+1628|Za chvíli začínáme
+1629|Tučné písmo
+1630|Jen písmo, bez pozadí.
+1631|Moje barvy
+1632|Rámeček
+1633|Rámeček webkamery
+1634|Rámeček je hotový. Objeví se spolu s webkamerou.
+1635|Rámeček, jméno, sítě a úvodní obrazovka, vše sladěné.
+1636|Rámeček, jméno, sítě a texty
+1637|Ukazuje vždy jednu síť.
+1638|Zobrazit méně písem
+1639|Pohyb
+1640|Jméno na obrazovce
+1641|Jméno, které se objeví
+1642|Tvoje jméno s textem pod ním.
+1643|Díky za sledování
+1644|Vlny
+1645|Další overlaye už budou takové.
+1646|Animovaný overlay
+1647|Overlaye
+1648|Celý balíček
+1649|Balíček je hotový. Kliknutím prvek změníš.
+1650|Bez pohybu
+1651|Blikání
+1652|Hotovo, všechny stejné.
+1653|Pulzování
+1654|Blesk
+1655|Sítě
+1656|Sociální sítě
+1657|Bez odpočítávání
+1658|Bez příchodu
+1659|Stále na obrazovce
+1660|Tvoje overlaye
+1661|Web
+1662|Stoupání
+1663|Motiv
+1664|Animovaný text
+1665|Všechna písma v počítači
+1666|Taktický
+1667|Použít tyto barvy a písma všude
+1668|Nový řádek uděláš pomocí |.
+1669|Rychlost
+1670|1 min
+1671|20 s

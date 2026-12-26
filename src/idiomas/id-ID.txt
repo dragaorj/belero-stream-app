@@ -1590,3 +1590,82 @@
 1590|Klik satu sudut untuk mengubah yang itu saja. Di tengah, semuanya.
 1591|Lurus
 1592|Bulat
+1593|10 mnt
+1594|3 mnt
+1595|Mengikuti webcam, apa pun bentuknya.
+1596|Tambah media sosial
+1597|Pengaturan
+1598|Sedang live
+1599|Muncul dan hilang
+1600|Berayun
+1601|Cahaya
+1602|Jatuh
+1603|Komet
+1604|Cara masuk
+1605|Hitung mundur
+1606|Warna huruf
+1607|Warna utama
+1608|Warna
+1609|Warna tiap tema
+1610|Membesar
+1611|Aku membuat adegan untuknya. Pilih adegan itu saat ingin menampilkannya.
+1612|Menajam
+1613|Meluncur
+1614|Mengetik
+1615|Gelombang
+1616|Di adegan lain
+1617|Masuk ke adegannya sendiri.
+1618|Sudah ada di live. Ubah apa saja di sini.
+1619|Bintang
+1620|Garis tebal
+1621|Tampil delapan detik lalu hilang sampai berikutnya.
+1622|Melayang
+1623|Api
+1624|Kalimat bawah
+1625|Latar di belakang huruf
+1626|Berputar
+1627|Ketebalan
+1628|Segera dimulai
+1629|Huruf tebal
+1630|Hanya huruf, tanpa latar.
+1631|Warnaku
+1632|Bingkai
+1633|Bingkai webcam
+1634|Bingkai siap. Muncul bersama webcam.
+1635|Bingkai, nama, media sosial, dan layar awal, semuanya serasi.
+1636|Bingkai, nama, media sosial, dan teks
+1637|Menampilkan satu per satu.
+1638|Tampilkan lebih sedikit huruf
+1639|Gerakan
+1640|Nama di layar
+1641|Nama yang muncul
+1642|Namamu dengan kalimat di bawahnya.
+1643|Terima kasih sudah menonton
+1644|Ombak
+1645|Overlay berikutnya langsung seperti ini.
+1646|Overlay animasi
+1647|Overlay
+1648|Paket lengkap
+1649|Paket siap. Klik tiap bagian untuk mengubahnya.
+1650|Diam
+1651|Berkedip
+1652|Selesai, semuanya sama.
+1653|Berdenyut
+1654|Petir
+1655|Medsos
+1656|Media sosial
+1657|Tanpa hitung mundur
+1658|Tanpa animasi masuk
+1659|Selalu di layar
+1660|Overlay kamu
+1661|Situs
+1662|Naik
+1663|Tema
+1664|Teks animasi
+1665|Semua huruf di komputer
+1666|Taktis
+1667|Pakai warna dan huruf ini di semua
+1668|Pakai | untuk baris baru.
+1669|Kecepatan
+1670|1 mnt
+1671|20 dtk

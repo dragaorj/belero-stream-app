@@ -250,8 +250,11 @@ static void AccBox()
 	dyeKey = L"cor";
 	if (dragId.empty()) dyePick = PartColor(dyeKey);
 }
+static unsigned arDye;
+static void ArtDyed();
 static void HueDone() // o quadro de cor andou
 {
+	if (hueOf == &arDye) { ArtDyed(); return; }
 	// Cada passo do arraste parte de como o tema estava no começo: passar pelo claro a caminho do escuro não estraga o lado claro.
 	static MyLook seed;
 	static int side;

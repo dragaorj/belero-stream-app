@@ -5,6 +5,11 @@
 using std::max;
 using std::min;
 #include <obs.h>
+#ifdef _WIN32
+#include <objidl.h>
+#endif
+#include <gdiplus.h>
+#include "arte.h"
 #include <util/platform.h>
 #include <graphics/vec2.h>
 #include <graphics/vec4.h>
@@ -16,6 +21,9 @@ uniform texture2d old;
 uniform float t;
 uniform float kind;
 uniform float asp;
+uniform float u;
+uniform float4 c1;
+uniform float4 c2;
 sampler_state S { Filter = Linear; AddressU = Clamp; AddressV = Clamp; };
 struct V { float4 pos : POSITION; float2 uv : TEXCOORD0; };
 V Vs(V i) { V o; o.pos = mul(float4(i.pos.xyz, 1.0), ViewProj); o.uv = i.uv; return o; }
@@ -93,6 +101,92 @@ float4 Block(V i) : TARGET
 	}
 	return float4(c, 1.0);
 }
+float Noi(float2 p)
+{
+	float2 a = floor(p), f = p - a;
+	f = f * f * (3.0 - 2.0 * f);
+	return lerp(lerp(Rnd(a), Rnd(a + float2(1.0, 0.0)), f.x), lerp(Rnd(a + float2(0.0, 1.0)), Rnd(a + float2(1.0, 1.0)), f.x), f.y);
+}
+float Fbm(float2 p) { return Noi(p) * 0.5 + Noi(p * 2.1 + 7.3) * 0.28 + Noi(p * 4.3 + 1.7) * 0.15 + Noi(p * 8.9 + 4.1) * 0.07; }
+// As que usam as cores da pessoa. u é o tempo sem aceleração.
+float4 Tema(V i) : TARGET
+{
+	float2 p = i.uv;
+	float2 q = float2(p.x * asp, p.y);
+	float d = (q.x + (1.0 - p.y) * 0.4) / (asp + 0.4);
+	float e = 0.0014;
+	float3 c = A(p);
+	float3 w = float3(1.0, 1.0, 1.0);
+	if (kind < 16.5) {
+		float f = t * 1.42;
+		c = lerp(c, c1.rgb, smoothstep(-e, e, f - d));
+		c = lerp(c, c1.rgb * 0.16, smoothstep(-e, e, f - 0.09 - d));
+		c = lerp(c, c2.rgb, smoothstep(-e, e, f - 0.18 - d));
+		c = lerp(c, w, smoothstep(-e, e, f - 0.36 - d));
+		c = lerp(c, B(p), smoothstep(-e, e, f - 0.385 - d));
+	} else if (kind < 17.5) {
+		float f = t * 1.3 - 0.15;
+		float k = d - f + 0.006 * sin(p.y * 30.0 + u * 40.0);
+		c = lerp(B(p + float2(0.02 * exp(-abs(k) * 20.0), 0.0)), c, smoothstep(-e, e, k));
+		c = lerp(c, c1.rgb, clamp(exp(-abs(k) * 26.0) * 0.8, 0.0, 1.0));
+		c = lerp(c, w, clamp(exp(-abs(k) * 420.0) * 1.6, 0.0, 1.0));
+		float k2 = k + 0.055;
+		c = lerp(c, c2.rgb, clamp(exp(-abs(k2) * 260.0) * 1.3 + exp(-abs(k2) * 45.0) * 0.5, 0.0, 1.0));
+	} else if (kind < 18.5) {
+		float n = Fbm(q * 3.6) * 0.62 + (1.0 - p.y) * 0.38;
+		float k = (t * 1.12 - 0.03) - n;
+		float3 a = c * (1.0 - 0.85 * smoothstep(-0.16, -0.02, k));
+		float h = smoothstep(-0.06, -0.012, k) * (1.0 - smoothstep(-0.004, 0.05, k));
+		c = lerp(a, B(p), smoothstep(-0.004, 0.004, k));
+		float3 g = lerp(c2.rgb, lerp(c1.rgb, w, 0.25), smoothstep(0.35, 1.0, h));
+		c = lerp(c, g, clamp(h * 1.25, 0.0, 1.0));
+		c += c2.rgb * exp(-abs(k) * 16.0) * 0.35 * (1.0 - smoothstep(0.85, 1.0, u)) * smoothstep(0.0, 0.1, u);
+	} else if (kind < 19.5) {
+		float s = floor(u * 26.0);
+		float z = 0.5 + (Noi(float2(p.y * 4.0, 2.0)) - 0.5) * 0.16 + (Noi(float2(p.y * 17.0, 5.0)) - 0.5) * 0.05 + (Noi(float2(p.y * 48.0, s)) - 0.5) * 0.02;
+		float o = smoothstep(0.26, 1.0, u);
+		o = o * o * 0.66;
+		float k = abs(p.x - z) - o;
+		float side = p.x < z ? 1.0 : -1.0;
+		c = lerp(B(p), A(p + float2(side * o * 0.5, 0.0)), smoothstep(-e, e, k));
+		float down = smoothstep(0.0, 0.05, clamp(u / 0.2, 0.0, 1.0) * 1.05 - p.y);
+		float on = down * (1.0 - smoothstep(0.8, 1.0, u));
+		c = lerp(c, c2.rgb, clamp(exp(-abs(k) * 22.0) * 0.75 * on, 0.0, 1.0));
+		c = lerp(c, lerp(c1.rgb, w, 0.7), clamp(exp(-abs(k) * 230.0) * 1.8 * on, 0.0, 1.0));
+		c = lerp(c, lerp(c1.rgb, w, 0.8), 0.75 * smoothstep(0.17, 0.22, u) * (1.0 - smoothstep(0.22, 0.42, u)));
+	} else if (kind < 20.5) {
+		float y = 1.0 - p.y;
+		float f = t * 1.62 - 0.08;
+		float amp = 0.05 * (1.0 - 0.5 * t);
+		float a1 = f + amp * sin(q.x * 3.6 + u * 9.0) - y;
+		float a2 = f - 0.14 + amp * sin(q.x * 4.3 - u * 8.0 + 1.3) - y;
+		float a3 = f - 0.28 + amp * sin(q.x * 3.1 + u * 7.0 + 2.6) - y;
+		float a4 = f - 0.42 + amp * sin(q.x * 3.9 - u * 9.0 + 4.0) - y;
+		c = lerp(c, c1.rgb, smoothstep(-e, e, a1));
+		c = lerp(c, lerp(c1.rgb, c2.rgb, 0.5), smoothstep(-e, e, a2));
+		c = lerp(c, c2.rgb, smoothstep(-e, e, a3));
+		c = lerp(c, w, 0.8 * smoothstep(0.012, 0.0, abs(a4)));
+		c = lerp(c, B(p), smoothstep(-e, e, a4));
+	} else {
+		float a = clamp(u / 0.3, 0.0, 1.0);
+		a = 1.0 - (1.0 - a) * (1.0 - a) * (1.0 - a);
+		float b = clamp((u - 0.7) / 0.3, 0.0, 1.0);
+		b = b * b * b;
+		float f = a * 1.3 - 0.02;
+		float g = b * 1.3 - 0.02;
+		float l = 0.5 + 0.5 * sin(d * 7.0 - u * 6.0);
+		float3 m = lerp(c1.rgb, c2.rgb, d) * (0.10 + 0.13 * l);
+		m += c1.rgb * 0.10 * step(0.93, frac(d * 9.0 + u * 0.8)) + c2.rgb * 0.10 * step(0.95, frac(d * 5.0 - u * 0.6));
+		c = lerp(c, c1.rgb, smoothstep(-e, e, f - d));
+		c = lerp(c, c2.rgb, smoothstep(-e, e, f - 0.10 - d));
+		c = lerp(c, m, smoothstep(-e, e, f - 0.2 - d));
+		c = lerp(c, c2.rgb, smoothstep(-e, e, g - d));
+		c = lerp(c, c1.rgb, smoothstep(-e, e, g - 0.10 - d));
+		c = lerp(c, B(p), smoothstep(-e, e, g - 0.2 - d));
+	}
+	return float4(clamp(c, 0.0, 1.0), 1.0);
+}
+technique TTema { pass { vertex_shader = Vs(i); pixel_shader = Tema(i); } }
 technique TSimple { pass { vertex_shader = Vs(i); pixel_shader = Simple(i); } }
 technique TSlide { pass { vertex_shader = Vs(i); pixel_shader = Slide(i); } }
 technique TShape { pass { vertex_shader = Vs(i); pixel_shader = Shape(i); } }
@@ -109,6 +203,28 @@ struct Troca {
 	bool fresh = false;
 };
 static Troca *on[2];
+// As cores e o nome das transições com tema, prontos antes da troca.
+static std::wstring nomeDe;
+static ArteP *nomeP;
+static unsigned corDe[2] = {0xC0FF2C, 0x7A3CFF};
+static void TemaPronto()
+{
+	if (cfg.trans >= TROCA_TEMA && cfg.transArte.empty()) {
+		// Veio de um ajuste antigo ou copiado, sem passar pela página: começa com o nome da pessoa.
+		Arte a;
+		a.k = AK_TEXTO; a.e = 0; a.font = L"Montserrat"; a.in = 3; a.vel = 60; a.c[0] = 0xC0FF2C; a.c[1] = 0x7A3CFF; a.c[2] = 0xFFFFFF;
+		a.text = cfg.me.empty() ? L"Belero Stream" : cfg.me;
+		cfg.transArte = ArteTexto(a);
+	}
+	if (cfg.trans < TROCA_TEMA || (cfg.transArte == nomeDe && nomeP)) return;
+	const Arte a = ArteLe(cfg.transArte);
+	ArteP *n = ArteNova(cfg.transArte), *old;
+	obs_enter_graphics();
+	old = nomeP; nomeP = n; nomeDe = cfg.transArte;
+	corDe[0] = a.c[0]; corDe[1] = a.c[1];
+	obs_leave_graphics();
+	if (old) ArteFim(old);
+}
 
 static void Shot(gs_texrender_t *to, obs_source_t *s, int w, int h)
 {
@@ -130,6 +246,7 @@ static void Shot(gs_texrender_t *to, obs_source_t *s, int w, int h)
 void SceneFade()
 {
 	if (cfg.trans <= 0 || cfg.trans >= TROCA_N) return;
+	TemaPronto();
 	obs_enter_graphics();
 	for (Troca *f : on) {
 		if (!f || !f->fx) continue;
@@ -160,6 +277,7 @@ static void Render(void *p, gs_effect_t *)
 	gs_texture_t *b = gs_texrender_get_texture(f->cur);
 	if (!b) { obs_source_skip_video_filter(f->self); return; }
 	float x = min(1.f, (now - f->from) / (float)f->len);
+	const float raw = x;
 	x = x < .5f ? 4 * x * x * x : 1 - (float)pow(-2 * x + 2, 3) / 2;
 	auto par = [&](const char *n) { return gs_effect_get_param_by_name(f->fx, n); };
 	gs_effect_set_texture(par("image"), b);
@@ -167,9 +285,21 @@ static void Render(void *p, gs_effect_t *)
 	gs_effect_set_float(par("t"), x);
 	gs_effect_set_float(par("kind"), (float)f->kind);
 	gs_effect_set_float(par("asp"), w / (float)h);
+	gs_effect_set_float(par("u"), raw);
+	for (int q = 0; q < 2; q++) { vec4 c; vec4_set(&c, (corDe[q] >> 16 & 255) / 255.f, (corDe[q] >> 8 & 255) / 255.f, (corDe[q] & 255) / 255.f, 1); gs_effect_set_vec4(par(q ? "c2" : "c1"), &c); }
 	const int k = f->kind;
-	const char *tech = k <= 3 ? "TSimple" : k <= 8 ? "TSlide" : k == 11 ? "TSoft" : k == 12 || k == 15 ? "TBlock" : "TShape";
+	const char *tech = k >= TROCA_TEMA ? "TTema" : k <= 3 ? "TSimple" : k <= 8 ? "TSlide" : k == 11 ? "TSoft" : k == 12 || k == 15 ? "TBlock" : "TShape";
 	while (gs_effect_loop(f->fx, tech)) gs_draw_sprite(b, 0, w, h);
+	if (k != TROCA_NOME || !nomeP || raw < .16f || raw > .97f) return;
+	// O nome entra com a cor cobrindo a tela e vai embora junto com ela.
+	float nw, nh, go = max(0.f, (raw - .7f) / .3f);
+	ArteTamanho(nomeP, nw, nh);
+	const float s = min(w * .78f / nw, h * .42f / nh);
+	go = go * go * go * 1.3f * w;
+	gs_matrix_push();
+	gs_matrix_translate3f((w - nw * s) / 2 + go, (h - nh * s) / 2, 0);
+	ArteDesenha(nomeP, nw * s, nh * s, 1, (raw - .16f) * f->len / 1e9 * 1.4);
+	gs_matrix_pop();
 }
 void TrocaAdd(int k, obs_source_t *scene)
 {

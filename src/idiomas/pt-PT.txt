@@ -1590,3 +1590,82 @@
 1590|Clique num canto para mudar só esse. No meio, muda todos.
 1591|Reto
 1592|Redondo
+1593|10 min
+1594|3 min
+1595|Acompanha a webcam, no formato que ela tiver.
+1596|Adicionar rede
+1597|Ajustes
+1598|Em direto agora
+1599|Aparecer e sumir
+1600|A balançar
+1601|Brilho
+1602|A cair
+1603|Cometa
+1604|Como entra
+1605|Contagem regressiva
+1606|Cor das letras
+1607|Cor principal
+1608|Cores
+1609|Cores de cada tema
+1610|A crescer
+1611|Criei uma cena com ela. Escolha essa cena na hora de mostrar.
+1612|A focar
+1613|A deslizar
+1614|A escrever
+1615|Em onda
+1616|Em outra cena
+1617|Entra numa cena só dela.
+1618|Já está na live. Mude o que quiser aqui.
+1619|Estrelas
+1620|Faixas
+1621|Fica oito segundos e some até a próxima vez.
+1622|A flutuar
+1623|Fogo
+1624|Frase de baixo
+1625|Fundo atrás das letras
+1626|A rodar
+1627|Grossura
+1628|Vai começar
+1629|Letra grossa
+1630|Letras soltas, sem fundo.
+1631|Minhas cores
+1632|Moldura
+1633|Moldura da webcam
+1634|Moldura pronta. Ela aparece junto com a webcam.
+1635|Moldura, nome, redes e ecrã de início, tudo combinando.
+1636|Moldura, nome, redes e textos
+1637|Mostra uma rede de cada vez.
+1638|Mostrar menos letras
+1639|Movimento
+1640|Nome no ecrã
+1641|Nome que aparece
+1642|O seu nome com uma frase embaixo.
+1643|Obrigado por ver
+1644|Ondas
+1645|Os próximos overlays já nascem assim.
+1646|Overlay animado
+1647|Overlays
+1648|Pacote completo
+1649|Pacote pronto. Clique em cada peça para mudar.
+1650|Parado
+1651|A piscar
+1652|Pronto, todos iguais.
+1653|A pulsar
+1654|Raio
+1655|Redes
+1656|Redes sociais
+1657|Sem contagem
+1658|Sem entrada
+1659|Sempre no ecrã
+1660|Seus overlays
+1661|Site
+1662|A subir
+1663|Tema
+1664|Texto animado
+1665|Todas as letras do computador
+1666|Tático
+1667|Usar estas cores e letras em todos
+1668|Use | para pular de linha.
+1669|Velocidade
+1670|1 min
+1671|20 s

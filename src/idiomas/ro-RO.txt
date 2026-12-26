@@ -1590,3 +1590,82 @@
 1590|Clic pe un colț ca să-l schimbi doar pe el. La mijloc, toate.
 1591|Drept
 1592|Rotund
+1593|10 min
+1594|3 min
+1595|Urmează camera web, indiferent de formă.
+1596|Adaugă rețea
+1597|Setări
+1598|Acum în direct
+1599|Apare și dispare
+1600|Legănare
+1601|Strălucire
+1602|Cădere
+1603|Cometă
+1604|Cum intră
+1605|Numărătoare inversă
+1606|Culoarea literelor
+1607|Culoarea principală
+1608|Culori
+1609|Culorile fiecărei teme
+1610|Creștere
+1611|Am făcut o scenă pentru el. Alege scena când vrei să-l arăți.
+1612|Clarificare
+1613|Alunecare
+1614|Scriere
+1615|Val
+1616|În altă scenă
+1617|Intră în scena lui.
+1618|Este în live. Schimbă aici ce vrei.
+1619|Stele
+1620|Benzi
+1621|Stă opt secunde și dispare până data viitoare.
+1622|Plutire
+1623|Foc
+1624|Textul de jos
+1625|Fundal în spatele literelor
+1626|Rotire
+1627|Grosime
+1628|Începem imediat
+1629|Litere groase
+1630|Doar litere, fără fundal.
+1631|Culorile mele
+1632|Ramă
+1633|Rama camerei web
+1634|Rama e gata. Apare împreună cu camera web.
+1635|Ramă, nume, rețele și ecran de început, toate asortate.
+1636|Ramă, nume, rețele și texte
+1637|Arată câte o rețea pe rând.
+1638|Arată mai puține fonturi
+1639|Mișcare
+1640|Nume pe ecran
+1641|Numele care apare
+1642|Numele tău cu un text dedesubt.
+1643|Mulțumim că ai urmărit
+1644|Valuri
+1645|Următoarele overlay-uri vor începe așa.
+1646|Overlay animat
+1647|Overlay-uri
+1648|Pachet complet
+1649|Pachet gata. Apasă pe un element ca să-l schimbi.
+1650|Nemișcat
+1651|Clipire
+1652|Gata, toate la fel.
+1653|Pulsare
+1654|Fulger
+1655|Rețele
+1656|Rețele sociale
+1657|Fără numărătoare
+1658|Fără intrare
+1659|Mereu pe ecran
+1660|Overlay-urile tale
+1661|Site
+1662|Urcare
+1663|Temă
+1664|Text animat
+1665|Toate fonturile din computer
+1666|Tactic
+1667|Folosește culorile și fonturile la toate
+1668|Folosește | pentru rând nou.
+1669|Viteză
+1670|1 min
+1671|20 s

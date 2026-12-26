@@ -9,7 +9,7 @@
 #include <vector>
 namespace Gdiplus { class GraphicsPath; class RectF; }
 
-enum { WM_ENGINE = WM_APP + 1, WM_CHAT = WM_APP + 2, WM_VOICE = WM_APP + 3, WM_TRAY = WM_APP + 4, WM_BALL = WM_APP + 5, WM_TWITCH = WM_APP + 14, WM_GUEST = WM_APP + 15, WM_SIMONE = WM_APP + 16 };
+enum { WM_ENGINE = WM_APP + 1, WM_CHAT = WM_APP + 2, WM_VOICE = WM_APP + 3, WM_TRAY = WM_APP + 4, WM_BALL = WM_APP + 5, WM_TWITCH = WM_APP + 14, WM_GUEST = WM_APP + 15, WM_SIMONE = WM_APP + 16, WM_ARTE = WM_APP + 17 };
 enum { P_TWITCH, P_YOUTUBE, P_KICK, P_TIKTOK, P_INSTA, P_FACE, P_KWAI, P_X, P_LINKED, P_OTHER, P_COUNT, O_REC = P_COUNT, O_CLIP, O_RECV, O_CLIPV, O_MARK, O_MARKV, O_COUNT }; // V: a mesma coisa, em pé
 enum { EV_START = 1, EV_STOP, EV_RECONNECT, EV_BACK, EV_SAVED };
 enum { ST_OFF, ST_CONNECTING, ST_ON, ST_RECONNECTING };
@@ -17,7 +17,7 @@ enum { SHAPE_ROUND, SHAPE_SOFT, SHAPE_SQUARE, SHAPE_PLAY, SHAPE_TV, SHAPE_HEX, S
 #include "frases.h"
 
 // O que a pessoa adiciona na cena, além das peças prontas.
-enum { IT_WEB, IT_IMAGE, IT_VIDEO, IT_TEXT, IT_WIN, IT_MON, IT_CAM, IT_GAME, IT_SLIDES, IT_COLOR, IT_VIS, IT_MUSIC = IT_VIS, IT_MICX, IT_APPSND, IT_OUT, IT_PLUG, IT_NOW, IT_FOLLOW, IT_COUNT };
+enum { IT_WEB, IT_IMAGE, IT_VIDEO, IT_TEXT, IT_WIN, IT_MON, IT_CAM, IT_GAME, IT_SLIDES, IT_COLOR, IT_VIS, IT_MUSIC = IT_VIS, IT_MICX, IT_APPSND, IT_OUT, IT_PLUG, IT_NOW, IT_FOLLOW, IT_ART, IT_COUNT };
 inline bool SndOnly(int type) { return type >= IT_MUSIC && type < IT_PLUG; } // só som, sem imagem
 // Ajustes de uma entrada de som. ch: 0 as duas, 1 só a entrada 1, 2 só a 2, 3 tudo junto em mono.
 struct SndOpt { int ch = 0, late = 0, pan = 50, amp = 0, kind = 0, voz = 0; bool hear = false; }; // late em ms; amp e voz: efeito; kind: 1 instrumento
@@ -150,6 +150,8 @@ struct Cfg {
 	std::wstring recDir;
 	// Modo um monitor: o que aparece quando o app é minimizado.
 	bool one = false, oneCam = true, oneMini = true, oneHide = false, oneUse = true;
+	std::wstring transArte; // as cores, a letra e o nome das transições com tema
+	std::wstring arte; // overlays: o nome, as redes e as cores que a pessoa usou por último
 	std::wstring me; // o nome da pessoa no perfil; vazio usa o da Twitch. A foto é o perfil.png da pasta do app
 	int layV = 2; // a versão da arrumação da home
 	std::vector<std::pair<std::wstring, std::wstring>> monName; // o nome que a pessoa deu para cada tela, pelo id dela
@@ -323,6 +325,8 @@ inline bool ElFixed(int e, int k = -1)
 	return false;
 }
 extern std::atomic<int> selEl;
+extern bool itemAway; // a próxima peça nasce fora da cena aberta
+bool ElStuck(int e); // moldura animada e tela cheia: o lugar é sempre o mesmo
 // Plugins do OBS instalados no PC.
 struct PlugInfo { std::wstring name; bool on; };
 std::vector<PlugInfo> Plugs();
@@ -524,7 +528,7 @@ bool Backdrop(HWND h, bool on, float blur);
 bool BackdropPaint(const void *bits, int w, int h, RECT r);
 bool BackdropOn();
 // Transições e webcam inteira (troca.cpp).
-enum { TROCA_N = 16 };
+enum { TROCA_TEMA = 16, TROCA_NOME = 21, TROCA_N = 22 }; // de TEMA em diante, com as cores da pessoa
 struct obs_source;
 // Toca um vídeo por cima da live (intro) ou um som, uma vez só. Tocando de novo, para.
 bool PlayMedia(const std::wstring &file, bool intro);

@@ -1590,3 +1590,82 @@
 1590|Bấm vào một góc để chỉ đổi góc đó. Bấm giữa để đổi tất cả.
 1591|Vuông
 1592|Tròn
+1593|10 phút
+1594|3 phút
+1595|Đi theo webcam, dù webcam có hình dạng nào.
+1596|Thêm mạng xã hội
+1597|Tùy chỉnh
+1598|Đang trực tiếp
+1599|Hiện rồi ẩn
+1600|Đung đưa
+1601|Độ sáng
+1602|Rơi xuống
+1603|Sao chổi
+1604|Cách xuất hiện
+1605|Đếm ngược
+1606|Màu chữ
+1607|Màu chính
+1608|Màu sắc
+1609|Màu của từng chủ đề
+1610|Lớn dần
+1611|Đã tạo một cảnh riêng. Hãy chọn cảnh đó khi muốn hiện.
+1612|Rõ dần
+1613|Trượt vào
+1614|Gõ chữ
+1615|Gợn sóng
+1616|Ở cảnh khác
+1617|Nằm trong một cảnh riêng.
+1618|Đã lên live. Hãy đổi mọi thứ bạn muốn ở đây.
+1619|Ngôi sao
+1620|Dải màu
+1621|Hiện tám giây rồi ẩn đến lần sau.
+1622|Bồng bềnh
+1623|Lửa
+1624|Dòng bên dưới
+1625|Nền sau chữ
+1626|Xoay
+1627|Độ dày
+1628|Sắp bắt đầu
+1629|Chữ đậm
+1630|Chỉ có chữ, không nền.
+1631|Màu của tôi
+1632|Khung
+1633|Khung webcam
+1634|Khung đã xong. Khung hiện cùng webcam.
+1635|Khung, tên, mạng xã hội và màn hình mở đầu, tất cả hợp nhau.
+1636|Khung, tên, mạng xã hội và chữ
+1637|Hiện từng mạng một.
+1638|Hiện ít phông chữ hơn
+1639|Chuyển động
+1640|Tên trên màn hình
+1641|Tên sẽ hiện
+1642|Tên của bạn với một dòng bên dưới.
+1643|Cảm ơn đã xem
+1644|Sóng
+1645|Các overlay sau sẽ như thế này.
+1646|Overlay động
+1647|Overlay
+1648|Trọn bộ
+1649|Trọn bộ đã xong. Nhấp vào từng phần để đổi.
+1650|Đứng yên
+1651|Nhấp nháy
+1652|Xong, tất cả giống nhau.
+1653|Nhịp đập
+1654|Tia sét
+1655|Mạng
+1656|Mạng xã hội
+1657|Không đếm ngược
+1658|Không hiệu ứng vào
+1659|Luôn trên màn hình
+1660|Overlay của bạn
+1661|Trang web
+1662|Bay lên
+1663|Chủ đề
+1664|Chữ động
+1665|Mọi phông chữ trên máy
+1666|Chiến thuật
+1667|Dùng màu và chữ này cho tất cả
+1668|Dùng | để xuống dòng.
+1669|Tốc độ
+1670|1 phút
+1671|20 giây

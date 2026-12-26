@@ -1590,3 +1590,82 @@
 1590|Yalnızca birini değiştirmek için köşeye tıkla. Ortası hepsini değiştirir.
 1591|Düz
 1592|Yuvarlak
+1593|10 dk
+1594|3 dk
+1595|Web kamerasını, şekli ne olursa olsun takip eder.
+1596|Ağ ekle
+1597|Ayarlar
+1598|Şimdi yayında
+1599|Görün ve kaybol
+1600|Sallanma
+1601|Parlaklık
+1602|Düşme
+1603|Kuyruklu yıldız
+1604|Nasıl girer
+1605|Geri sayım
+1606|Yazı rengi
+1607|Ana renk
+1608|Renkler
+1609|Her temanın renkleri
+1610|Büyüme
+1611|Bunun için bir sahne oluşturdum. Göstermek istediğinde o sahneyi seç.
+1612|Netleşme
+1613|Kayma
+1614|Yazılma
+1615|Dalga
+1616|Başka sahnede
+1617|Kendi sahnesine girer.
+1618|Yayına eklendi. Burada istediğini değiştir.
+1619|Yıldızlar
+1620|Şeritler
+1621|Sekiz saniye kalır, sonraki sefere kadar kaybolur.
+1622|Süzülme
+1623|Ateş
+1624|Alttaki yazı
+1625|Yazının arkasında zemin
+1626|Dönme
+1627|Kalınlık
+1628|Birazdan başlıyoruz
+1629|Kalın yazı
+1630|Sadece yazı, zeminsiz.
+1631|Renklerim
+1632|Çerçeve
+1633|Web kamerası çerçevesi
+1634|Çerçeve hazır. Web kamerasıyla birlikte görünür.
+1635|Çerçeve, ad, ağlar ve başlangıç ekranı, hepsi uyumlu.
+1636|Çerçeve, ad, ağlar ve yazılar
+1637|Her seferinde bir ağ gösterir.
+1638|Daha az yazı tipi göster
+1639|Hareket
+1640|Ekranda ad
+1641|Görünecek ad
+1642|Adın ve altında bir yazı.
+1643|İzlediğin için teşekkürler
+1644|Dalgalar
+1645|Sonraki katmanlar böyle başlayacak.
+1646|Hareketli katman
+1647|Katmanlar
+1648|Tam paket
+1649|Paket hazır. Değiştirmek için parçaya tıkla.
+1650|Sabit
+1651|Yanıp sönme
+1652|Tamam, hepsi aynı.
+1653|Nabız
+1654|Şimşek
+1655|Ağlar
+1656|Sosyal ağlar
+1657|Geri sayım yok
+1658|Giriş yok
+1659|Hep ekranda
+1660|Katmanların
+1661|Site
+1662|Yükselme
+1663|Tema
+1664|Hareketli yazı
+1665|Bilgisayardaki tüm yazı tipleri
+1666|Taktik
+1667|Bu renk ve yazıları hepsinde kullan
+1668|Yeni satır için | kullan.
+1669|Hız
+1670|1 dk
+1671|20 sn

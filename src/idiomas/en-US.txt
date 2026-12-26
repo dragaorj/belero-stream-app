@@ -1590,3 +1590,82 @@
 1590|Click a corner to change only that one. Click the middle for all.
 1591|Square
 1592|Round
+1593|10 min
+1594|3 min
+1595|Follows the webcam, in whatever shape it has.
+1596|Add network
+1597|Settings
+1598|Live now
+1599|Show and hide
+1600|Swinging
+1601|Glow
+1602|Falling
+1603|Comet
+1604|How it enters
+1605|Countdown
+1606|Text color
+1607|Main color
+1608|Colors
+1609|Each theme's colors
+1610|Growing
+1611|I made a scene for it. Pick that scene when you want to show it.
+1612|Coming into focus
+1613|Sliding
+1614|Typing
+1615|Wave
+1616|In another scene
+1617|Goes into its own scene.
+1618|It's on the stream. Change anything you like here.
+1619|Stars
+1620|Bands
+1621|Stays for eight seconds and hides until next time.
+1622|Floating
+1623|Fire
+1624|Line below
+1625|Background behind the text
+1626|Spinning
+1627|Thickness
+1628|Starting soon
+1629|Bold text
+1630|Loose text, no background.
+1631|My colors
+1632|Frame
+1633|Webcam frame
+1634|Frame ready. It shows up together with the webcam.
+1635|Frame, name, socials and starting screen, all matching.
+1636|Frame, name, socials and text
+1637|Shows one network at a time.
+1638|Show fewer fonts
+1639|Motion
+1640|Name on screen
+1641|Name that appears
+1642|Your name with a line below it.
+1643|Thanks for watching
+1644|Waves
+1645|Your next overlays will start like this.
+1646|Animated overlay
+1647|Overlays
+1648|Full pack
+1649|Pack ready. Click each piece to change it.
+1650|Still
+1651|Blinking
+1652|Done, they all match.
+1653|Pulsing
+1654|Lightning
+1655|Socials
+1656|Social media
+1657|No countdown
+1658|No entrance
+1659|Always on screen
+1660|Your overlays
+1661|Website
+1662|Rising
+1663|Theme
+1664|Animated text
+1665|All fonts on this computer
+1666|Tactical
+1667|Use these colors and fonts on all
+1668|Use | to start a new line.
+1669|Speed
+1670|1 min
+1671|20 s

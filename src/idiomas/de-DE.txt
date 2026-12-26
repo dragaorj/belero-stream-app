@@ -1590,3 +1590,82 @@
 1590|Klick auf eine Ecke ändert nur diese. In der Mitte alle.
 1591|Gerade
 1592|Rund
+1593|10 Min.
+1594|3 Min.
+1595|Folgt der Webcam, egal welche Form sie hat.
+1596|Netzwerk hinzufügen
+1597|Einstellungen
+1598|Jetzt live
+1599|Ein- und ausblenden
+1600|Schaukeln
+1601|Leuchten
+1602|Fallen
+1603|Komet
+1604|Auftritt
+1605|Countdown
+1606|Textfarbe
+1607|Hauptfarbe
+1608|Farben
+1609|Farben des Themas
+1610|Wachsen
+1611|Dafür gibt es jetzt eine Szene. Wähle sie, wenn du es zeigen willst.
+1612|Scharfstellen
+1613|Gleiten
+1614|Tippen
+1615|Welle
+1616|In anderer Szene
+1617|Kommt in eine eigene Szene.
+1618|Ist im Stream. Ändere hier, was du willst.
+1619|Sterne
+1620|Streifen
+1621|Bleibt acht Sekunden und verschwindet bis zum nächsten Mal.
+1622|Schweben
+1623|Feuer
+1624|Zeile darunter
+1625|Hintergrund hinter dem Text
+1626|Drehen
+1627|Stärke
+1628|Gleich geht's los
+1629|Fette Schrift
+1630|Nur Text, ohne Hintergrund.
+1631|Meine Farben
+1632|Rahmen
+1633|Webcam-Rahmen
+1634|Rahmen fertig. Er erscheint zusammen mit der Webcam.
+1635|Rahmen, Name, Netzwerke und Startbild, alles passend.
+1636|Rahmen, Name, Netzwerke und Texte
+1637|Zeigt ein Netzwerk nach dem anderen.
+1638|Weniger Schriften zeigen
+1639|Bewegung
+1640|Name im Bild
+1641|Name, der erscheint
+1642|Dein Name mit einer Zeile darunter.
+1643|Danke fürs Zuschauen
+1644|Wellen
+1645|Deine nächsten Overlays starten so.
+1646|Animiertes Overlay
+1647|Overlays
+1648|Komplettpaket
+1649|Paket fertig. Zum Ändern anklicken.
+1650|Still
+1651|Blinken
+1652|Fertig, alle gleich.
+1653|Pulsieren
+1654|Blitz
+1655|Netzwerke
+1656|Soziale Netzwerke
+1657|Kein Countdown
+1658|Kein Auftritt
+1659|Immer sichtbar
+1660|Deine Overlays
+1661|Website
+1662|Aufsteigen
+1663|Thema
+1664|Animierter Text
+1665|Alle Schriften des Computers
+1666|Taktisch
+1667|Farben und Schrift für alle nutzen
+1668|Mit | beginnst du eine neue Zeile.
+1669|Tempo
+1670|1 Min.
+1671|20 Sek.

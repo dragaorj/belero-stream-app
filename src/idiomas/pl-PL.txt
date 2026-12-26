@@ -1590,3 +1590,82 @@
 1590|Kliknij róg, aby zmienić tylko ten. Środek zmienia wszystkie.
 1591|Prosty
 1592|Okrągły
+1593|10 min
+1594|3 min
+1595|Podąża za kamerą, niezależnie od jej kształtu.
+1596|Dodaj sieć
+1597|Ustawienia
+1598|Teraz na żywo
+1599|Pokazuj i ukrywaj
+1600|Kołysanie
+1601|Poświata
+1602|Spadanie
+1603|Kometa
+1604|Jak wchodzi
+1605|Odliczanie
+1606|Kolor liter
+1607|Kolor główny
+1608|Kolory
+1609|Kolory każdego motywu
+1610|Rośnięcie
+1611|Powstała osobna scena. Wybierz ją, gdy zechcesz to pokazać.
+1612|Wyostrzanie
+1613|Przesuwanie
+1614|Pisanie
+1615|Fala
+1616|W innej scenie
+1617|Trafia do własnej sceny.
+1618|Jest na transmisji. Zmień tu, co chcesz.
+1619|Gwiazdy
+1620|Pasy
+1621|Widać osiem sekund, potem znika do następnego razu.
+1622|Unoszenie
+1623|Ogień
+1624|Tekst pod spodem
+1625|Tło za literami
+1626|Obracanie
+1627|Grubość
+1628|Zaraz zaczynamy
+1629|Gruba czcionka
+1630|Same litery, bez tła.
+1631|Moje kolory
+1632|Ramka
+1633|Ramka kamery
+1634|Ramka gotowa. Pojawia się razem z kamerą.
+1635|Ramka, nazwa, sieci i ekran startowy, wszystko pasuje.
+1636|Ramka, nazwa, sieci i teksty
+1637|Pokazuje jedną sieć naraz.
+1638|Pokaż mniej czcionek
+1639|Ruch
+1640|Nazwa na ekranie
+1641|Nazwa, która się pojawia
+1642|Twoja nazwa z tekstem pod spodem.
+1643|Dzięki za oglądanie
+1644|Fale
+1645|Kolejne nakładki od razu będą takie.
+1646|Animowana nakładka
+1647|Nakładki
+1648|Pełny pakiet
+1649|Pakiet gotowy. Kliknij element, aby go zmienić.
+1650|Bez ruchu
+1651|Miganie
+1652|Gotowe, wszystkie takie same.
+1653|Pulsowanie
+1654|Błyskawica
+1655|Sieci
+1656|Media społecznościowe
+1657|Bez odliczania
+1658|Bez wejścia
+1659|Zawsze na ekranie
+1660|Twoje nakładki
+1661|Strona
+1662|Wznoszenie
+1663|Motyw
+1664|Animowany tekst
+1665|Wszystkie czcionki komputera
+1666|Taktyczny
+1667|Użyj tych kolorów i czcionek wszędzie
+1668|Użyj |, aby zacząć nowy wiersz.
+1669|Prędkość
+1670|1 min
+1671|20 s

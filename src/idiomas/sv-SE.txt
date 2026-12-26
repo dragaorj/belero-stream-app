@@ -1590,3 +1590,82 @@
 1590|Klicka på ett hörn för att bara ändra det. I mitten ändras alla.
 1591|Rakt
 1592|Runt
+1593|10 min
+1594|3 min
+1595|Följer webbkameran, vilken form den än har.
+1596|Lägg till nätverk
+1597|Inställningar
+1598|Live nu
+1599|Visa och dölj
+1600|Gungar
+1601|Glöd
+1602|Faller
+1603|Komet
+1604|Hur den kommer in
+1605|Nedräkning
+1606|Textfärg
+1607|Huvudfärg
+1608|Färger
+1609|Varje temas färger
+1610|Växer
+1611|Jag skapade en scen för den. Välj scenen när du vill visa den.
+1612|Skärpa in
+1613|Glider
+1614|Skrivs
+1615|Våg
+1616|I en annan scen
+1617|Får en egen scen.
+1618|Den syns i sändningen. Ändra vad du vill här.
+1619|Stjärnor
+1620|Band
+1621|Syns i åtta sekunder och göms till nästa gång.
+1622|Svävar
+1623|Eld
+1624|Rad under
+1625|Bakgrund bakom texten
+1626|Snurrar
+1627|Tjocklek
+1628|Vi börjar snart
+1629|Fet text
+1630|Bara text, utan bakgrund.
+1631|Mina färger
+1632|Ram
+1633|Webbkamerans ram
+1634|Ramen är klar. Den syns tillsammans med webbkameran.
+1635|Ram, namn, sociala medier och startskärm, allt matchar.
+1636|Ram, namn, sociala medier och text
+1637|Visar ett nätverk i taget.
+1638|Visa färre typsnitt
+1639|Rörelse
+1640|Namn på skärmen
+1641|Namn som visas
+1642|Ditt namn med en rad under.
+1643|Tack för att du tittade
+1644|Vågor
+1645|Dina nästa overlays börjar så här.
+1646|Animerad overlay
+1647|Overlays
+1648|Komplett paket
+1649|Paketet är klart. Klicka på en del för att ändra.
+1650|Stilla
+1651|Blinkar
+1652|Klart, alla är lika.
+1653|Pulserar
+1654|Blixt
+1655|Nätverk
+1656|Sociala medier
+1657|Ingen nedräkning
+1658|Ingen entré
+1659|Alltid på skärmen
+1660|Dina overlays
+1661|Webbplats
+1662|Stiger
+1663|Tema
+1664|Animerad text
+1665|Alla typsnitt på datorn
+1666|Taktisk
+1667|Använd färgerna och typsnittet på alla
+1668|Använd | för ny rad.
+1669|Hastighet
+1670|1 min
+1671|20 s

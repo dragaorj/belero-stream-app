@@ -1590,3 +1590,82 @@
 1590|Clique sur un coin pour ne changer que lui. Au milieu, tous.
 1591|Droit
 1592|Rond
+1593|10 min
+1594|3 min
+1595|Suit la webcam, quelle que soit sa forme.
+1596|Ajouter un réseau
+1597|Réglages
+1598|En direct
+1599|Apparaître et disparaître
+1600|Balancement
+1601|Lueur
+1602|Chute
+1603|Comète
+1604|Entrée
+1605|Compte à rebours
+1606|Couleur du texte
+1607|Couleur principale
+1608|Couleurs
+1609|Couleurs de chaque thème
+1610|Agrandissement
+1611|J'ai créé une scène pour lui. Choisissez-la au moment de l'afficher.
+1612|Mise au point
+1613|Glissement
+1614|Frappe
+1615|Vague
+1616|Dans une autre scène
+1617|Va dans sa propre scène.
+1618|C'est dans le live. Changez ce que vous voulez ici.
+1619|Étoiles
+1620|Bandes
+1621|Reste huit secondes puis disparaît jusqu'à la prochaine fois.
+1622|Flottement
+1623|Feu
+1624|Phrase du dessous
+1625|Fond derrière le texte
+1626|Rotation
+1627|Épaisseur
+1628|Ça va commencer
+1629|Texte gras
+1630|Texte seul, sans fond.
+1631|Mes couleurs
+1632|Cadre
+1633|Cadre de la webcam
+1634|Cadre prêt. Il apparaît avec la webcam.
+1635|Cadre, nom, réseaux et écran de début, le tout assorti.
+1636|Cadre, nom, réseaux et textes
+1637|Affiche un réseau à la fois.
+1638|Afficher moins de polices
+1639|Mouvement
+1640|Nom à l'écran
+1641|Nom affiché
+1642|Votre nom avec une phrase en dessous.
+1643|Merci d'avoir regardé
+1644|Vagues
+1645|Vos prochains overlays commenceront comme ça.
+1646|Overlay animé
+1647|Overlays
+1648|Pack complet
+1649|Pack prêt. Cliquez sur un élément pour le modifier.
+1650|Immobile
+1651|Clignotement
+1652|C'est fait, tous pareils.
+1653|Pulsation
+1654|Éclair
+1655|Réseaux
+1656|Réseaux sociaux
+1657|Sans compte à rebours
+1658|Sans entrée
+1659|Toujours à l'écran
+1660|Vos overlays
+1661|Site web
+1662|Montée
+1663|Thème
+1664|Texte animé
+1665|Toutes les polices de l'ordinateur
+1666|Tactique
+1667|Utiliser ces couleurs et polices partout
+1668|Utilisez | pour aller à la ligne.
+1669|Vitesse
+1670|1 min
+1671|20 s

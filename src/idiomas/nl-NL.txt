@@ -1590,3 +1590,82 @@
 1590|Klik op een hoek om alleen die te wijzigen. In het midden alle.
 1591|Recht
 1592|Rond
+1593|10 min
+1594|3 min
+1595|Volgt de webcam, welke vorm die ook heeft.
+1596|Netwerk toevoegen
+1597|Instellingen
+1598|Nu live
+1599|Tonen en verbergen
+1600|Schommelen
+1601|Gloed
+1602|Vallen
+1603|Komeet
+1604|Binnenkomst
+1605|Aftellen
+1606|Tekstkleur
+1607|Hoofdkleur
+1608|Kleuren
+1609|Kleuren per thema
+1610|Groeien
+1611|Ik heb er een scène voor gemaakt. Kies die scène als je hem wilt tonen.
+1612|Scherpstellen
+1613|Schuiven
+1614|Typen
+1615|Golf
+1616|In andere scène
+1617|Komt in een eigen scène.
+1618|Staat in de stream. Verander hier wat je wilt.
+1619|Sterren
+1620|Banen
+1621|Blijft acht seconden en verdwijnt tot de volgende keer.
+1622|Zweven
+1623|Vuur
+1624|Zin eronder
+1625|Achtergrond achter de tekst
+1626|Draaien
+1627|Dikte
+1628|We beginnen zo
+1629|Vette tekst
+1630|Losse tekst, zonder achtergrond.
+1631|Mijn kleuren
+1632|Kader
+1633|Webcamkader
+1634|Kader klaar. Het verschijnt samen met de webcam.
+1635|Kader, naam, socials en startscherm, alles in dezelfde stijl.
+1636|Kader, naam, socials en tekst
+1637|Toont één netwerk tegelijk.
+1638|Minder lettertypen tonen
+1639|Beweging
+1640|Naam in beeld
+1641|Naam die verschijnt
+1642|Je naam met een zin eronder.
+1643|Bedankt voor het kijken
+1644|Golven
+1645|Je volgende overlays beginnen zo.
+1646|Geanimeerde overlay
+1647|Overlays
+1648|Compleet pakket
+1649|Pakket klaar. Klik op een onderdeel om het te wijzigen.
+1650|Stil
+1651|Knipperen
+1652|Klaar, allemaal gelijk.
+1653|Pulseren
+1654|Bliksem
+1655|Socials
+1656|Sociale media
+1657|Niet aftellen
+1658|Geen binnenkomst
+1659|Altijd in beeld
+1660|Je overlays
+1661|Website
+1662|Opstijgen
+1663|Thema
+1664|Geanimeerde tekst
+1665|Alle lettertypen op de computer
+1666|Tactisch
+1667|Deze kleuren en letters overal gebruiken
+1668|Gebruik | voor een nieuwe regel.
+1669|Snelheid
+1670|1 min
+1671|20 s

@@ -1590,3 +1590,82 @@
 1590|Haz clic en una esquina para cambiar solo esa. En el centro, todas.
 1591|Recta
 1592|Redonda
+1593|10 min
+1594|3 min
+1595|Sigue a la webcam, con la forma que tenga.
+1596|Añadir red
+1597|Ajustes
+1598|En directo ahora
+1599|Aparecer y desaparecer
+1600|Balanceo
+1601|Brillo
+1602|Cayendo
+1603|Cometa
+1604|Cómo entra
+1605|Cuenta atrás
+1606|Color de las letras
+1607|Color principal
+1608|Colores
+1609|Colores de cada tema
+1610|Creciendo
+1611|He creado una escena con ella. Elige esa escena cuando quieras mostrarla.
+1612|Enfocando
+1613|Deslizando
+1614|Escribiendo
+1615|En onda
+1616|En otra escena
+1617|Entra en su propia escena.
+1618|Ya está en el directo. Cambia aquí lo que quieras.
+1619|Estrellas
+1620|Franjas
+1621|Se queda ocho segundos y desaparece hasta la próxima vez.
+1622|Flotando
+1623|Fuego
+1624|Frase de abajo
+1625|Fondo detrás de las letras
+1626|Girando
+1627|Grosor
+1628|Empezamos pronto
+1629|Letra gruesa
+1630|Letras sueltas, sin fondo.
+1631|Mis colores
+1632|Marco
+1633|Marco de la webcam
+1634|Marco listo. Aparece junto con la webcam.
+1635|Marco, nombre, redes y pantalla de inicio, todo a juego.
+1636|Marco, nombre, redes y textos
+1637|Muestra una red cada vez.
+1638|Mostrar menos letras
+1639|Movimiento
+1640|Nombre en pantalla
+1641|Nombre que aparece
+1642|Tu nombre con una frase debajo.
+1643|Gracias por ver
+1644|Olas
+1645|Tus próximos overlays ya saldrán así.
+1646|Overlay animado
+1647|Overlays
+1648|Paquete completo
+1649|Paquete listo. Haz clic en cada pieza para cambiarla.
+1650|Quieto
+1651|Parpadeando
+1652|Listo, todos iguales.
+1653|Latiendo
+1654|Rayo
+1655|Redes
+1656|Redes sociales
+1657|Sin cuenta atrás
+1658|Sin entrada
+1659|Siempre en pantalla
+1660|Tus overlays
+1661|Web
+1662|Subiendo
+1663|Tema
+1664|Texto animado
+1665|Todas las letras del ordenador
+1666|Táctico
+1667|Usar estos colores y letras en todos
+1668|Usa | para saltar de línea.
+1669|Velocidad
+1670|1 min
+1671|20 s

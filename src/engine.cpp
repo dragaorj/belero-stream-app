@@ -24,6 +24,7 @@ using std::min;
 #include <cmath>
 #include <cstdarg>
 #include <cstdio>
+#include "arte.h"
 #include <obs.h>
 #include <graphics/matrix4.h>
 #include <obs-audio-controls.h>
@@ -457,7 +458,7 @@ void LoadCfg()
 	cfg.oneUse = GI(L"um_consumo", 1);
 	cfg.one = GI(L"um_monitor", 0); cfg.oneCam = GI(L"um_webcam", 1); cfg.oneMini = GI(L"um_miniatura", 1); cfg.oneHide = GI(L"um_recolhida", 0);
 	cfg.guestLay = min(4, max(0, GI(L"convidados", 3))); cfg.guestBig = GI(L"convidado_destaque", -1);
-	cfg.me = GS(L"app", L"meu_nome"); cfg.goName = GS(L"app", L"google_nome"); cfg.chanOff = GI(L"canal_fora", 0) != 0; cfg.hello = GI(L"saudacao", 0) != 0; cfg.lookWas = GI(L"tema_antes", -1); cfg.twFace = GI(L"foto_twitch", 1) != 0;
+	cfg.arte = GS(L"app", L"overlays"); cfg.transArte = GS(L"app", L"troca_tema"); cfg.me = GS(L"app", L"meu_nome"); cfg.goName = GS(L"app", L"google_nome"); cfg.chanOff = GI(L"canal_fora", 0) != 0; cfg.hello = GI(L"saudacao", 0) != 0; cfg.lookWas = GI(L"tema_antes", -1); cfg.twFace = GI(L"foto_twitch", 1) != 0;
 	cfg.monName.clear();
 	for (int i = 0; i < 16; i++) {
 		const std::wstring q = std::to_wstring(i), a = GS(L"telas", (L"id" + q).c_str()), b = GS(L"telas", (L"nome" + q).c_str());
@@ -681,7 +682,7 @@ static void CfgWrite2()
 	PI(L"grav_kbps", cfg.rBit); PI(L"grav_codec", cfg.rCodec); PI(L"grav_formato", cfg.rFmt); PI(L"grav_fps", cfg.rFps); PI(L"grav_dividir", cfg.rCut); PS(L"app", L"grav_pasta", cfg.recDir);
 	PI(L"um_consumo", cfg.oneUse); PI(L"um_monitor", cfg.one); PI(L"um_webcam", cfg.oneCam); PI(L"um_miniatura", cfg.oneMini); PI(L"um_recolhida", cfg.oneHide);
 	PI(L"convidados", cfg.guestLay); PI(L"convidado_destaque", cfg.guestBig);
-	PS(L"app", L"meu_nome", cfg.me); PS(L"app", L"google_nome", cfg.goName); PI(L"canal_fora", cfg.chanOff); PI(L"saudacao", cfg.hello); PI(L"tema_antes", cfg.lookWas); PI(L"foto_twitch", cfg.twFace);
+	PS(L"app", L"overlays", cfg.arte); PS(L"app", L"troca_tema", cfg.transArte); PS(L"app", L"meu_nome", cfg.me); PS(L"app", L"google_nome", cfg.goName); PI(L"canal_fora", cfg.chanOff); PI(L"saudacao", cfg.hello); PI(L"tema_antes", cfg.lookWas); PI(L"foto_twitch", cfg.twFace);
 	for (int i = 0; i < 16; i++) {
 		const std::wstring q = std::to_wstring(i);
 		const bool has = i < (int)cfg.monName.size();
@@ -1835,7 +1836,7 @@ Item *ItemOf(int e)
 	return nullptr;
 }
 static const char *KIND[] = {"browser_source", "image_source", "ffmpeg_source", "text_gdiplus_v3", "window_capture", "monitor_capture", "dshow_input", "game_capture", "slideshow", "color_source",
-			     "ffmpeg_source", "wasapi_input_capture", "wasapi_process_output_capture", "wasapi_output_capture", "", "fyw_musica", "text_gdiplus_v3"};
+			     "ffmpeg_source", "wasapi_input_capture", "wasapi_process_output_capture", "wasapi_output_capture", "", "fyw_musica", "text_gdiplus_v3", "fyw_arte"};
 bool ItSound(int type) { return type == IT_WEB || type == IT_VIDEO || SndOnly(type); }
 struct Vu { obs_volmeter_t *m = nullptr; std::atomic<float> db{-100}; };
 static std::map<int, Vu> vus;
@@ -1983,6 +1984,8 @@ static obs_data_t *ItemData(const Item &t)
 		const std::wstring from = MusicFrom(t.data);
 		obs_data_set_int(d, "from", from == L"spotify" ? 1 : from == L"any" ? 2 : 0);
 		obs_data_set_int(d, "style", MusicStyle(t.data));
+	} else if (t.type == IT_ART) {
+		obs_data_set_string(d, "dado", v.c_str());
 	} else if (t.type == IT_COLOR) {
 		unsigned c = (unsigned)strtoul(v.c_str(), nullptr, 10);
 		obs_data_set_int(d, "color", 0xFF000000LL | c);
@@ -2028,7 +2031,7 @@ static void ItemMake(const Item &t)
 	for (int k = 0; k < 4; k++) {
 		l.it[k] = obs_scene_add(sets[k].sc, l.src);
 		if (!l.it[k]) continue;
-		obs_sceneitem_set_scale_filter(l.it[k], OBS_SCALE_LANCZOS);
+		obs_sceneitem_set_scale_filter(l.it[k], t.type == IT_ART ? OBS_SCALE_DISABLE : OBS_SCALE_LANCZOS); // o overlay já se desenha no tamanho certo
 		if (studio && k < 2 && !SndOnly(t.type)) obs_sceneitem_set_visible(l.it[k], false); // só entra na live com a transição
 	}
 	if (ItSound(t.type)) {
@@ -2052,6 +2055,7 @@ static void VuDrop(int e)
 	obs_volmeter_destroy(i->second.m);
 	vus.erase(i);
 }
+bool itemAway;
 int ItemAdd(int type, const std::wstring &name, const std::wstring &data)
 {
 	if (cfg.items.size() >= 24) return -1;
@@ -2061,6 +2065,7 @@ int ItemAdd(int type, const std::wstring &name, const std::wstring &data)
 	t.data = data;
 	for (t.id = 10; ItemOf(t.id); t.id++) {}
 	if (type == IT_TEXT || type == IT_FOLLOW) { t.s[0] = .1f; t.s[1] = .06f; }
+	if (itemAway) { t.on = false; t.out = true; }
 	t.so.hear = type == IT_MUSIC || type == IT_VIDEO || IsGuest(t);
 	// Na versão deitada, embaixo à esquerda; na em pé, em cima e no meio.
 	if (type == IT_NOW) { t.s[0] = .13f; t.s[1] = .1f; t.x[0] = .025f; t.y[0] = .83f; t.x[1] = .096f; t.y[1] = .07f; }
@@ -2121,7 +2126,11 @@ bool ElShown(int e)
 	if (e >= 10) if (Item *q = ItemOf(e)) if (SndOnly(q->type)) return true; // som não some na pausa
 	if (Resting2() && !cfg.inPause) return false; // na pausa, só o que a cena Intervalo mostra
 	if (e >= 10 && Resting2()) if (Item *q = ItemOf(e)) if (IsGuest(*q)) return false; // no Intervalo os convidados ficam nos bastidores
-	if (e >= 10) { Item *t = ItemOf(e); return t && (t->on || SndOnly(t->type)); }
+	if (e >= 10) {
+		Item *t = ItemOf(e);
+		if (t && t->type == IT_ART && t->data.compare(0, 4, L"k=0|") == 0 && !ElShown(0)) return false; // sem webcam, sem moldura
+		return t && (t->on || SndOnly(t->type));
+	}
 	return e == 0 ? cfg.camOn && cfg.scene == 0 : e == 1 ? cfg.showTitle && !cfg.title.empty() : e == 2 ? cfg.showClock : cfg.showChat && chatHas;
 }
 bool ElSeen(int e)
@@ -2130,8 +2139,20 @@ bool ElSeen(int e)
 	const Item *t = e >= 10 ? ItemOf(e) : nullptr;
 	return !t || t->type != IT_NOW || MusicSeen(t->data);
 }
+bool ElStuck(int e)
+{
+	const Item *t = e >= 10 ? ItemOf(e) : nullptr;
+	return t && t->type == IT_ART && ArteCola(t->data);
+}
 bool ElRect(int e, int k, float &x, float &y, float &w, float &h)
 {
+	if (ElStuck(e)) {
+		if (ItemOf(e)->data[2] == L'4') { x = y = 0; w = (float)CW_[k]; h = (float)CH_[k]; return true; }
+		if (!ElRect(0, k, x, y, w, h) || w < 2 || h < 2) return false;
+		const float m = min(w, h) * ArteFolga();
+		x -= m; y -= m; w += m * 2; h += m * 2;
+		return true;
+	}
 	if (!e) { if (k && SplitOn()) return false; CamRect(k, x, y, w, h); return true; }
 	obs_source_t *o = ElSrc(e);
 	float sw = o ? (float)obs_source_get_width(o) : 0, sh = o ? (float)obs_source_get_height(o) : 0, W = (float)CW_[k], H = (float)CH_[k];
@@ -2380,7 +2401,7 @@ void ElPlaceOne(int e, int k, float x, float y, float h)
 {
 	if (!e) { if (!(k && SplitOn())) CamPlace(k, x, y, h); return; }
 	float a, b, w0, h0, W = (float)CW_[k], H = (float)CH_[k];
-	if (!ElRect(e, k, a, b, w0, h0)) return;
+	if (ElStuck(e) || !ElRect(e, k, a, b, w0, h0)) return;
 	h = max(H * .02f, min(min(h, H), W * h0 / w0));
 	float w = h * w0 / h0;
 	Item *t = e >= 10 ? ItemOf(e) : nullptr;
@@ -2404,7 +2425,7 @@ void SnapLines(int e, int k, std::vector<SnapLine> &X, std::vector<SnapLine> &Y)
 	};
 	float x, y, w, h;
 	const int mine = GrpOf(e);
-	for (int o : cfg.z) if (o != e && !(mine && GrpOf(o) == mine) && ElSeen(o) && ElRect(o, k, x, y, w, h)) put(x, y, w, h);
+	for (int o : cfg.z) if (o != e && !ElStuck(o) && !(mine && GrpOf(o) == mine) && ElSeen(o) && ElRect(o, k, x, y, w, h)) put(x, y, w, h);
 	if (k && SplitOn()) { const float c = roundf(H * cfg.vCut / 100); put(0, cfg.vMode == 1 ? 0 : H - c, W, c); } // a webcam da versão em pé dividida
 	Set &z = Ed(k);
 	for (obs_sceneitem_t *it : {z.screen[0], z.win[0], z.screen[1], z.win[1]}) {
@@ -2697,6 +2718,12 @@ static void Layout(int g)
 			if (!o) continue;
 			float x, y, w, h;
 			bool on = ElShown(m.first), size = on && ElRect(m.first, k, x, y, w, h);
+			const bool stuck = ElStuck(m.first);
+			if (stuck && !size) on = false; // a webcam não está nesta versão
+			if (float a, b, c, d; stuck && size && ItemOf(m.first)->data[2] == L'0' && ElRect(0, k, a, b, c, d)) {
+				ArteQuadro(c / d);
+				if (!k) ArteNaTela((int)w, (int)h);
+			}
 			obs_sceneitem_set_visible(o, on);
 			if (size) {
 				const float *c = ItemOf(m.first)->cut[k], sw = (float)obs_source_get_width(m.second.src), sh = (float)obs_source_get_height(m.second.src);
@@ -2705,7 +2732,7 @@ static void Layout(int g)
 				// A música muda de largura com o nome: a altura fica, e a sobra vai para a direita até ser arrumada.
 				const bool name = ItemOf(m.first)->type == IT_NOW;
 				if (name) obs_sceneitem_set_bounds_alignment(o, OBS_ALIGN_LEFT);
-				Box(o, x, y, w, h, name ? OBS_BOUNDS_SCALE_TO_HEIGHT : OBS_BOUNDS_SCALE_INNER);
+				Box(o, x, y, w, h, stuck ? OBS_BOUNDS_STRETCH : name ? OBS_BOUNDS_SCALE_TO_HEIGHT : OBS_BOUNDS_SCALE_INNER);
 			}
 		}
 		static std::vector<int> zNow[4];
@@ -3455,6 +3482,7 @@ bool EngineStart(HWND notify)
 	RegisterCursor();
 	RegisterPedal();
 	RegisterTroca();
+	RegisterArte();
 	for (int i = 0; i < 2; i++) {
 		screens[i] = obs_source_create("monitor_capture", i ? "Tela 2" : "Tela", nullptr, nullptr);
 #ifdef FYW_MEDIR
@@ -4776,6 +4804,7 @@ void EngineStop()
 		obs_fader_destroy(fDesk);
 	}
 	SoftEnd();
+	ArteEncerra();
 	for (obs_source_t *s : {countF, maskF, bigF, backF, colorF, sharpF, greenF, noiseF, duckF, maskE, camE, screens[0], screens[1], wins[0], wins[1], cam, mic, desk, text, back, titleS, clockS, chatS})
 		if (s) obs_source_release(s);
 	// A cena também fica presa ao "canvas" do OBS; sem o remove, ela só seria solta no desligamento.

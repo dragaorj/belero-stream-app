@@ -31,6 +31,7 @@ using std::min;
 #include <sys/stat.h>
 #endif
 using namespace Gdiplus;
+#include "arte.h"
 
 // ---------- sistema de design ----------
 struct Mode { const wchar_t *name; DWORD base, panel, block, raised, text, soft, faint, border, live, ok, warn, edit; };
@@ -1572,7 +1573,7 @@ static void EditAt(int i, RectF r)
 	static const wchar_t *CK[] = {L"Chave da Twitch", L"Chave do YouTube", L"Chave da Kick", L"Chave do TikTok", L"Chave do Instagram", L"Chave do Facebook", L"Chave do Kwai", L"Chave do X", L"Chave do LinkedIn", L"Chave da live"};
 	static const wchar_t *CS[] = {L"Servidor da Kick", L"Servidor do TikTok", L"Servidor do Instagram", L"Servidor do Facebook", L"Servidor do Kwai", L"Servidor do X", L"Servidor do LinkedIn", L"Servidor da live"};
 	static_assert(sizeof CK / sizeof *CK == P_COUNT && sizeof CS / sizeof *CS == E_CHAN - E_SRV_KICK, "campo sem dica");
-	const wchar_t *CUE[] = {L"Nome do canal", L"Seu aviso", L"Escreva o título", L"8000", addType == IT_TEXT ? L"Escreva o texto" : L"Cole o endereço", naming == 6000 ? L"Seu nome" : naming == 5701 ? L"#C0FF2C" : naming > 6000 || naming == 5700 ? L"Dê um nome" : naming >= 5000 ? L"Nome no chat" : L"Dê um nome", L"Jogo ou categoria", L"ID do LivePix", L"Segredo do LivePix", L"Seu canal, tipo @nome", L"Chave do Google", L"Nome do convidado", L"!comando", botEdit == 2 ? L"Escreva o aviso" : botEdit == 3 ? L"Palavras separadas por vírgula" : L"Escreva a resposta", L"Escreva no chat"};
+	const wchar_t *CUE[] = {L"Nome do canal", L"Seu aviso", L"Escreva o título", L"8000", addType == IT_TEXT ? L"Escreva o texto" : L"Cole o endereço", naming == 6000 ? L"Seu nome" : naming == 5701 || naming == 5602 ? L"#C0FF2C" : naming >= 5600 && naming < 5700 ? L"Escreva o texto" : naming > 6000 || naming == 5700 ? L"Dê um nome" : naming >= 5000 ? L"Nome no chat" : L"Dê um nome", L"Jogo ou categoria", L"ID do LivePix", L"Segredo do LivePix", L"Seu canal, tipo @nome", L"Chave do Google", L"Nome do convidado", L"!comando", botEdit == 2 ? L"Escreva o aviso" : botEdit == 3 ? L"Palavras separadas por vírgula" : L"Escreva a resposta", L"Escreva no chat"};
 	bool empty = !GetWindowTextLengthW(edits[i]) && GetFocus() != edits[i];
 	if (!cut) { editSeen[i] = !empty && !own; editDrawn[i] = !editSeen[i]; editBox[i] = q; }
 	RECT o{};
@@ -1828,6 +1829,68 @@ static void SvgPath(GraphicsPath &g, const wchar_t *s)
 		x = nx; y = ny;
 	}
 }
+static const wchar_t *LOGO[] = {
+		L"M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z",
+		L"M9.2 7.2v9.6l8.2-4.8z",
+		L"M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z",
+		L"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+		L"", // Instagram: desenhado acima
+		L"M10.5 24v-9.294H7.371v-3.621h3.129V8.41c0-3.099 1.894-4.785 4.659-4.785 1.325 0 2.464.097 2.796.141v3.24h-1.921c-1.5 0-1.792.721-1.792 1.771v2.311h3.584l-.465 3.63H14.242V24z",
+		L"", // Kwai: desenhado acima
+		L"M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z",
+		L"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z",
+};
+// O desenho de uma rede em branco, do tamanho s, a partir do ponto zero: é o que os overlays animados usam.
+static void ArtIcon(int id, Graphics &g, float s)
+{
+	SolidBrush b(Color(255, 255, 255, 255));
+	Pen p(Color(255, 255, 255, 255), s * .085f);
+	auto box = [&](float x, float y, float w, float h, float d, bool fill) {
+		GraphicsPath q;
+		q.AddArc(x, y, d, d, 180, 90); q.AddArc(x + w - d, y, d, d, 270, 90); q.AddArc(x + w - d, y + h - d, d, d, 0, 90); q.AddArc(x, y + h - d, d, d, 90, 90);
+		q.CloseFigure();
+		if (fill) g.FillPath(&b, &q); else g.DrawPath(&p, &q);
+	};
+	if (id == P_INSTA) {
+		box(s * .06f, s * .06f, s * .88f, s * .88f, s * .5f, false);
+		g.DrawEllipse(&p, s * .29f, s * .29f, s * .42f, s * .42f);
+		g.FillEllipse(&b, s * .7f, s * .19f, s * .11f, s * .11f);
+		return;
+	}
+	if (id == P_KWAI) {
+		g.DrawEllipse(&p, s * .1f, s * .08f, s * .32f, s * .32f);
+		g.DrawEllipse(&p, s * .54f, s * .08f, s * .32f, s * .32f);
+		GraphicsPath q(FillModeAlternate);
+		const float x = s * .04f, y = s * .47f, w = s * .9f, h = s * .47f, d = s * .26f;
+		q.AddArc(x, y, d, d, 180, 90); q.AddArc(x + w - d, y, d, d, 270, 90); q.AddArc(x + w - d, y + h - d, d, d, 0, 90); q.AddArc(x, y + h - d, d, d, 90, 90);
+		q.CloseFigure();
+		const PointF t[] = {{s * .41f, s * .58f}, {s * .62f, s * .705f}, {s * .41f, s * .83f}};
+		q.AddPolygon(t, 3);
+		g.FillPath(&b, &q);
+		return;
+	}
+	if (id < 0 || (id >= P_OTHER && id != REDE_DISCORD)) { // um globo
+		g.DrawEllipse(&p, s * .06f, s * .06f, s * .88f, s * .88f);
+		g.DrawEllipse(&p, s * .3f, s * .06f, s * .4f, s * .88f);
+		g.DrawLine(&p, s * .1f, s * .35f, s * .9f, s * .35f);
+		g.DrawLine(&p, s * .1f, s * .65f, s * .9f, s * .65f);
+		return;
+	}
+	static const wchar_t *DISCORD = L"M20.32 4.37C18.76 3.66 17.12 3.15 15.43 2.86C15.4 2.85 15.37 2.86 15.35 2.89C15.14 3.27 14.91 3.76 14.74 4.14C12.93 3.87 11.08 3.87 9.26 4.14C9.07 3.71 8.87 3.3 8.64 2.89C8.62 2.87 8.59 2.85 8.56 2.86C6.87 3.15 5.23 3.65 3.68 4.37C3.66 4.38 3.65 4.39 3.65 4.4C0.53 9.05 -0.32 13.58 0.1 18.06C0.1 18.08 0.11 18.1 0.13 18.11C1.94 19.46 3.97 20.48 6.12 21.14C6.15 21.15 6.19 21.14 6.21 21.12C6.67 20.49 7.08 19.82 7.43 19.12C7.44 19.1 7.44 19.08 7.44 19.06C7.43 19.04 7.41 19.02 7.39 19.02C6.75 18.77 6.12 18.47 5.52 18.12C5.5 18.11 5.48 18.09 5.48 18.06C5.48 18.04 5.49 18.01 5.51 18C5.64 17.9 5.76 17.8 5.88 17.7C5.91 17.69 5.94 17.68 5.96 17.69C9.89 19.49 14.14 19.49 18.02 17.69C18.05 17.68 18.08 17.68 18.1 17.7C18.22 17.8 18.35 17.9 18.47 18C18.49 18.01 18.51 18.04 18.5 18.06C18.5 18.09 18.49 18.11 18.47 18.12C17.87 18.47 17.24 18.77 16.59 19.01C16.57 19.02 16.56 19.04 16.55 19.06C16.54 19.08 16.54 19.1 16.55 19.12C16.91 19.82 17.33 20.48 17.78 21.11C17.8 21.14 17.83 21.15 17.86 21.14C20.02 20.48 22.05 19.46 23.86 18.11C23.88 18.1 23.89 18.08 23.9 18.06C24.4 12.88 23.06 8.38 20.35 4.4C20.34 4.39 20.33 4.37 20.32 4.37ZM8.02 15.33C6.84 15.33 5.86 14.25 5.86 12.91C5.86 11.58 6.82 10.49 8.02 10.49C9.23 10.49 10.2 11.59 10.18 12.91C10.18 14.24 9.22 15.33 8.02 15.33ZM15.99 15.33C14.81 15.33 13.84 14.24 13.84 12.91C13.84 11.58 14.79 10.49 15.99 10.49C17.2 10.49 18.17 11.59 18.15 12.91C18.15 14.24 17.21 15.33 16 15.33Z"; // Simple Icons, CC0
+	GraphicsPath q(FillModeAlternate);
+	if (id == P_YOUTUBE) {
+		const float y = s * .15f, h = s * .7f, d = s * .36f;
+		q.AddArc(0.f, y, d, d, 180, 90); q.AddArc(s - d, y, d, d, 270, 90); q.AddArc(s - d, y + h - d, d, d, 0, 90); q.AddArc(0.f, y + h - d, d, d, 90, 90);
+		q.CloseFigure();
+		const PointF t[] = {{s * .4f, s * .34f}, {s * .68f, s * .5f}, {s * .4f, s * .66f}};
+		q.AddPolygon(t, 3);
+	} else {
+		SvgPath(q, id == REDE_DISCORD ? DISCORD : LOGO[id]);
+		Matrix m(s / 24, 0, 0, s / 24, 0, 0);
+		q.Transform(&m);
+	}
+	g.FillPath(&b, &q);
+}
 static void PlatformBadge(int i, float x, float y, float s)
 {
 	if (Skip(RectF(x, y, s, s))) return;
@@ -1862,17 +1925,6 @@ static void PlatformBadge(int i, float x, float y, float s)
 		return;
 	}
 	if (i == P_OTHER) { Fill(RectF(x, y, s, s), s * .28f, PLATC[i]); Icon(L"\uE774", RectF(x, y, s, s), s * .62f, 0xFFFFFFFF); return; }
-	static const wchar_t *LOGO[] = {
-		L"M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z",
-		L"M9.2 7.2v9.6l8.2-4.8z",
-		L"M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z",
-		L"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
-		L"", // Instagram: desenhado acima
-		L"M10.5 24v-9.294H7.371v-3.621h3.129V8.41c0-3.099 1.894-4.785 4.659-4.785 1.325 0 2.464.097 2.796.141v3.24h-1.921c-1.5 0-1.792.721-1.792 1.771v2.311h3.584l-.465 3.63H14.242V24z",
-		L"", // Kwai: desenhado acima
-		L"M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z",
-		L"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z",
-	};
 	Fill(RectF(x, y, s, s), s * .28f, PLATC[i]);
 	float z = i == P_YOUTUBE ? s * .8f : i == P_FACE ? s * .8f : s * .56f;
 	GraphicsPath p(FillModeAlternate);
@@ -3120,9 +3172,9 @@ static const struct { const wchar_t *icon, *name, *sub; } KINDS[] = {
 	{L"\uE7FC", L"Captura de jogo", L"O jogo em tela cheia"}, {L"\uE8B9", L"Apresentação", L"Uma pasta de imagens"}, {L"\uE790", L"Cor", L"Um fundo de uma cor só"},
 	{L"\uE8D6", L"Música", L""}, {L"\uE720", L"Outro microfone", L""}, {L"\uE767", L"Som de um app", L""}, {L"\uE7F5", L"Outra saída de som", L""}, {L"\uEA86", L"Plugin do OBS", L"Plugins"},
 	{L"\uE8D6", L"Música tocando", L"Do Spotify ou do YouTube"},
-	{L"\uE716", L"Seguidores", L"O número da sua Twitch"}};
+	{L"\uE716", L"Seguidores", L"O número da sua Twitch"}, {L"\uE771", L"Overlay animado", L"Moldura, nome, redes e textos"}};
 // A ordem em que aparecem na lista de adicionar.
-static const int KORDER[] = {IT_WEB, IT_IMAGE, IT_VIDEO, IT_TEXT, IT_FOLLOW, IT_NOW, IT_WIN, IT_MON, IT_CAM, IT_GAME, IT_SLIDES, IT_COLOR, IT_VIS, IT_PLUG};
+static const int KORDER[] = {IT_WEB, IT_IMAGE, IT_VIDEO, IT_TEXT, IT_ART, IT_FOLLOW, IT_NOW, IT_WIN, IT_MON, IT_CAM, IT_GAME, IT_SLIDES, IT_COLOR, IT_VIS, IT_PLUG};
 static std::wstring PickFile(bool folder, const wchar_t *what = nullptr, const wchar_t *ext = nullptr)
 {
 	std::wstring out;
@@ -3180,6 +3232,7 @@ static void AddDone(const std::wstring &name, const std::wstring &data)
 static const int NAME_FOLD = 5900; // naming: daqui em diante, o nome de uma pasta
 static const int NAME_LOOK = 5700, NAME_HEX = 5701; // o nome de um tema da pessoa e uma cor escrita
 static void MyNamed(int i, std::wstring t);
+static void ArtNamed(int i, std::wstring t);
 static void NameStart(int i, const std::wstring &now)
 {
 	naming = i;
@@ -3197,6 +3250,7 @@ static void NameDone()
 	t.resize(GetWindowTextW(edits[E_NAME], t.data(), (int)t.size()));
 	while (!t.empty() && iswspace(t.back())) t.pop_back();
 	int i = naming;
+	if (i >= 5600 && i < 5700) { ArtNamed(i, t); return; } // um campo dos overlays
 	if (i == NAME_LOOK || i == NAME_HEX) { MyNamed(i, t); return; }
 	if (i > 5800 && i < NAME_FOLD) { // pasta de cenas
 		naming = -1;
@@ -3289,8 +3343,10 @@ static void AddText()
 	AddDone(host.empty() ? L"Página da web" : host, t);
 }
 static void FxOpen(int t);
+static void ArtGo(int e);
 static void AddStart(int type, int id = -1)
 {
+	if (type == IT_ART) { addId = -1; picker = 0; ArtGo(id); return; }
 	addType = type;
 	addId = id;
 	Item *t = ItemOf(id);
@@ -6640,7 +6696,11 @@ static void TrayToggle();
 static void VoiceToggle();
 static void Hotkeys();
 static void UpSet(int i, bool v);
-static const wchar_t *TRANS[] = {L"Corte", L"Suave", L"Escurecer", L"Clarear", L"Empurrar", L"Subir", L"Cobrir", L"Cortina", L"Diagonal", L"Círculo", L"Zoom", L"Desfocar", L"Pixels", L"Persiana", L"Giro", L"Falha"};
+static const wchar_t *TRANS[] = {L"Corte", L"Suave", L"Escurecer", L"Clarear", L"Empurrar", L"Subir", L"Cobrir", L"Cortina", L"Diagonal", L"Círculo", L"Zoom", L"Desfocar", L"Pixels", L"Persiana", L"Giro", L"Falha", L"Faixas", L"Neon", L"Fogo", L"Raio", L"Ondas", L"Seu nome"};
+static unsigned TransCor(int i);
+static std::wstring TransText();
+static float TransTheme(float x, float y, float w);
+static void TransSet(int i);
 static_assert(sizeof TRANS / sizeof *TRANS == TROCA_N, "nomes das transicoes");
 // Um desenho pequeno da transição, no instante t. O cinza é a cena que sai; o destaque, a que entra.
 static void TransArt(RectF r, int k, float t, bool lit)
@@ -6677,6 +6737,48 @@ static void TransArt(RectF r, int k, float t, bool lit)
 	case 12: for (int y = 0; y < 5; y++) for (int x = 0; x < 9; x++) if (((x * 7 + y * 13 + x * y * 3) % 17) / 17.f < t) box(W * x / 9, H * y / 5, W / 9 + 1, H / 5 + 1, b); break;
 	case 13: for (int x = 0; x < 6; x++) box(W * x / 6, 0, W / 6 * t, H, b); break;
 	case 14: { GraphicsState st = G->Save(); G->TranslateTransform(cx, cy); G->RotateTransform((t - 1) * 90); float z = .2f + .8f * t; SolidBrush q(Color(Fade(b, min(1.f, t * 1.6f)))); G->FillRectangle(&q, RectF(-W * z / 2, -H * z / 2, W * z, H * z)); G->Restore(st); break; }
+	case 16: case 17: case 21: {
+		// Faixas na diagonal, com as cores da pessoa. No nome, elas cobrem tudo e depois saem.
+		const DWORD c1 = lit || !Lean() ? 0xFF000000 | TransCor(0) : Mix(M().raised | 0xFF000000, M().text, .5f), c2 = lit || !Lean() ? 0xFF000000 | TransCor(1) : Mix(M().raised | 0xFF000000, M().text, .22f);
+		const float L = W + H * .5f;
+		auto band = [&](float to, DWORD c) { if (to <= 0) return; SolidBrush q((Color(c))); const PointF p[] = {{r.X - 1, r.Y - 1}, {r.X + to, r.Y - 1}, {r.X + to - H * .5f, r.GetBottom() + 1}, {r.X - 1, r.GetBottom() + 1}}; G->FillPolygon(&q, p, 4); };
+		if (k == 16) { const float f = L * 1.4f * t; band(f, c1); band(f - L * .12f, c2); band(f - L * .34f, 0xFFFFFFFF); band(f - L * .37f, b); }
+		else if (k == 17) { const float f = L * t; band(f + 5, c1); band(f + 2, 0xFFFFFFFF); band(f, b); band(f - 6, c2); band(f - 8, b); }
+		else {
+			const float f = L * 1.5f * min(1.f, t * 3), g = L * 1.3f * max(0.f, t * 3 - 2);
+			band(f, c1); band(f - L * .14f, c2); band(f - L * .28f, 0xFF0C0D12);
+			if (t > .26f && t < .74f) { rawText = true; Txt(TransText(), RectF(r.X + 6, r.Y, W - 12, H), min(19.f, H * .36f), SEMI, 0xFFFFFFFF, 1); rawText = false; }
+			band(g, c2); band(g - L * .12f, b);
+		}
+		break;
+	}
+	case 18: case 20: {
+		const DWORD c1 = lit || !Lean() ? 0xFF000000 | TransCor(0) : Mix(M().raised | 0xFF000000, M().text, .5f), c2 = lit || !Lean() ? 0xFF000000 | TransCor(1) : Mix(M().raised | 0xFF000000, M().text, .22f);
+		auto wave = [&](float up, DWORD c, float ph) {
+			if (up <= -H * .1f) return;
+			std::vector<PointF> p{{r.X - 1, r.GetBottom() + 1}};
+			for (int i = 0; i <= 24; i++) { const float x = i / 24.f; p.push_back({r.X + x * W, r.GetBottom() - up + (k == 20 ? sinf(x * 9 + ph + t * 7) * H * .07f : (sinf(x * 23 + ph * 3) + sinf(x * 41 + ph * 7 + t * 9)) * H * .07f)}); }
+			p.push_back({r.GetRight() + 1, r.GetBottom() + 1});
+			SolidBrush q((Color(c)));
+			G->FillPolygon(&q, p.data(), (INT)p.size());
+		};
+		const float f = H * 1.65f * t;
+		wave(f, k == 20 ? c1 : c2, 0); wave(f - H * (k == 20 ? .18f : .1f), k == 20 ? c2 : c1, 2); wave(f - H * (k == 20 ? .4f : .2f), b, 4);
+		break;
+	}
+	case 19: {
+		const DWORD c1 = lit || !Lean() ? 0xFF000000 | TransCor(0) : Mix(M().raised | 0xFF000000, M().text, .5f);
+		static const float Z[] = {.02f, -.05f, .04f, -.03f, .05f, -.02f};
+		std::vector<PointF> p, q;
+		const float o = W * .6f * max(0.f, t * 1.3f - .3f);
+		for (int i = 0; i < 6; i++) { const float x = cx + Z[i] * W, y = r.Y - 1 + (H + 2) * i / 5; p.push_back({x - o, y}); q.insert(q.begin(), {x + o, y}); }
+		std::vector<PointF> all = p;
+		all.insert(all.end(), q.begin(), q.end());
+		if (o > .5f) G->FillPolygon(&fb, all.data(), (INT)all.size());
+		Pen e(Color(c1), 2.5f);
+		if (t > .05f && o < W * .55f) { G->DrawLines(&e, p.data(), 6); G->DrawLines(&e, q.data(), 6); }
+		break;
+	}
 	case 15: for (int y = 0; y < 7; y++) { float o = ((y * 37 + (int)(t * 9) * 11) % 13 - 6) / 6.f * W * .16f * (1 - fabsf(2 * t - 1)); if ((y * 5 % 7) / 7.f < t) box(o, H * y / 7, W, H / 7 + 1, b); } break;
 	}
 	G->SetClip(&was);
@@ -6684,7 +6786,7 @@ static void TransArt(RectF r, int k, float t, bool lit)
 static void TransPage(float x, float y, float w, float end)
 {
 	const int cols = hostOn ? 2 : 4, lines = (TROCA_N + cols - 1) / cols;
-	float cw = (w - (cols - 1) * 10) / cols, gh = min(118.f, (end - y - 60) / lines), th = gh - 34;
+	float cw = (w - (cols - 1) * 10) / cols, gh = min(118.f, max(92.f, (end - y - 60) / lines)), th = gh - 34;
 	static std::wstring over;
 	static double since;
 	if (hoverId != over) { over = hoverId; since = Now(); }
@@ -6694,13 +6796,13 @@ static void TransPage(float x, float y, float w, float end)
 		bool on = cfg.trans == i, hot = hoverId == id;
 		Fill(r, 14, on ? Mix(M().block | 0xFF000000, A().bg, Glass() ? 0.f : .16f) & (Glass() ? M().block : 0xFFFFFFFF) : M().block);
 		float t = .5f;
-		if (hot && motion) { t = (float)fmod(Now() - since, 1.3); t = min(1.f, t); t = t * t * (3 - 2 * t); moving = true; }
+		if (hot && motion) { t = (float)fmod((Now() - since) / 1000, 1.3); t = min(1.f, t); t = t * t * (3 - 2 * t); moving = true; }
 		TransArt(RectF(r.X + 6, r.Y + 6, r.Width - 12, th - 6), i, t, on || hot);
 		if (i == 3 && !DarkMode()) Stroke(RectF(r.X + 6.5f, r.Y + 6.5f, r.Width - 13, th - 7), 9, M().raised, 1);
 		Txt(TRANS[i], RectF(r.X + 8, r.Y + th + 1, r.Width - 16, 24), 13, SEMI, on ? M().text : M().soft, 1);
 		if (on) { RectF o = r; o.Inflate(-1, -1); Stroke(o, 13, A().bg, 2.5f); }
 		Ring(id, r, 14);
-		Add(id, r, [i] { cfg.trans = i; SceneFade(); SaveCfg(); Say(i ? L"Troque de cena para ver ao vivo." : L"A cena troca na hora, sem efeito."); });
+		Add(id, r, [i] { TransSet(i); SceneFade(); SaveCfg(); Say(i ? L"Troque de cena para ver ao vivo." : L"A cena troca na hora, sem efeito."); });
 	}
 	y += lines * gh + 10;
 	wchar_t s[24];
@@ -6709,6 +6811,9 @@ static void TransPage(float x, float y, float w, float end)
 	Txt(L"Duração", RectF(x + 4, y, 120, 40), 14, SEMI, cfg.trans ? M().text : M().faint);
 	Slider(L"trocat", RectF(x + 120, y, w - 200, 40), (cfg.transMs - 100) / 1900.f, [](float v) { cfg.transMs = 100 + (int)lroundf(v * 38) * 50; });
 	Txt(s, RectF(x + w - 70, y, 66, 40), 14, SEMI, cfg.trans ? M().text : M().faint, 2);
+	y += 50;
+	if (cfg.trans >= TROCA_TEMA) y = TransTheme(x, y, w);
+	pageEnd = y;
 }
 // Configurações, separadas como no OBS.
 // Todas as opções moram nesta lista, em quatro grupos. tab -1 é uma página própria; as outras são abas de Opções.
@@ -6726,6 +6831,7 @@ static const Sec SECS[] = {
 	{nullptr, L"Tela", L"\uE7F4", PG_CONF, 4},
 	{nullptr, L"Som", L"\uE767", PG_SOUND, -1},
 	{nullptr, L"Transições", L"\uE8AB", PG_CONF, 10},
+	{nullptr, L"Overlays", L"\uE771", PG_CONF, 18},
 	{L"Aparência", L"Temas", L"\uE790", PG_LOOK, -1},
 	{nullptr, L"Painéis", L"\uE8A9", PG_CONF, 6},
 	{nullptr, L"Deck", L"\uE75F", PG_DECK, -1},
@@ -6861,6 +6967,7 @@ static int confOff, confMax, confWas = -1;
 #include "sobre.inl"
 #include "nova.inl"
 #include "ultra.inl"
+static void ArtPage(RectF R, float x, float y, float w);
 static void ConfPage(RectF R, float x, float y, float w, float h)
 {
 	switch (confTab) {
@@ -7049,6 +7156,7 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 	case 15: AccessPage(x, y, w); break;
 	case 16: BotPage(x, y, w); break;
 	case 17: DocPage(x, y, w); break;
+	case 18: ArtPage(R, x, y, w); break;
 	case 11: StudioPage(x, y, w, R.GetBottom()); break;
 	case 9: {
 		Txt(L"Os plugins que você instala no OBS entram aqui sozinhos.", RectF(x + 4, y, w - 8, 40), 14, REG, M().soft, 0, true);
@@ -7079,7 +7187,7 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 	}
 	}
 }
-static float confHigh[18]; // a altura de cada página de Opções, para o painel da home que mostra ela
+static float confHigh[19]; // a altura de cada página de Opções, para o painel da home que mostra ela
 static RectF confArea;
 static void Config(RectF R)
 {
@@ -7100,7 +7208,7 @@ static void Config(RectF R)
 	pageEnd = 0;
 	ConfPage(R, x, y, w, h);
 	if (hostOn) {
-		if (pageEnd > 0 && confTab >= 0 && confTab < 18 && fabsf(confHigh[confTab] - pageEnd - 16) > 1) { confHigh[confTab] = pageEnd + 16; Redraw(); }
+		if (pageEnd > 0 && confTab >= 0 && confTab < 19 && fabsf(confHigh[confTab] - pageEnd - 16) > 1) { confHigh[confTab] = pageEnd + 16; Redraw(); }
 		return;
 	}
 	HitClip(from, view);
@@ -10307,6 +10415,7 @@ static void MenuItem(int e, int k)
 		b.add(s, L"Só do Spotify", [=] { ItemSet(e, L"spotify" + tail); }, from == L"spotify");
 		b.add(s, L"Qualquer app", [=] { ItemSet(e, L"any" + tail); }, from == L"any");
 	}
+	if (type == IT_ART) b.add(b.m, L"Ajustar", [e] { ArtGo(e); });
 	if (type == IT_PLUG) b.add(b.m, L"Ajustar", [e] { FxOpen(e); fxView = 2; fxI = -1; fxP = FiltProps(e, -1); });
 	b.add(b.m, L"Filtros", [e] { FxOpen(e); });
 	b.add(b.m, L"Mudar o nome", [e] { Rename(e); });
@@ -10358,7 +10467,7 @@ static void MenuTrans()
 {
 	MenuB b;
 	b.head(L"Transições");
-	for (int i = 0; i < TROCA_N; i++) b.add(b.m, TRANS[i], [i] { cfg.trans = i; SaveCfg(); }, cfg.trans == i);
+	for (int i = 0; i < TROCA_N; i++) b.add(b.m, TRANS[i], [i] { TransSet(i); SaveCfg(); }, cfg.trans == i);
 	b.line();
 	b.add(b.m, L"Mais ajustes", [] { confTab = 10; Go(PG_CONF); });
 	b.show();
@@ -11090,6 +11199,7 @@ static void StudioMenu(void *m)
 #include "perfil.inl"
 #include "acesso.inl"
 #include "leve.inl"
+#include "arte.inl"
 static void FolSync();
 static void DashGot(int view, int fol) { dashTw = view; if (fol >= 0) dashFol = fol; FolSync(); Redraw(); }
 // ---------- modo um monitor ----------
@@ -12309,7 +12419,7 @@ static bool DockFind(int el, int k, float rx, float ry, float cw, float ch, floa
 	int who = -1;
 	for (int o : cfg.z) {
 		float ox, oy, ow, oh;
-		if (o == el || (mine && GrpOf(o) == mine) || !ElSeen(o) || !ElRect(o, k, ox, oy, ow, oh)) continue;
+		if (o == el || ElStuck(o) || (mine && GrpOf(o) == mine) || !ElSeen(o) || !ElRect(o, k, ox, oy, ow, oh)) continue;
 		if (ow > W * .92f && oh > H * .92f) continue; // é um fundo
 		const bool fixed = ElFixed(o, k);
 		for (int side = 0; side < 4; side++) { // embaixo, em cima, à direita, à esquerda
@@ -12484,7 +12594,7 @@ static LRESULT CALLBACK PreviewProc(HWND h, UINT m, WPARAM w, LPARAM l)
 	else if (m == WM_MOUSEMOVE || m == WM_LBUTTONDOWN || m == WM_RBUTTONUP)
 		for (int i = (int)cfg.z.size() - 1; i >= 0 && !can; i--) {
 			int e = cfg.z[i];
-			if (!ElSeen(e) || !ElRect(e, k, x, y, cw, ch)) continue;
+			if (ElStuck(e) || !ElSeen(e) || !ElRect(e, k, x, y, cw, ch)) continue;
 			const int keep = el;
 			el = e;
 			if ((at = part()) < 0) { el = keep; continue; }
@@ -12697,7 +12807,7 @@ static LRESULT CALLBACK PreviewProc(HWND h, UINT m, WPARAM w, LPARAM l)
 			POINT p{GET_X_LPARAM(l), GET_Y_LPARAM(l)};
 			ScreenToClient(h, &p);
 			float ex, ey, ew, eh;
-			for (int e : cfg.z) if (ElSeen(e) && ElRect(e, k, ex, ey, ew, eh) && RectF(ex, ey, ew, eh).Contains(p.x * s, p.y * s)) return true;
+			for (int e : cfg.z) if (!ElStuck(e) && ElSeen(e) && ElRect(e, k, ex, ey, ew, eh) && RectF(ex, ey, ew, eh).Contains(p.x * s, p.y * s)) return true;
 			return false;
 		}()) {
 			frPart = 1;
@@ -13811,6 +13921,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		return 0;
 	case WM_VOICE: if (!SimUp()) VoiceHeard((int)w, l != 0); return 0;
 	case WM_SIMONE: { std::wstring *p = (std::wstring *)l; const std::wstring s = *p; delete p; SimLine((int)w, s); return 0; }
+	case WM_ARTE: ArtTick(); return 0;
 	case WM_TWITCH: if (w == 3) OnVer((NewVer *)l); else if (w == 4) OnVerGot(l != 0); else if (w == 2) OnGoogle((GoResult *)l); else if (w == 1) OnTwJob((TwJob *)l); else OnTwitch(); return 0;
 	case WM_CHAT: {
 		BotRun(); // antes de mostrar: o que não pode nem chega a aparecer na live
@@ -14042,6 +14153,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 		fonts->AddMemoryFont(b, n);
 		AddFontMemResourceEx(b, n, nullptr, &c);
 	}
+	arteFontes = fonts;
+	arteIcone = ArtIcon;
 
 	// Identidade própria na barra de tarefas: sem ela, o Windows mostra o ícone guardado do atalho, e não o da janela.
 	// No pacote da loja, quem dá a identidade é o próprio pacote.

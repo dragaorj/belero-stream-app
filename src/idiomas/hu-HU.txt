@@ -1590,3 +1590,82 @@
 1590|Kattints egy sarokra, ha csak azt módosítanád. Középen mindet.
 1591|Egyenes
 1592|Kerek
+1593|10 perc
+1594|3 perc
+1595|Követi a webkamerát, bármilyen alakú.
+1596|Oldal hozzáadása
+1597|Beállítások
+1598|Most élőben
+1599|Megjelenik és eltűnik
+1600|Himbálózás
+1601|Ragyogás
+1602|Leesés
+1603|Üstökös
+1604|Hogyan érkezik
+1605|Visszaszámlálás
+1606|Betűk színe
+1607|Fő szín
+1608|Színek
+1609|A témák saját színei
+1610|Növekedés
+1611|Készült hozzá egy jelenet. Válaszd azt, amikor meg akarod mutatni.
+1612|Élesedés
+1613|Csúszás
+1614|Gépelés
+1615|Hullámzás
+1616|Másik jelenetben
+1617|Saját jelenetbe kerül.
+1618|Bekerült az adásba. Itt bármit módosíthatsz.
+1619|Csillagok
+1620|Sávok
+1621|Nyolc másodpercig látszik, aztán eltűnik a következőig.
+1622|Lebegés
+1623|Tűz
+1624|Alsó szöveg
+1625|Háttér a betűk mögött
+1626|Forgás
+1627|Vastagság
+1628|Hamarosan kezdünk
+1629|Vastag betű
+1630|Csak betűk, háttér nélkül.
+1631|Saját színeim
+1632|Keret
+1633|Webkamera kerete
+1634|Kész a keret. A webkamerával együtt jelenik meg.
+1635|Keret, név, oldalak és kezdőképernyő, egységes stílusban.
+1636|Keret, név, oldalak és szövegek
+1637|Egyszerre egy oldalt mutat.
+1638|Kevesebb betűtípus
+1639|Mozgás
+1640|Név a képernyőn
+1641|A megjelenő név
+1642|A neved, alatta egy mondattal.
+1643|Köszönjük, hogy néztél
+1644|Hullámok
+1645|A következő overlayek már ilyenek lesznek.
+1646|Animált overlay
+1647|Overlayek
+1648|Teljes csomag
+1649|Kész a csomag. Kattints egy elemre a módosításhoz.
+1650|Mozdulatlan
+1651|Villogás
+1652|Kész, mind egyforma.
+1653|Lüktetés
+1654|Villám
+1655|Oldalak
+1656|Közösségi oldalak
+1657|Nincs visszaszámlálás
+1658|Nincs belépő
+1659|Mindig látszik
+1660|Az overlayeid
+1661|Weboldal
+1662|Emelkedés
+1663|Téma
+1664|Animált szöveg
+1665|A gép összes betűtípusa
+1666|Taktikai
+1667|Ezek a színek és betűk mindenhol
+1668|Új sorhoz használd ezt: |
+1669|Sebesség
+1670|1 perc
+1671|20 mp
