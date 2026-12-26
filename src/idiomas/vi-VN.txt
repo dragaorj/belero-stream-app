@@ -1669,3 +1669,84 @@
 1669|Tốc độ
 1670|1 phút
 1671|20 giây
+1672|Cực quang
+1673|Kính
+1674|Crôm
+1675|Ba chiều óng ánh
+1676|Đấu trường
+1677|Cyber
+1678|Truyện tranh
+1679|Chất lỏng
+1680|Mảnh
+1681|Nhịp đập
+1682|Dùng
+1683|Không khung
+1684|Thêm overlay
+1685|Đã áp dụng gói. Nhấp vào từng mục để chỉnh sửa.
+1686|Đã áp dụng overlay cho cảnh.
+1687|Đã sẵn sàng trong một cảnh riêng. Khi muốn hiển thị, bạn chỉ cần chọn cảnh đó.
+1688|Cạnh bảng Tiếng
+1689|Bên trái
+1690|Bên phải
+1691|Bên dưới buổi live
+1692|Deck ở trang chủ. Kéo các chấm nhỏ để đổi vị trí.
+1693|Tìm: mic, clip, khóa…
+1694|Gặp trục trặc à?
+1695|Buổi live bị giật
+1696|Kiểm tra tốc độ khung hình và kết nối mạng trên thanh chính. Trong Phát sóng, hạ chất lượng xuống Nhẹ. Nếu PC yếu, bật Chế độ siêu nhẹ trong Chung.
+1697|Không ai nghe thấy mình
+1698|Trong bảng Tiếng, kiểm tra xem mic có bị tắt tiếng không và vạch âm lượng có nhảy khi bạn nói không. Nếu không, nhấp vào tên mic rồi chọn mic khác.
+1699|Không thấy webcam
+1700|Đóng các ứng dụng khác đang dùng webcam rồi chọn đúng camera trong Webcam. Nhớ kiểm tra xem camera đã bật trong Cảnh này chưa.
+1701|Màn hình game bị đen
+1702|Trong game, chọn chế độ cửa sổ không viền. Nếu vẫn bị đen, hãy chia sẻ toàn màn hình thay vì chỉ chia sẻ game.
+1703|Trong Phát sóng, đăng nhập tài khoản hoặc dán khóa buổi live. Sau đó nhấn Lên sóng. Muốn kết thúc thì nhấn lại nút đó.
+1704|Đây là mã kết nối Belero với tài khoản của bạn. Sao chép mã trên trang web của nền tảng rồi dán vào Phát sóng. Đừng bao giờ để ai thấy khóa này.
+1705|Đây là bản ghi buổi live được nền tảng lưu lại để mọi người xem sau.
+1706|Cảnh và các mục
+1707|Di chuyển và đổi kích thước
+1708|Nhấp vào webcam hoặc một mục trong Xem trước rồi kéo. Kéo các góc để đổi kích thước. Nhấn Ctrl+Z để hoàn tác.
+1709|Vẫn là buổi live đó, nhưng ở dạng dọc cho TikTok, Shorts và Reels. Trong Xem trước, chọn Đầy đủ để xem và chỉnh cả hai bản.
+1710|Một bên để bạn chuẩn bị cảnh tiếp theo và đưa lên sóng khi muốn. Bên kia hiển thị những gì khán giả đang xem.
+1711|Đây là hiệu ứng khi chuyển cảnh. Bạn có thể chọn hiệu ứng và thời lượng.
+1712|Gồm khung, tên, mạng xã hội và màn hình động. Chọn chủ đề rồi nhấn Dùng. Muốn đổi khung ngay, nhấp chuột phải vào webcam.
+1713|Kéo trong Xem trước để đổi vị trí. Nhấp chuột phải vào webcam để đổi hình dạng, khung và nền.
+1714|Làm mờ hoặc thay nền phía sau bạn mà không cần phông xanh.
+1715|Kéo thanh trượt để chỉnh âm lượng. Nhấp vào biểu tượng để tắt tiếng. Nhấp vào tên để lọc tạp âm hoặc đổi giọng.
+1716|Ghi và tạo clip
+1717|Nhấn Ghi để lưu video vào PC, dù có đang live hay không. Nhấn lại để dừng.
+1718|Cắt phần đầu và cuối video, tự động bỏ các đoạn im lặng ngay trong ứng dụng.
+1719|Chat và khán giả
+1720|Nhập tên kênh để xem chat. Nếu đăng nhập bằng Twitch, bạn còn có thể trả lời ngay tại đây.
+1721|Mỗi người phải đợi một lúc mới gửi được tin nhắn tiếp theo. Rất tiện khi chat trôi quá nhanh.
+1722|Tự động trả lời trong chat Twitch. Tạo lệnh như !discord rồi viết câu trả lời.
+1723|Phím tắt nhanh
+1724|Kéo Deck đến gần mép một bảng như Tiếng rồi thả vào chỗ có dấu hiện lên. Để Deck nổi trở lại, kéo ra ngoài cửa sổ ứng dụng.
+1725|Các phím này dùng được cả khi đang chơi game. Chọn thao tác rồi nhấn phím bạn muốn dùng.
+1726|Gọi Simone rồi nói theo cách của bạn, chẳng hạn “Simone, tạo clip đoạn này đi”. Giọng nói của bạn luôn ở trên PC của bạn.
+1727|Theo ý bạn
+1728|Kéo sáu chấm nhỏ để di chuyển bảng. Nhấp chuột phải để xem cách gỡ hoặc thêm bảng khác.
+1729|Lưu cách bạn thiết lập ứng dụng, từ cảnh, các bảng đến màu sắc. Tạo một hồ sơ cho mỗi kiểu live và chuyển đổi chỉ với một cú nhấp.
+1730|Khán giả sẽ không thấy cửa sổ ứng dụng, kể cả khi bạn chia sẻ toàn màn hình.
+1731|Dành cho PC yếu. Tắt hiệu ứng và dùng 720p ở 30 khung hình/giây để dành sức cho game.
+1732|Thuật ngữ khó hiểu
+1733|Mình sẽ giới thiệu từng phần của ứng dụng trong một phút.
+1734|Dạo quanh ứng dụng
+1735|Mình không tìm thấy gì với những từ này
+1736|Thử một từ thôi, như “tiếng” hoặc “clip”. Nếu vẫn còn thắc mắc, cứ gửi câu hỏi cho tụi mình nhé.
+1737|Ứng dụng này chạy bằng cà phê
+1738|Chào bạn! Mình là nhà thiết kế web cấp cao kiêm thiết kế UX/UI. Lúc rảnh thì làm game dev nhờ Claude.
+1739|Mình hay live game và muốn cắt clip thật nhanh, cả ngang lẫn dọc. Thế là Belero Stream ra đời, dành cho những người giống mình.
+1740|Miễn phí, không quảng cáo, không chiêu trò. Nếu Belero từng cứu buổi live của bạn, mời mình ly cà phê nhé?
+1741|1 ly cà phê
+1742|2 ly cà phê
+1743|3 ly cà phê
+1744|Mỗi ly cà phê làm được gì
+1745|Mời ly cà phê
+1746|Đang kẹt tiền? Không sao hết. Kể cho một người khác cũng hay live về Belero là đã đáng một ly cà phê rồi.
+1747|Dịch ra là: mình nhờ, Claude viết code, rồi mình bảo là vất vả lắm.
+1748|Mình nhờ Claude một việc.
+1749|Mình tạo một agent để nhờ Claude.
+1750|Mình tạo thêm một agent để canh agent đầu tiên.
+1751|1 xô
+1752|Mình đọc code. Đùa thôi: mình nhờ Claude đọc rồi kể lại.

@@ -1669,3 +1669,84 @@
 1669|Prędkość
 1670|1 min
 1671|20 s
+1672|Zorza
+1673|Szkło
+1674|Chrom
+1675|Hologram
+1676|Arena
+1677|Cyber
+1678|Komiks
+1679|Płyn
+1680|Cienka linia
+1681|Puls
+1682|Zastosuj
+1683|Bez ramki
+1684|Więcej nakładek
+1685|Pakiet zastosowany. Kliknij dowolny element, żeby go zmienić.
+1686|Nakładka dodana do sceny.
+1687|Wszystko gotowe w osobnej scenie. Wybierz ją, gdy chcesz to pokazać.
+1688|Obok dźwięku
+1689|Po lewej
+1690|Po prawej
+1691|Pod transmisją
+1692|Deck na ekranie głównym. Przeciągnij go za kropki, żeby go przenieść.
+1693|Szukaj: mikrofon, klip, klucz…
+1694|Coś nie działa?
+1695|Transmisja się zacina
+1696|Sprawdź klatki i połączenie z internetem na głównym pasku. W sekcji Transmisja ustaw jakość na Lekki. Masz słabszy PC? W sekcji Ogólne włącz Tryb ultralekki.
+1697|Nikt mnie nie słyszy
+1698|W panelu Dźwięk sprawdź, czy mikrofon nie jest wyciszony i czy wskaźnik reaguje, gdy mówisz. Jeśli nie, kliknij nazwę i wybierz inny mikrofon.
+1699|Nie widać kamerki
+1700|Zamknij inne programy korzystające z kamerki i wybierz właściwą w sekcji Kamerka. Sprawdź też, czy jest włączona w sekcji W tej scenie.
+1701|Zamiast gry widać czarny ekran
+1702|W grze włącz tryb okna bez ramek. Jeśli to nie pomoże, pokaż cały ekran zamiast samej gry.
+1703|W sekcji Transmisja zaloguj się na swoje konto lub wklej klucz. Następnie kliknij Wejdź na żywo. Żeby zakończyć transmisję, kliknij ten sam przycisk.
+1704|To kod, który łączy Belero z twoim kontem. Skopiuj go ze strony platformy i wklej w sekcji Transmisja. Nigdy nikomu nie pokazuj klucza.
+1705|To transmisja zapisana przez platformę dla osób, które chcą ją obejrzeć później.
+1706|Sceny i elementy
+1707|Przenoszenie i zmiana rozmiaru
+1708|Kliknij kamerkę lub element na podglądzie i przeciągnij. Żeby zmienić rozmiar, przeciągnij za rogi. Ctrl+Z cofa zmianę.
+1709|Ta sama transmisja w pionie na TikTok, Shorts i Reels. Na podglądzie wybierz Pełny, żeby zobaczyć i dopasować obie wersje.
+1710|Po jednej stronie przygotowujesz kolejną scenę i pokazujesz ją, kiedy chcesz. Po drugiej widzisz to, co oglądają widzowie.
+1711|To efekt pojawiający się między scenami. Wybierz efekt i czas jego trwania.
+1712|To ramki, nazwy, profile społecznościowe i animowane ekrany. Wybierz motyw i kliknij Zastosuj. Żeby szybko zmienić ramkę, kliknij kamerkę prawym przyciskiem myszy.
+1713|Przeciągnij kamerkę na podglądzie, żeby ją przenieść. Kliknij ją prawym przyciskiem myszy, żeby zmienić kształt, ramkę i tło.
+1714|Rozmywa lub zastępuje to, co jest za tobą. Nie potrzebujesz zielonego tła.
+1715|Przeciągnij suwak, żeby zmienić głośność. Kliknij ikonę, żeby wyciszyć dźwięk. Kliknij nazwę, żeby usunąć szum lub zmienić głos.
+1716|Nagrywanie i tworzenie klipów
+1717|Kliknij Nagrywaj, żeby zapisać wideo na swoim PC, nawet gdy nie prowadzisz transmisji. Kliknij ponownie, żeby zatrzymać nagrywanie.
+1718|Przytnij początek i koniec wideo i automatycznie usuń fragmenty ciszy bez wychodzenia z aplikacji.
+1719|Czat i widzowie
+1720|Wpisz nazwę swojego kanału, żeby zobaczyć czat. Po zalogowaniu przez Twitch możesz też tutaj odpowiadać.
+1721|Każda osoba musi chwilę odczekać przed wysłaniem kolejnej wiadomości. Przydaje się, gdy czat pędzi za szybko.
+1722|Automatycznie odpowiada na czacie Twitch. Utwórz komendę, na przykład !discord, i wpisz odpowiedź.
+1723|Szybkie skróty
+1724|Przeciągnij Deck do krawędzi panelu, na przykład Dźwięk, i upuść tam, gdzie pojawi się oznaczenie. Żeby znów swobodnie go przesuwać, przeciągnij go poza okno aplikacji.
+1725|To klawisze, które działają nawet w grze. Wybierz akcję i naciśnij dowolny klawisz.
+1726|Zawołaj Simone i powiedz po swojemu, czego potrzebujesz, na przykład „Simone, zrób z tego klip”. Twój głos nie opuszcza twojego PC.
+1727|Po twojemu
+1728|Przeciągnij panel za sześć kropek, żeby go przenieść. Kliknij prawym przyciskiem myszy, żeby zobaczyć, jak usuwać i dodawać panele.
+1729|Zapisują twój układ aplikacji, w tym sceny, panele i kolory. Ustaw osobny profil dla każdego rodzaju transmisji i przełączaj je jednym kliknięciem.
+1730|Widzowie nie widzą okna aplikacji, nawet gdy pokazujesz cały ekran.
+1731|Na słabszy PC. Wyłącza efekty i ustawia 720p przy 30 klatkach na sekundę, żeby zostało więcej mocy na grę.
+1732|Trudne słowa
+1733|W minutę pokażę ci wszystkie części aplikacji.
+1734|Wycieczka po aplikacji
+1735|Brak wyników dla tych słów
+1736|Spróbuj wpisać jedno słowo, na przykład „dźwięk” lub „klip”. Nadal masz pytanie? Napisz do nas.
+1737|Ta aplikacja działa na kawę
+1738|Hej! Na co dzień zajmuję się projektowaniem stron na poziomie senior i UX/UI. Po godzinach tworzę gry do spółki z Claude.
+1739|Streamuję gry i zależało mi na szybkim wycinaniu klipów w poziomie i w pionie. Tak powstał Belero Stream, dla ludzi takich jak ja.
+1740|Aplikacja jest darmowa, bez reklam i haczyków. Belero uratowało już kiedyś twoją transmisję? Może postawisz mi kawę?
+1741|1 kawa
+1742|2 kawy
+1743|3 kawy
+1744|Co daje każda kawa
+1745|Postaw kawę
+1746|Krucho z kasą? Spokojnie. Opowiedz o Belero komuś, kto też streamuje. To już jest warte kawy.
+1747|Czyli: ja proszę, Claude programuje, a ja mówię, że to ciężka praca.
+1748|Proszę o coś Claude'a.
+1749|Tworzę agenta, żeby poprosił Claude'a.
+1750|Tworzę drugiego agenta, żeby pilnował pierwszego.
+1751|1 wiadro
+1752|Czytam kod. Żartuję: proszę Claude'a, żeby przeczytał i mi opowiedział.

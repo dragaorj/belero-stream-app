@@ -4,7 +4,7 @@
 #include <string>
 #include <utility>
 #include <vector>
-enum { AK_MOLDURA, AK_NOME, AK_REDES, AK_TEXTO, AK_TELA, ARTE_K, ARTE_E = 10, ARTE_IN = 8, ARTE_LOOP = 6, REDE_DISCORD = 100, REDE_SITE = 101 };
+enum { AK_MOLDURA, AK_NOME, AK_REDES, AK_TEXTO, AK_TELA, ARTE_K, ARTE_E = 20, ARTE_IN = 8, ARTE_LOOP = 6, REDE_DISCORD = 100, REDE_SITE = 101 };
 struct Arte {
 	int k = 0, e = 0;
 	unsigned c[3] = {0xC0FF2C, 0x7A3CFF, 0xFFFFFF}; // as duas do tema e a das letras
@@ -26,7 +26,7 @@ ArteP *ArteNova(const std::wstring &data);
 void ArteFim(ArteP *p);
 void ArteTamanho(const ArteP *p, float &w, float &h);
 void ArteDesenha(ArteP *p, float w, float h, float px, double T);
-struct ArteCard { std::wstring data; int w, h; };
+struct ArteCard { std::wstring data; int w, h; bool on = true; }; // on: está na parte da tela que aparece
 void ArteMinis(const std::vector<ArteCard> &v, HWND to, UINT msg); // vazio: para de desenhar
 void ArtePinta(Gdiplus::Graphics *g, int i, const Gdiplus::RectF &r);
 void ArteDeNovo(int i);

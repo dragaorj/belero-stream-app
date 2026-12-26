@@ -13,6 +13,8 @@ using std::min;
 #include <memory>
 #include <mutex>
 #include <string>
+#include <thread>
+#include <atomic>
 #include <vector>
 #include <obs.h>
 #include <util/platform.h>
@@ -40,6 +42,7 @@ uniform float thick;
 uniform float pad;
 uniform float wid;
 uniform float fill;
+uniform float faixa;
 uniform float2 org;
 uniform float2 size;
 uniform float2 box;
@@ -59,6 +62,8 @@ float D(float2 q) { return image.Sample(S, q).r; }
 float Cov(float d) { return 1.0 - smoothstep(-aa, aa, d); }
 float Lin(float d, float w) { return 1.0 - smoothstep(w - aa, w + aa, abs(d)); }
 float4 Over(float4 a, float4 b) { return a + b * (1.0 - a.a); }
+// A cor nunca passa do tanto de tinta: senão a miniatura estoura.
+float4 Conter(float4 r) { float a = clamp(r.a, 0.0, 1.0); return float4(clamp(r.rgb, float3(0.0, 0.0, 0.0), float3(a, a, a)), a); }
 float4 Ink(float3 c, float a) { float k = clamp(a, 0.0, 1.0); return float4(c * k, k); }
 float Star(float2 p, float n)
 {
@@ -71,7 +76,9 @@ float Star(float2 p, float n)
 	float e = max(0.0, 1.0 - sqrt(abs(o.x * o.y)) * 26.0) * max(0.0, 1.0 - length(o) / (s * 1.5));
 	return step(0.45, r) * k * max(b * b, e);
 }
-float4 Letra(V i) : TARGET
+)"
+#include "arte_novos.inl"
+R"(float4 Letra(V i) : TARGET
 {
 	float2 uv = i.uv;
 	float2 p = org + uv * size;
@@ -89,7 +96,8 @@ float4 Letra(V i) : TARGET
 	win = win * win * (3.0 - 2.0 * win);
 	float in0 = Cov(d);
 	float4 r = float4(0.0, 0.0, 0.0, 0.0);
-	if (sty > 9.5) {
+	if (sty > 9.5 && sty < 29.5) return Conter(LetraN(p, q, d, win)) * al;
+	if (sty > 29.5) {
 		r = Ink(c3.rgb, in0);
 		r = Over(r, Ink(float3(0.0, 0.0, 0.0), exp(-o * 9.0) * 0.45 * win));
 	} else if (sty < 0.5) {
@@ -277,12 +285,30 @@ R"(float Volta(float2 p, float2 b)
 float4 Moldura(V i) : TARGET
 {
 	float2 p = (i.uv - 0.5) * size;
+	if (sty > 9.5) return Conter(BordaN(D(i.uv), D(i.uv - thick * 4.0 / size), p, box, Volta(p, box), 4.0 * (box.x + box.y))) * al;
 	return Borda(D(i.uv), p, box, Volta(p, box), 4.0 * (box.x + box.y)) * al;
+}
+float Caixa(float2 p, float rad)
+{
+	float2 q = abs(p) - box + rad;
+	float d = min(max(q.x, q.y), 0.0) + length(max(q, float2(0.0, 0.0))) - rad;
+	if (sty > 14.5 && sty < 15.5) {
+		float2 e = p.x * p.y > 0.0 ? abs(p) - box : float2(-9.0, -9.0);
+		d = max(d, (e.x + e.y + box.y * 0.5) * 0.7071);
+	}
+	return d;
 }
 // O fundo do nome e das redes: a mesma linha viva, em volta de uma placa.
 float4 Placa(V i) : TARGET
 {
 	float2 p = (i.uv - 0.5) * size;
+	if (sty > 9.5) {
+		float rn = sty < 10.5 ? box.y : sty < 11.5 ? box.y * 0.62 : sty < 12.5 ? box.y : sty < 13.5 ? box.y * 0.45 : sty < 15.5 ? 0.0 : sty < 16.5 ? box.y * 0.34 : sty < 17.5 ? box.y : sty < 18.5 ? 0.0 : box.y * 0.36;
+		if (sty > 13.5 && sty < 14.5) p.x += p.y * 0.26;
+		float dn = Caixa(p, rn);
+		float4 rr = BordaN(dn, Caixa(p - thick * 4.0, rn), p, box, Volta(p, box), 4.0 * (box.x + box.y));
+		return Conter(Over(rr, PlacaN(p, i.uv, box) * Cov(dn))) * al;
+	}
 	float rad = sty < 0.5 || sty > 8.5 ? box.y : sty > 1.5 && sty < 2.5 ? box.y * 0.5 : sty > 7.5 ? box.y * 0.7 : sty > 3.5 && sty < 7.5 ? 0.0 : box.y * 0.25;
 	float2 q = abs(p) - box + rad;
 	float d = min(max(q.x, q.y), 0.0) + length(max(q, float2(0.0, 0.0))) - rad;
@@ -314,7 +340,8 @@ float4 Fundo(V i) : TARGET
 	float2 p = float2((u.x - 0.5) * size.x / size.y, u.y - 0.5);
 	float3 dk = lerp(c1.rgb, c2.rgb, u.y) * 0.07 + 0.012;
 	float3 c = dk;
-	if (sty < 0.5) {
+	if (sty > 9.5) c = FundoN(p, u, size.x / size.y);
+	else if (sty < 0.5) {
 		float h = 0.12;
 		c = lerp(float3(0.02, 0.01, 0.05), c2.rgb * 0.32, clamp((p.y + 0.5) / 0.62, 0.0, 1.0) * clamp((p.y + 0.5) / 0.62, 0.0, 1.0));
 		if (p.y > h) {
@@ -705,14 +732,65 @@ static gs_effect_t *fx;
 static bool fxBad;
 static std::map<std::string, gs_eparam_t *> pars;
 static gs_eparam_t *Par(const char *n) { auto i = pars.find(n); return i != pars.end() ? i->second : pars[n] = gs_effect_get_param_by_name(fx, n); }
-static bool Ready()
+// Preparar o desenho leva uns segundos e pararia a live. É feito à parte, numa placa só dele, e o OBS guarda o resultado no disco.
+static std::atomic<bool> pronto{false};
+static std::thread preparo;
+static const char *Fonte0()
+{
+	const char *src = FX;
+#ifdef FYW_MEDIR
+	static std::string mine;
+	if (mine.empty()) if (const char *f = getenv("FYW_FX")) if (char *t = os_quick_read_utf8_file(f)) { mine = t; bfree(t); }
+	if (!mine.empty()) src = mine.c_str();
+#endif
+	return src;
+}
+static bool Compila()
 {
 	if (fx || fxBad) return fx != nullptr;
 	char *err = nullptr;
-	fx = gs_effect_create(FX, "fyw_arte", &err);
+	fx = gs_effect_create(Fonte0(), "fyw_arte", &err);
 	if (!fx) { fxBad = true; blog(LOG_WARNING, "Overlay nao compilou: %s", err ? err : ""); }
 	bfree(err);
 	return fx != nullptr;
+}
+static void Prepara()
+{
+#ifdef _WIN32
+	SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+	const uint64_t at = os_gettime_ns();
+	graphics_t *g = nullptr;
+	bool ok = false;
+	if (gs_create(&g, "libobs-d3d11", 0) == GS_SUCCESS && g) {
+		gs_enter_context(g);
+		char *err = nullptr;
+		if (gs_effect_t *e = gs_effect_create(Fonte0(), "fyw_arte", &err)) { gs_effect_destroy(e); ok = true; }
+		bfree(err);
+		gs_leave_context();
+	}
+	if (g) gs_destroy(g);
+#ifdef FYW_MEDIR
+	if (getenv("FYW_LENTO")) Sleep(20000);
+	if (getenv("FYW_FALHA")) ok = false;
+#endif
+	// Não deu à parte: monta aqui mesmo, com o app abrindo, para a espera não cair no meio da live.
+	if (!ok) { obs_enter_graphics(); Compila(); obs_leave_graphics(); }
+	blog(LOG_INFO, "Overlays prontos em %d ms", (int)((os_gettime_ns() - at) / 1000000));
+#endif
+	pronto = true;
+}
+static bool Ready()
+{
+	return fx || (pronto && Compila());
+}
+// Tela cheia enquanto o desenho não fica pronto: a cor do tema, bem escura, no lugar de nada.
+static void Reserva(unsigned c, float w, float h)
+{
+	gs_effect_t *e = obs_get_base_effect(OBS_EFFECT_SOLID);
+	vec4 v;
+	vec4_set(&v, (c >> 16 & 255) / 1500.f, (c >> 8 & 255) / 1500.f, (c & 255) / 1500.f, 1);
+	gs_effect_set_vec4(gs_effect_get_param_by_name(e, "color"), &v);
+	while (gs_effect_loop(e, "Solid")) gs_draw_sprite(nullptr, 0, (uint32_t)w, (uint32_t)h);
 }
 static void F(const char *n, float v) { gs_effect_set_float(Par(n), v); }
 static void F2(const char *n, float x, float y) { vec2 v; vec2_set(&v, x, y); gs_effect_set_vec2(Par(n), &v); }
@@ -836,7 +914,8 @@ static void Placa(const ArteP *p, float x, float y, float w, float h, const Pinc
 	F("al", al);
 	base.pad = pad;
 	base.c[2] = p->a.c[2];
-	F("thick", .012f + p->a.thick / 100.f * .04f);
+	F("thick", p->a.e > 9 ? .005f + p->a.thick / 100.f * .022f : .012f + p->a.thick / 100.f * .04f);
+	F("faixa", p->a.k == AK_NOME && !p->sub.v.empty() ? 1.f : 0.f);
 	F2("size", w / u + pad * 2, 1 + pad * 2);
 	F2("box", w / u / 2, .5f);
 	Quad("Placa", nullptr, x + w / 2, y + h / 2, w + pad * 2 * u, h + pad * 2 * u);
@@ -845,7 +924,8 @@ static void Placa(const ArteP *p, float x, float y, float w, float h, const Pinc
 void ArteDesenha(ArteP *p, float w, float h, float px, double T)
 {
 	std::lock_guard<std::recursive_mutex> g(gmx);
-	if (!Ready() || w < 2 || h < 2) return;
+	if (w < 2 || h < 2) return;
+	if (!Ready()) { if (p->a.k == AK_TELA) Reserva(p->a.c[0], w, h); return; }
 	for (auto &q : velhos) if (q->tex) { gs_texture_destroy(q->tex); q->tex = nullptr; }
 	velhos.clear();
 	const Arte &a = p->a;
@@ -883,7 +963,7 @@ void ArteDesenha(ArteP *p, float w, float h, float px, double T)
 		F("al", 1);
 		F2("size", w, h);
 		Quad("Fundo", nullptr, w / 2, h / 2, w, h);
-		if (a.e == 2) base.sty = 10; // letra em degradê sumiria no fundo em degradê
+		if (a.e == 2) base.sty = 30; // letra em degradê sumiria no fundo em degradê
 		float tw = .1f;
 		int all = 0;
 		for (auto &l : p->main) { tw = max(tw, l.w); all += (int)l.v.size(); }
@@ -897,7 +977,7 @@ void ArteDesenha(ArteP *p, float w, float h, float px, double T)
 		for (auto &l : p->main) { Glyphs(p, l, (w - l.w * em) / 2, y, b, in, 1, i, all, a.c[2]); i += (int)l.v.size(); y += em * LH; }
 		y += em * (.72f - LH);
 		const float big = base.sty;
-		if (a.e == 3 || a.e == 5) base.sty = 10; // faísca e fogo embolam a letra pequena
+		if (a.e == 3 || a.e == 5 || a.e > 9) base.sty = 30; // faísca e fogo embolam a letra pequena
 		if (sub) { b.em = sm; y += sm * .53f; Glyphs(p, p->sub, (w - p->sub.w * sm) / 2, y, b, in - .5f, .92f, 0, (int)p->sub.v.size(), a.c[2]); y += sm * .72f; }
 		base.sty = big;
 		if (a.mins) {
@@ -913,7 +993,8 @@ void ArteDesenha(ArteP *p, float w, float h, float px, double T)
 		if (!p->net.empty()) {
 			// As redes embaixo, em uma ou mais linhas, conforme a largura.
 			float s = min(h * .042f, w * .05f);
-			base.sty = 10;
+			base.sty = 30;
+			const unsigned nk = a.e == 16 ? 0x0B0B10 : a.c[2]; // o fundo do gibi é claro
 			std::vector<std::pair<float, std::vector<int>>> rows(1);
 			for (int q = 0; q < (int)p->net.size(); q++) {
 				const float c = (p->net[q].w + 1.35f) * s;
@@ -926,8 +1007,8 @@ void ArteDesenha(ArteP *p, float w, float h, float px, double T)
 			for (auto &r : rows) {
 				float x = (w - r.first) / 2;
 				for (int q : r.second) {
-					Icone(p, a.net[q].first, x, ry - s * .14f, s, b, Ease(in - .8f - q * .12f), 0, a.c[2]);
-					Glyphs(p, p->net[q], x + s * 1.35f, ry, b, in - .8f - q * .12f, 1, 0, (int)p->net[q].v.size(), a.c[2]);
+					Icone(p, a.net[q].first, x, ry - s * .14f, s, b, Ease(in - .8f - q * .12f), 0, nk);
+					Glyphs(p, p->net[q], x + s * 1.35f, ry, b, in - .8f - q * .12f, 1, 0, (int)p->net[q].v.size(), nk);
 					x += (p->net[q].w + 1.35f + 1.4f) * s;
 				}
 				ry += s * 1.9f;
@@ -950,10 +1031,16 @@ void ArteDesenha(ArteP *p, float w, float h, float px, double T)
 			const bool sub = !p->sub.v.empty();
 			const float open = a.in ? Ease(in / .6f) * (out > .999f ? 1 : out) : out, side = a.plate ? 65.f : 0;
 			if (a.plate) Placa(p, pad, pad, (W - pad * 2) * open, H - pad * 2, b, min(1.f, open * 3));
-			if (a.plate && a.e == 2) base.sty = 10; // letra em degradê sumiria no fundo em degradê
+			if (a.plate && a.e == 2) base.sty = 30; // letra em degradê sumiria no fundo em degradê
 			const float y = a.plate ? (sub ? pad + 26 : H / 2 - 36) : pad + 8, late = a.plate ? .28f : 0;
 			for (auto &l : p->main) { Glyphs(p, l, pad + side, y, b, in - late, out, 0, (int)l.v.size(), a.c[2]); break; }
-			if (sub) { b.em = 50; Glyphs(p, p->sub, pad + side + 3, y + 100, b, in - late - .25f, out * .95f, 0, (int)p->sub.v.size(), a.e == 2 && a.plate ? a.c[2] : a.c[0]); }
+			unsigned ink = a.e == 2 && a.plate ? a.c[2] : a.c[0];
+			if (a.e > 9) {
+				base.sty = 30; // as novas têm muito desenho para uma letra tão pequena
+				if (a.plate && a.e > 13 && a.e < 17) ink = (a.c[0] >> 16 & 255) * .3f + (a.c[0] >> 8 & 255) * .59f + (a.c[0] & 255) * .11f > 120 ? 0x0B0B10 : 0xFFFFFF; // em cima da cor cheia
+				else if (a.e == 17 && a.plate) ink = a.c[2];
+			}
+			if (sub) { b.em = 50; Glyphs(p, p->sub, pad + side + 3, y + 100, b, in - late - .25f, out * .95f, 0, (int)p->sub.v.size(), ink); }
 		} else if (!p->net.empty()) {
 			// Uma rede de cada vez, quatro segundos cada.
 			const int n = (int)p->net.size();
@@ -963,7 +1050,7 @@ void ArteDesenha(ArteP *p, float w, float h, float px, double T)
 			if (n == 1) q = (float)min(T, 100.);
 			const float side = a.plate ? 55.f : 0, first = T < each ? Ease(in / .6f) : 1, y = H / 2 - 36;
 			if (a.plate) Placa(p, pad, pad, (W - pad * 2) * (a.in ? first : 1) * out, H - pad * 2, b, out);
-			if (a.plate && a.e == 2) base.sty = 10;
+			if (a.plate && a.e == 2) base.sty = 30;
 			const float k2 = a.in ? Back(q / .45f) : 1;
 			Icone(p, a.net[i].first, pad + side + 50 - 50 * k2, H / 2 - 50 * k2, 100 * max(.02f, k2), b, min(1.f, max(0.f, q * 5)) * go * out, a.loop == 3 ? sinf(b.t * 2.6f) * .12f : 0, a.c[2]);
 			Glyphs(p, p->net[i], pad + side + 135, y, b, (a.in ? q : 9) * vel - .12f, go * out, 0, (int)p->net[i].v.size(), a.c[2]);
@@ -1025,10 +1112,11 @@ void RegisterArte()
 		gs_matrix_pop();
 	};
 	obs_register_source(&i);
+	preparo = std::thread(Prepara);
 }
 
 // ---------- as miniaturas da tela de escolher ----------
-struct Mini { std::wstring data; ArteP *p; int x, y, w, h; double from; };
+struct Mini { std::wstring data; ArteP *p; int x, y, w, h; double from; bool on; };
 static std::mutex mmx;
 static std::vector<Mini> minis;
 static int atlasW, atlasH, atlasV;
@@ -1080,7 +1168,7 @@ static void MiniFrame(void *)
 	vec4_zero(&zero);
 	gs_clear(GS_CLEAR_COLOR, &zero, 0, 0);
 	const double now = os_gettime_ns() / 1e9;
-	for (auto &m : minis) {
+	for (auto &m : minis) if (m.on) {
 		gs_viewport_push();
 		gs_projection_push();
 		gs_set_viewport(m.x, m.y, m.w, m.h);
@@ -1109,14 +1197,14 @@ void ArteMinis(const std::vector<ArteCard> &v, HWND to, UINT msg)
 		std::lock_guard<std::mutex> g(mmx);
 		bool same = v.size() == minis.size();
 		for (size_t i = 0; same && i < v.size(); i++) same = v[i].data == minis[i].data && v[i].w == minis[i].w && v[i].h == minis[i].h;
-		if (same) { miniOn = !v.empty(); return; }
+		if (same) { for (size_t i = 0; i < v.size(); i++) minis[i].on = v[i].on; miniOn = !v.empty(); return; }
 	}
 	// Prepara fora da trava: rasterizar as letras pode levar uns milésimos.
 	int x = 0, y = 0, line = 0, W = 0;
 	std::vector<ArteP *> old;
 	for (size_t i = 0; i < v.size(); i++) {
 		if (x && x + v[i].w > 2400) { x = 0; y += line; line = 0; }
-		Mini m{v[i].data, nullptr, x, y, v[i].w, v[i].h, now};
+		Mini m{v[i].data, nullptr, x, y, v[i].w, v[i].h, now, v[i].on};
 		x += v[i].w; line = max(line, v[i].h); W = max(W, x);
 		const Mini *was = i < minis.size() ? &minis[i] : nullptr;
 		m.p = ArteNova(m.data);
@@ -1149,6 +1237,7 @@ void ArtePinta(Graphics *g, int i, const RectF &r)
 void ArteSolta() { miniWait = false; }
 void ArteEncerra()
 {
+	if (preparo.joinable()) preparo.join();
 	miniOn = false;
 	if (miniHook) obs_remove_main_rendered_callback(MiniFrame, nullptr);
 	obs_enter_graphics();

@@ -1669,3 +1669,84 @@
 1669|Velocidad
 1670|1 min
 1671|20 s
+1672|Aurora
+1673|Cristal
+1674|Cromo
+1675|Holográfico
+1676|Arena
+1677|Cyber
+1678|Cómic
+1679|Líquido
+1680|Fino
+1681|Pulso
+1682|Usar
+1683|Sin marco
+1684|Más overlays
+1685|Paquete aplicado. Haz clic en cada elemento para cambiarlo.
+1686|Overlay añadido a la escena.
+1687|Ya está en su propia escena. Elige esa escena cuando quieras mostrarla.
+1688|Junto a Audio
+1689|A la izquierda
+1690|A la derecha
+1691|Debajo del directo
+1692|Deck en la pantalla de inicio. Arrastra los puntitos para moverlo.
+1693|Buscar: micrófono, clip, clave…
+1694|¿Algún problema?
+1695|Mi directo se queda pillado
+1696|Comprueba los fotogramas y la conexión a internet en la barra principal. En Emitir, baja la calidad a Ligero. Si tu PC tiene poca potencia, activa el Modo ultraligero en General.
+1697|Nadie me oye
+1698|En el panel Audio, comprueba si el micrófono está silenciado y si el indicador se mueve al hablar. Si no se mueve, haz clic en el nombre y elige otro micrófono.
+1699|No aparece mi webcam
+1700|Cierra los demás programas que usen la webcam y elige la cámara correcta en Webcam. Comprueba también que esté activada en En esta escena.
+1701|El juego se ve en negro
+1702|Pon el juego en modo ventana sin bordes. Si sigue pasando, comparte toda la pantalla en vez de solo el juego.
+1703|En Emitir, inicia sesión con tu cuenta o pega la clave. Luego pulsa Salir en directo. Para terminar, pulsa el mismo botón.
+1704|Es el código que conecta Belero con tu cuenta. Cópialo de la web de la plataforma y pégalo en Emitir. Nunca enseñes tu clave a nadie.
+1705|Es el directo que guarda la plataforma para que se pueda ver más tarde.
+1706|Escenas y elementos
+1707|Mover y cambiar el tamaño
+1708|Haz clic en la webcam o en un elemento de la previa y arrástralo. Para cambiar el tamaño, tira de las esquinas. Pulsa Ctrl+Z para deshacer.
+1709|El mismo directo en vertical para TikTok, Shorts y Reels. En la previa, elige Completo para ver y ajustar las dos versiones.
+1710|Prepara la siguiente escena en un lado y muéstrala cuando quieras. En el otro verás lo que está viendo tu público.
+1711|Es el efecto que aparece al cambiar de escena. Elige el efecto y su duración.
+1712|Son marcos, nombres, redes sociales y pantallas animadas. Elige un tema y pulsa Usar. Para cambiar el marco al momento, haz clic derecho en la webcam.
+1713|Arrástrala en la previa para moverla. Haz clic derecho sobre ella para cambiar la forma, el marco y el fondo.
+1714|Desenfoca o cambia lo que hay detrás de ti sin necesidad de una pantalla verde.
+1715|Arrastra la barra para ajustar el volumen. Pulsa el icono para silenciar. Haz clic en el nombre para eliminar el ruido o cambiar la voz.
+1716|Grabar y clipear
+1717|Pulsa Grabar para guardar un vídeo en tu PC, estés en directo o no. Vuelve a pulsar para parar.
+1718|Recorta el principio y el final del vídeo y elimina los silencios automáticamente sin salir de la app.
+1719|Chat y público
+1720|Escribe el nombre de tu canal para ver el chat. Si inicias sesión con Twitch, también puedes responder desde aquí.
+1721|Cada persona tiene que esperar un poco entre mensajes. Va genial cuando el chat va demasiado rápido.
+1722|Responde automáticamente en el chat de Twitch. Crea un comando, como !discord, y escribe la respuesta.
+1723|Atajos rápidos
+1724|Arrastra el Deck hacia el borde de un panel, como Audio, y suéltalo donde aparezca la marca. Para que vuelva a flotar, arrástralo fuera de la app.
+1725|Son teclas que funcionan incluso dentro del juego. Elige una acción y pulsa la tecla que quieras.
+1726|Llama a Simone y pídeselo a tu manera, por ejemplo, «Simone, haz un clip de esto». Tu voz no sale de tu PC.
+1727|A tu gusto
+1728|Arrastra los seis puntitos para mover un panel. Haz clic derecho para ver cómo quitar paneles o añadir otros.
+1729|Guardan tus ajustes, incluidas las escenas, los paneles y los colores. Ten uno para cada tipo de directo y cambia con un clic.
+1730|Tu público no verá la ventana de la app, aunque compartas toda la pantalla.
+1731|Para PC con poca potencia. Desactiva los efectos y usa 720p a 30 fps para dejar más recursos al juego.
+1732|Palabras difíciles
+1733|Te enseño toda la app en un minuto.
+1734|Recorrido por la app
+1735|No he encontrado nada con esas palabras
+1736|Prueba con una sola palabra, como «audio» o «clip». Si sigues con dudas, escríbenos.
+1737|Esta app funciona a base de café
+1738|¡Hola! Me dedico al diseño web y UX/UI a nivel sénior. En mis ratos libres, desarrollo videojuegos con un poquito de ayuda de Claude.
+1739|Hago directos de videojuegos y quería editar mis clips rápido, tanto en horizontal como en vertical. Así nació Belero Stream, para gente como yo.
+1740|Es gratis, sin anuncios ni trampa ni cartón. Si alguna vez te ha salvado el directo, ¿me invitas a un café?
+1741|1 café
+1742|2 cafés
+1743|3 cafés
+1744|Lo que consigue cada café
+1745|Invitar a un café
+1746|¿Sin pasta? No pasa nada. Hablarle de Belero a otra persona que haga directos ya vale un café.
+1747|Traducido: yo pido, Claude programa y yo digo que costó mucho.
+1748|Le pido algo a Claude.
+1749|Creo un agente para que se lo pida a Claude.
+1750|Creo otro agente para vigilar al primero.
+1751|1 cubo
+1752|Leo el código. Mentira: le pido a Claude que lo lea y me lo cuente.

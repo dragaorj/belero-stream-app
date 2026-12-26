@@ -420,7 +420,7 @@ static const wchar_t *PLAT[] = {L"Twitch", L"YouTube", L"Kick", L"TikTok", L"Ins
 static const DWORD PLATC[] = {0xFF9146FF, 0xFFFF0033, 0xFF0B0E0F, 0xFF000000, 0xFFD62976, 0xFF0866FF, 0xFFFF7705, 0xFF000000, 0xFF0A66C2, 0xFF6B7280};
 static_assert(sizeof PLAT / sizeof *PLAT == P_COUNT && sizeof PLATC / sizeof *PLATC == P_COUNT, "plataforma sem nome ou sem cor");
 
-enum { E_KEY0 = 0, E_SRV_KICK = P_COUNT, E_CHAN = E_SRV_KICK + P_COUNT - P_KICK, E_PAUSE, E_TITLE, E_BIT, E_ADD, E_NAME, E_GAME, E_PIXID, E_PIXKEY, E_YTCH, E_YTKEY, E_GUEST, E_BOTA, E_BOTB, E_SAY, E_COUNT };
+enum { E_KEY0 = 0, E_SRV_KICK = P_COUNT, E_CHAN = E_SRV_KICK + P_COUNT - P_KICK, E_PAUSE, E_TITLE, E_BIT, E_ADD, E_NAME, E_GAME, E_PIXID, E_PIXKEY, E_YTCH, E_YTKEY, E_GUEST, E_BOTA, E_BOTB, E_SAY, E_FIND, E_COUNT };
 
 struct Hit { RectF r; std::function<void()> fn; std::function<void(float)> drag; float val; std::wstring id; bool up = false; std::function<void(float, float)> grab = nullptr; bool row = false; };
 
@@ -561,12 +561,21 @@ static void HideSet(HWND h, bool on)
 static void Redraw() { InvalidateRect(wnd, nullptr, FALSE); }
 static std::wstring noteT; // o aviso grande que está na tela
 static ULONGLONG noteAt;
+static bool noteOk; // o aviso grande é uma boa notícia
 static void Say(const std::wstring &s, bool bad = false)
 {
 	toast = s;
 	toastBad = bad;
-	if (bad && !s.empty()) { noteT = s; noteAt = GetTickCount64(); } // erro também aparece grande, perto da barra
+	if (bad && !s.empty()) { noteT = s; noteAt = GetTickCount64(); noteOk = false; } // erro também aparece grande, perto da barra
 	Redraw();
+}
+// Deu certo, em letra grande: para quando a mudança pode não estar à vista.
+static void Done(const std::wstring &s)
+{
+	Say(s);
+	noteT = Tr(s);
+	noteAt = GetTickCount64();
+	noteOk = true;
 }
 
 // ---------- desenho ----------
@@ -1573,7 +1582,7 @@ static void EditAt(int i, RectF r)
 	static const wchar_t *CK[] = {L"Chave da Twitch", L"Chave do YouTube", L"Chave da Kick", L"Chave do TikTok", L"Chave do Instagram", L"Chave do Facebook", L"Chave do Kwai", L"Chave do X", L"Chave do LinkedIn", L"Chave da live"};
 	static const wchar_t *CS[] = {L"Servidor da Kick", L"Servidor do TikTok", L"Servidor do Instagram", L"Servidor do Facebook", L"Servidor do Kwai", L"Servidor do X", L"Servidor do LinkedIn", L"Servidor da live"};
 	static_assert(sizeof CK / sizeof *CK == P_COUNT && sizeof CS / sizeof *CS == E_CHAN - E_SRV_KICK, "campo sem dica");
-	const wchar_t *CUE[] = {L"Nome do canal", L"Seu aviso", L"Escreva o título", L"8000", addType == IT_TEXT ? L"Escreva o texto" : L"Cole o endereço", naming == 6000 ? L"Seu nome" : naming == 5701 || naming == 5602 ? L"#C0FF2C" : naming >= 5600 && naming < 5700 ? L"Escreva o texto" : naming > 6000 || naming == 5700 ? L"Dê um nome" : naming >= 5000 ? L"Nome no chat" : L"Dê um nome", L"Jogo ou categoria", L"ID do LivePix", L"Segredo do LivePix", L"Seu canal, tipo @nome", L"Chave do Google", L"Nome do convidado", L"!comando", botEdit == 2 ? L"Escreva o aviso" : botEdit == 3 ? L"Palavras separadas por vírgula" : L"Escreva a resposta", L"Escreva no chat"};
+	const wchar_t *CUE[] = {L"Nome do canal", L"Seu aviso", L"Escreva o título", L"8000", addType == IT_TEXT ? L"Escreva o texto" : L"Cole o endereço", naming == 6000 ? L"Seu nome" : naming == 5701 || naming == 5602 ? L"#C0FF2C" : naming >= 5600 && naming < 5700 ? L"Escreva o texto" : naming > 6000 || naming == 5700 ? L"Dê um nome" : naming >= 5000 ? L"Nome no chat" : L"Dê um nome", L"Jogo ou categoria", L"ID do LivePix", L"Segredo do LivePix", L"Seu canal, tipo @nome", L"Chave do Google", L"Nome do convidado", L"!comando", botEdit == 2 ? L"Escreva o aviso" : botEdit == 3 ? L"Palavras separadas por vírgula" : L"Escreva a resposta", L"Escreva no chat", L"Buscar: microfone, clipe, chave…"};
 	bool empty = !GetWindowTextLengthW(edits[i]) && GetFocus() != edits[i];
 	if (!cut) { editSeen[i] = !empty && !own; editDrawn[i] = !editSeen[i]; editBox[i] = q; }
 	RECT o{};
@@ -3118,6 +3127,7 @@ static const Item *GuestChat(const std::wstring &who);
 static void GuestNamed(int e, std::wstring t);
 static void DeckPlace();
 static bool deckNear; // o Deck flutuante está em cima da barra principal
+static bool deckDock; // o Deck flutuante está em cima da home: a marca mostra onde ele encaixa
 static RectF deckBarR;
 static float DeckStripT(float len, bool side);
 static void DeckStrip(RectF f, bool side);
@@ -4044,6 +4054,7 @@ static void SlotGrab(int s, float x, float y, float rad)
 	ClientToScreen(wnd, &c);
 	SetWindowPos(liftW, nullptr, c.x - liftAt.x, c.y - liftAt.y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
 }
+static RectF deckDrop; // no modo livre, o pedaço que o Deck vai ocupar
 static void SlotDrop() { moveP = dropS = navDrop = -1; ShowWindow(liftW, SW_HIDE); }
 // Lugar onde vai cair: tom de destaque com o contorno pontilhado.
 static void DropMark(RectF d, float rad, bool text)
@@ -4083,6 +4094,11 @@ static void Handles(void)
 		hits.push_back(q);
 		// Qualquer pedaço vazio do painel também serve para pegar: entra atrás de todos, e os botões continuam na frente.
 		if (s != P_PREV) { q.r = L; hits.insert(hits.begin(), q); }
+	}
+	if (deckDock && moveP < 0 && dropS >= 0) {
+		const RectF m = freeOn ? RectF(deckDrop) : ZoneRect(dropS < EDGE ? slotR[dropS] : prevR, dropZ);
+		MarkClear(m);
+		DropMark(m, 22, true);
 	}
 	if (moveP < 0 || moveP == P_NAV) return;
 	int to = dropS == moveP ? -1 : dropS;
@@ -6845,6 +6861,8 @@ static const Sec SECS[] = {
 	{nullptr, L"Plugins", L"\uEA86", PG_CONF, 9},
 	{nullptr, L"Avançado", L"\uE9E9", PG_CONF, 7},
 	{nullptr, L"Privacidade e termos", L"\uEA18", PG_CONF, 17},
+	{nullptr, L"Ajuda", L"\uE897", PG_CONF, 19},
+	{nullptr, L"Me pague um café", L"\uE0FF", PG_CONF, 20},
 };
 enum { SEC_N = sizeof SECS / sizeof *SECS };
 static int SecAt() { for (int i = 0; i < SEC_N; i++) if (SECS[i].page == page && (SECS[i].tab < 0 || SECS[i].tab == confTab)) return i; return -1; }
@@ -6968,6 +6986,8 @@ static int confOff, confMax, confWas = -1;
 #include "nova.inl"
 #include "ultra.inl"
 static void ArtPage(RectF R, float x, float y, float w);
+static void HelpPage(float x, float y, float w);
+static void CafePage(float x, float y, float w);
 static void ConfPage(RectF R, float x, float y, float w, float h)
 {
 	switch (confTab) {
@@ -7157,6 +7177,8 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 	case 16: BotPage(x, y, w); break;
 	case 17: DocPage(x, y, w); break;
 	case 18: ArtPage(R, x, y, w); break;
+	case 19: HelpPage(x, y, w); break;
+	case 20: CafePage(x, y, w); break;
 	case 11: StudioPage(x, y, w, R.GetBottom()); break;
 	case 9: {
 		Txt(L"Os plugins que você instala no OBS entram aqui sozinhos.", RectF(x + 4, y, w - 8, 40), 14, REG, M().soft, 0, true);
@@ -7187,7 +7209,7 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 	}
 	}
 }
-static float confHigh[19]; // a altura de cada página de Opções, para o painel da home que mostra ela
+static float confHigh[21]; // a altura de cada página de Opções, para o painel da home que mostra ela
 static RectF confArea;
 static void Config(RectF R)
 {
@@ -7208,7 +7230,7 @@ static void Config(RectF R)
 	pageEnd = 0;
 	ConfPage(R, x, y, w, h);
 	if (hostOn) {
-		if (pageEnd > 0 && confTab >= 0 && confTab < 19 && fabsf(confHigh[confTab] - pageEnd - 16) > 1) { confHigh[confTab] = pageEnd + 16; Redraw(); }
+		if (pageEnd > 0 && confTab >= 0 && confTab < 21 && fabsf(confHigh[confTab] - pageEnd - 16) > 1) { confHigh[confTab] = pageEnd + 16; Redraw(); }
 		return;
 	}
 	HitClip(from, view);
@@ -9012,6 +9034,53 @@ static float DrawLogo(float x, float y, float h)
 	const float live = Anim(L"marca~vivo", liveSince ? 1.f : 0.f, 400);
 	return DrawMark(x, y, h, Mix(DarkMode() ? 0xFFC0FF2C : 0xFF000000, 0xFFFF2C30, live * LivePulse()));
 }
+// O nome em neon: cada letra é um tubo só, o mesmo desenho do letreiro do site. As medidas são as do desenho.
+static const wchar_t *TUBO[] = {
+	L"M25.1 74.8L25.1 21.6L71.8 21.6C88 21.6 100.8 32.3 100.8 48.1C100.8 63.2 88.4 74.8 72.2 74.8L25.1 74.8L25.1 135.5L75.2 135.5C92.1 135.5 104.9 123 104.9 105.7C104.9 88.4 91.7 74.8 74.8 74.8",
+	L"M146.8 93.2L218.3 93.2C218.3 70.3 204.7 54.5 183.7 54.5C162.6 54.5 146.8 72.6 146.8 96.4C146.8 121.4 162.6 138.9 184.2 138.9C196.7 138.9 206.5 133.6 212.8 125.1",
+	L"M264.6 136.9L264.6 9",
+	L"M310.8 93.2L382.2 93.2C382.2 70.3 368.7 54.5 347.6 54.5C326.6 54.5 310.8 72.6 310.8 96.4C310.8 121.4 326.6 138.9 348.2 138.9C360.6 138.9 370.5 133.6 376.7 125.1",
+	L"M428.5 136.9L428.5 56M428.5 90.8C428.5 69.9 442.2 54.5 461.4 54.5C464.4 54.5 465.9 54.7 467.4 55.1",
+	L"M572.9 96.4C572.9 73.2 555.9 54.4 535 54.4C514 54.4 497 73.2 497 96.4C497 119.7 514 138.5 535 138.5C555.9 138.5 572.9 119.7 572.9 96.4",
+	L"M737.2 40.5C731.7 27.4 719.9 19 703.5 19C683.9 19 669.3 30.1 669.3 45.5C669.3 62 682.1 68.1 699 73.5L708.8 76.7C728.3 82.7 741.8 91 741.8 108.5C741.8 126 726.8 138.2 705.2 138.2C687.2 138.2 673.3 128.9 666.7 113.1",
+	L"M791.8 29L791.8 114.7C791.8 128.6 799.6 136.9 813.1 136.9C815 136.9 816.9 136.5 818.4 136.1M773.2 56.7L816.9 56.7",
+	L"M860.9 136.9L860.9 56M860.9 90.8C860.9 69.9 874.6 54.5 893.8 54.5C896.8 54.5 898.3 54.7 899.8 55.1",
+	L"M929.3 93.2L1000.7 93.2C1000.7 70.3 987.2 54.5 966.1 54.5C945.1 54.5 929.3 72.6 929.3 96.4C929.3 121.4 945.1 138.9 966.7 138.9C979.2 138.9 989 133.6 995.2 125.1",
+	L"M1047.5 67.9C1053.1 59.1 1063.1 53.2 1075.5 53.2C1095.3 53.2 1108.3 64.7 1108.3 82.9L1108.3 136.9M1108.3 96.6C1098.3 95.5 1084.4 94.4 1071.6 94.4C1053.6 94.4 1042.8 103.4 1042.8 117.3C1042.8 130.5 1052.8 139.9 1068.8 139.9C1091.2 139.9 1108.3 125.2 1108.3 105.5",
+	L"M1159.1 136.9L1159.1 56M1159.1 89.1C1159.1 68.4 1172.4 54.3 1190.8 54.3C1207.3 54.3 1217.2 64.7 1217.2 82L1217.2 136.9M1217.2 88.9C1217.2 68.4 1230.3 54.3 1249.4 54.3C1265.6 54.3 1275.3 64.7 1275.3 82L1275.3 136.9",
+};
+static const float TUBO_X = 16.4f, TUBO_W = 1267.6f, TUBO_Y = 9, TUBO_H = 130, TUBO_R = 17;
+static float NeonW(float h) { return TUBO_W * h / TUBO_H; }
+// h: a altura da letra maiúscula. lit(i): de 0 a 1, o quanto a letra i está acesa a mais.
+static float NeonName(float x, float y, float h, DWORD c, std::function<float(int)> lit = nullptr)
+{
+	static GraphicsPath *P[12];
+	const float k = h / TUBO_H;
+	const bool dark = DarkMode();
+	const GraphicsState s = G->Save();
+	G->SetSmoothingMode(SmoothingModeAntiAlias);
+	G->SetPixelOffsetMode(PixelOffsetModeHalf);
+	G->TranslateTransform(x - TUBO_X * k, y - TUBO_Y * k);
+	G->ScaleTransform(k, k);
+	auto pen = [](DWORD c, float w, GraphicsPath *p) {
+		Pen q(Color(c), w);
+		q.SetStartCap(LineCapRound);
+		q.SetEndCap(LineCapRound);
+		q.SetLineJoin(LineJoinRound);
+		G->DrawPath(&q, p);
+	};
+	for (int i = 0; i < 12; i++) {
+		if (!P[i]) { P[i] = new GraphicsPath; SvgPath(*P[i], TUBO[i]); }
+		const float v = lit ? lit(i) : 0;
+		// A luz em volta do tubo: várias voltas finas, cada vez mais largas e mais fracas.
+		if (dark) for (int n = 4; n; n--) pen(Fade(c, (.05f + .05f * v) * (n < 3 ? 1.6f : 1)), TUBO_R + n * 15.f, P[i]);
+		pen(c, TUBO_R, P[i]);
+		// O miolo é quase branco, como o gás aceso.
+		if (dark) pen(Fade(Mix(c, 0xFFFFFFFF, .72f + .28f * v), .85f), TUBO_R * .42f, P[i]);
+	}
+	G->Restore(s);
+	return NeonW(h);
+}
 // O nome do app, na letra da marca. Devolve a largura.
 static float BrandName(float x, float y, float h, float size, DWORD c)
 {
@@ -9052,6 +9121,14 @@ static float BrandWave(float x, float y, float h, float size, DWORD c)
 	rawText = raw;
 	return w;
 }
+// Na barra de cima: o letreiro aceso. Ao abrir, com o mouse em cima e de vez em quando, uma onda de luz passa por ele.
+static float BrandNeon(float x, float y, float h)
+{
+	const DWORD c = DarkMode() ? Mix(0xFFC0FF2C, 0xFFFF2C30, Anim(L"marca~vivo", liveSince ? 1.f : 0.f, 400) * LivePulse()) : 0xFF000000;
+	const float age = (float)(Now() - brandAt);
+	if (age >= BRAND_MS || cfg.calm || !motion) return NeonName(x, y, h, c);
+	return NeonName(x, y, h, c, [age](int i) { const float t = (age - i * 70) / 560; return t <= 0 || t >= 1 ? 0.f : sinf(t * 3.1415926f); });
+}
 static void BrandTick()
 {
 	if (cfg.calm || !motion || brandR.Width < 1 || IsIconic(wnd)) return;
@@ -9076,7 +9153,7 @@ static float NavTop()
 	float x = Gap() + 8, lh = 30;
 	logoAt = RectF(x, 18, lh * 1.1f, lh);
 	x += DrawLogo(x, 18, lh) + 11;
-	const float bw = BrandWave(x, 14, 36, 22, M().text);
+	const float bw = BrandNeon(x + 2, 23.5f, 19) + 2;
 	brandR = RectF(x - 2, 6, bw + 8, 48);
 	Add(L"marca", RectF(logoAt.X - 4, 10, brandR.GetRight() - logoAt.X + 4, 46), [] { Web(lang ? L"en/" : L""); });
 	x += bw + 18;
@@ -9098,6 +9175,7 @@ static void Avatar(RectF r);
 static void HomeHead(RectF r);
 // À direita, o que vale para o app inteiro. Cada botão mostra o nome; faltando lugar, os nomes somem um a um e fica o desenho.
 static void MenuTidy();
+static void HelpGo();
 static void LeanFlip();
 static void OneToggle();
 // Ligado, o botão fica aceso; outro clique desliga.
@@ -9142,7 +9220,7 @@ static float TopTools(float left)
 	else if (page == PG_STUDIO && !fxOn) v.push_back({L"dobrat", fold ? L"\uE740" : L"\uE73F", fold ? L"Expandir" : L"Recolher", FoldAll, true});
 	}
 	if (CafeCol() < 0) v.push_back({L"cafe", L"\uE0FF", L"Me pague um café", Coffee, true});
-	const float face = cfg.faceBar ? 0.f : H + gap, leanW = CW < 1300 ? H : THEMEW, right = CW - 150 - face - THEMEW - gap - leanW - gap;
+	const float face = cfg.faceBar ? 0.f : H + gap, ask = H + gap, leanW = CW < 1300 ? H : THEMEW, right = CW - 150 - face - ask - THEMEW - gap - leanW - gap;
 	// Janela estreita: o que não cabe vai para o menu Organizar.
 	if (!cfg.lean && v.size() * (H + gap) > right - left - 60) {
 		v.erase(std::remove_if(v.begin(), v.end(), [](const T &q) { return wcscmp(q.id, L"ummon") && wcscmp(q.id, L"naolive") && wcscmp(q.id, L"novav") && wcscmp(q.id, L"cafe") && (wcscmp(q.id, L"desfaz") || !q.on); }), v.end());
@@ -9156,8 +9234,20 @@ static float TopTools(float left)
 	auto wide = [&](const T &q) { return !wcscmp(q.id, L"naolive") ? max(TextW(L"Belero escondido na live", 15, SEMI), TextW(L"Esconder o Belero na live", 15, SEMI)) : wcscmp(q.id, L"dobrat") ? TextW(q.t, 15, SEMI) : max(TextW(L"Recolher", 15, SEMI), TextW(L"Expandir", 15, SEMI)); };
 	for (int i = 0; i < n; i++) all += (w[i] = wide(v[i]) + 60) + gap;
 	for (int i = n; i-- && all > room;) { all -= w[i] - H; w[i] = H; }
-	ThemeSwitch(CW - 150 - face, y);
-	LeanSwitch(CW - 150 - face - THEMEW - gap, y, leanW);
+	ThemeSwitch(CW - 150 - face - ask, y);
+	LeanSwitch(CW - 150 - face - ask - THEMEW - gap, y, leanW);
+	{
+		// Ajuda: o passeio pelo app e o glossário com busca.
+		const RectF b(CW - 150 - face - H, y, H, H);
+		Shrink z(L"ajuda", b);
+		const bool here = page == PG_CONF && confTab == 19 && !fxOn;
+		Frost(b, H / 2);
+		Fill(b, H / 2, here ? SelBg() : M().raised);
+		if (!here) Hover(L"ajuda", b, H / 2);
+		Icon(L"\uE897", b, 18, here ? SelFg() : M().text);
+		Ring(L"ajuda", b, H / 2);
+		Add(L"ajuda", b, HelpGo);
+	}
 	if (face > 0) {
 		// A foto de quem usa, no canto. Na página do perfil, a cor do tema aparece em volta.
 		RectF b(CW - 150 - H, y, H, H);
@@ -9262,7 +9352,7 @@ static void NoteDraw()
 	static Dib d;
 	static bool up;
 	static std::wstring seen;
-	const double t = (GetTickCount64() - noteAt) / 1000., life = max(7., 4 + noteT.size() * .06);
+	const double t = (GetTickCount64() - noteAt) / 1000., life = noteOk ? 3.5 : max(7., 4 + noteT.size() * .06);
 	if (noteT.empty() || t > life || IsIconic(wnd) || !IsWindowVisible(wnd)) {
 		if (up) { up = false; ShowWindow(noteW, SW_HIDE); }
 		if (t > life) noteT.clear();
@@ -9284,7 +9374,7 @@ static void NoteDraw()
 	POINT o{};
 	ClientToScreen(wnd, &o);
 	const int pw = Px(w), ph = Px(H), x = o.x + Px((CW - w) / 2), y = o.y + Px(base - 18 - H);
-	const std::wstring key = noteT + L"/" + std::to_wstring(x) + L"/" + std::to_wstring(y) + L"/" + std::to_wstring(pw) + L"/" + std::to_wstring((int)(v * 100)) + (DarkMode() ? L"e" : L"c");
+	const std::wstring key = noteT + L"/" + std::to_wstring(x) + L"/" + std::to_wstring(y) + L"/" + std::to_wstring(pw) + L"/" + std::to_wstring((int)(v * 100)) + (DarkMode() ? L"e" : L"c") + (noteOk ? L"+" : L"");
 	if (up && key == seen) return;
 	seen = key;
 	d.size(pw, ph);
@@ -9301,11 +9391,12 @@ static void NoteDraw()
 		G = &g;
 		const DWORD ink = DarkMode() ? 0xFFFFFFFF : 0xFF17181C;
 		RectF r(1, 1, w - 2, H - 2);
-		Fill(r, 22, DarkMode() ? 0xFF2A1517 : 0xFFFFF1F0);
-		Stroke(r, 22, M().live, 2);
+		Fill(r, 22, noteOk ? DarkMode() ? 0xFF16181D : 0xFFFFFFFF : DarkMode() ? 0xFF2A1517 : 0xFFFFF1F0);
+		Stroke(r, 22, noteOk ? A().bg : M().live, 2);
 		const RectF c(16, H / 2 - 15, 30, 30);
-		Fill(c, 15, M().live);
-		Txt(L"!", c, 18, SEMI, 0xFFFFFFFF, 1);
+		Fill(c, 15, noteOk ? A().bg : M().live);
+		if (noteOk) Icon(L"\uE73E", c, 15, A().fg);
+		else Txt(L"!", c, 18, SEMI, 0xFFFFFFFF, 1);
 		Txt(noteT, RectF(in, (H - th) / 2 - (many ? 1 : 0), tw + 8, th + 4), 17, SEMI, ink, 0, many);
 	}
 	G = was;
@@ -9347,6 +9438,7 @@ static void TipNow()
 	else if (at == L"cafe") t = L"O Belero Stream é grátis. Se quiser ajudar, pague um café.";
 	else if (at == L"novav") t = L"Tem versão nova. Clique para ver.";
 	else if (at == L"naolive") t = cfg.hideApp ? L"Quem assiste não vê esta janela. Clique para mostrar." : L"Quem assiste vê esta janela quando a tela dela está na live. Clique para esconder.";
+	else if (at == L"ajuda") t = L"Ajuda";
 	else if (at == L"claro") t = AppDark() ? L"Escuro" : L"Claro";
 	else if (at == L"leve") t = cfg.lean ? L"Menos botões. Clique para ver todos." : L"Todos os botões. Clique para deixar só os principais.";
 	else if (at == L"ummon") t = cfg.one ? L"Um monitor está ligado: ao minimizar, fica a barrinha. Clique para desligar." : L"O app vira uma barrinha, para jogar e cuidar da live na mesma tela.";
@@ -10387,6 +10479,7 @@ static void MusicPick(int e, int style)
 	ItemSet(e, MusicFrom(t->data) + (style ? L"|" + std::to_wstring(style) : L""));
 	SaveCfg();
 }
+static void ArtMenuItem(MenuB &b, int e);
 static void MenuItem(int e, int k)
 {
 	Item *t = ItemOf(e);
@@ -10415,7 +10508,7 @@ static void MenuItem(int e, int k)
 		b.add(s, L"Só do Spotify", [=] { ItemSet(e, L"spotify" + tail); }, from == L"spotify");
 		b.add(s, L"Qualquer app", [=] { ItemSet(e, L"any" + tail); }, from == L"any");
 	}
-	if (type == IT_ART) b.add(b.m, L"Ajustar", [e] { ArtGo(e); });
+	if (type == IT_ART) { ArtMenuItem(b, e); b.add(b.m, L"Ajustar", [e] { ArtGo(e); }); }
 	if (type == IT_PLUG) b.add(b.m, L"Ajustar", [e] { FxOpen(e); fxView = 2; fxI = -1; fxP = FiltProps(e, -1); });
 	b.add(b.m, L"Filtros", [e] { FxOpen(e); });
 	b.add(b.m, L"Mudar o nome", [e] { Rename(e); });
@@ -10423,10 +10516,13 @@ static void MenuItem(int e, int k)
 	if (ItemElse(e)) b.add(b.m, L"Remover de todas as cenas", [e] { ItemRemove(e); Say(L"Removido de todas as cenas."); });
 	b.show();
 }
+static void ArtMenuCam(MenuB &b);
+static void ArtMenuItem(MenuB &b, int e);
 static void MenuCam(int k)
 {
 	MenuB b;
 	MenuPlace(b, 0, k);
+	ArtMenuCam(b);
 	int f = b.sub(L"Formato");
 	for (auto &q : SHAPES) b.live(f, q.name, [i = q.id] { cfg.shape = i; ApplyScene(); }, [i = q.id] { return cfg.shape == i; });
 	int q = b.sub(L"Filtros");
@@ -10936,6 +11032,7 @@ static void MenuPanel(int s)
 	b.add(mv, L"Esquerda", [s] { SlotMove(s, EDGE, 1); });
 	b.add(mv, L"Embaixo", [s] { SlotMove(s, EDGE, 4); });
 	b.add(mv, L"Direita", [s] { SlotMove(s, EDGE, 3); });
+	if (s != 1 && PanOn(1)) b.add(mv, L"Ao lado do som", [s] { SlotMove(s, 1, 3); });
 	b.show();
 }
 static void TrayToggle();
@@ -11199,6 +11296,7 @@ static void StudioMenu(void *m)
 #include "perfil.inl"
 #include "acesso.inl"
 #include "leve.inl"
+#include "ajuda.inl"
 #include "arte.inl"
 static void FolSync();
 static void DashGot(int view, int fol) { dashTw = view; if (fol >= 0) dashFol = fol; FolSync(); Redraw(); }
@@ -13859,7 +13957,16 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			return 0;
 		}
 		if (moveP == P_NAV) { NavPut(navDrop, dropS, dropZ); SlotDrop(); Redraw(); }
-		else if (moveP >= 0) { int a = moveP, b = dropS, z = dropZ; SlotDrop(); SlotMove(a, b, z); Redraw(); }
+		else if (moveP >= 0) {
+			int a = moveP, b = dropS, z = dropZ;
+			SlotDrop();
+			// O Deck solto fora da janela volta a flutuar ali.
+			POINT o{GET_X_LPARAM(l), GET_Y_LPARAM(l)};
+			RECT in;
+			GetClientRect(h, &in);
+			if (a == DeckHost() && !PtInRect(&in, o)) { ClientToScreen(h, &o); DeckOut(o); } else SlotMove(a, b, z);
+			Redraw();
+		}
 		if (barDown >= 0) {
 			const bool d = barDrag;
 			barDown = -1; barDrag = false;
@@ -13962,6 +14069,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			else if (i == E_CHAN) cfg.channel = s;
 			else if (i == E_BIT) cfg.cBit = (int)min(60000L, wcstol(s.c_str(), nullptr, 10));
 			else if (i == E_ADD || i == E_NAME || i == E_GUEST || i == E_BOTA || i == E_BOTB || i == E_SAY) return 0;
+			else if (i == E_FIND) confOff = 0;
 			else if (i == E_GAME) GameSlot(titOf) = s;
 			else if (i >= E_PIXID && i <= E_YTKEY) { while (!s.empty() && iswspace(s.back())) s.pop_back(); cfg.link[i - E_PIXID] = s; }
 			else if (i == E_TITLE) { TitSlot(titOf) = s; if (!titOf) ApplyScene(); }

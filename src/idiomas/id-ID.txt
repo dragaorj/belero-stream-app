@@ -1669,3 +1669,84 @@
 1669|Kecepatan
 1670|1 mnt
 1671|20 dtk
+1672|Aurora
+1673|Kaca
+1674|Krom
+1675|Holografik
+1676|Arena
+1677|Cyber
+1678|Komik
+1679|Cair
+1680|Tipis
+1681|Denyut
+1682|Gunakan
+1683|Tanpa bingkai
+1684|Overlay lainnya
+1685|Paket diterapkan. Klik tiap item untuk mengubahnya.
+1686|Overlay diterapkan ke scene.
+1687|Sudah siap di scene tersendiri. Pilih scene itu saat mau menampilkannya.
+1688|Di samping Suara
+1689|Di kiri
+1690|Di kanan
+1691|Di bawah live
+1692|Deck di halaman utama. Seret titik-titiknya untuk memindahkannya.
+1693|Cari: mikrofon, klip, kunci…
+1694|Ada masalah?
+1695|Live tersendat-sendat
+1696|Cek frame dan koneksi internet di bilah utama. Di Siaran, turunkan kualitas ke Ringan. Kalau PC kamu kurang kuat, aktifkan Mode ultra ringan di Umum.
+1697|Suaraku nggak terdengar
+1698|Di panel Suara, cek apakah mikrofon dibisukan dan apakah indikatornya bergerak saat kamu bicara. Kalau nggak bergerak, klik namanya dan pilih mikrofon lain.
+1699|Webcam nggak muncul
+1700|Tutup aplikasi lain yang memakai webcam dan pilih kamera yang tepat di Webcam. Cek juga apakah kameranya aktif di bagian Di scene ini.
+1701|Tampilan game hitam
+1702|Di game, pakai mode jendela tanpa bingkai. Kalau masih hitam, tampilkan seluruh layar, bukan cuma game.
+1703|Di Siaran, masuk dengan akunmu atau tempel kunci siaran. Lalu tekan Mulai live. Untuk mengakhiri live, tekan tombol yang sama.
+1704|Ini kode yang menghubungkan Belero ke akunmu. Salin dari situs platform dan tempel di Siaran. Jangan pernah tunjukkan kunci ini ke siapa pun.
+1705|Ini rekaman live yang disimpan platform supaya bisa ditonton nanti.
+1706|Scene dan item
+1707|Memindahkan dan mengubah ukuran
+1708|Klik webcam atau item di Pratinjau lalu seret. Tarik sudutnya untuk mengubah ukuran. Tekan Ctrl+Z untuk membatalkan perubahan.
+1709|Live yang sama dalam format vertikal untuk TikTok, Shorts, dan Reels. Di Pratinjau, pilih Penuh untuk melihat dan mengatur keduanya.
+1710|Di satu sisi, kamu bisa menyiapkan scene berikutnya dan menampilkannya kapan pun kamu mau. Di sisi lain, kamu bisa melihat apa yang sedang ditonton penonton.
+1711|Ini efek saat berpindah scene. Pilih efek dan durasinya.
+1712|Ada bingkai, nama, media sosial, dan layar animasi. Pilih tema lalu tekan Gunakan. Untuk langsung mengganti bingkai, klik kanan webcam.
+1713|Seret di Pratinjau untuk memindahkannya. Klik kanan webcam untuk mengubah bentuk, bingkai, dan latar belakang.
+1714|Buramkan atau ganti latar belakangmu tanpa perlu layar hijau.
+1715|Geser pengatur volume untuk mengubah kerasnya suara. Klik ikon untuk membisukan. Klik namanya untuk menghilangkan noise atau mengubah suara.
+1716|Rekam dan buat klip
+1717|Tekan Rekam untuk menyimpan video di PC, baik saat live maupun tidak. Tekan lagi untuk berhenti.
+1718|Pangkas awal dan akhir video serta hapus bagian hening secara otomatis tanpa keluar dari aplikasi.
+1719|Chat dan penonton
+1720|Ketik nama channel kamu untuk melihat chat. Kalau masuk dengan Twitch, kamu juga bisa membalas di sini.
+1721|Setiap orang harus menunggu sebentar sebelum mengirim pesan lagi. Cocok saat chat terlalu cepat.
+1722|Balas pesan di chat Twitch secara otomatis. Buat perintah seperti !discord lalu tulis balasannya.
+1723|Pintasan cepat
+1724|Seret Deck ke tepi panel seperti Suara, lalu lepas di tempat tanda muncul. Supaya mengambang lagi, seret keluar dari jendela aplikasi.
+1725|Tombol ini tetap berfungsi saat kamu main game. Pilih tindakan lalu tekan tombol yang kamu mau.
+1726|Panggil Simone dan minta dengan bahasamu sendiri, misalnya “Simone, bikin klip ini”. Suaramu tetap di PC kamu.
+1727|Sesuai gayamu
+1728|Seret enam titik untuk memindahkan panel. Klik kanan untuk melihat cara menghapus atau menambahkan panel lain.
+1729|Simpan pengaturan aplikasi sesuai seleramu, dari scene dan panel sampai warna. Buat satu profil untuk tiap jenis live dan ganti dengan sekali klik.
+1730|Penonton nggak akan melihat jendela aplikasi, bahkan saat kamu menampilkan seluruh layar.
+1731|Untuk PC yang kurang kuat. Efek dimatikan dan live diatur ke 720p 30 fps supaya game kebagian lebih banyak tenaga.
+1732|Istilah yang bikin bingung
+1733|Dalam satu menit, aku akan menunjukkan tiap bagian aplikasi ini.
+1734|Tur aplikasi
+1735|Aku nggak menemukan apa pun dengan kata-kata itu
+1736|Coba satu kata saja, seperti “suara” atau “klip”. Kalau masih bingung, tanya kami, ya.
+1737|Aplikasi ini berbahan bakar kopi
+1738|Hai! Aku desainer web senior sekaligus desainer UX/UI. Di waktu luang, aku jadi game dev bermodal Claude.
+1739|Aku sering live main game dan ingin bisa cepat bikin klip horizontal dan vertikal. Dari situlah lahir Belero Stream, buat orang-orang sepertiku.
+1740|Gratis, tanpa iklan, tanpa jebakan. Kalau Belero pernah menyelamatkan live kamu, mau traktir aku kopi?
+1741|1 kopi
+1742|2 kopi
+1743|3 kopi
+1744|Efek tiap cangkir kopi
+1745|Traktir kopi
+1746|Lagi bokek? Santai. Ceritain Belero ke teman yang juga suka live, itu sudah senilai secangkir kopi.
+1747|Artinya: aku minta, Claude yang ngoding, lalu aku bilang kerjanya berat.
+1748|Aku minta sesuatu ke Claude.
+1749|Aku bikin agen untuk minta ke Claude.
+1750|Aku bikin agen lagi untuk mengawasi yang pertama.
+1751|1 ember
+1752|Aku baca kodenya. Bercanda: aku minta Claude baca lalu cerita.

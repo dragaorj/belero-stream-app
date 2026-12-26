@@ -255,6 +255,63 @@ static void DeckStrip(RectF f, bool side)
 }
 static int DeckHost() { for (int p = HOST0; p < PAN_N; p++) if (HOSTS[p - HOST0].page == PG_DECK) return p; return HOST0; }
 static bool DeckHome() { return PanOn(DeckHost()); }
+// Em cima de qual painel ele está. No meio do painel ou da imagem continua flutuando; perto de uma beirada, encaixa.
+static bool DeckFind(float x, float y)
+{
+	dropS = -1;
+	if (page != PG_STUDIO || fxOn || picker) return false;
+	if (freeOn) {
+		if (!freeA.Contains(x, y)) return false;
+		const int p = DeckHost();
+		const float w = max(PanW(p), 360.f), h = max(PanH(p), 240.f);
+		deckDrop = FreeFit(p, RectF(x - w / 2, y - 24, w, h), 0);
+		dropS = EDGE;
+		return true;
+	}
+	SlotFind(x, y);
+	if (dropS == DeckHost() || !dropZ) dropS = -1;
+	return dropS >= 0;
+}
+// Põe o Deck na home, já no lugar escolhido: encostado em um painel ou numa beirada da imagem.
+static void DeckPut2(int to, int z)
+{
+	const int p = DeckHost();
+	GrpLoad();
+	if (page != PG_STUDIO || fxOn) Go(PG_STUDIO);
+	picker = 0;
+	if (!PanOn(p)) {
+		grp[3].push_back({{{p, 1}}});
+		hostOff[p] = 0;
+		GrpKeep();
+		if (tallOn) TallSync();
+	}
+	SlotMove(p, to, z);
+	int s, q, c;
+	if (GrpIn(0, 4, p, s, q, c)) cfg.fold &= ~(!s ? 1 : s < 3 ? 2 : 4);
+	SaveCfg();
+	Say(L"Deck na home. Arraste pelos pontinhos para mudar de lugar.");
+	Redraw();
+}
+static void DeckInto()
+{
+	const int p = DeckHost();
+	GrpLoad();
+	auto &v = freeV[FreeK()];
+	v.erase(std::remove_if(v.begin(), v.end(), [p](const FreeB &b) { return b.p == p; }), v.end());
+	v.push_back({p, FreeF(deckDrop)});
+	FreeKeep();
+	PanAdd(p);
+	SaveCfg();
+	Redraw();
+}
+// Tirado da home: volta a flutuar onde foi solto.
+static void DeckOut(POINT o)
+{
+	PanDrop(DeckHost());
+	cfg.deckX = o.x - Px(40); cfg.deckY = o.y - Px(20);
+	DeckShow(true);
+	SaveCfg();
+}
 // 0 flutuando, 1 na barra principal, 2 na home. Pode ficar em mais de um lugar.
 static void DeckTo(int where, bool on)
 {

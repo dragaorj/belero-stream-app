@@ -1669,3 +1669,84 @@
 1669|Tempo
 1670|1 Min.
 1671|20 Sek.
+1672|Aurora
+1673|Glas
+1674|Chrom
+1675|Holografisch
+1676|Arena
+1677|Cyber
+1678|Comic
+1679|Flüssig
+1680|Dünn
+1681|Puls
+1682|Anwenden
+1683|Ohne Rahmen
+1684|Mehr Overlays
+1685|Paket angewendet. Klicke auf ein Element, um es zu ändern.
+1686|Overlay zur Szene hinzugefügt.
+1687|In einer eigenen Szene eingerichtet. Wähle diese Szene aus, wenn du sie zeigen möchtest.
+1688|Neben Audio
+1689|Links
+1690|Rechts
+1691|Unter dem Stream
+1692|Deck auf der Startseite. Zieh es an den Punkten an die gewünschte Stelle.
+1693|Suchen: Mikrofon, Clip, Key…
+1694|Gibt’s Probleme?
+1695|Mein Stream ruckelt
+1696|Prüfe die Bildrate und die Internetverbindung in der Hauptleiste. Stell unter Streamen die Qualität auf Leicht. Bei einem schwachen PC aktiviere unter Allgemein die Option Ultraleichter Modus.
+1697|Niemand hört mich
+1698|Prüfe im Panel Audio, ob dein Mikrofon stummgeschaltet ist und ob der Pegel ausschlägt, wenn du sprichst. Falls nicht, klick auf den Namen und wähle ein anderes Mikrofon.
+1699|Meine Webcam wird nicht angezeigt
+1700|Schließe andere Programme, die deine Webcam nutzen, und wähle unter Webcam die richtige Kamera. Prüfe auch, ob sie unter Szene eingeschaltet ist.
+1701|Das Spielbild bleibt schwarz
+1702|Stell dein Spiel auf den randlosen Fenstermodus um. Bleibt das Bild schwarz, teile den ganzen Bildschirm statt nur das Spiel.
+1703|Melde dich unter Streamen mit deinem Konto an oder füge deinen Stream-Key ein. Klick dann auf Live gehen. Zum Beenden klickst du auf dieselbe Schaltfläche.
+1704|Das ist der Code, der Belero mit deinem Konto verbindet. Kopiere ihn von der Website der Plattform und füge ihn unter Streamen ein. Zeig deinen Key niemals anderen.
+1705|Das ist die Aufzeichnung deines Streams, die die Plattform zum späteren Anschauen speichert.
+1706|Szenen und Elemente
+1707|Verschieben und Größe ändern
+1708|Klicke in der Vorschau auf die Webcam oder ein Element und zieh es an die gewünschte Stelle. Zieh an den Ecken, um die Größe zu ändern. Mit Ctrl+Z machst du die Änderung rückgängig.
+1709|Derselbe Stream im Hochformat für TikTok, Shorts und Reels. Wähle in der Vorschau Komplett, um beide Versionen zu sehen und anzupassen.
+1710|Auf einer Seite bereitest du die nächste Szene vor und zeigst sie, wann du willst. Auf der anderen siehst du, was dein Publikum gerade sieht.
+1711|Das ist der Effekt beim Szenenwechsel. Wähle den Effekt und seine Dauer.
+1712|Das sind Rahmen, Namen, Social-Media-Profile und animierte Bildschirme. Wähle ein Design und klick auf Anwenden. Mit einem Rechtsklick auf die Webcam wechselst du im Handumdrehen den Rahmen.
+1713|Zieh sie in der Vorschau an die gewünschte Stelle. Per Rechtsklick kannst du Form, Rahmen und Hintergrund ändern.
+1714|Macht deinen Hintergrund unscharf oder ersetzt ihn ganz, auch ohne Greenscreen.
+1715|Zieh am Regler, um die Lautstärke anzupassen. Ein Klick auf das Symbol schaltet den Ton stumm. Klick auf den Namen, um Rauschen zu entfernen oder deine Stimme zu verändern.
+1716|Aufnehmen und clippen
+1717|Klick auf Aufnehmen, um ein Video auf deinem PC zu speichern, egal ob du gerade streamst oder nicht. Klick noch mal darauf, um die Aufnahme zu stoppen.
+1718|Schneide Anfang und Ende deines Videos zu und lass stille Stellen automatisch entfernen, direkt in der App.
+1719|Chat und Publikum
+1720|Gib deinen Kanalnamen ein, um den Chat zu sehen. Wenn du dich mit Twitch anmeldest, kannst du hier auch antworten.
+1721|Alle müssen zwischen zwei Nachrichten kurz warten. Praktisch, wenn der Chat zu schnell läuft.
+1722|Antwortet automatisch in deinem Twitch-Chat. Erstelle einen Befehl wie !discord und gib die Antwort ein.
+1723|Schnellzugriffe
+1724|Zieh das Deck an den Rand eines Panels wie Audio und lass es an der Markierung los. Zieh es aus der App heraus, damit es wieder frei schwebt.
+1725|Diese Tasten funktionieren sogar im Spiel. Wähle eine Aktion und drücke die gewünschte Taste.
+1726|Ruf Simone und sag einfach, was du möchtest, zum Beispiel „Simone, mach davon einen Clip“. Deine Stimme verlässt deinen PC nicht.
+1727|Ganz nach deinem Geschmack
+1728|Zieh an den sechs Punkten, um ein Panel zu verschieben. Ein Rechtsklick zeigt dir, wie du Panels entfernst oder hinzufügst.
+1729|Sie speichern deine Einstellungen für Szenen, Panels und Farben. Leg für jede Art von Stream eins an und wechsle mit einem Klick.
+1730|Dein Publikum sieht das App-Fenster nicht, selbst wenn du den ganzen Bildschirm teilst.
+1731|Für schwächere PCs. Schaltet Effekte aus und nutzt 720p mit 30 Bildern pro Sekunde, damit mehr Leistung fürs Spiel bleibt.
+1732|Schwierige Begriffe
+1733|Ich zeige dir in einer Minute die ganze App.
+1734|Rundgang durch die App
+1735|Zu diesen Wörtern habe ich nichts gefunden
+1736|Versuch es mit einem einzelnen Wort wie „Audio“ oder „Clip“. Wenn du noch Fragen hast, schreib uns.
+1737|Diese App läuft mit Kaffee
+1738|Hi! Ich arbeite im Web- und UX/UI-Design auf Senior-Level. In meiner Freizeit mache ich GameDev mit tatkräftiger Hilfe von Claude.
+1739|Ich streame Spiele und wollte meine Clips schnell schneiden können, im Quer- und Hochformat. So ist Belero Stream entstanden, für Leute wie mich.
+1740|Die App ist kostenlos, ohne Werbung und ohne Haken. Wenn sie schon mal deinen Stream gerettet hat, spendierst du mir einen Kaffee?
+1741|1 Kaffee
+1742|2 Kaffees
+1743|3 Kaffees
+1744|Was jeder Kaffee bewirkt
+1745|Einen Kaffee spendieren
+1746|Gerade knapp bei Kasse? Kein Problem. Erzähl jemandem, der auch streamt, von Belero. Das ist mir schon einen Kaffee wert.
+1747|Übersetzt: Ich frage, Claude programmiert und ich sage, es war harte Arbeit.
+1748|Ich bitte Claude um etwas.
+1749|Ich baue einen Agenten, der Claude darum bittet.
+1750|Ich baue noch einen Agenten, der den ersten überwacht.
+1751|1 Eimer
+1752|Ich lese den Code. Quatsch: Ich lasse Claude lesen und mir davon erzählen.

@@ -1669,3 +1669,84 @@
 1669|Speed
 1670|1 min
 1671|20 s
+1672|Aurora
+1673|Glass
+1674|Chrome
+1675|Holographic
+1676|Arena
+1677|Cyber
+1678|Comic Book
+1679|Liquid
+1680|Thin
+1681|Pulse
+1682|Use
+1683|No frame
+1684|More overlays
+1685|Pack applied. Click any item to change it.
+1686|Overlay added to the scene.
+1687|Ready in its own scene. Switch to that scene when you want to show it.
+1688|Next to Audio
+1689|On the left
+1690|On the right
+1691|Below the stream
+1692|Deck on the home screen. Drag the dots to move it.
+1693|Search: mic, clip, key…
+1694|Having trouble?
+1695|My stream keeps freezing
+1696|Check the frame rate and internet connection on the main bar. Under Stream, lower the quality to Light. On a low-end PC, turn on Ultra light mode under General.
+1697|No one can hear me
+1698|In the Audio panel, check if your mic is muted and see if its meter moves when you speak. If it doesn't, click the mic name and choose another one.
+1699|My webcam isn't showing up
+1700|Close other apps that use your webcam and choose the right camera under Webcam. Also check that it's turned on under In this scene.
+1701|My game shows a black screen
+1702|Switch your game to borderless windowed mode. If that doesn't help, share your whole screen instead of just the game.
+1703|Under Stream, sign in to your account or paste your stream key. Then click Go live. Click the same button to end the stream.
+1704|It's the code that connects Belero to your account. Copy it from the platform's website and paste it under Stream. Never share your key with anyone.
+1705|It's a recording of your stream that the platform saves for people to watch later.
+1706|Scenes and items
+1707|Move and resize
+1708|Click your webcam or an item in the preview and drag it. Drag the corners to resize it. Press Ctrl+Z to undo.
+1709|The same stream in portrait mode for TikTok, Shorts and Reels. Choose Full in the preview to see and adjust both versions.
+1710|Set up your next scene on one side and show it whenever you like. The other side shows what your viewers see.
+1711|It's the effect between scenes. Choose an effect and how long it lasts.
+1712|These are frames, names, social handles and animated screens. Pick a theme and click Use. To change your frame on the fly, right-click your webcam.
+1713|Drag it in the preview to move it. Right-click it to change the shape, frame and background.
+1714|Blurs or replaces what's behind you without a green screen.
+1715|Drag the slider to adjust the volume. Click the icon to mute. Click the name to remove background noise or change your voice.
+1716|Recording and clipping
+1717|Click Record to save a video to your PC, whether you're live or not. Click again to stop.
+1718|Trim the start and end of your video and automatically cut out silence, all without leaving the app.
+1719|Chat and viewers
+1720|Enter your channel name to see the chat. Sign in with Twitch to reply here too.
+1721|Each person has to wait a bit between messages. Handy when chat moves too fast.
+1722|Replies automatically in your Twitch chat. Create a command like !discord and enter the reply.
+1723|Quick shortcuts
+1724|Drag the Deck toward the edge of a panel like Audio and drop it where the marker appears. To make it float again, drag it outside the app.
+1725|These keys work even when you're in a game. Choose an action and press the key you want.
+1726|Call Simone and ask in your own words, like “Simone, clip that.” Your voice never leaves your PC.
+1727|Make it yours
+1728|Drag the six dots to move a panel. Right-click to see how to remove panels or add more.
+1729|They save your setup, including scenes, panels and colors. Keep one for each type of stream and switch with one click.
+1730|Your viewers won't see the app window, even when you share your whole screen.
+1731|For low-end PCs. Turns off effects and runs at 720p and 30 fps to leave more power for your game.
+1732|Tricky terms
+1733|I'll walk you through the whole app in a minute.
+1734|App tour
+1735|I couldn't find anything with those words
+1736|Try a single word like “audio” or “clip.” If you still have questions, send them our way.
+1737|This app runs on coffee
+1738|Hi! I'm a Senior Web & UX/UI Designer. In my spare time, I'm a game dev by way of Claude.
+1739|I stream games and wanted a quick way to edit my clips in both landscape and portrait. That's how Belero Stream was born. It's for people like me.
+1740|It's free, with no ads and no catch. If it's ever saved your stream, how about buying me a coffee?
+1741|1 coffee
+1742|2 coffees
+1743|3 coffees
+1744|What each coffee does
+1745|Buy a coffee
+1746|Short on cash? No worries. Telling another streamer about Belero is worth a coffee to me.
+1747|In other words: I ask, Claude codes, and I say it was hard work.
+1748|I ask Claude for something.
+1749|I build an agent to ask Claude for it.
+1750|I build another agent to watch the first one.
+1751|1 bucket
+1752|I read the code. Just kidding: I ask Claude to read it and tell me.

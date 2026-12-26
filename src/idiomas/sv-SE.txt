@@ -1669,3 +1669,84 @@
 1669|Hastighet
 1670|1 min
 1671|20 s
+1672|Norrsken
+1673|Glas
+1674|Krom
+1675|Holografisk
+1676|Arena
+1677|Cyber
+1678|Serietidning
+1679|Flytande
+1680|Tunn
+1681|Puls
+1682|Använd
+1683|Utan ram
+1684|Fler overlays
+1685|Paketet är på plats. Klicka på en del för att ändra den.
+1686|Overlayen har lagts till i scenen.
+1687|Klar i en egen scen. Välj den scenen när du vill visa den.
+1688|Bredvid ljudet
+1689|Till vänster
+1690|Till höger
+1691|Under sändningen
+1692|Deck på startsidan. Dra i prickarna för att flytta det.
+1693|Sök: mikrofon, klipp, nyckel…
+1694|Strular det?
+1695|Sändningen hackar
+1696|Kolla bildfrekvensen och internetanslutningen i huvudfältet. Sänk kvaliteten till Lätt under Sänd. Har du en mindre kraftfull PC? Slå på Ultralätt läge under Allmänt.
+1697|Ingen hör mig
+1698|Kolla i panelen Ljud om mikrofonen är avstängd och om mätaren rör sig när du pratar. Om den inte rör sig klickar du på namnet och väljer en annan mikrofon.
+1699|Webbkameran syns inte
+1700|Stäng andra program som använder webbkameran och välj rätt kamera under Webbkamera. Kolla också att den är på under I scenen.
+1701|Spelbilden är svart
+1702|Välj kantlöst fönsterläge i spelet. Om det inte hjälper kan du visa hela skärmen i stället för bara spelet.
+1703|Logga in med ditt konto eller klistra in nyckeln under Sänd. Tryck sedan på Gå live. Tryck på samma knapp för att avsluta.
+1704|Det är koden som kopplar Belero till ditt konto. Kopiera den på plattformens webbplats och klistra in den under Sänd. Visa aldrig nyckeln för någon.
+1705|Det är din sändning som plattformen sparar för den som vill titta senare.
+1706|Scener och delar
+1707|Flytta och ändra storlek
+1708|Klicka på webbkameran eller en del i vyn och dra. Dra i hörnen för att ändra storlek. Ångra med Ctrl+Z.
+1709|Samma sändning i stående format för TikTok, Shorts och Reels. Välj Full i vyn för att se och justera båda versionerna.
+1710|På ena sidan förbereder du nästa scen och visar den först när du vill. På andra sidan ser du vad tittarna ser.
+1711|Det är effekten mellan två scener. Välj effekt och hur länge den ska visas.
+1712|Det är ramar, namn, sociala medier och animerade skärmar. Välj ett tema och tryck på Använd. Högerklicka på webbkameran för att snabbt byta ram.
+1713|Dra webbkameran i vyn för att flytta den. Högerklicka på den för att ändra form, ram och bakgrund.
+1714|Gör bakgrunden suddig eller byter ut den utan att du behöver en grön skärm.
+1715|Dra i reglaget för att ändra volymen. Klicka på ikonen för att stänga av ljudet. Klicka på namnet för att ta bort brus eller ändra rösten.
+1716|Spela in och göra klipp
+1717|Tryck på Spela in för att spara en video på din PC, oavsett om du sänder live eller inte. Tryck igen för att stoppa inspelningen.
+1718|Trimma början och slutet av videon och låt appen ta bort tysta partier automatiskt.
+1719|Chatt och tittare
+1720|Skriv in ditt kanalnamn för att se chatten. Loggar du in med Twitch kan du också svara här.
+1721|Alla får vänta en stund mellan sina meddelanden. Bra när chatten går för fort.
+1722|Svarar automatiskt i Twitch-chatten. Skapa ett kommando, till exempel !discord, och skriv in svaret.
+1723|Genvägar
+1724|Dra Deck mot kanten av en panel, till exempel Ljud, och släpp där markeringen visas. Dra ut det ur appen för att få det att flyta fritt igen.
+1725|Det är tangenter som fungerar även när du spelar. Välj en åtgärd och tryck på den tangent du vill använda.
+1726|Säg Simone och be om det du vill med egna ord, till exempel ”Simone, gör ett klipp av det där”. Din röst lämnar aldrig din PC.
+1727|På ditt sätt
+1728|Dra i de sex prickarna för att flytta en panel. Högerklicka för att se hur du tar bort eller lägger till paneler.
+1729|De sparar dina scener, paneler och färger precis som du vill ha dem. Ha en för varje typ av sändning och byt med ett klick.
+1730|Tittarna ser inte appfönstret, även om du visar hela skärmen.
+1731|För en mindre kraftfull PC. Stänger av effekterna och kör i 720p med 30 bilder per sekund så att spelet får mer kraft.
+1732|Krångliga ord
+1733|Jag visar dig alla delar av appen på en minut.
+1734|Rundtur i appen
+1735|Inga träffar på de här orden
+1736|Testa ett enda ord, som ”ljud” eller ”klipp”. Har du fortfarande frågor? Hör av dig till oss.
+1737|Den här appen går på kaffe
+1738|Hej! Jag jobbar som senior webbdesigner och UX/UI-designer. På fritiden är jag spelutvecklare med god hjälp av Claude.
+1739|Jag streamar spel och ville kunna fixa mina klipp snabbt, både liggande och stående. Så föddes Belero Stream, för folk som jag.
+1740|Appen är gratis, utan reklam eller dolda hakar. Har den räddat din stream någon gång? Vill du bjuda mig på en kaffe?
+1741|1 kaffe
+1742|2 kaffe
+1743|3 kaffe
+1744|Vad varje kaffe gör
+1745|Bjud på en kaffe
+1746|Ont om pengar? Ingen fara. Berätta om Belero för någon annan som streamar. Det är också värt en kaffe.
+1747|Översatt: jag ber, Claude kodar och jag säger att det var jobbigt.
+1748|Jag ber Claude om något.
+1749|Jag bygger en agent som ber Claude om det.
+1750|Jag bygger en agent till som vaktar den första.
+1751|1 hink
+1752|Jag läser koden. Skojar: jag ber Claude läsa den och berätta.

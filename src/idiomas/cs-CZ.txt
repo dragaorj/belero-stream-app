@@ -1669,3 +1669,84 @@
 1669|Rychlost
 1670|1 min
 1671|20 s
+1672|Polární záře
+1673|Sklo
+1674|Chrom
+1675|Hologram
+1676|Aréna
+1677|Cyber
+1678|Komiks
+1679|Tekutý
+1680|Tenký
+1681|Puls
+1682|Použít
+1683|Bez rámečku
+1684|Další overlaye
+1685|Balíček je použitý. Kliknutím na jednotlivé prvky je můžeš upravit.
+1686|Overlay je ve scéně.
+1687|Vše je připravené ve vlastní scéně. Až to budeš chtít ukázat, vyber tuhle scénu.
+1688|Vedle zvuku
+1689|Vlevo
+1690|Vpravo
+1691|Pod vysíláním
+1692|Deck na hlavní obrazovce. Přetažením za tečky ho přesuneš.
+1693|Hledat: mikrofon, klip, klíč…
+1694|Něco nefunguje?
+1695|Vysílání se seká
+1696|Na hlavní liště zkontroluj snímky a připojení k internetu. V části Vysílat sniž kvalitu na Lehký. Máš slabší PC? V části Obecné zapni Ultralehký režim.
+1697|Nikdo mě neslyší
+1698|V panelu Zvuk zkontroluj, jestli mikrofon není ztlumený a jestli se ukazatel hýbe, když mluvíš. Pokud ne, klikni na název a vyber jiný mikrofon.
+1699|Webkamera není vidět
+1700|Zavři ostatní programy, které používají webkameru, a v části Webkamera vyber správnou kameru. Zkontroluj taky, jestli je zapnutá v části V této scéně.
+1701|Místo hry vidím černou obrazovku
+1702|Ve hře zapni režim okna bez okrajů. Pokud to nepomůže, sdílej celou obrazovku místo samotné hry.
+1703|V části Vysílat se přihlas ke svému účtu nebo vlož klíč. Pak klikni na Vysílat živě. Stejným tlačítkem vysílání ukončíš.
+1704|Je to kód, který propojí Belero s tvým účtem. Zkopíruj ho na webu platformy a vlož do části Vysílat. Klíč nikdy nikomu neukazuj.
+1705|Je to záznam vysílání, který platforma ukládá pro ty, kdo se chtějí podívat později.
+1706|Scény a prvky
+1707|Přesouvání a změna velikosti
+1708|V náhledu klikni na webkameru nebo jiný prvek a přetáhni ho. Velikost změníš tažením za rohy. Ctrl+Z vrátí změnu zpět.
+1709|Stejné vysílání na výšku pro TikTok, Shorts a Reels. V náhledu vyber Plný a můžeš si prohlédnout a upravit obě verze.
+1710|Na jedné straně si připravíš další scénu a ukážeš ji, až budeš chtít. Na druhé vidíš to, co sledují diváci.
+1711|Je to efekt mezi dvěma scénami. Vyber si efekt a nastav jeho délku.
+1712|Jsou to rámečky, jména, sociální sítě a animované obrazovky. Vyber si motiv a klikni na Použít. Rámeček rychle změníš kliknutím pravým tlačítkem na webkameru.
+1713|Webkameru přesuneš přetažením v náhledu. Kliknutím pravým tlačítkem na ni změníš tvar, rámeček a pozadí.
+1714|Rozmaže nebo nahradí pozadí za tebou i bez zeleného plátna.
+1715|Posuvníkem upravíš hlasitost. Kliknutím na ikonu zvuk ztlumíš. Kliknutím na název můžeš odstranit šum nebo změnit hlas.
+1716|Nahrávání a tvorba klipů
+1717|Klikni na Nahrát a ulož si video do PC, i když zrovna nevysíláš. Dalším kliknutím nahrávání zastavíš.
+1718|Zkrať začátek a konec videa a nech aplikaci automaticky vystřihnout tichá místa.
+1719|Chat a diváci
+1720|Zadej název svého kanálu a zobrazí se ti chat. Když se přihlásíš přes Twitch, můžeš tady i odpovídat.
+1721|Každý musí mezi zprávami chvíli počkat. Hodí se, když chat běží moc rychle.
+1722|Automaticky odpovídá v chatu na Twitchi. Vytvoř příkaz, třeba !discord, a napiš odpověď.
+1723|Rychlé zkratky
+1724|Přetáhni Deck k okraji panelu, třeba Zvuk, a pusť ho tam, kde se objeví značka. Když ho vytáhneš ven z aplikace, bude zase volně plovoucí.
+1725|Jsou to klávesy, které fungují i ve hře. Vyber akci a stiskni klávesu, kterou chceš používat.
+1726|Zavolej na Simone a řekni vlastními slovy, co chceš, třeba „Simone, udělej z toho klip“. Tvůj hlas zůstane na tvém PC.
+1727|Podle tebe
+1728|Panel přesuneš tažením za šest teček. Kliknutím pravým tlačítkem zjistíš, jak panely odebrat nebo přidat další.
+1729|Ukládají tvoje nastavení aplikace včetně scén, panelů a barev. Pro každý typ vysílání si vytvoř vlastní profil a přepínej mezi nimi jedním kliknutím.
+1730|Diváci okno aplikace neuvidí, ani když sdílíš celou obrazovku.
+1731|Pro slabší PC. Vypne efekty a nastaví 720p při 30 snímcích za sekundu, aby zbylo víc výkonu na hru.
+1732|Složitá slova
+1733|Za minutu ti ukážu všechny části aplikace.
+1734|Prohlídka aplikace
+1735|Pro tahle slova tu nic není
+1736|Zkus jen jedno slovo, třeba „zvuk“ nebo „klip“. Pořád si nevíš rady? Napiš nám.
+1737|Tahle aplikace jede na kávu
+1738|Ahoj! Věnuju se webdesignu na seniorské úrovni a UX/UI. Ve volném čase vyvíjím hry ve dvojici s Claude.
+1739|Streamuju hry a chyběla mi možnost rychle stříhat klipy na šířku i na výšku. Tak vznikl Belero Stream pro lidi, jako jsem já.
+1740|Je zdarma, bez reklam a bez háčků. Už ti někdy zachránil stream? Koupíš mi kávu?
+1741|1 káva
+1742|2 kávy
+1743|3 kávy
+1744|Co dokáže každá káva
+1745|Koupit kávu
+1746|Nemáš peníze? V pohodě. Řekni o Beleru někomu, kdo taky streamuje. I to má cenu jedné kávy.
+1747|Přeloženo: já poprosím, Claude programuje a já říkám, že to byla dřina.
+1748|O něco požádám Claude.
+1749|Vytvořím agenta, aby o to Claude požádal.
+1750|Vytvořím dalšího agenta, aby hlídal toho prvního.
+1751|1 kýbl
+1752|Čtu kód. Kecám: poprosím Claude, ať ho přečte a převypráví mi ho.

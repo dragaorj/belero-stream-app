@@ -1669,3 +1669,84 @@
 1669|Velocidade
 1670|1 min
 1671|20 s
+1672|Aurora
+1673|Vidro
+1674|Cromo
+1675|Holográfico
+1676|Arena
+1677|Cyber
+1678|Gibi
+1679|Líquido
+1680|Fino
+1681|Pulso
+1682|Usar
+1683|Sem moldura
+1684|Mais overlays
+1685|Pacote aplicado. Clique em cada peça para mudar.
+1686|Overlay aplicado na cena.
+1687|Pronta na cena dela. Escolha essa cena na hora de mostrar.
+1688|Ao lado do som
+1689|À esquerda
+1690|À direita
+1691|Embaixo da live
+1692|Deck na home. Arraste pelos pontinhos para mudar de lugar.
+1693|Buscar: microfone, clipe, chave…
+1694|Deu problema?
+1695|A live está travando
+1696|Olhe os quadros e a internet na barra principal. Em Transmitir, baixe a qualidade para Leve. Num PC fraco, ligue o Modo ultra leve, em Geral.
+1697|Ninguém me ouve
+1698|No painel Som, veja se o microfone está mudo e se a luzinha dele mexe quando você fala. Se não mexer, clique no nome e escolha outro microfone.
+1699|A webcam não aparece
+1700|Feche outros programas que usam a webcam e escolha a câmera certa em Webcam. Veja também se ela está ligada em Nesta cena.
+1701|O jogo aparece preto
+1702|No jogo, use o modo janela sem borda. Se continuar, mostre a tela inteira em vez de só o jogo.
+1703|Em Transmitir, entre com a sua conta ou cole a chave. Depois aperte Entrar ao vivo. Para encerrar, aperte o mesmo botão.
+1704|É o código que liga o Belero à sua conta. Copie no site da plataforma e cole em Transmitir. Nunca mostre a chave para ninguém.
+1705|É a live guardada pela plataforma, para quem quiser ver depois.
+1706|Cenas e peças
+1707|Mover e mudar o tamanho
+1708|Clique na webcam ou na peça dentro da prévia e arraste. Para mudar o tamanho, puxe pelos cantos. Ctrl+Z desfaz.
+1709|A mesma live em pé, para TikTok, Shorts e Reels. Na prévia, escolha Completo para ver e arrumar as duas.
+1710|Você prepara a próxima cena de um lado e só mostra quando quiser. Do outro lado fica o que o público está vendo.
+1711|É o efeito entre uma cena e outra. Escolha o efeito e a duração.
+1712|São molduras, nomes, redes sociais e telas animadas. Escolha um tema e aperte Usar. Para trocar a moldura na hora, clique na webcam com o botão direito.
+1713|Arraste na prévia para mudar de lugar. O botão direito em cima dela muda o formato, a moldura e o fundo.
+1714|Borra ou troca o que está atrás de você, sem precisar de pano verde.
+1715|Arraste a barrinha para mudar o volume. O ícone deixa mudo. Clique no nome para tirar o ruído ou mudar a voz.
+1716|Gravar e clipar
+1717|Aperte Gravar para salvar um vídeo no seu PC, com ou sem live. Aperte de novo para parar.
+1718|Corte o começo e o fim do vídeo e tire os silêncios sozinho, sem sair do app.
+1719|Chat e público
+1720|Escreva o nome do seu canal para ver o chat. Entrando com a Twitch, você também responde por aqui.
+1721|Cada pessoa espera um tempo entre uma mensagem e outra. Bom para quando o chat está rápido demais.
+1722|Responde sozinho no chat da Twitch. Crie um comando, como !discord, e escreva a resposta.
+1723|Atalhos rápidos
+1724|Arraste o Deck para perto da beirada de um painel, como o Som, e solte onde a marca aparecer. Para ele flutuar de novo, puxe para fora do app.
+1725|São teclas que funcionam até dentro do jogo. Escolha a ação e aperte a tecla que quiser.
+1726|Chame a Simone e peça do seu jeito, como “Simone, clipa isso”. A sua voz não sai do seu PC.
+1727|Do seu jeito
+1728|Arraste pelos seis pontinhos para mudar um painel de lugar. O botão direito mostra como tirar ou adicionar outros.
+1729|Guardam o app do seu jeito: cenas, painéis e cores. Tenha um para cada tipo de live e troque com um clique.
+1730|Quem assiste não vê a janela do app, mesmo quando você mostra a tela inteira.
+1731|Para PC fraco: tira os efeitos e usa 720p a 30 quadros, para sobrar força para o jogo.
+1732|Palavras difíceis
+1733|Eu mostro cada parte do app em um minuto.
+1734|Passeio pelo app
+1735|Não achei nada com essas palavras
+1736|Tente uma palavra só, como “som” ou “clipe”. Se a dúvida continuar, mande para a gente.
+1737|Este app é movido a café
+1738|Oi! Eu sou Web Designer Sênior & UX/UI. Nas horas vagas, Game Dev de Claude.
+1739|Eu faço live de jogos e queria cortar meus clipes rápido, na horizontal e na vertical. Foi daí que nasceu o Belero Stream: ele é para gente que nem eu.
+1740|Ele é grátis, sem anúncio e sem pegadinha. Se ele já salvou a sua live, me paga um café?
+1741|1 café
+1742|2 cafés
+1743|3 cafés
+1744|O que cada café faz
+1745|Pagar um café
+1746|Sem grana? Sem crise. Contar do Belero para outra pessoa que faz live já vale um café.
+1747|Traduzindo: eu peço, o Claude programa e eu falo que deu trabalho.
+1748|Peço uma coisa para o Claude.
+1749|Crio um agente para pedir a coisa para o Claude.
+1750|Crio outro agente para vigiar o primeiro.
+1751|1 balde
+1752|Leio o código. Mentira: peço para o Claude ler e me contar.

@@ -393,6 +393,10 @@ static void DeckNew(int at);
 static void DeckSwap(int a, int b);
 static void DeckTo(int where, bool on);
 static bool DeckHome();
+static int DeckHost();
+static void DeckPut2(int to, int z);
+static bool DeckFind(float x, float y);
+static void DeckInto();
 static void DeckAuto() { cfg.deckWd = cfg.deckHt = 0; }
 static void DeckMenu(int i)
 {
@@ -416,12 +420,19 @@ static void DeckMenu(int i)
 	b.live(o, L"Flutuando por cima de tudo", [] { DeckTo(0, !cfg.deckOn); }, [] { return cfg.deckOn; });
 	b.live(o, L"Na barra principal", [] { DeckTo(1, !cfg.deckBar); }, [] { return cfg.deckBar; });
 	b.live(o, L"Na home", [] { DeckTo(2, !DeckHome()); }, DeckHome);
+	if (!cfg.free[FreeK()]) {
+		b.line(o);
+		if (PanOn(1)) b.add(o, L"Ao lado do som", [] { DeckPut2(1, 3); });
+		b.add(o, L"À esquerda", [] { DeckPut2(EDGE, 1); });
+		b.add(o, L"À direita", [] { DeckPut2(EDGE, 3); });
+		b.add(o, L"Embaixo da live", [] { DeckPut2(EDGE, 4); });
+	}
 	b.show();
 }
-// Segurando o Deck em cima da barra principal, sem outra janela na frente: soltar ali gruda ele nela.
-static bool DeckOver(POINT p)
+// Segurando o Deck em cima do app, sem outra janela na frente: soltar ali gruda ele. 1 na barra principal, 2 na home.
+static int DeckOver(POINT p)
 {
-	auto bar = [&] { ScreenToClient(wnd, &p); return navR.Contains(p.x / K, p.y / K) != 0; };
+	auto bar = [&] { ScreenToClient(wnd, &p); return navR.Contains(p.x / K, p.y / K) ? 1 : DeckFind(p.x / K, p.y / K) ? 2 : 0; };
 	if (testing) return bar(); // no teste a janela fica escondida atrás de tudo
 	for (HWND h = GetWindow(deckW, GW_HWNDNEXT); h; h = GetWindow(h, GW_HWNDNEXT)) {
 		RECT r;
@@ -429,10 +440,10 @@ static bool DeckOver(POINT p)
 		int cloak = 0;
 		DwmGetWindowAttribute(h, 14, &cloak, sizeof cloak);
 		if (cloak) continue;
-		if (h != wnd) return false;
+		if (h != wnd) return 0;
 		return bar();
 	}
-	return false;
+	return 0;
 }
 // 1 esquerda, 2 cima, 4 direita, 8 baixo.
 static int DeckEdge(POINT q)
@@ -529,8 +540,9 @@ static LRESULT CALLBACK DeckProc(HWND h, UINT m, WPARAM w, LPARAM l)
 			}
 			if (drag == 2) {
 				SetWindowPos(h, nullptr, cfg.deckX = was.left + dx, cfg.deckY = was.top + dy, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
-				const bool near_ = DeckOver(p);
-				if (near_ != deckNear) { deckNear = near_; Redraw(); }
+				const int s0 = dropS, z0 = dropZ, on = DeckOver(p);
+				if (on != 2) dropS = -1;
+				if ((on == 1) != deckNear || (on == 2) != deckDock || (on == 2 && (freeOn || dropS != s0 || dropZ != z0))) { deckNear = on == 1; deckDock = on == 2; Redraw(); }
 			}
 			return 0;
 		}
@@ -543,7 +555,15 @@ static LRESULT CALLBACK DeckProc(HWND h, UINT m, WPARAM w, LPARAM l)
 	case WM_MOUSELEAVE: if (deckHot >= 0) { deckHot = -1; DeckDraw(); } return 0;
 	case WM_LBUTTONUP: {
 		int d = drag, n = deckDown;
-		const bool dock = deckNear; // soltar a captura apaga essa marca
+		if (d == 2) { // a tela pode ter mudado com o Deck parado na mão: vale o lugar de agora
+			POINT q = p;
+			ClientToScreen(h, &q);
+			const int on = DeckOver(q);
+			deckNear = on == 1; deckDock = on == 2;
+			if (on != 2) dropS = -1;
+		}
+		const bool dock = deckNear, home = deckDock; // soltar a captura apaga essas marcas
+		const int to = dropS, z = dropZ;
 		drag = 0;
 		deckDown = -1;
 		ReleaseCapture();
@@ -552,6 +572,12 @@ static LRESULT CALLBACK DeckProc(HWND h, UINT m, WPARAM w, LPARAM l)
 			DeckShow(false);
 			DeckTo(1, true);
 			Say(L"Deck na barra. Puxe pelos pontinhos para ele flutuar de novo.");
+			return 0;
+		}
+		if (d == 2 && home) {
+			cfg.deckX = was.left; cfg.deckY = was.top;
+			DeckShow(false);
+			if (freeOn) DeckInto(); else DeckPut2(to, z);
 			return 0;
 		}
 		if (d == 2 || d == 4) { SaveCfg(); return 0; }
@@ -565,7 +591,7 @@ static LRESULT CALLBACK DeckProc(HWND h, UINT m, WPARAM w, LPARAM l)
 		else DeckRun(n);
 		return 0;
 	}
-	case WM_CAPTURECHANGED: drag = 0; if (deckNear) { deckNear = false; Redraw(); } if (deckDown >= 0) { deckDown = -1; DeckDraw(); } return 0;
+	case WM_CAPTURECHANGED: drag = 0; if (deckNear || deckDock) { deckNear = deckDock = false; dropS = -1; Redraw(); } if (deckDown >= 0) { deckDown = -1; DeckDraw(); } return 0;
 	case WM_RBUTTONUP: { int n = at(p); DeckMenu(n < 100 ? n : -1); return 0; }
 	case WM_MOUSEWHEEL:
 		if (cfg.deckWd) {

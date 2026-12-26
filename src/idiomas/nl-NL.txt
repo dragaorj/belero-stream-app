@@ -1669,3 +1669,84 @@
 1669|Snelheid
 1670|1 min
 1671|20 s
+1672|Aurora
+1673|Glas
+1674|Chroom
+1675|Holografisch
+1676|Arena
+1677|Cyber
+1678|Stripboek
+1679|Vloeibaar
+1680|Dun
+1681|Puls
+1682|Gebruiken
+1683|Geen kader
+1684|Meer overlays
+1685|Pakket toegepast. Klik op een onderdeel om het aan te passen.
+1686|Overlay toegevoegd aan de scène.
+1687|Staat klaar in een eigen scène. Kies die scène als je het wilt laten zien.
+1688|Naast het geluid
+1689|Links
+1690|Rechts
+1691|Onder de stream
+1692|Deck op het startscherm. Versleep het aan de puntjes om het te verplaatsen.
+1693|Zoeken: microfoon, clip, sleutel…
+1694|Gaat er iets mis?
+1695|Mijn stream hapert
+1696|Check de frames en je internetverbinding in de hoofdbalk. Zet de kwaliteit bij Streamen op Licht. Heb je een minder krachtige PC? Zet dan bij Algemeen de Ultralichte modus aan.
+1697|Niemand hoort me
+1698|Kijk in het paneel Geluid of je microfoon gedempt is en of het metertje beweegt als je praat. Zo niet, klik dan op de naam en kies een andere microfoon.
+1699|Mijn webcam is niet te zien
+1700|Sluit andere programma’s die je webcam gebruiken en kies bij Webcam de juiste camera. Kijk ook of die aanstaat bij In deze scène.
+1701|Ik zie een zwart scherm in plaats van de game
+1702|Zet de game in de venstermodus zonder randen. Helpt dat niet, deel dan je hele scherm in plaats van alleen de game.
+1703|Log bij Streamen in met je account of plak je streamsleutel. Klik daarna op Live gaan. Klik nog een keer op dezelfde knop om te stoppen.
+1704|Dat is de code die Belero aan je account koppelt. Kopieer de code op de website van het platform en plak hem bij Streamen. Laat je sleutel nooit aan iemand zien.
+1705|Dat is je stream die het platform bewaart voor wie later wil kijken.
+1706|Scènes en onderdelen
+1707|Verplaatsen en formaat aanpassen
+1708|Klik in het voorbeeld op de webcam of een onderdeel en versleep het. Sleep aan de hoeken om het formaat aan te passen. Met Ctrl+Z maak je de wijziging ongedaan.
+1709|Dezelfde stream, maar dan staand voor TikTok, Shorts en Reels. Kies in het voorbeeld Volledig om beide versies te bekijken en aan te passen.
+1710|Aan de ene kant zet je de volgende scène klaar. Je laat die pas zien als je wilt. Aan de andere kant zie je wat je kijkers zien.
+1711|Dat is het effect tussen twee scènes. Kies een effect en stel in hoelang het duurt.
+1712|Dat zijn kaders, namen, socialmedia-accounts en bewegende schermen. Kies een thema en klik op Gebruiken. Rechtsklik op de webcam om snel van kader te wisselen.
+1713|Versleep de webcam in het voorbeeld om hem te verplaatsen. Rechtsklik erop om de vorm, het kader en de achtergrond aan te passen.
+1714|Vervaagt of vervangt je achtergrond zonder dat je een groen scherm nodig hebt.
+1715|Sleep de schuifregelaar om het volume aan te passen. Klik op het pictogram om het geluid te dempen. Klik op de naam om ruis te verwijderen of je stem te veranderen.
+1716|Opnemen en clippen
+1717|Klik op Opnemen om een video op je PC op te slaan, ook als je niet live bent. Klik nog een keer om te stoppen.
+1718|Knip het begin en einde van je video bij en laat stiltes automatisch verwijderen, gewoon in de app.
+1719|Chat en kijkers
+1720|Vul je kanaalnaam in om de chat te zien. Als je inlogt met Twitch, kun je hier ook reageren.
+1721|Iedereen moet even wachten tussen twee berichten. Handig als de chat te snel gaat.
+1722|Antwoordt automatisch in de Twitch-chat. Maak een commando aan, zoals !discord, en vul het antwoord in.
+1723|Snelkoppelingen
+1724|Sleep het Deck naar de rand van een paneel, zoals Geluid, en laat het los waar de markering verschijnt. Sleep het buiten de app om het weer te laten zweven.
+1725|Deze toetsen werken zelfs tijdens het gamen. Kies een actie en druk op de toets die je wilt gebruiken.
+1726|Roep Simone en zeg in je eigen woorden wat je wilt, bijvoorbeeld ‘Simone, maak hier een clip van’. Je stem blijft op je PC.
+1727|Op jouw manier
+1728|Versleep een paneel aan de zes puntjes om het te verplaatsen. Rechtsklik om te zien hoe je panelen verwijdert of toevoegt.
+1729|Ze bewaren je instellingen voor scènes, panelen en kleuren. Maak er een voor elk type stream en wissel met één klik.
+1730|Je kijkers zien het appvenster niet, ook niet als je je hele scherm deelt.
+1731|Voor een minder krachtige PC. Schakelt effecten uit en gebruikt 720p met 30 frames per seconde, zodat er meer rekenkracht overblijft voor je game.
+1732|Lastige woorden
+1733|Ik laat je in één minuut alle onderdelen van de app zien.
+1734|Rondleiding door de app
+1735|Geen resultaten voor deze woorden
+1736|Probeer één woord, zoals ‘geluid’ of ‘clip’. Zit je nog met een vraag? Stuur hem ons gerust.
+1737|Deze app draait op koffie
+1738|Hoi! Ik werk als senior webdesigner en UX/UI-designer. In mijn vrije tijd ben ik gamedeveloper met dank aan Claude.
+1739|Ik stream games en wilde snel clips kunnen knippen, zowel liggend als staand. Zo is Belero Stream ontstaan, voor mensen zoals ik.
+1740|De app is gratis, zonder reclame of kleine lettertjes. Heeft Belero je stream al eens gered? Trakteer je me dan op een kop koffie?
+1741|1 kop koffie
+1742|2 koppen koffie
+1743|3 koppen koffie
+1744|Wat elk kopje koffie doet
+1745|Op koffie trakteren
+1746|Krap bij kas? Geen probleem. Vertel een andere streamer over Belero. Dat is ook een kop koffie waard.
+1747|Vertaald: ik vraag, Claude programmeert en ik zeg dat het hard werken was.
+1748|Ik vraag Claude iets.
+1749|Ik maak een agent die het aan Claude vraagt.
+1750|Ik maak nog een agent die de eerste in de gaten houdt.
+1751|1 emmer
+1752|Ik lees de code. Grapje: ik vraag Claude om te lezen en het me te vertellen.

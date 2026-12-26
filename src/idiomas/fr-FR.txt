@@ -1669,3 +1669,84 @@
 1669|Vitesse
 1670|1 min
 1671|20 s
+1672|Aurore
+1673|Verre
+1674|Chrome
+1675|Holographique
+1676|Arène
+1677|Cyber
+1678|BD
+1679|Liquide
+1680|Fin
+1681|Pulsation
+1682|Utiliser
+1683|Sans cadre
+1684|Plus d’overlays
+1685|Pack appliqué. Clique sur chaque élément pour le modifier.
+1686|Overlay ajouté à la scène.
+1687|Tout est prêt dans sa propre scène. Choisis cette scène quand tu veux l’afficher.
+1688|À côté d’Audio
+1689|À gauche
+1690|À droite
+1691|Sous le direct
+1692|Deck sur l’écran d’accueil. Fais glisser les petits points pour le déplacer.
+1693|Rechercher : micro, clip, clé…
+1694|Un souci ?
+1695|Mon direct se fige
+1696|Vérifie les images par seconde et la connexion Internet dans la barre principale. Dans Diffuser, baisse la qualité en choisissant Léger. Si ton PC est peu puissant, active le Mode ultra léger dans Général.
+1697|Personne ne m’entend
+1698|Dans le panneau Audio, vérifie si ton micro est coupé et si la jauge bouge quand tu parles. Si elle ne bouge pas, clique sur le nom du micro et choisis-en un autre.
+1699|Ma webcam ne s’affiche pas
+1700|Ferme les autres applis qui utilisent ta webcam et choisis la bonne caméra dans Webcam. Vérifie aussi qu’elle est activée dans La scène.
+1701|L’écran reste noir pour le jeu
+1702|Passe le jeu en mode fenêtré sans bordure. Si le problème persiste, partage tout ton écran au lieu du jeu seul.
+1703|Dans Diffuser, connecte-toi à ton compte ou colle ta clé. Puis clique sur Passer en direct. Pour arrêter, clique sur le même bouton.
+1704|C’est le code qui relie Belero à ton compte. Copie-le sur le site de la plateforme et colle-le dans Diffuser. Ne montre jamais ta clé à qui que ce soit.
+1705|C’est ton direct enregistré par la plateforme pour qu’on puisse le revoir plus tard.
+1706|Scènes et éléments
+1707|Déplacer et redimensionner
+1708|Dans l’aperçu, clique sur ta webcam ou sur un élément et fais-le glisser. Tire sur les coins pour changer la taille. Ctrl+Z annule la dernière action.
+1709|Le même direct au format vertical pour TikTok, Shorts et Reels. Dans l’aperçu, choisis Complet pour voir et ajuster les deux versions.
+1710|D’un côté, tu prépares la scène suivante et tu l’affiches quand tu veux. De l’autre, tu vois ce que regarde ton public.
+1711|C’est l’effet qui apparaît quand tu changes de scène. Choisis l’effet et sa durée.
+1712|Ce sont des cadres, des noms, des identifiants de réseaux sociaux et des écrans animés. Choisis un thème et clique sur Utiliser. Pour changer de cadre à la volée, fais un clic droit sur ta webcam.
+1713|Fais-la glisser dans l’aperçu pour la déplacer. Un clic droit dessus te permet de changer sa forme, son cadre et son arrière-plan.
+1714|Floute ou remplace ce qu’il y a derrière toi, sans fond vert.
+1715|Fais glisser le curseur pour régler le volume. Clique sur l’icône pour couper le son. Clique sur le nom pour supprimer le bruit de fond ou modifier ta voix.
+1716|Enregistrer et clipper
+1717|Clique sur Enregistrer pour sauvegarder une vidéo sur ton PC, en direct ou non. Clique à nouveau pour arrêter.
+1718|Coupe le début et la fin de ta vidéo et supprime automatiquement les silences sans quitter l’appli.
+1719|Chat et public
+1720|Saisis le nom de ta chaîne pour voir le chat. Si tu te connectes avec Twitch, tu peux aussi répondre ici.
+1721|Chaque personne doit attendre un peu entre deux messages. Pratique quand le chat défile trop vite.
+1722|Répond automatiquement dans ton chat Twitch. Crée une commande comme !discord et écris la réponse.
+1723|Raccourcis rapides
+1724|Fais glisser le Deck vers le bord d’un panneau comme Audio et lâche-le à l’endroit indiqué. Pour qu’il flotte à nouveau, fais-le glisser hors de l’appli.
+1725|Ces touches fonctionnent même en plein jeu. Choisis une action et appuie sur la touche de ton choix.
+1726|Appelle Simone et demande-lui ce que tu veux avec tes mots, par exemple « Simone, fais un clip de ça ». Ta voix ne quitte jamais ton PC.
+1727|À ta façon
+1728|Fais glisser les six petits points pour déplacer un panneau. Fais un clic droit pour voir comment retirer ou ajouter des panneaux.
+1729|Ils gardent tes réglages en mémoire, y compris tes scènes, tes panneaux et tes couleurs. Crée-en un par type de direct et passe de l’un à l’autre en un clic.
+1730|Ton public ne voit pas la fenêtre de l’appli, même quand tu partages tout ton écran.
+1731|Pour les PC peu puissants. Désactive les effets et passe en 720p à 30 images par seconde pour laisser plus de ressources au jeu.
+1732|Les mots compliqués
+1733|Je te fais découvrir toute l’appli en une minute.
+1734|Visite guidée de l’appli
+1735|Je n’ai rien trouvé avec ces mots
+1736|Essaie un seul mot, comme « audio » ou « clip ». Si tu as encore une question, écris-nous.
+1737|Cette appli carbure au café
+1738|Salut ! Je fais du design web et UX/UI en tant que senior. Sur mon temps libre, je fais du dev de jeux vidéo à la sauce Claude.
+1739|Je diffuse mes parties en direct et je voulais pouvoir monter mes clips rapidement, à l’horizontale comme à la verticale. C’est comme ça qu’est né Belero Stream, pour les gens comme moi.
+1740|C’est gratuit, sans pub et sans mauvaise surprise. Si l’appli t’a déjà sauvé un direct, tu m’offres un café ?
+1741|1 café
+1742|2 cafés
+1743|3 cafés
+1744|À quoi sert chaque café
+1745|Offrir un café
+1746|Pas de sous ? Pas de souci. Parler de Belero à quelqu’un d’autre qui fait des directs, ça vaut déjà un café.
+1747|En clair : je demande, Claude code et je dis que c'était du boulot.
+1748|Je demande un truc à Claude.
+1749|Je crée un agent pour le demander à Claude.
+1750|Je crée un autre agent pour surveiller le premier.
+1751|1 seau
+1752|Je lis le code. Non, je rigole : je demande à Claude de le lire et de me raconter.

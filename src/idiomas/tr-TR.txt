@@ -1669,3 +1669,84 @@
 1669|Hız
 1670|1 dk
 1671|20 sn
+1672|Kutup Işıkları
+1673|Cam
+1674|Krom
+1675|Holografik
+1676|Arena
+1677|Siber
+1678|Çizgi Roman
+1679|Sıvı
+1680|İnce
+1681|Nabız
+1682|Uygula
+1683|Çerçevesiz
+1684|Daha fazla katman
+1685|Paket uygulandı. Değiştirmek istediğin öğeye tıkla.
+1686|Katman sahneye eklendi.
+1687|Kendi sahnesinde hazır. Göstermek istediğinde o sahneyi seç.
+1688|Ses panelinin yanında
+1689|Solda
+1690|Sağda
+1691|Yayının altında
+1692|Deck ana ekranda. Yerini değiştirmek için noktalardan tutup sürükle.
+1693|Ara: mikrofon, klip, anahtar…
+1694|Bir sorun mu var?
+1695|Yayın takılıyor
+1696|Ana çubuktan kare hızını ve internet bağlantını kontrol et. Yayın bölümünde kaliteyi Hafif olarak ayarla. PC zorlanıyorsa Genel bölümünden Ultra hafif mod seçeneğini aç.
+1697|Kimse sesimi duymuyor
+1698|Ses panelinde mikrofonun sessizde olup olmadığına ve konuşurken göstergenin hareket edip etmediğine bak. Hareket etmiyorsa adına tıklayıp başka bir mikrofon seç.
+1699|Kamera görünmüyor
+1700|Kamerayı kullanan diğer programları kapat ve Kamera bölümünden doğru kamerayı seç. Bu sahnede bölümünde de açık olduğundan emin ol.
+1701|Oyun yerine siyah ekran görünüyor
+1702|Oyunda kenarlıksız pencere modunu aç. Sorun sürerse sadece oyunu değil, tüm ekranı göster.
+1703|Yayın bölümünde hesabınla giriş yap veya anahtarı yapıştır. Sonra Canlıya geç düğmesine bas. Yayını bitirmek için aynı düğmeye bas.
+1704|Belero’yu hesabına bağlayan koddur. Platformun sitesinden kopyalayıp Yayın bölümüne yapıştır. Anahtarı asla kimseye gösterme.
+1705|Platformun daha sonra izlemek isteyenler için sakladığı yayın kaydıdır.
+1706|Sahneler ve öğeler
+1707|Taşıma ve boyutlandırma
+1708|Önizlemede kameraya veya öğeye tıklayıp sürükle. Boyutunu değiştirmek için köşelerinden çek. Ctrl+Z ile geri alabilirsin.
+1709|Aynı yayının TikTok, Shorts ve Reels için dikey hâli. İki görünümü de görmek ve düzenlemek için önizlemede Tam seçeneğini seç.
+1710|Bir tarafta sıradaki sahneyi hazırlayıp istediğin zaman gösterirsin. Diğer tarafta izleyicilerin o anda gördüğü yayın yer alır.
+1711|Sahneler arasında geçiş yaparken görünen efekttir. Efekti ve süresini seç.
+1712|Çerçeveler, isimler, sosyal medya hesapları ve hareketli ekranlardır. Bir tema seçip Uygula düğmesine bas. Çerçeveyi anında değiştirmek için kameraya sağ tıkla.
+1713|Yerini değiştirmek için önizlemede sürükle. Şeklini, çerçevesini ve arka planını değiştirmek için üzerine sağ tıkla.
+1714|Yeşil perdeye gerek kalmadan arkandaki görüntüyü bulanıklaştırır veya değiştirir.
+1715|Ses düzeyini ayarlamak için çubuğu sürükle. Sesi kapatmak için simgeye tıkla. Gürültüyü gidermek veya sesini değiştirmek için adına tıkla.
+1716|Kayıt ve klip alma
+1717|Yayında olsan da olmasan da PC’ne video kaydetmek için Kaydet düğmesine bas. Durdurmak için tekrar bas.
+1718|Uygulamadan çıkmadan videonun başını ve sonunu kırp, sessiz kısımları otomatik olarak kaldır.
+1719|Sohbet ve izleyiciler
+1720|Sohbeti görmek için kanalının adını yaz. Twitch ile giriş yaparsan buradan yanıt da verebilirsin.
+1721|Herkes yeni bir mesaj göndermeden önce biraz bekler. Sohbet çok hızlı akarken işe yarar.
+1722|Twitch sohbetinde otomatik yanıt verir. !discord gibi bir komut oluştur ve yanıtını yaz.
+1723|Hızlı kısayollar
+1724|Deck’i Ses gibi bir panelin kenarına sürükle ve işaretin göründüğü yere bırak. Tekrar bağımsız bir pencere olması için uygulamanın dışına çek.
+1725|Oyun içinde bile çalışan tuşlardır. Yapılacak işlemi seçip istediğin tuşa bas.
+1726|Simone’a seslen ve kendi sözlerinle ne istediğini söyle. Mesela “Simone, şunun klibini al”. Sesin PC’nden dışarı çıkmaz.
+1727|Tam sana göre
+1728|Paneli taşımak için altı noktadan tutup sürükle. Paneli nasıl kaldıracağını veya başka panelleri nasıl ekleyeceğini görmek için sağ tıkla.
+1729|Sahnelerini, panellerini ve renklerini tam istediğin gibi saklar. Her yayın türü için bir profil oluştur ve tek tıkla aralarında geçiş yap.
+1730|Tüm ekranını paylaşsan bile izleyiciler uygulama penceresini görmez.
+1731|Düşük performanslı PC’ler için efektleri kapatır ve yayını saniyede 30 kareyle 720p’ye ayarlar. Böylece oyuna daha fazla güç kalır.
+1732|Kafa karıştıran terimler
+1733|Bir dakikada uygulamanın her bölümünü sana göstereyim.
+1734|Uygulama turu
+1735|Bu kelimelerle bir şey bulamadım
+1736|“Ses” veya “klip” gibi tek bir kelime dene. Hâlâ aklına takılan bir şey varsa bize yaz.
+1737|Bu uygulama kahveyle çalışıyor
+1738|Selam! Kıdemli web tasarımcısıyım, UX/UI da yapıyorum. Boş zamanlarımda da Claude sağ olsun, oyun geliştiricisiyim.
+1739|Oyun yayını yapıyorum ve kliplerimi hem yatay hem dikey olarak hızlıca kesmek istiyordum. Belero Stream böyle doğdu. Benim gibiler için.
+1740|Ücretsiz, reklamsız, sürprizsiz. Yayınını kurtardıysa bana bir kahve ısmarlar mısın?
+1741|1 kahve
+1742|2 kahve
+1743|3 kahve
+1744|Her kahve ne işe yarıyor?
+1745|Kahve ısmarla
+1746|Para mı yok? Hiç sorun değil. Yayın yapan birine Belero’dan bahsetmen de bir kahveye bedel.
+1747|Yani: ben isterim, Claude kodlar, ben de çok uğraştım derim.
+1748|Claude'dan bir şey isterim.
+1749|Claude'dan istesin diye bir ajan yaparım.
+1750|İlkini gözetlesin diye bir ajan daha yaparım.
+1751|1 kova
+1752|Kodu okurum. Şaka: Claude'a okutup anlattırırım.

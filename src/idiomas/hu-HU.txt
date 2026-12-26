@@ -1669,3 +1669,84 @@
 1669|Sebesség
 1670|1 perc
 1671|20 mp
+1672|Sarki fény
+1673|Üveg
+1674|Króm
+1675|Holografikus
+1676|Aréna
+1677|Cyber
+1678|Képregény
+1679|Folyékony
+1680|Vékony
+1681|Pulzus
+1682|Alkalmaz
+1683|Keret nélkül
+1684|További overlayek
+1685|A csomag a helyére került. Kattints az egyes elemekre a módosításukhoz.
+1686|Az overlay bekerült a jelenetbe.
+1687|Készen áll a saját jelenetében. Ha meg szeretnéd mutatni, válaszd ki azt a jelenetet.
+1688|A hang mellett
+1689|Balra
+1690|Jobbra
+1691|Az adás alatt
+1692|Deck a kezdőképernyőn. A pöttyöknél fogva húzhatod máshová.
+1693|Keresés: mikrofon, klip, kulcs…
+1694|Valami nem működik?
+1695|Akadozik az adás
+1696|Ellenőrizd a képkockaszámot és a netkapcsolatot a fő sávon. A Közvetítés résznél válaszd a Könnyű minőséget. Gyengébb a PC-d? Az Általános résznél kapcsold be az Ultrakönnyű mód beállítást.
+1697|Senki sem hall
+1698|A Hang panelen nézd meg, nincs-e lenémítva a mikrofon, és mozog-e a szintjelző, amikor beszélsz. Ha nem mozdul, kattints a nevére, és válassz másik mikrofont.
+1699|Nem látszik a webkamera
+1700|Zárd be a webkamerát használó többi programot, és a Webkamera résznél válaszd ki a megfelelő kamerát. Nézd meg azt is, hogy be van-e kapcsolva az „A jelenet” résznél.
+1701|Fekete a játék képe
+1702|A játékban válaszd a keret nélküli ablakos módot. Ha ez sem segít, oszd meg a teljes képernyőt a játék helyett.
+1703|A Közvetítés résznél jelentkezz be a fiókodba, vagy illeszd be a kulcsot. Ezután kattints az Élőbe lépés gombra. Ugyanezzel a gombbal állíthatod le az adást.
+1704|Ez a kód kapcsolja össze a Belerót a fiókoddal. Másold ki a platform weboldaláról, és illeszd be a Közvetítés résznél. Soha senkinek ne mutasd meg a kulcsot.
+1705|Az adásod felvétele, amit a platform elment azoknak, akik később néznék meg.
+1706|Jelenetek és elemek
+1707|Mozgatás és átméretezés
+1708|Az előnézetben kattints a webkamerára vagy egy elemre, és húzd a helyére. A sarkoknál fogva átméretezheted. A Ctrl+Z visszavonja a módosítást.
+1709|Ugyanaz az adás álló formátumban TikTok, Shorts és Reels videókhoz. Az előnézetben válaszd a Teljes nézetet, így mindkét változatot láthatod és beállíthatod.
+1710|Az egyik oldalon előkészítheted a következő jelenetet, és csak akkor mutatod meg, amikor szeretnéd. A másikon azt látod, amit a nézőid.
+1711|Ez a két jelenet közötti effekt. Válaszd ki az effektet és az időtartamát.
+1712|Keretek, nevek, közösségi profilok és animált képernyők. Válassz témát, majd kattints az Alkalmaz gombra. Ha gyorsan keretet váltanál, kattints jobb gombbal a webkamerára.
+1713|Az előnézetben húzd a webkamerát a kívánt helyre. Jobb gombbal rákattintva módosíthatod az alakját, a keretét és a hátterét.
+1714|Elmossa vagy lecseréli a mögötted lévő hátteret, zöld vászon nélkül is.
+1715|A csúszkával állíthatod a hangerőt. Az ikonnal némíthatsz. A névre kattintva kiszűrheted a zajt vagy megváltoztathatod a hangod.
+1716|Felvétel és klipkészítés
+1717|A Felvétel gombbal videót menthetsz a PC-dre, akár adás közben, akár azon kívül. A leállításhoz kattints rá újra.
+1718|Vágd le a videó elejét és végét, a csendes részeket pedig távolítsd el automatikusan, közvetlenül az appban.
+1719|Csevegés és nézők
+1720|Írd be a csatornád nevét a csevegés megjelenítéséhez. Ha a Twitch-fiókoddal jelentkezel be, itt válaszolhatsz is.
+1721|Mindenkinek várnia kell egy kicsit két üzenet között. Jól jön, ha túl gyorsan pörög a csevegés.
+1722|Automatikusan válaszol a Twitch-csevegésben. Hozz létre egy parancsot, például !discord, és írd be a választ.
+1723|Gyorselérés
+1724|Húzd a Deck panelt egy másik panel, például a Hang széléhez, és engedd el a jelzésnél. Ha újra lebegő panelt szeretnél, húzd ki az app ablakából.
+1725|Ezek a billentyűk játék közben is működnek. Válaszd ki a műveletet, majd nyomd meg a kívánt billentyűt.
+1726|Szólítsd meg Simone-t, és mondd el a saját szavaiddal, mit szeretnél, például „Simone, csinálj ebből klipet!” A hangod a PC-den marad.
+1727|Ahogy neked tetszik
+1728|A hat pöttyöt megfogva húzhatod máshová a panelt. Jobb kattintással megnézheted, hogyan távolíthatsz el vagy adhatsz hozzá paneleket.
+1729|Megőrzik az app beállításait, a jeleneteidet, a paneleket és a színeket. Minden adástípushoz készíthetsz külön profilt, és egy kattintással válthatsz köztük.
+1730|A nézők akkor sem látják az app ablakát, ha a teljes képernyődet megosztod.
+1731|Gyengébb PC-re. Kikapcsolja az effekteket, és 720p felbontást használ másodpercenként 30 képkockával, így több erő marad a játékra.
+1732|Nehéz szavak
+1733|Egy perc alatt megmutatom az app minden részét.
+1734|Rövid körút az appban
+1735|Ezekre a szavakra nincs találat
+1736|Próbálj egyetlen szót keresni, például „hang” vagy „klip”. Ha még mindig van kérdésed, írj nekünk.
+1737|Ez az app kávéval működik
+1738|Szia! Szenior webdesigner vagyok, UX/UI-tervezéssel is foglalkozom. Szabadidőmben játékfejlesztő, hála Claude-nak.
+1739|Játékokat streamelek, és szerettem volna gyorsan klipeket vágni fekvő és álló formátumban is. Így született a Belero Stream, olyanoknak, mint én.
+1740|Ingyenes, nincs benne reklám, és semmi trükk. Megmentette már az adásodat? Meghívsz egy kávéra?
+1741|1 kávé
+1742|2 kávé
+1743|3 kávé
+1744|Mire elég egy-egy kávé?
+1745|Meghívlak egy kávéra
+1746|Nincs rá keret? Semmi gond. Mesélj a Beleróról valakinek, aki szintén streamel. Ez már felér egy kávéval.
+1747|Lefordítva: én kérek, Claude programoz, én meg azt mondom, kemény munka volt.
+1748|Kérek valamit Claude-tól.
+1749|Készítek egy ügynököt, hogy kérje meg Claude-ot.
+1750|Készítek még egy ügynököt, hogy figyelje az elsőt.
+1751|1 vödör
+1752|Elolvasom a kódot. Dehogy: megkérem Claude-ot, hogy olvassa el és mesélje el.

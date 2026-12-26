@@ -6,7 +6,15 @@ static const ArtStyle ARTE[ARTE_E] = {
 	{L"Neon", 0xC0FF2C, 0x7A3CFF, L"Montserrat", 2, 0}, {L"Cometa", 0x22E0FF, 0xFF2BD6, L"Bahnschrift", 6, 0}, {L"Degradê", 0xFF7A18, 0xAF2BFF, L"Montserrat", 3, 1},
 	{L"Raio", 0x5CC8FF, 0x8A5CFF, L"Impact", 7, 0}, {L"Falha", 0x00F0FF, 0xFF1E56, L"Arial Black", 1, 0}, {L"Fogo", 0xFFC02E, 0xFF3B1F, L"Impact", 2, 0},
 	{L"Pixels", 0xFFD23F, 0xFF4FA0, L"Consolas", 1, 0}, {L"Tático", 0x39FF9C, 0x19B8FF, L"Bahnschrift", 6, 0}, {L"Ondas", 0x2BE3FF, 0x2B5BFF, L"Segoe Print", 2, 1},
-	{L"Estrelas", 0xFFE27A, 0xFF8AD8, L"Segoe Script", 4, 4}};
+	{L"Estrelas", 0xFFE27A, 0xFF8AD8, L"Segoe Script", 4, 4},
+	// Os com corpo, desenhados por inteiro.
+	{L"Aurora", 0x5EF0C8, 0x7B5CFF, L"Montserrat", 7, 0}, {L"Vidro", 0x9FC5FF, 0xFFB3E6, L"Google Sans", 2, 0}, {L"Cromo", 0xCFDCF5, 0x4E6BA8, L"Montserrat", 4, 0},
+	{L"Holográfico", 0x7DEBFF, 0xFF8FE8, L"Montserrat", 3, 0}, {L"Arena", 0xFF3448, 0xFFC23B, L"Arial Black", 6, 0}, {L"Cyber", 0xF5EC2A, 0x00E0FF, L"Bahnschrift", 1, 0},
+	{L"Gibi", 0xFFD21F, 0xFF3D7F, L"Arial Black", 4, 3}, {L"Líquido", 0xFF7A3D, 0xF0278C, L"Montserrat", 4, 1}, {L"Fino", 0xF1D49A, 0xFFFFFF, L"Georgia", 7, 0},
+	{L"Pulso", 0x37F59B, 0x2C8CFF, L"Montserrat", 2, 2}};
+static const int ARTORD[ARTE_E] = {11, 10, 14, 12, 16, 17, 15, 13, 19, 18, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9}; // a ordem na tela; o número salvo não muda
+static std::vector<std::wstring> ArtNames() { std::vector<std::wstring> o; for (int i : ARTORD) o.push_back(ARTE[i].name); return o; }
+static int ArtPos(int e) { for (int i = 0; i < ARTE_E; i++) if (ARTORD[i] == e) return i; return 0; }
 static const wchar_t *ARTIN[ARTE_IN] = {L"Sem entrada", L"Digitando", L"Subindo", L"Caindo", L"Crescendo", L"Girando", L"Deslizando", L"Desembaçando"};
 static const wchar_t *ARTLO[ARTE_LOOP] = {L"Parado", L"Em onda", L"Pulsando", L"Balançando", L"Flutuando", L"Piscando"};
 static const wchar_t *ARTPH[] = {L"Já vai começar", L"Volto já", L"Valeu por assistir"};
@@ -95,7 +103,7 @@ static void ArtPlace(int e, int k)
 static int ArtPut(const Arte &a)
 {
 	const std::wstring data = ArteTexto(a);
-	if (a.k != AK_TEXTO && a.k != AK_TELA) if (const int was = ArtFind(a.k); was >= 0) { ItemSet(was, data); return was; }
+	if (a.k != AK_TEXTO && a.k != AK_TELA) if (const int was = ArtFind(a.k); was >= 0) { if (Item *t = ItemOf(was)) t->on = true; ItemSet(was, data); return was; } // o que estava escondido volta
 	if (a.k == AK_TELA) {
 		for (auto &t : cfg.items) if (t.type == IT_ART && t.data.size() > 2 && t.data[2] == L'4' && ArteLe(t.data).text == a.text) { ItemSet(t.id, data); return t.id; }
 		if (cfg.mine.size() >= 6) { Say(L"Dá para ter até seis cenas suas. Remova uma para criar outra.", true); return -1; }
@@ -126,7 +134,7 @@ static void ArtAdd(int e)
 		arPh = have;
 		ApplyScene();
 		SaveCfg();
-		if (n == 4) Say(L"Pacote pronto. Clique em cada peça para mudar.");
+		if (n == 4) { Go(PG_STUDIO); Done(L"Pacote aplicado. Clique em cada peça para mudar."); }
 		Redraw();
 		return;
 	}
@@ -134,8 +142,66 @@ static void ArtAdd(int e)
 	if (id < 0) return;
 	ApplyScene();
 	SaveCfg();
-	Say(arK == AK_TELA ? L"Criei uma cena com ela. Escolha essa cena na hora de mostrar." : arK == AK_MOLDURA && !CamShown() ? L"Moldura pronta. Ela aparece junto com a webcam." : L"Entrou na live. Mude o que quiser aqui.");
+	Done(arK == AK_TELA ? L"Criei uma cena com ela. Escolha essa cena na hora de mostrar." : arK == AK_MOLDURA && !CamShown() ? L"Moldura pronta. Ela aparece junto com a webcam." : L"Entrou na live. Mude o que quiser aqui.");
 	ArtGo(id);
+}
+// Mostra na cena aberta e leva para a prévia: o resultado fica à vista.
+static void ArtApply()
+{
+	Item *t = ItemOf(arE);
+	if (!t) return;
+	if (naming >= NAME_ART && naming < NAME_ART + 50) SetFocus(wnd);
+	ArtKeep();
+	const int k = arNow.k;
+	if (k != AK_TELA) { t->on = true; t->out = false; }
+	ApplyScene();
+	SaveCfg();
+	arE = -1;
+	Go(PG_STUDIO);
+	Done(k == AK_TELA ? L"Pronta na cena dela. Escolha essa cena na hora de mostrar." : k == AK_MOLDURA && !CamShown() ? L"Moldura pronta. Ela aparece junto com a webcam." : L"Overlay aplicado na cena.");
+}
+// Troca o tema de um overlay que já existe. Cor que a pessoa escolheu continua.
+static void ArtStyleSet(int id, int e)
+{
+	const Item *t = ItemOf(id);
+	if (!t) return;
+	ArtLoad();
+	Arte a = ArteLe(t->data);
+	if (!arFree && a.c[0] == (unsigned)ARTE[a.e].a && a.c[1] == (unsigned)ARTE[a.e].b) { a.c[0] = ARTE[e].a; a.c[1] = ARTE[e].b; }
+	if (a.font == ARTE[a.e].font) a.font = ARTE[e].font;
+	a.e = e;
+	ItemSet(id, ArteTexto(a));
+	SaveCfg();
+	Redraw();
+}
+static void ArtMenuItem(MenuB &b, int e)
+{
+	const int s = b.sub(L"Tema");
+	for (int i : ARTORD) b.live(s, ARTE[i].name, [e, i] { ArtStyleSet(e, i); }, [e, i] { const Item *t = ItemOf(e); return t && ArteLe(t->data).e == i; });
+}
+// No botão direito da webcam: a moldura, uma embaixo da outra para experimentar, e as outras peças.
+static void ArtMenuCam(MenuB &b)
+{
+	auto here = [](int k) { const Item *t = ItemOf(ArtFind(k)); return t && t->on ? t : nullptr; };
+	const int s = b.sub(L"Overlays");
+	b.live(s, L"Sem moldura", [] { for (auto &t : cfg.items) if (ArtHere(t) && t.data.compare(0, 4, L"k=0|") == 0) t.on = false; ApplyScene(); SaveCfg(); Redraw(); }, [here] { return !here(AK_MOLDURA); });
+	for (int i : ARTORD) b.live(s, ARTE[i].name, [i] {
+		if (const int id = ArtFind(AK_MOLDURA); id >= 0) { if (Item *t = ItemOf(id)) t->on = true; ArtStyleSet(id, i); }
+		else ArtPut(ArtMake(AK_MOLDURA, i));
+		ApplyScene();
+		SaveCfg();
+		Redraw();
+	}, [here, i] { const Item *t = here(AK_MOLDURA); return t && ArteLe(t->data).e == i; });
+	b.line(s);
+	for (int k : {AK_NOME, AK_REDES}) b.live(s, ARTK[k], [k] {
+		const Item *m = ItemOf(ArtFind(AK_MOLDURA));
+		if (Item *t = ItemOf(ArtFind(k))) t->on = !t->on;
+		else ArtPut(ArtMake(k, m ? ArteLe(m->data).e : ARTORD[0]));
+		ApplyScene();
+		SaveCfg();
+		Redraw();
+	}, [here, k] { return here(k) != nullptr; });
+	b.add(s, L"Mais overlays", [] { arK = AK_MOLDURA; ArtGo(-1); });
 }
 static void ArtSave(bool keep = true) // o que mudou no editor vai para a live na hora
 {
@@ -233,13 +299,15 @@ static std::vector<RectF> arCardR;
 static void ArtCard(const Arte &a, RectF r) // guarda um cartão animado para desenhar depois
 {
 	const RectF p = ArtPix(r);
-	arCards.push_back({ArteTexto(a), (int)p.Width, (int)p.Height});
+	arCards.push_back({ArteTexto(a), (int)p.Width, (int)p.Height, true});
 	arCardR.push_back(r);
 	RectF u;
 	if (arCards.size() == 1) arBox = p; else { RectF::Union(u, arBox, p); arBox = u; }
 }
 static void ArtShow(RectF view)
 {
+	const RectF seen = ArtPix(view);
+	for (size_t i = 0; i < arCards.size(); i++) arCards[i].on = ArtPix(arCardR[i]).IntersectsWith(seen);
 	ArteMinis(arCards, wnd, WM_ARTE);
 	for (size_t i = 0; i < arCards.size(); i++) if (!Skip(arCardR[i])) {
 		if (arCards[i].data[2] != L'4') { ArtePinta(G, (int)i, arCardR[i]); continue; }
@@ -485,9 +553,7 @@ static float TransTheme(float x, float y, float w)
 	ArtColors(x, y, w, cfg.trans == TROCA_NOME ? 3 : 2, 2);
 	if (cfg.trans == TROCA_NOME) {
 		ArtHead(L"Tema", x, y, w);
-		std::vector<std::wstring> o;
-		for (auto &e : ARTE) o.push_back(e.name);
-		ArtChips(L"trtema", x, y, w, o, trNow.e, [](int i) { trNow.e = i; trNow.font = ARTE[i].font; TransKeep(); });
+		ArtChips(L"trtema", x, y, w, ArtNames(), ArtPos(trNow.e), [](int i) { i = ARTORD[i]; trNow.e = i; trNow.font = ARTE[i].font; TransKeep(); });
 		y += 14;
 		ArtHead(L"Como entra", x, y, w);
 		ArtChips(L"trin", x, y, w, std::vector<std::wstring>(ARTIN, ARTIN + ARTE_IN), trNow.in, [](int i) { trNow.in = i; TransKeep(); });
@@ -507,7 +573,7 @@ static void ArtEdit(float x, float &y, float w, float top, float high)
 	Txt(ARTK[arNow.k], RectF(x + 52, y, lw - 52 - 96, 40), 18, SEMI, M().text);
 	RoundIcon(L"arvede", RectF(x + lw - 88, y, 40, 40), L"\uE768", [] { ArteDeNovo(0); ArtSave(false); });
 	RoundIcon(L"arapaga", RectF(x + lw - 40, y, 40, 40), L"\uE74D", [e = arE, out = t->out] { if (out) { ItemRemove(e); Say(L"Removido de todas as cenas."); } else ItemLeave(e); ArtGo(-1); });
-	const float py = side ? max(y + 52, top) : y + 52, ph = side ? min(lw * .72f, high - 120) : min(w * .5f, 250.f);
+	const float py = side ? max(y + 52, top) : y + 52, ph = side ? min(lw * .72f, high - 174) : min(w * .5f, 250.f);
 	const RectF pr(x, py, lw, ph);
 	ArtBack(pr, 16, arNow.c[0], arNow.c[1]);
 	RectF in = pr;
@@ -515,7 +581,11 @@ static void ArtEdit(float x, float &y, float w, float top, float high)
 	if (arNow.k == AK_TELA) { in = pr; const float k = min(pr.Width / 16, pr.Height / 9); in = RectF(pr.X + (pr.Width - 16 * k) / 2, pr.Y + (pr.Height - 9 * k) / 2, 16 * k, 9 * k); }
 	ArtDraw(arNow, in);
 	float yy = py + ph + 12;
-	Button(L"artodos", RectF(x, yy, lw, 42), L"Usar estas cores e letras em todos", 0, [] {
+	Button(L"araplica", RectF(x, yy, lw, 46), L"Aplicar", 1, ArtApply, L"\uE73E");
+	yy += 54;
+	int more = 0;
+	for (auto &q : cfg.items) more += q.type == IT_ART && q.id != arE;
+	if (more) Button(L"artodos", RectF(x, yy, lw, 42), L"Usar estas cores e letras em todos", 0, [] {
 		int n = 0;
 		for (auto &q : cfg.items) if (q.type == IT_ART && q.id != arE) {
 			Arte a = ArteLe(q.data);
@@ -525,13 +595,12 @@ static void ArtEdit(float x, float &y, float w, float top, float high)
 			n++;
 		}
 		for (int i = 0; i < 3; i++) arBase.c[i] = arNow.c[i];
-		arFree = true;
 		ArtKeep();
 		SaveCfg();
-		Say(n ? L"Pronto, todos iguais." : L"Os próximos overlays já nascem assim.");
+		if (n) Done(L"Pronto, todos iguais.");
 	});
 	const float gx = side ? x + lw + 24 : x, gw = side ? w - lw - 24 : w;
-	if (side) y += 4; else y = yy + 60;
+	if (side) y += 4; else y = yy + (more ? 60 : 6);
 	const int k = arNow.k;
 	if (k == AK_NOME || k == AK_TEXTO || k == AK_TELA) {
 		ArtHead(k == AK_NOME ? L"Seu nome" : L"Texto", gx, y, gw);
@@ -572,9 +641,7 @@ static void ArtEdit(float x, float &y, float w, float top, float high)
 		y += 8;
 	}
 	ArtHead(L"Tema", gx, y, gw);
-	std::vector<std::wstring> o;
-	for (auto &e : ARTE) o.push_back(e.name);
-	ArtChips(L"artema", gx, y, gw, o, arNow.e, [](int i) { arNow.e = i; ArtSave(); });
+	ArtChips(L"artema", gx, y, gw, ArtNames(), ArtPos(arNow.e), [](int i) { ArtStyleSet(arE, ARTORD[i]); if (const Item *t = ItemOf(arE)) arNow = ArteLe(t->data); });
 	y += 14;
 	ArtHead(L"Cores", gx, y, gw);
 	{
@@ -658,9 +725,10 @@ static void ArtGallery(float x, float &y, float w)
 		y += 8;
 	}
 	const int cols = w >= 760 ? 3 : 2;
-	const float gap = 12, cw = (w - gap * (cols - 1)) / cols, ch = roundf(cw * 9 / 16), st = ch + 44;
-	for (int i = 0; i < ARTE_E; i++) {
-		const RectF r(x + (i % cols) * (cw + gap), y + (i / cols) * st, cw, ch);
+	const float gap = 12, cw = (w - gap * (cols - 1)) / cols, ch = roundf(cw * 9 / 16), st = ch + 50;
+	for (int n = 0; n < ARTE_E; n++) {
+		const int i = ARTORD[n];
+		const RectF r(x + (n % cols) * (cw + gap), y + (n / cols) * st, cw, ch);
 		const std::wstring id = L"arcard" + std::to_wstring(i);
 		Arte a = ArtMake(arK < 0 ? AK_TELA : arK, i);
 		if (arK < 0) { a.text = arBase.text; a.sub = arBase.sub; a.mins = 0; }
@@ -670,9 +738,12 @@ static void ArtGallery(float x, float &y, float w)
 		if (!full) in.Inflate(-8, -6);
 		ArtDraw(a, in);
 		if (hoverId == id) { RectF q = r; q.Inflate(2, 2); Stroke(q, 16, A().bg, 2.5f); }
-		Txt(ARTE[i].name, RectF(r.X + 4, r.GetBottom() + 4, cw - 40, 26), 14, SEMI, M().text);
-		Icon(L"\uE710", RectF(r.GetRight() - 28, r.GetBottom() + 4, 24, 26), 13, M().soft);
-		const RectF all(r.X, r.Y, cw, ch + 34);
+		const float uw = TextW(Tr(L"Usar"), 13, SEMI) + 26;
+		const RectF u(r.GetRight() - uw, r.GetBottom() + 6, uw, 28);
+		Txt(ARTE[i].name, RectF(r.X + 4, r.GetBottom() + 7, cw - uw - 10, 26), 14, SEMI, M().text);
+		Fill(u, 14, hoverId == id ? A().bg : M().raised);
+		Txt(L"Usar", u, 13, SEMI, hoverId == id ? A().fg : M().text, 1);
+		const RectF all(r.X, r.Y, cw, ch + 38);
 		Ring(id, all, 14);
 		Add(id, all, [i] { ArtAdd(i); });
 	}
