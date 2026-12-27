@@ -379,6 +379,7 @@ void LoadCfg()
 			cfg.elS[e][k] = min(1.f, max(.02f, GI((L"peca_t" + n).c_str(), (int)(cfg.elS[e][k] * 1000)) / 1000.f));
 		}
 	}
+	const bool vOld = GI(L"novo_versao", 0) == 4;
 	int n = min(24, GI(L"itens", 0));
 	cfg.items.clear();
 	for (int i = 0; i < n; i++) {
@@ -408,6 +409,8 @@ void LoadCfg()
 			t.s[k] = min(1.f, max(.02f, gi((L"t" + q).c_str(), 300) / 1000.f));
 			CutRead(GS(sec.c_str(), (L"corte" + q).c_str()), t.cut[k]);
 		}
+		// As cenas prontas de 27/12 vinham com fundo e molduras, e agora vêm limpas: sai só o que elas criaram.
+		if (vOld && t.type == IT_ART && (!t.data.compare(0, 4, L"k=5|") || !t.data.compare(0, 4, L"k=6|") || (t.name == L"Moldura" && !t.data.compare(0, 4, L"k=0|")))) continue;
 		if (t.id >= 10 && t.type >= 0 && t.type < IT_COUNT) {
 			if (iniOther.empty()) SvgFit(t); // abre o arquivo da página: num estúdio, só depois da limpeza, em StudioRead
 			cfg.items.push_back(t);
@@ -780,7 +783,7 @@ static void CfgWrite2()
 		PI((L"livre" + n).c_str(), cfg.free[k]); PS(L"app", (L"livre_blocos" + n).c_str(), cfg.freeL[k]);
 		PI((L"barra_lugar" + n).c_str(), cfg.nav[k]); PI((L"barra_altura" + n).c_str(), cfg.navT[k]); PI((L"barra_largura" + n).c_str(), cfg.navW[k]);
 	}
-	 PI(L"fundo_modo", cfg.bgMode); PI(L"fundo_desfoque", cfg.bgBlur); PI(L"nitido", cfg.bgZone); PI(L"tela_leve", cfg.lean); PI(L"visual_legado", cfg.legado); PI(L"novo_um_monitor", cfg.nvKnow); PI(L"novo_som_em_pe", cfg.nvUp); PI(L"novo_previa_baixo", cfg.nvFlip); PI(L"novo_barra", cfg.nvRail); PS(L"app", L"novo_itens", cfg.nvBar); PI(L"novo_versao", 4); PI(L"novo_cenas_miniaturas", cfg.nvGrid); PI(L"novo_cenas_empilhadas", cfg.nvStack); PS(L"app", L"novo_blocos", cfg.nvLay); PS(L"app", L"novo_tema", cfg.nvLook); PI(L"novo_trancado", cfg.nvLock); PI(L"novo_vidro", cfg.nvGlass); PI(L"novo_liso", cfg.nvFlat); { std::wstring z; for (auto &q : cfg.nvH) z += (z.empty() ? L"" : L",") + std::to_wstring(q.first) + L":" + std::to_wstring(q.second); PS(L"app", L"novo_alturas", z); } for (int k = 0; k < 9; k++) PI((L"novo_tam" + std::to_wstring(k)).c_str(), cfg.nvSz[k]); PI(L"boas_vindas", cfg.toured); PI(L"tema_windows", cfg.sysMode); PS(L"app", L"ordem_cenas", cfg.scOrd);
+	 PI(L"fundo_modo", cfg.bgMode); PI(L"fundo_desfoque", cfg.bgBlur); PI(L"nitido", cfg.bgZone); PI(L"tela_leve", cfg.lean); PI(L"visual_legado", cfg.legado); PI(L"novo_um_monitor", cfg.nvKnow); PI(L"novo_som_em_pe", cfg.nvUp); PI(L"novo_previa_baixo", cfg.nvFlip); PI(L"novo_barra", cfg.nvRail); PS(L"app", L"novo_itens", cfg.nvBar); PI(L"novo_versao", 5); PI(L"novo_cenas_miniaturas", cfg.nvGrid); PI(L"novo_cenas_empilhadas", cfg.nvStack); PS(L"app", L"novo_blocos", cfg.nvLay); PS(L"app", L"novo_tema", cfg.nvLook); PI(L"novo_trancado", cfg.nvLock); PI(L"novo_vidro", cfg.nvGlass); PI(L"novo_liso", cfg.nvFlat); { std::wstring z; for (auto &q : cfg.nvH) z += (z.empty() ? L"" : L",") + std::to_wstring(q.first) + L":" + std::to_wstring(q.second); PS(L"app", L"novo_alturas", z); } for (int k = 0; k < 9; k++) PI((L"novo_tam" + std::to_wstring(k)).c_str(), cfg.nvSz[k]); PI(L"boas_vindas", cfg.toured); PI(L"tema_windows", cfg.sysMode); PS(L"app", L"ordem_cenas", cfg.scOrd);
 	for (int k = 0; k < 3; k++) {
 		std::wstring z;
 		bool any = false;
@@ -4260,6 +4263,27 @@ static void Draw(void *p, uint32_t cx, uint32_t cy)
 	DrawIn(p, cx, cy);
 	if (k >= 0 && k < 7) { DrawRound(k, cx, cy); drawn[k]++; }
 }
+// A imagem da live diminuída para o tamanho da prévia: o jeito comum mistura os pontos e deixa as letras e os rostos macios demais.
+static void DrawMain(float s)
+{
+	gs_texture_t *t = obs_get_main_texture();
+	gs_effect_t *e = s < .97f && s >= .5f ? obs_get_base_effect(OBS_EFFECT_LANCZOS) : nullptr;
+	if (!t || !e) { obs_render_main_texture(); return; }
+	const uint32_t w = gs_texture_get_width(t), h = gs_texture_get_height(t);
+	vec2 d, i;
+	vec2_set(&d, (float)w, (float)h);
+	vec2_set(&i, 1.f / w, 1.f / h);
+	if (auto *q = gs_effect_get_param_by_name(e, "base_dimension")) gs_effect_set_vec2(q, &d);
+	if (auto *q = gs_effect_get_param_by_name(e, "base_dimension_i")) gs_effect_set_vec2(q, &i);
+	const bool was = gs_framebuffer_srgb_enabled();
+	gs_enable_framebuffer_srgb(true);
+	gs_effect_set_texture_srgb(gs_effect_get_param_by_name(e, "image"), t);
+	gs_blend_state_push();
+	gs_blend_function(GS_BLEND_ONE, GS_BLEND_ZERO);
+	while (gs_effect_loop(e, "Draw")) gs_draw_sprite(t, 0, w, h);
+	gs_blend_state_pop();
+	gs_enable_framebuffer_srgb(was);
+}
 static void DrawIn(void *p, uint32_t cx, uint32_t cy)
 {
 	int k = (int)(intptr_t)p;
@@ -4282,7 +4306,8 @@ static void DrawIn(void *p, uint32_t cx, uint32_t cy)
 	gs_set_viewport(((int)cx - w) / 2, ((int)cy - h) / 2, w, h);
 	// De perto, a cena é desenhada de novo no tamanho da prévia, para aparecer nítida.
 	if (k || z > 1 || (studio && !mini)) obs_source_video_render(obs_scene_get_source((mini ? sets[k] : Ed(k)).sc));
-	else obs_render_main_texture();
+	else if (mini) obs_render_main_texture();
+	else DrawMain(s);
 	std::lock_guard<std::recursive_mutex> g(itemsMx);
 	DrawCover(k, mini);
 	if (!mini && camSel == k && (selEl == E_SHOT || ElSeen(selEl)) && !ElFixed(selEl, k)) Handles(k, 1 / s, zx, zy);

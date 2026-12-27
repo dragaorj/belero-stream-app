@@ -1,50 +1,36 @@
 // ---------- cenas prontas ----------
-// Cada uma já nasce com a tela, a webcam, o fundo e a moldura no lugar, na versão deitada e na em pé. Depois é uma cena como as outras.
+// Cada uma já nasce com a webcam, a tela e o chat no lugar, na versão deitada e na em pé, sem nenhum overlay. Depois é uma cena como as outras.
 struct Pronta {
 	const wchar_t *name;
-	int style, shape; // o tema do fundo e das molduras; o formato da webcam
-	bool full;        // o jogo ocupa a imagem inteira, sem fundo
+	int shape; // o formato da webcam
+	bool full; // o jogo ocupa a imagem inteira
 	float v[2][3][4]; // deitada e em pé: webcam, tela e chat, em partes da imagem (esquerda, topo, largura, altura); largura 0 é o que não tem
 };
-static const float P9 = .2912f; // a altura de uma tela 16:9 que ocupa quase toda a largura da versão em pé
+// O respiro é o mesmo em toda volta: 24 pontos. MX e MY são ele na largura e na altura da deitada; na em pé, trocam.
+static const float MX = .0125f, MY = .0222f, VW = .9556f, VT = .3024f, VC = .6601f; // VW e VT: uma tela 16:9 na em pé; VC: o que sobra para a webcam
 static const Pronta PRONTAS[] = {
-	{L"Câmera em pé e tela", 8, SHAPE_SOFT, false, {{{.03f, .05f, .285f, .9f}, {.35f, .06f, .62f, .88f}, {}}, {{.05f, .03f, .9f, .61f}, {.05f, .682f, .9f, P9}, {}}}},
-	{L"Câmera em pé na direita", 10, SHAPE_SOFT, false, {{{.685f, .05f, .285f, .9f}, {.03f, .06f, .62f, .88f}, {}}, {{.05f, .36f, .9f, .61f}, {.05f, .027f, .9f, P9}, {}}}},
-	{L"Lado a lado", 8, SHAPE_SOFT, false, {{{.03f, .275f, .45f, .45f}, {.52f, .275f, .45f, .45f}, {}}, {{.05f, .185f, .9f, .285f}, {.05f, .524f, .9f, P9}, {}}}},
-	{L"Câmera em destaque", 9, SHAPE_SOFT, false, {{{.03f, .12f, .56f, .76f}, {.625f, .3275f, .345f, .345f}, {}}, {{.04f, .03f, .92f, .625f}, {.04f, .682f, .92f, P9}, {}}}},
-	{L"Aula", 10, SHAPE_ROUND, false, {{{.8f, .56f, .18f, .32f}, {.02f, .12f, .76f, .76f}, {}}, {{.2f, .52f, .6f, .3375f}, {.04f, .14f, .92f, P9}, {}}}},
-	{L"Reagindo", 9, SHAPE_SOFT, false, {{{.72f, .16f, .26f, .33f}, {.02f, .16f, .68f, .68f}, {.72f, .52f, .26f, .32f}}, {{.04f, .35f, .92f, .36f}, {.04f, .03f, .92f, P9}, {.04f, .74f, .92f, .23f}}}},
-	{L"Jogo com webcam", 8, SHAPE_SOFT, true, {{{.02f, .715f, .26f, .26f}, {0, 0, 1, 1}, {}}, {{.2f, .06f, .6f, .19f}, {0, 0, 1, 1}, {}}}},
-	{L"Jogo com chat", 8, SHAPE_SOFT, true, {{{.76f, .025f, .22f, .22f}, {0, 0, 1, 1}, {.02f, .45f, .24f, .5f}}, {{.2f, .06f, .6f, .19f}, {0, 0, 1, 1}, {.04f, .62f, .6f, .3f}}}},
-	{L"Conversa", 10, SHAPE_SOFT, false, {{{.03f, .1f, .64f, .8f}, {}, {.7f, .1f, .27f, .8f}}, {{.04f, .05f, .92f, .52f}, {}, {.04f, .61f, .92f, .34f}}}}};
+	{L"Câmera em pé e tela", SHAPE_SOFT, false, {{{MX, MY, .29f, .9556f}, {.315f, .16375f, .6725f, .6725f}, {}}, {{MY, MX, VW, VC}, {MY, .6851f, VW, VT}, {}}}},
+	{L"Câmera em pé na direita", SHAPE_SOFT, false, {{{.6975f, MY, .29f, .9556f}, {MX, .16375f, .6725f, .6725f}, {}}, {{MY, .3274f, VW, VC}, {MY, MX, VW, VT}, {}}}},
+	{L"Lado a lado", SHAPE_SOFT, false, {{{MX, .2594f, .48125f, .48125f}, {.50625f, .2594f, .48125f, .48125f}, {}}, {{MY, MX, VW, VC}, {MY, .6851f, VW, VT}, {}}}},
+	{L"Câmera em destaque", SHAPE_SOFT, false, {{{MX, .1f, .6f, .8f}, {.625f, .31875f, .3625f, .3625f}, {}}, {{MY, MX, VW, VC}, {MY, .6851f, VW, VT}, {}}}},
+	{L"Aula", SHAPE_ROUND, false, {{{.805f, .5656f, .1825f, .3244f}, {MX, .11f, .78f, .78f}, {}}, {{.15f, .48f, .7f, .39375f}, {MY, .15f, VW, VT}, {}}}},
+	{L"Reagindo", SHAPE_SOFT, false, {{{.725f, .15f, .2625f, .34f}, {MX, .15f, .7f, .7f}, {.725f, .5122f, .2625f, .3378f}}, {{MY, .3274f, VW, .36f}, {MY, MX, VW, VT}, {MY, .6999f, VW, .2876f}}}},
+	{L"Jogo com webcam", SHAPE_SOFT, true, {{{MX, .7178f, .26f, .26f}, {0, 0, 1, 1}, {}}, {{.2f, .06f, .6f, .19f}, {0, 0, 1, 1}, {}}}},
+	{L"Jogo com chat", SHAPE_SOFT, true, {{{.7675f, MY, .22f, .22f}, {0, 0, 1, 1}, {MX, .45f, .24f, .5278f}}, {{.2f, .06f, .6f, .19f}, {0, 0, 1, 1}, {.04f, .62f, .6f, .3f}}}},
+	{L"Conversa", SHAPE_SOFT, false, {{{MX, MY, .68f, .9556f}, {}, {.705f, MY, .2825f, .9556f}}, {{MY, MX, VW, .6f}, {}, {MY, .625f, VW, .3625f}}}}};
 static const int PRONTA_N = sizeof PRONTAS / sizeof *PRONTAS;
-// O fundo e as molduras de uma cena servem para as outras do mesmo tema.
-static int ReadyArt(int k, int style)
-{
-	const std::wstring data = ArteTexto(ArtMake(k, style));
-	for (auto &t : cfg.items) if (t.type == IT_ART && t.data == data) return t.id;
-	itemAway = true;
-	const int e = ItemAdd(IT_ART, Tr(k == AK_FUNDO ? L"Fundo" : ARTKS[k]), data);
-	itemAway = false;
-	return e;
-}
 static void SceneReady(int n)
 {
 	if (n < 0 || n >= PRONTA_N || NvShut()) return;
 	if (cfg.mine.size() >= 6) { Say(L"Dá para ter até seis cenas suas. Remova uma para criar outra.", true); return; }
 	const Pronta &p = PRONTAS[n];
 	const bool scr = p.v[0][1][2] > 0, chat = p.v[0][2][2] > 0;
-	std::vector<int> art;
-	if (!p.full) art.push_back(ReadyArt(AK_FUNDO, p.style));
-	if (!p.full && scr) art.push_back(ReadyArt(AK_MOLTELA, p.style));
-	art.push_back(ReadyArt(AK_MOLDURA, p.style));
-	if (*std::min_element(art.begin(), art.end()) < 10) { Say(L"Não deu para adicionar. Veja o log.txt.", true); return; }
 	if (page != PG_STUDIO || fxOn) Go(PG_STUDIO);
 	PausePlain();
 	PadsInit();
 	SceneKeep();
 	if (paused && !cfg.two) SetPause(false);
-	for (auto &t : cfg.items) if (!ItSound(t.type)) { t.on = std::find(art.begin(), art.end(), t.id) != art.end(); t.out = !t.on; }
+	for (auto &t : cfg.items) if (!ItSound(t.type)) { t.on = false; t.out = true; } // o que é das outras cenas não vem
 	cfg.scene = 0;
 	cfg.camOn = true;
 	cfg.screenOn = scr;
@@ -78,8 +64,6 @@ static void SceneReady(int n)
 			if (ElRect(3, k, x, y, w, t) && w > h[2] * W) cfg.elS[2][k] = h[3] * h[2] * W / w;
 		}
 	}
-	if (art.size() > 2 && art[1] >= 10) ElLayer(art[1], false); // a moldura da tela fica atrás da webcam
-	if (!p.full && art[0] >= 10) ElLayer(art[0], false);
 	MyScene m = SceneNow();
 	m.name = Tr(p.name);
 	for (int i = 2;; i++) {
@@ -96,7 +80,7 @@ static void SceneReady(int n)
 	Say(L"Cena pronta. Mude o que quiser nela.");
 	Redraw();
 }
-// O desenho de uma cena pronta: o fundo, a tela, a webcam e o chat no lugar em que vão ficar.
+// O desenho de uma cena pronta: a tela, a webcam e o chat no lugar em que vão ficar.
 static void ReadyDraw(RectF r, int n)
 {
 	const GraphicsState st = G->Save();
@@ -105,7 +89,6 @@ static void ReadyDraw(RectF r, int n)
 	G->SetClip(&o, CombineModeIntersect);
 	const bool now = n < 0;
 	const Pronta &p = PRONTAS[max(0, n)];
-	const DWORD a = 0xFF000000 | ARTE[p.style].a, b = 0xFF000000 | ARTE[p.style].b;
 	RectF big = r;
 	big.Inflate(1, 1);
 	auto screen = [&](RectF q, float rad) {
@@ -130,27 +113,23 @@ static void ReadyDraw(RectF r, int n)
 	};
 	if (now) { Fill(big, 0, M().raised | 0xFF000000); Icon(L"\uE710", r, 22, M().text); }
 	else {
-		LinearGradientBrush bg(big, Color(Mix(0xFF070A12, b, p.full ? .15f : .34f)), Color(Mix(0xFF070A12, a, p.full ? .1f : .16f)), LinearGradientModeForwardDiagonal);
-		G->FillRectangle(&bg, big);
+		Fill(big, 0, 0xFF050607);
 		auto at = [&](const float *q) { return RectF(r.X + q[0] * r.Width, r.Y + q[1] * r.Height, q[2] * r.Width, q[3] * r.Height); };
 		const float *c = p.v[0][0], *s = p.v[0][1], *h = p.v[0][2];
 		if (s[2] > 0) {
 			RectF q = at(s);
 			if (!p.full) { const float th = q.Width * 9 / 16; q.Y += (q.Height - th) / 2; q.Height = th; }
 			screen(q, p.full ? 0.f : 3.f);
-			if (!p.full) Stroke(q, 3, a, 1.5f);
 		}
 		const RectF q = at(c);
-		const float rad = p.shape == SHAPE_ROUND ? q.Height / 2 : 4;
-		person(q, rad);
-		Stroke(q, rad, a, 1.5f);
+		person(q, p.shape == SHAPE_ROUND ? q.Height / 2 : 4.f);
 		if (h[2] > 0) {
 			const RectF t = at(h);
-			Fill(t, 4, 0xB0101418);
+			Fill(t, 4, p.full ? 0xB0101418 : 0xFF1B2127);
 			const float line = 9;
 			const int rows = max(1, (int)((t.Height - 6) / line));
 			static const float LONG[] = {.7f, .5f, .8f, .6f, .75f, .45f};
-			for (int i = 0; i < rows; i++) { Fill(RectF(t.X + 5, t.Y + 6 + i * line, 4, 4), 2, a); Fill(RectF(t.X + 12, t.Y + 6 + i * line, (t.Width - 18) * LONG[i % 6], 4), 2, 0xFFC8D0D8); }
+			for (int i = 0; i < rows; i++) { Fill(RectF(t.X + 5, t.Y + 6 + i * line, 4, 4), 2, 0xFF8A96A2); Fill(RectF(t.X + 12, t.Y + 6 + i * line, (t.Width - 18) * LONG[i % 6], 4), 2, 0xFFC8D0D8); }
 		}
 	}
 	G->Restore(st);

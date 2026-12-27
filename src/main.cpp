@@ -8422,6 +8422,28 @@ static RECT FullRect()
 	if (testing) { GetWindowRect(wnd, &o); OffsetRect(&r, o.left - r.left, o.top - r.top); }
 	return r;
 }
+// O navegador para de cuidar do vídeo quando outra janela cobre a dele inteira, e a tela capturada fica com o vídeo ruim ou parado.
+// Uma janela com um furo não conta como cobertura: aqui é um ponto só, na borda que fica fora do monitor.
+static void Unshade()
+{
+#ifdef _WIN32
+	static auto snap = (BOOL(WINAPI *)(HWND))GetProcAddress(GetModuleHandleW(L"user32.dll"), "IsWindowArranged");
+	static int was;
+	if (IsIconic(wnd)) return;
+	const int is = appFull ? 2 : IsZoomed(wnd) || (snap && snap(wnd)) ? 1 : 0;
+	if (is == was) return;
+	was = is;
+	HRGN all = nullptr;
+	if (is) {
+		const int x = is == 2 ? 40 : 0; // em tela cheia, longe do canto, onde o mouse costuma parar
+		HRGN dot = CreateRectRgn(x, 0, x + 1, 1);
+		all = CreateRectRgn(0, 0, 32000, 32000);
+		CombineRgn(all, all, dot, RGN_DIFF);
+		DeleteObject(dot);
+	}
+	if (!SetWindowRgn(wnd, all, FALSE) && all) DeleteObject(all);
+#endif
+}
 static void AppFull(bool on)
 {
 	// Uma mudança só: a janela não sai de maximizada nem passa por tamanhos do meio, que piscavam.
@@ -13879,6 +13901,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 	case WM_SIZE:
 		FitScale(h, w == SIZE_MINIMIZED);
 		if (w != SIZE_MINIMIZED && IsWindowVisible(h)) homeMon = MonitorFromWindow(h, MONITOR_DEFAULTTONEAREST);
+		if (h == wnd) Unshade();
 		if (ready) OneShow(w == SIZE_MINIMIZED && cfg.one);
 		if (w == SIZE_MAXIMIZED || w == SIZE_RESTORED) WinKeep();
 		Redraw();
