@@ -1848,7 +1848,7 @@
 1848|Retraso modificado. El directo continuó sin interrupciones.
 1849|Puedes cambiar el retraso durante el directo. Al aumentarlo, la imagen se congela hasta que se alcanza el retraso configurado.
 1850|La emisión finalizará cuando se termine de enviar el contenido con retraso. Para finalizarla ahora, haz clic de nuevo en Finalizar.
-1851|Desarrollado por Marlon Dias
+1851|Desarrollado por DragaoNinja
 1852|Paga con Pix
 1853|El pago es por Pix. Apunta con la cámara de la app de tu banco y elige el importe. Funciona con bancos de Brasil.
 1854|Copiar código Pix

@@ -1848,7 +1848,7 @@
 1848|Întârzierea a fost modificată. Transmisiunea live a continuat fără întrerupere.
 1849|Poți modifica întârzierea în timpul transmisiunii live. Când o mărești, imaginea rămâne blocată până când se atinge întârzierea setată.
 1850|Transmisiunea se va încheia după ce tot conținutul întârziat va fi trimis. Pentru a o încheia acum, apasă din nou pe Încheie.
-1851|Dezvoltat de Marlon Dias
+1851|Dezvoltat de DragaoNinja
 1852|Plătește cu Pix
 1853|Plata se face prin Pix. Îndreaptă camera din aplicația băncii spre cod și alege suma. Funcționează cu băncile din Brazilia.
 1854|Copiază codul Pix

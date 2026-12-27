@@ -1304,11 +1304,11 @@ static void NvLiveButton(RectF r)
 	Add(L"live", r, [r] { NvLiveGo(r); });
 }
 // Quem fez e o café, embaixo dos botões da janela. O nome leva para o X.
-static const wchar_t *DEV = L"Desenvolvido por Marlon Dias";
+static const wchar_t *DEV = L"Desenvolvido por DragaoNinja";
 static void DevX() { if (!testing) ShellExecuteW(wnd, L"open", L"https://x.com/eudragaorj", nullptr, nullptr, SW_SHOWNORMAL); }
 static float NvDev(bool thin)
 {
-	static const wchar_t *who = L"Marlon Dias"; // só o nome é o link
+	static const wchar_t *who = L"DragaoNinja"; // só o nome é o link
 	std::wstring pre = Tr(DEV);
 	pre = pre.substr(0, pre.find(who));
 	while (!pre.empty() && pre.back() == L' ') pre.pop_back();

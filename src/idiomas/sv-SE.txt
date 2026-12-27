@@ -1848,7 +1848,7 @@
 1848|Fördröjningen har ändrats. Livesändningen fortsatte utan avbrott.
 1849|Du kan ändra fördröjningen under livesändningen. Om du ökar den fryser bilden tills den inställda fördröjningen har uppnåtts.
 1850|Sändningen avslutas när allt fördröjt innehåll har skickats. Klicka på Avsluta igen för att avsluta direkt.
-1851|Utvecklat av Marlon Dias
+1851|Utvecklat av DragaoNinja
 1852|Betala med Pix
 1853|Betalningen sker med Pix. Rikta kameran i din bankapp hit och välj belopp. Fungerar med brasilianska banker.
 1854|Kopiera Pix-kod

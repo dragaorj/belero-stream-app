@@ -1848,7 +1848,7 @@
 1848|Zpoždění bylo změněno. Živé vysílání pokračovalo bez přerušení.
 1849|Zpoždění lze změnit během živého vysílání. Při zvýšení se obraz zastaví, dokud se nedosáhne nastaveného zpoždění.
 1850|Vysílání se ukončí po odeslání zbývající části se zpožděním. Chcete-li ho ukončit hned, klikněte znovu na Ukončit.
-1851|Vývoj: Marlon Dias
+1851|Vývoj: DragaoNinja
 1852|Zaplatit přes Pix
 1853|Platí se přes Pix. Namiřte sem fotoaparát v aplikaci banky a zvolte částku. Funguje s brazilskými bankami.
 1854|Kopírovat kód Pix

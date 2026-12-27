@@ -1848,7 +1848,7 @@
 1848|Stream delay changed. The stream stayed live.
 1849|You can change the delay while live. When you increase it, the image freezes until the new delay is reached.
 1850|The stream will end once the remaining delayed content is sent. To end it now, click End again.
-1851|Developed by Marlon Dias
+1851|Developed by DragaoNinja
 1852|Pay with Pix
 1853|Payment is by Pix. Point your bank app's camera here and choose the amount. Works with Brazilian banks.
 1854|Copy Pix code

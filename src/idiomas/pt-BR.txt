@@ -1848,7 +1848,7 @@
 1848|Atraso mudado. A live continuou no ar.
 1849|Dá para mudar com a live no ar. Ao aumentar, a imagem fica parada até completar.
 1850|Encerrando quando o atraso terminar de sair. Para encerrar já, clique em encerrar de novo.
-1851|Desenvolvido por Marlon Dias
+1851|Desenvolvido por DragaoNinja
 1852|Pague com Pix
 1853|O pagamento é por Pix. Aponte a câmera do app do seu banco e escolha o valor. Funciona com bancos do Brasil.
 1854|Copiar código Pix

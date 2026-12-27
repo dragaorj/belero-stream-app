@@ -1848,7 +1848,7 @@
 1848|Zmieniono opóźnienie. Transmisja na żywo trwała bez przerwy.
 1849|Możesz zmienić opóźnienie podczas transmisji na żywo. Gdy je zwiększasz, obraz zatrzymuje się do momentu osiągnięcia ustawionego opóźnienia.
 1850|Transmisja zakończy się po wysłaniu pozostałej części materiału z opóźnieniem. Aby zakończyć ją teraz, kliknij ponownie Zakończ.
-1851|Opracowanie: Marlon Dias
+1851|Opracowanie: DragaoNinja
 1852|Zapłać przez Pix
 1853|Płatność odbywa się przez Pix. Skieruj tu aparat z aplikacji banku i wybierz kwotę. Działa z bankami w Brazylii.
 1854|Kopiuj kod Pix
