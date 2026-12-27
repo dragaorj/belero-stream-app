@@ -1853,3 +1853,4 @@
 1853|Thanh toán qua Pix. Hướng camera của ứng dụng ngân hàng vào đây và chọn số tiền. Dùng được với ngân hàng ở Brazil.
 1854|Sao chép mã Pix
 1855|Đã sao chép mã Pix. Giờ chỉ cần dán vào ứng dụng ngân hàng.
+1856|Ở đây webcam chiếm toàn màn hình. Hãy thu nhỏ để di chuyển.

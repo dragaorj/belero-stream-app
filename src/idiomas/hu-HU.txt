@@ -1853,3 +1853,4 @@
 1853|A fizetés Pixszel történik. Irányítsd ide a banki appod kameráját, és válaszd ki az összeget. Brazil bankokkal működik.
 1854|Pix-kód másolása
 1855|Pix-kód másolva. Most már csak illeszd be a banki appba.
+1856|Itt a webkamera kitölti az egész képernyőt. Kicsinyítsd le az áthelyezéshez.

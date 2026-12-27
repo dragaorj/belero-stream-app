@@ -1853,3 +1853,4 @@
 1853|Il pagamento avviene con Pix. Inquadra con la fotocamera dell'app della tua banca e scegli l'importo. Funziona con le banche del Brasile.
 1854|Copia codice Pix
 1855|Codice Pix copiato. Ora basta incollarlo nell'app della banca.
+1856|Qui la webcam occupa tutto lo schermo. Riducila per spostarla.

@@ -86,7 +86,7 @@ struct Cfg {
 	bool lean = true, toured = false; // menos botões à vista; boas-vindas já vistas
 	// O visual novo. legado: a pessoa prefere o de antes, com a barra embaixo.
 	bool legado = false, nvKnow = false, nvUp = false, nvFlip = false, nvGrid = false, nvStack = false, nvLock = false; int nvGlass = 6, nvFlat = 0; std::map<int, int> nvH; // nvLock: o cadeado está fechado; nvH: altura de cada bloco na coluna dele, em milésimos; nvGrid: cenas com miniaturas em vez da lista; nvKnow: já leu a explicação do Um monitor; nvUp: sons em pé; nvFlip: a prévia embaixo dos blocos
-	int nvRail = 0, nvSz[9] = {}; // a barra: 0 esquerda, 1 direita, 2 em cima, 3 embaixo; nvBar: o que aparece nela, na ordem; tamanhos puxados: colunas da esquerda e da direita, linha de baixo e a divisão dela (milésimos). 0 é automático
+	int nvRail = 0, nvRailUp = 2, nvSz[9] = {}; // a barra (nvRailUp: com a janela em pé): 0 esquerda, 1 direita, 2 em cima, 3 embaixo; nvBar: o que aparece nela, na ordem; tamanhos puxados: colunas da esquerda e da direita, linha de baixo e a divisão dela (milésimos). 0 é automático
 	std::wstring nvLay = L";0,60,1;4;", nvBar, nvLook; // os blocos de cada lugar: esquerda; embaixo; direita. nvLook: o tema do outro visual
 	int dashZ[3][7] = {}; // tamanhos puxados no painel da live: larga, média e estreita; 0 é o automático
 	std::wstring scOrd; // a ordem das cenas na lista: uma letra para cada
@@ -295,6 +295,7 @@ bool ElShown(int e);
 bool ElRect(int e, int k, float &x, float &y, float &w, float &h);
 void ElPlace(int e, int k, float x, float y, float h); // leva o grupo junto
 void ElPlaceOne(int e, int k, float x, float y, float h);
+bool ElSpot(int e, int k, int c); // uma das nove posições; falso: a webcam já ocupa a tela toda e não tem para onde ir
 void ElLayer(int e, bool front);
 void ElOrder(int e, int to); // passa e para o outro lado de to na pilha; negativo é o grupo inteiro
 int GrpOf(int e);            // 0: sozinha

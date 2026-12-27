@@ -1853,3 +1853,4 @@
 1853|Betalen gaat via Pix. Richt de camera van je bank-app hierop en kies het bedrag. Werkt met Braziliaanse banken.
 1854|Pix-code kopiëren
 1855|Pix-code gekopieerd. Plak hem nu in je bank-app.
+1856|Hier vult de webcam het hele scherm. Maak hem kleiner om hem te verplaatsen.

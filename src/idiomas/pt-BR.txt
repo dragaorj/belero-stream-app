@@ -1853,3 +1853,4 @@
 1853|O pagamento é por Pix. Aponte a câmera do app do seu banco e escolha o valor. Funciona com bancos do Brasil.
 1854|Copiar código Pix
 1855|Código Pix copiado. Agora é só colar no app do banco.
+1856|Aqui a webcam ocupa a tela toda. Diminua o tamanho para mudar o lugar.

@@ -1853,3 +1853,4 @@
 1853|Plata se face prin Pix. Îndreaptă camera din aplicația băncii spre cod și alege suma. Funcționează cu băncile din Brazilia.
 1854|Copiază codul Pix
 1855|Codul Pix a fost copiat. Acum lipește-l în aplicația băncii.
+1856|Aici camera ocupă tot ecranul. Micșoreaz-o ca să o muți.

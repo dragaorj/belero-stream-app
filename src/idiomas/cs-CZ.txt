@@ -1853,3 +1853,4 @@
 1853|Platí se přes Pix. Namiřte sem fotoaparát v aplikaci banky a zvolte částku. Funguje s brazilskými bankami.
 1854|Kopírovat kód Pix
 1855|Kód Pix zkopírován. Teď ho stačí vložit do aplikace banky.
+1856|Webkamera tu zabírá celou obrazovku. Zmenši ji, abys ji mohl přesunout.

@@ -7351,10 +7351,8 @@ static const wchar_t *SPOT[] = {L"Em cima, esquerda", L"Em cima, no centro", L"E
 static void ElCorner(int e, int c, int k)
 {
 	if (NvShut()) return;
-	float x, y, w, h;
-	if (!ElRect(e, k, x, y, w, h)) return;
-	int cx = c % 3, cy = c / 3;
-	ElPlace(e, k, cx == 0 ? 40 : cx == 1 ? (CW_[k] - w) / 2 : CW_[k] - w - 40, cy == 0 ? 40 : cy == 1 ? (CH_[k] - h) / 2 : CH_[k] - h - 40, h);
+	if (ElFixed(e, k)) { Say(L"Trancado no lugar.", true); return; }
+	if (!ElSpot(e, k, c)) Say(L"Aqui a webcam ocupa a tela toda. Diminua o tamanho para mudar o lugar.");
 	SaveCfg();
 }
 static void SpotGrid(const std::wstring &id0, RectF r, DWORD back, int k)
@@ -7898,8 +7896,11 @@ static void Cam(RectF a)
 			if (SplitOn()) { Button(L"cenq", RectF(cx, cy, half, 40), L"Enquadrar", 0, FrameStart, L"\uE7A8"); continue; }
 		}
 		Label(L"Tamanho", cx + 4, cy, half);
-		Txt(std::to_wstring((int)(cfg.camS[k] * 100 + .5f)) + L"%", RectF(cx, cy, half - 4, 20), 14, SEMI, M().text, 2);
+		const bool all = cfg.scene == 1 && !guestCam[0].on; // cena só com a webcam: o tamanho é o do enquadramento
+		Txt(std::to_wstring(all ? cfg.wcZ[k] : (int)(cfg.camS[k] * 100 + .5f)) + L"%", RectF(cx, cy, half - 4, 20), 14, SEMI, M().text, 2);
 		cy += 24;
+		if (all) Slider(k ? L"tamp" : L"tam", RectF(cx + 4, cy, half - 8, 30), min(1.f, max(0.f, (cfg.wcZ[k] - 25) / 175.f)), [k](float v) { if (!ElFixed(0, k)) FrameZoom(k, (25 + 175 * v) / cfg.wcZ[k]); });
+		else
 		Slider(k ? L"tamp" : L"tam", RectF(cx + 4, cy, half - 8, 30), min(1.f, max(0.f, (cfg.camS[k] - .08f) / .92f)), [k](float v) {
 			float cx, cy, cw, ch, h = CH_[k] * (.08f + .92f * v);
 			CamRect(k, cx, cy, cw, ch);
@@ -9175,8 +9176,10 @@ static float DrawMark(float x, float y, float h, DWORD c)
 	return W * k;
 }
 // O nome e a logo ficam na linha de cima, direto no fundo da janela: a cor vem dele, e não da cor pintada na barra.
+static int brandOn = -1; // o visual novo mede a cor que está mesmo atrás do nome: 1 escura, 0 clara, -1 não mediu
 static bool BrandDark()
 {
+	if (brandOn >= 0) return brandOn != 0;
 	const Skin *was = skin;
 	skin = nullptr;
 	const bool d = Glass() ? AppDark() : Lumi(M().base) < .18f;
@@ -10372,7 +10375,7 @@ static void MenuSpot(MenuB &b, int e, int k)
 	b.add(t, L"Maior", [=] { scale(1.2f); }, false, on, true);
 	b.add(t, L"Menor", [=] { scale(1 / 1.2f); }, false, on, true);
 	int c = b.sub(L"Posição");
-	for (int i = 0; i < 9; i++) b.add(c, SPOT[i], [=] { ElCorner(e, i, k); }, false, on && !split && !whole);
+	for (int i = 0; i < 9; i++) b.add(c, SPOT[i], [=] { ElCorner(e, i, k); }, false, on && !split);
 	b.line(c);
 	b.add(c, L"Para cima", [=] { move(0, -60); }, false, on, true);
 	b.add(c, L"Para baixo", [=] { move(0, 60); }, false, on, true);

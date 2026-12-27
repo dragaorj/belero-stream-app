@@ -1853,3 +1853,4 @@
 1853|Ödeme Pix ile yapılır. Banka uygulamanın kamerasını buraya tut ve tutarı seç. Brezilya bankalarıyla çalışır.
 1854|Pix kodunu kopyala
 1855|Pix kodu kopyalandı. Şimdi banka uygulamasına yapıştırman yeterli.
+1856|Burada kamera tüm ekranı kaplıyor. Taşımak için küçült.

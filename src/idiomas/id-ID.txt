@@ -1853,3 +1853,4 @@
 1853|Pembayaran lewat Pix. Arahkan kamera aplikasi bankmu ke sini dan pilih jumlahnya. Berfungsi dengan bank di Brasil.
 1854|Salin kode Pix
 1855|Kode Pix disalin. Sekarang tinggal tempel di aplikasi bank.
+1856|Di sini webcam memenuhi seluruh layar. Perkecil ukurannya untuk memindahkannya.

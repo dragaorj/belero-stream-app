@@ -560,7 +560,7 @@ void LoadCfg()
 	} else cfg.lean = lv != 0;
 	cfg.legado = GI(L"visual_legado", 0) != 0; cfg.nvKnow = GI(L"novo_um_monitor", 0) != 0; cfg.nvUp = GI(L"novo_som_em_pe", 1) != 0; cfg.nvFlip = GI(L"novo_previa_baixo", 0) != 0;
 	std::wstring nvHs;
-	cfg.nvRail = Clamp(GI(L"novo_barra", 0), 4); cfg.nvBar = GS(L"app", L"novo_itens");
+	cfg.nvRail = Clamp(GI(L"novo_barra", 0), 4); cfg.nvRailUp = Clamp(GI(L"novo_barra_em_pe", 2), 4); cfg.nvBar = GS(L"app", L"novo_itens");
 	if (const std::wstring z = GS(L"app", L"novo_blocos"); !z.empty()) cfg.nvLay = z;
 	cfg.nvGrid = GI(L"novo_cenas_miniaturas", 0) != 0; cfg.nvStack = GI(L"novo_cenas_empilhadas", 0) != 0;
 	if (GI(L"novo_versao", 0) < 4 && (!cfg.nvLay.compare(0, 6, L"4;0,1;") || cfg.nvLay == L";0,1;4;" || cfg.nvLay == L"0,1;4;;")) { cfg.nvLay = L";0,60,1;4;"; cfg.nvUp = true; } // o padrão mudou; quem mexeu nos blocos fica como deixou
@@ -784,7 +784,7 @@ static void CfgWrite2()
 		PI((L"livre" + n).c_str(), cfg.free[k]); PS(L"app", (L"livre_blocos" + n).c_str(), cfg.freeL[k]);
 		PI((L"barra_lugar" + n).c_str(), cfg.nav[k]); PI((L"barra_altura" + n).c_str(), cfg.navT[k]); PI((L"barra_largura" + n).c_str(), cfg.navW[k]);
 	}
-	 PI(L"fundo_modo", cfg.bgMode); PI(L"fundo_desfoque", cfg.bgBlur); PI(L"nitido", cfg.bgZone); PI(L"tela_leve", cfg.lean); PI(L"visual_legado", cfg.legado); PI(L"novo_um_monitor", cfg.nvKnow); PI(L"novo_som_em_pe", cfg.nvUp); PI(L"novo_previa_baixo", cfg.nvFlip); PI(L"novo_barra", cfg.nvRail); PS(L"app", L"novo_itens", cfg.nvBar); PI(L"novo_versao", 5); PI(L"novo_cenas_miniaturas", cfg.nvGrid); PI(L"novo_cenas_empilhadas", cfg.nvStack); PS(L"app", L"novo_blocos", cfg.nvLay); PS(L"app", L"novo_tema", cfg.nvLook); PI(L"novo_trancado", cfg.nvLock); PI(L"novo_vidro", cfg.nvGlass); PI(L"novo_liso", cfg.nvFlat); { std::wstring z; for (auto &q : cfg.nvH) z += (z.empty() ? L"" : L",") + std::to_wstring(q.first) + L":" + std::to_wstring(q.second); PS(L"app", L"novo_alturas", z); } for (int k = 0; k < 9; k++) PI((L"novo_tam" + std::to_wstring(k)).c_str(), cfg.nvSz[k]); PI(L"boas_vindas", cfg.toured); PI(L"tema_windows", cfg.sysMode); PS(L"app", L"ordem_cenas", cfg.scOrd);
+	 PI(L"fundo_modo", cfg.bgMode); PI(L"fundo_desfoque", cfg.bgBlur); PI(L"nitido", cfg.bgZone); PI(L"tela_leve", cfg.lean); PI(L"visual_legado", cfg.legado); PI(L"novo_um_monitor", cfg.nvKnow); PI(L"novo_som_em_pe", cfg.nvUp); PI(L"novo_previa_baixo", cfg.nvFlip); PI(L"novo_barra", cfg.nvRail); PI(L"novo_barra_em_pe", cfg.nvRailUp); PS(L"app", L"novo_itens", cfg.nvBar); PI(L"novo_versao", 5); PI(L"novo_cenas_miniaturas", cfg.nvGrid); PI(L"novo_cenas_empilhadas", cfg.nvStack); PS(L"app", L"novo_blocos", cfg.nvLay); PS(L"app", L"novo_tema", cfg.nvLook); PI(L"novo_trancado", cfg.nvLock); PI(L"novo_vidro", cfg.nvGlass); PI(L"novo_liso", cfg.nvFlat); { std::wstring z; for (auto &q : cfg.nvH) z += (z.empty() ? L"" : L",") + std::to_wstring(q.first) + L":" + std::to_wstring(q.second); PS(L"app", L"novo_alturas", z); } for (int k = 0; k < 9; k++) PI((L"novo_tam" + std::to_wstring(k)).c_str(), cfg.nvSz[k]); PI(L"boas_vindas", cfg.toured); PI(L"tema_windows", cfg.sysMode); PS(L"app", L"ordem_cenas", cfg.scOrd);
 	for (int k = 0; k < 3; k++) {
 		std::wstring z;
 		bool any = false;
@@ -2404,6 +2404,44 @@ void ElPlace(int e, int k, float x, float y, float h)
 	std::vector<int> v;
 	if (g) for (auto &q : cfg.grp) if (q.second == g) v.push_back(q.first);
 	ManyPlace(v, e, k, x, y, h);
+}
+// Leva a peça para uma das nove posições. Num grupo, o conjunto que aparece vai inteiro: quem está escondido não segura ninguém.
+bool ElSpot(int e, int k, int c)
+{
+	const float W = (float)CW_[k], H = (float)CH_[k], edge = 40;
+	const int cx = c % 3 - 1, cy = c / 3 - 1; // -1 esquerda ou em cima, 0 meio, 1 direita ou embaixo
+	if (!e && cfg.scene == 1 && !guestCam[0].on) { // cena só com a webcam: quem manda é o enquadramento dela
+		obs_source_t *s = Ed(k).cam ? obs_sceneitem_get_source(Ed(k).cam) : nullptr;
+		const float w = s ? (float)obs_source_get_width(s) : 0, h = s ? (float)obs_source_get_height(s) : 0;
+		if (w < 1 || h < 1) return true;
+		const float q = (k ? max(W / w, H / h) : min(W / w, H / h)) * cfg.wcZ[k] / 100, dx = (W - w * q) / 2, dy = (H - h * q) / 2;
+		if (fabsf(dx) < 2 && fabsf(dy) < 2) return false;
+		auto to = [&](float room, int side, float all) { return side * (room > edge * 2 ? room - edge : room) / all; };
+		cfg.wcX[k] = to(dx, cx, W);
+		cfg.wcY[k] = to(dy, cy, H);
+		ApplyScene();
+		return true;
+	}
+	struct P { int e; float x, y, w, h; };
+	std::vector<P> v;
+	P me{e};
+	if (!ElRect(e, k, me.x, me.y, me.w, me.h)) return true;
+	v.push_back(me);
+	float l = me.x, t = me.y, r = me.x + me.w, b = me.y + me.h;
+	if (const int g = GrpOf(e)) for (auto &q : cfg.grp) if (P p{q.first}; q.second == g && q.first != e && !ElStuck(q.first) && ElRect(p.e, k, p.x, p.y, p.w, p.h)) {
+		v.push_back(p);
+		const Item *i = p.e >= 10 ? ItemOf(p.e) : nullptr;
+		if (!ElSeen(p.e) || (i && SndOnly(i->type))) continue;
+		l = min(l, p.x); t = min(t, p.y); r = max(r, p.x + p.w); b = max(b, p.y + p.h);
+	}
+	auto to = [&](float room, int side) { const float m = min(edge, room / 2); return side < 0 ? m : side ? room - m : room / 2; };
+	if (r - l > W - 2 || b - t > H - 2) { v = {me}; l = me.x; t = me.y; r = l + me.w; b = t + me.h; } // o grupo já toma a tela: anda só a escolhida
+	const float dx = to(max(0.f, W - (r - l)), cx) - l, dy = to(max(0.f, H - (b - t)), cy) - t;
+	holdScene = true;
+	for (auto &p : v) ElPlaceOne(p.e, k, p.x + dx, p.y + dy, p.h);
+	holdScene = false;
+	ApplyScene();
+	return true;
 }
 // O que anda com a webcam: o grupo dela e, mesmo sem grupo, a moldura ou o enfeite que está em cima dela.
 // all: também o que é do grupo mas está longe; esse anda junto, só não aparece na janelinha.
@@ -4111,8 +4149,65 @@ void CoverSet(const std::vector<RECT> &r, const RECT &mon)
 	std::lock_guard<std::mutex> g(coverMx);
 	coverR = r;
 	coverMon = mon;
+#ifdef FYW_MEDIR
+	if (GI(L"tampa", 0)) { coverMon = {0, 0, 1920, 1080}; coverR = {{900, 120, 1800, 620}, {1200, 700, 1500, 1000}}; } // teste: finge que as prévias estão aqui
+#endif
 }
-// Com o app à mostra, a tela capturada traz a própria prévia. Aqui ela é tampada, e a webcam volta por cima.
+// Um pedaço da fonte, bem desfocado: encolhe pela metade várias vezes e volta crescendo, que é leve e sai liso.
+static bool DrawSoft(obs_source_t *src, float sx, float sy, float sw, float sh, float x, float y, float w, float h)
+{
+	static gs_texrender_t *down[6], *up[6];
+	uint32_t tw[6], th[6];
+	int n = 0;
+	for (float a = sw / 2, c = sh / 2; n < 6; n++, a /= 2, c /= 2) {
+		tw[n] = max(2, (int)lroundf(a)); th[n] = max(2, (int)lroundf(c));
+		if (n && min(tw[n], th[n]) < 9) break;
+	}
+	if (n < 2) return false;
+	gs_effect_t *e = obs_get_base_effect(OBS_EFFECT_DEFAULT);
+	auto in = [&](gs_texrender_t *&t, int i) {
+		if (!t) t = gs_texrender_create(GS_BGRA, GS_ZS_NONE);
+		gs_texrender_reset(t);
+		if (!gs_texrender_begin(t, tw[i], th[i])) return false;
+		vec4 zero;
+		vec4_zero(&zero);
+		gs_clear(GS_CLEAR_COLOR, &zero, 0, 0);
+		return true;
+	};
+	auto copy = [&](gs_texture_t *t, uint32_t a, uint32_t c) {
+		gs_effect_set_texture(gs_effect_get_param_by_name(e, "image"), t);
+		while (gs_effect_loop(e, "Draw")) gs_draw_sprite(t, 0, a, c);
+	};
+	gs_blend_state_push();
+	gs_blend_function(GS_BLEND_ONE, GS_BLEND_ZERO);
+	bool ok = in(down[0], 0);
+	if (ok) {
+		gs_ortho(sx, sx + sw, sy, sy + sh, -100, 100);
+		obs_source_video_render(src);
+		gs_texrender_end(down[0]);
+	}
+	gs_texture_t *t = ok ? gs_texrender_get_texture(down[0]) : nullptr;
+	for (int i = 1; i < 2 * n - 1 && t && ok; i++) { // desce até o menor e sobe de volta
+		const int q = i < n ? i : 2 * n - 2 - i;
+		gs_texrender_t *&to = i < n ? down[q] : up[q];
+		if (!(ok = in(to, q))) break;
+		gs_ortho(0, (float)tw[q], 0, (float)th[q], -100, 100);
+		copy(t, tw[q], th[q]);
+		gs_texrender_end(to);
+		t = gs_texrender_get_texture(to);
+	}
+	ok = ok && t;
+	if (ok) {
+		gs_matrix_push();
+		gs_matrix_translate3f(x, y, 0);
+		gs_matrix_scale3f(w, h, 1);
+		copy(t, 1, 1);
+		gs_matrix_pop();
+	}
+	gs_blend_state_pop();
+	return ok;
+}
+// Com o app à mostra, a tela capturada traz a própria prévia. Aqui ela aparece desfocada, e a webcam volta por cima.
 static void DrawCover(int k, bool air)
 {
 	Set &t = air ? sets[k] : Ed(k);
@@ -4129,13 +4224,20 @@ static void DrawCover(int k, bool air)
 	obs_sceneitem_get_crop(scr, &sc);
 	gs_effect_t *e = obs_get_base_effect(OBS_EFFECT_SOLID);
 	vec4 v;
-	vec4_set(&v, .055f, .06f, .075f, 1);
-	gs_effect_set_vec4(gs_effect_get_param_by_name(e, "color"), &v);
-	while (gs_effect_loop(e, "Solid")) for (RECT r : coverR) {
+	vec4_set(&v, .055f, .06f, .075f, .2f); // um pouco mais escuro a cada volta: a prévia dentro da prévia se apaga em vez de se repetir
+	for (RECT r : coverR) {
 		float x0 = max(0.f, (r.left - coverMon.left) * sw / mw), y0 = max(0.f, (r.top - coverMon.top) * sh / mh), x1 = min(sw, (r.right - coverMon.left) * sw / mw), y1 = min(sh, (r.bottom - coverMon.top) * sh / mh);
 		x0 = max(0.f, x0 - sc.left); y0 = max(0.f, y0 - sc.top);
 		x1 = min(sw - sc.right, x1) - sc.left; y1 = min(sh - sc.bottom, y1) - sc.top;
-		if (x1 > x0 && y1 > y0) Bar(m.t.x + x0 * m.x.x, m.t.y + y0 * m.y.y, (x1 - x0) * m.x.x, (y1 - y0) * m.y.y);
+		if (x1 <= x0 || y1 <= y0) continue;
+		const float X = m.t.x + x0 * m.x.x, Y = m.t.y + y0 * m.y.y, w = (x1 - x0) * m.x.x, h = (y1 - y0) * m.y.y;
+		const bool soft = DrawSoft(screen, x0 + sc.left, y0 + sc.top, x1 - x0, y1 - y0, X, Y, w, h);
+		v.w = soft ? .2f : 1.f;
+		gs_effect_set_vec4(gs_effect_get_param_by_name(e, "color"), &v);
+		gs_blend_state_push();
+		gs_blend_function(GS_BLEND_SRCALPHA, GS_BLEND_INVSRCALPHA);
+		while (gs_effect_loop(e, "Solid")) Bar(X, Y, w, h);
+		gs_blend_state_pop();
 	}
 	// A frase da pausa fica por cima da tampa, como fica para quem assiste.
 	if (t.text && obs_sceneitem_visible(t.text)) {

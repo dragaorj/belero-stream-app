@@ -1853,3 +1853,4 @@
 1853|Betalningen sker med Pix. Rikta kameran i din bankapp hit och välj belopp. Fungerar med brasilianska banker.
 1854|Kopiera Pix-kod
 1855|Pix-koden är kopierad. Klistra in den i bankappen.
+1856|Här fyller webbkameran hela skärmen. Gör den mindre för att flytta den.
