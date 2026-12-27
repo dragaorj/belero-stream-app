@@ -1817,3 +1817,6 @@
 1817|O que aparece na barra
 1818|Clica para adicionar ou remover. Arrasta os botões na barra para mudar a ordem.
 1819|Repor
+1820|Cenas com miniaturas
+1821|Cenas em lista
+1822|Mudar a pré-visualização de lugar

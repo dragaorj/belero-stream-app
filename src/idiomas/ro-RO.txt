@@ -1817,3 +1817,6 @@
 1817|Ce apare pe bară
 1818|Dă clic pentru a adăuga sau a elimina. Trage butoanele pe bară pentru a le schimba ordinea.
 1819|Resetează
+1820|Scene cu miniaturi
+1821|Scene ca listă
+1822|Mută previzualizarea

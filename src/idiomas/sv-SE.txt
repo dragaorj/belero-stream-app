@@ -1817,3 +1817,6 @@
 1817|Det som visas i fältet
 1818|Klicka för att lägga till eller ta bort. Dra knapparna i fältet för att ändra ordningen.
 1819|Återställ
+1820|Scener med miniatyrer
+1821|Scener som lista
+1822|Flytta förhandsvisningen

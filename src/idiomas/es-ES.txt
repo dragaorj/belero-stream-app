@@ -1817,3 +1817,6 @@
 1817|Qué aparece en la barra
 1818|Haz clic para añadir o quitar. Arrastra los botones en la barra para cambiar el orden.
 1819|Restablecer
+1820|Escenas con miniaturas
+1821|Escenas en lista
+1822|Mover la vista previa

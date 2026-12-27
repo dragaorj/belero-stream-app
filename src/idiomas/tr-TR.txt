@@ -1817,3 +1817,6 @@
 1817|Çubukta neler görünsün?
 1818|Eklemek veya kaldırmak için tıkla. Sıralamayı değiştirmek için çubuktaki düğmeleri sürükle.
 1819|Sıfırla
+1820|Küçük resimli sahneler
+1821|Liste halinde sahneler
+1822|Önizlemeyi taşı

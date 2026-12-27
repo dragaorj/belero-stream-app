@@ -1817,3 +1817,6 @@
 1817|What’s on the bar
 1818|Click to add or remove. Drag buttons on the bar to reorder them.
 1819|Reset
+1820|Scenes with thumbnails
+1821|Scenes as a list
+1822|Move the preview

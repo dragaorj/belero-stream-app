@@ -1817,3 +1817,6 @@
 1817|Co widać na pasku
 1818|Kliknij, aby dodać lub usunąć. Przeciągaj przyciski na pasku, aby zmienić ich kolejność.
 1819|Przywróć
+1820|Sceny z miniaturami
+1821|Sceny jako lista
+1822|Przenieś podgląd

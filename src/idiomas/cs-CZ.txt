@@ -1817,3 +1817,6 @@
 1817|Co se zobrazí na liště
 1818|Kliknutím přidáš nebo odebereš tlačítko. Přetažením na liště změníš pořadí.
 1819|Obnovit
+1820|Scény s miniaturami
+1821|Scény jako seznam
+1822|Přesunout náhled

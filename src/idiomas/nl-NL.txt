@@ -1817,3 +1817,6 @@
 1817|Wat er op de balk staat
 1818|Klik om toe te voegen of te verwijderen. Sleep de knoppen op de balk om de volgorde te wijzigen.
 1819|Herstellen
+1820|Scènes met miniaturen
+1821|Scènes als lijst
+1822|Voorbeeld verplaatsen

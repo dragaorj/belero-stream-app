@@ -1817,3 +1817,6 @@
 1817|O que fica na barra
 1818|Clique para pôr ou tirar. Na barra, arraste para mudar a ordem.
 1819|Redefinir
+1820|Cenas com miniaturas
+1821|Cenas em lista
+1822|Mudar a prévia de lugar

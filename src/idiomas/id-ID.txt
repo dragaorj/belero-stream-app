@@ -1817,3 +1817,6 @@
 1817|Yang tampil di bilah
 1818|Klik untuk menambah atau menghapus. Seret tombol di bilah untuk mengubah urutannya.
 1819|Reset
+1820|Adegan dengan gambar mini
+1821|Adegan dalam daftar
+1822|Pindahkan pratinjau

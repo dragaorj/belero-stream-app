@@ -1817,3 +1817,6 @@
 1817|Mi jelenjen meg a sávon?
 1818|Kattints a hozzáadáshoz vagy eltávolításhoz. A sávon húzással változtathatod meg a gombok sorrendjét.
 1819|Visszaállítás
+1820|Jelenetek bélyegképekkel
+1821|Jelenetek listában
+1822|Az előnézet áthelyezése

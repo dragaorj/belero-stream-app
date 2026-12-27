@@ -1817,3 +1817,6 @@
 1817|Nội dung hiển thị trên thanh công cụ
 1818|Nhấp để thêm hoặc bỏ. Kéo các nút trên thanh công cụ để đổi thứ tự.
 1819|Đặt lại
+1820|Cảnh có hình thu nhỏ
+1821|Cảnh dạng danh sách
+1822|Di chuyển bản xem trước

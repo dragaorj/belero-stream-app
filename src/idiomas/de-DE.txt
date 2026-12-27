@@ -1817,3 +1817,6 @@
 1817|Was in der Leiste angezeigt wird
 1818|Klicke zum Hinzufügen oder Entfernen. Ziehe die Buttons in der Leiste, um ihre Reihenfolge zu ändern.
 1819|Zurücksetzen
+1820|Szenen mit Miniaturen
+1821|Szenen als Liste
+1822|Vorschau verschieben
