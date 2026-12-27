@@ -1849,3 +1849,7 @@
 1849|You can change the delay while live. When you increase it, the image freezes until the new delay is reached.
 1850|The stream will end once the remaining delayed content is sent. To end it now, click End again.
 1851|Developed by Marlon Dias
+1852|Pay with Pix
+1853|Payment is by Pix. Point your bank app's camera here and choose the amount. Works with Brazilian banks.
+1854|Copy Pix code
+1855|Pix code copied. Now just paste it into your bank app.

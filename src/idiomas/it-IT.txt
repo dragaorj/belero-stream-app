@@ -1849,3 +1849,7 @@
 1849|Puoi modificare il ritardo durante la diretta. Se lo aumenti, l’immagine resta ferma finché non viene raggiunto il ritardo impostato.
 1850|La diretta terminerà una volta completato l'invio dei contenuti in ritardo. Per terminarla subito, fai di nuovo clic su Termina.
 1851|Sviluppato da Marlon Dias
+1852|Paga con Pix
+1853|Il pagamento avviene con Pix. Inquadra con la fotocamera dell'app della tua banca e scegli l'importo. Funziona con le banche del Brasile.
+1854|Copia codice Pix
+1855|Codice Pix copiato. Ora basta incollarlo nell'app della banca.

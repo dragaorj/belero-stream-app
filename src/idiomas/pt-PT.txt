@@ -1849,3 +1849,7 @@
 1849|Podes alterar o atraso durante a transmissão em direto. Ao aumentá-lo, a imagem fica parada até ser atingido o atraso definido.
 1850|A transmissão terminará assim que o conteúdo em atraso acabar de ser enviado. Para terminar já, clique novamente em Terminar.
 1851|Desenvolvido por Marlon Dias
+1852|Pague com Pix
+1853|O pagamento é por Pix. Aponte a câmara da app do seu banco e escolha o valor. Funciona com bancos do Brasil.
+1854|Copiar código Pix
+1855|Código Pix copiado. Agora é só colar na app do banco.

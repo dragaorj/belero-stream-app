@@ -1849,3 +1849,7 @@
 1849|Gecikmeyi canlı yayın sırasında değiştirebilirsin. Gecikmeyi artırdığında ayarlanan süreye ulaşılana kadar görüntü donar.
 1850|Gecikmeli içeriğin kalanı gönderildiğinde yayın sona erecek. Hemen sonlandırmak için Sonlandır'a tekrar tıklayın.
 1851|Geliştiren: Marlon Dias
+1852|Pix ile öde
+1853|Ödeme Pix ile yapılır. Banka uygulamanın kamerasını buraya tut ve tutarı seç. Brezilya bankalarıyla çalışır.
+1854|Pix kodunu kopyala
+1855|Pix kodu kopyalandı. Şimdi banka uygulamasına yapıştırman yeterli.

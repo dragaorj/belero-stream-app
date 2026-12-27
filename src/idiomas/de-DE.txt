@@ -1849,3 +1849,7 @@
 1849|Die Verzögerung lässt sich während des Livestreams ändern. Beim Erhöhen bleibt das Bild stehen, bis die eingestellte Verzögerung erreicht ist.
 1850|Der Stream endet, sobald die restlichen verzögerten Inhalte gesendet wurden. Um ihn sofort zu beenden, klicke erneut auf „Beenden“.
 1851|Entwickelt von Marlon Dias
+1852|Mit Pix bezahlen
+1853|Bezahlt wird per Pix. Richte die Kamera deiner Bank-App hierher und wähle den Betrag. Funktioniert mit brasilianischen Banken.
+1854|Pix-Code kopieren
+1855|Pix-Code kopiert. Jetzt nur noch in die Bank-App einfügen.

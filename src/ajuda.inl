@@ -177,6 +177,36 @@ static void HelpGo()
 	ShowWindow(edits[E_FIND], SW_SHOWNA);
 	SetFocus(edits[E_FIND]); // já dá para escrever a dúvida
 }
+// O Pix de quem fez: o mesmo QR code que a pessoa mandou, um número por linha, e o código que ele guarda.
+static const wchar_t *PIX = L"00020126580014BR.GOV.BCB.PIX0136d14383f3-b170-47fa-ab96-d21992b686f55204000053039865802BR5924Marlon Dias da Conceicao6009SAO PAULO621405109Yz5LdoIrj6304F812";
+static const unsigned long long PIXQ[49] = {
+	0x1FCB88935197F, 0x105FF84C9A741, 0x1748609B7035D, 0x1758CA204BA5D, 0x174124FC7805D, 0x105A0EC527441, 0x1FD555555557F,
+	0x000D6CC6F5900, 0x1F7F277CE75AA, 0x1A0CC802EB2F9, 0x04FD34EC57D0F, 0x0195AC27BA179, 0x1D5A24D2C17C5, 0x1E339F436AA42,
+	0x0168B5FC85389, 0x1F869B71A3081, 0x19CA17966F3AD, 0x12A8E832EB0C8, 0x0DF8E8DE15C09, 0x109A60A1F22F8, 0x14F1CA5A49C46,
+	0x06B324805B8CE, 0x19FE46FF851F1, 0x1F1EA445F9111, 0x115E17D64F15D, 0x1912E8C5C9118, 0x1FF324FE05FF3, 0x149EBCDDDA14A,
+	0x007E24D2A5796, 0x051B9FEBE900A, 0x17F63502356E1, 0x1E3F5B6DBB701, 0x107A174283B75, 0x0D9CE837E9908, 0x1461C8C045ACF,
+	0x09104293DEDD9, 0x05F3CAF409756, 0x1D8924D8F9AAA, 0x08FF8232048C5, 0x0E212CDD30329, 0x1C7297FEC9FFE, 0x001B28C7EAB10,
+	0x1FDF3457A615F, 0x104D8CC77B118, 0x175524FCC71F5, 0x17569F2C53B7B, 0x1758F1952C008, 0x105E97FF79061, 0x1FD097800B82F};
+static float PixUnit() { const float u = K * (zoneOn ? zoneS : 1.f); return max(3.f, roundf(4 * u)) / u; } // cada quadradinho é um número inteiro de pixels, para a câmera ler bem
+static void PixDraw(float x, float y)
+{
+	const float m = PixUnit(), side = m * 57, zs = zoneOn ? zoneS : 1.f, zx = zoneOn ? zoneX : 0.f, zy = zoneOn ? zoneY : 0.f;
+	x = (roundf((zx + x * zs) * K) / K - zx) / zs;
+	y = (roundf((zy + y * zs) * K) / K - zy) / zs;
+	Fill(RectF(x, y, side, side), 12, 0xFFFFFFFF); // sempre preto no branco, também no escuro
+	if (Skip(RectF(x, y, side, side))) return;
+	for (int r = 0; r < 49; r++)
+		for (int c = 0, n; c < 49; c += n) {
+			auto on = [&](int k) { return (PIXQ[r] >> (48 - k) & 1) != 0; };
+			for (n = 1; c + n < 49 && on(c + n) == on(c); n++) {}
+			if (on(c)) Fill(RectF(x + (4 + c) * m, y + (4 + r) * m, n * m, m), 0, 0xFF000000);
+		}
+}
+static void PixCopy()
+{
+	const bool ok = CopyOut(PIX);
+	Say(ok ? L"Código Pix copiado. Agora é só colar no app do banco." : L"Não deu para copiar. Tente de novo.", !ok);
+}
 // Me pague um café: quem fez, por que fez e o que cada café conserta.
 static void CafePage(float x, float y, float w)
 {
@@ -200,6 +230,22 @@ static void CafePage(float x, float y, float w)
 		{L"2 cafés", L"Conserto o bug que o primeiro café criou."},
 		{L"3 cafés", L"Mexo um botão dois pixels para o lado e chamo de versão nova."},
 		{L"1 balde", L"Prometo que é só mais um ajuste e vou dormir. Às três da manhã, prometo de novo."}};
+	{
+		const float q = PixUnit() * 57, pad = 16, bw = max(200.f, TextW(Tr(L"Copiar código Pix"), 15, SEMI) + 70);
+		const bool side = w >= q + 3 * pad + max(220.f, bw);
+		const wchar_t *t = L"O pagamento é por Pix. Aponte a câmera do app do seu banco e escolha o valor. Funciona com bancos do Brasil.";
+		const float tx = side ? x + q + 2 * pad + 4 : x + pad, tw = side ? x + w - pad - tx : w - 2 * pad, hh = TextH(Tr(t), tw, 15, REG), th2 = TextH(Tr(L"Pague com Pix"), tw, 20, SEMI), all = th2 + 8 + hh + 18 + 48;
+		const float h = side ? max(q, all) + 2 * pad : q + all + 3 * pad + 4;
+		Fill(RectF(x, y, w, h), 16, M().block);
+		PixDraw(side ? x + pad : x + (w - q) / 2, y + pad);
+		float ty = side ? y + (h - all) / 2 : y + q + 2 * pad + 4;
+		Txt(L"Pague com Pix", RectF(tx, ty, tw, th2 + 6), 20, SEMI, M().text, 0, true);
+		ty += th2 + 8;
+		Txt(t, RectF(tx, ty, tw, hh + 6), 15, REG, M().soft, 0, true);
+		ty += hh + 18;
+		Button(L"pixcopia", RectF(tx, ty, min(bw, tw), 48), L"Copiar código Pix", 1, PixCopy, L"\uE8C8");
+		y += h + 24;
+	}
 	Label(L"O que cada café faz", x + 4, y, w);
 	y += 28;
 	for (int i = 0; i < 4; i++) {
@@ -211,7 +257,7 @@ static void CafePage(float x, float y, float w)
 	}
 	y += 14;
 	const float bw = max(190.f, TextW(Tr(L"Pagar um café"), 15, SEMI) + 70);
-	Button(L"cafepg", RectF(x, y, bw, 48), L"Pagar um café", 1, CoffeeWeb, L"\uE0FF");
+	Button(L"cafepg", RectF(x, y, bw, 48), L"Pagar um café", 0, CoffeeWeb, L"\uE0FF");
 	y += 66;
 	text(L"Sem grana? Tranquilo, de verdade. Usar o Belero e contar para alguém já vale um café. E eu nem preciso lavar a xícara.", 14, M().soft, 10);
 	pageEnd = y;

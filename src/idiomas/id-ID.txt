@@ -1849,3 +1849,7 @@
 1849|Jeda bisa diubah saat siaran langsung berlangsung. Saat jeda ditambah, gambar membeku hingga durasi jeda yang baru tercapai.
 1850|Siaran akan berakhir setelah sisa konten yang tertunda selesai dikirim. Untuk mengakhirinya sekarang, klik Akhiri lagi.
 1851|Dikembangkan oleh Marlon Dias
+1852|Bayar dengan Pix
+1853|Pembayaran lewat Pix. Arahkan kamera aplikasi bankmu ke sini dan pilih jumlahnya. Berfungsi dengan bank di Brasil.
+1854|Salin kode Pix
+1855|Kode Pix disalin. Sekarang tinggal tempel di aplikasi bank.

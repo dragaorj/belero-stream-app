@@ -893,7 +893,7 @@ static void NvFit(RectF b, float s, std::function<void(RectF)> fn)
 	tiles = false;
 	zoneOn = true; zoneX = b.X; zoneY = b.Y; zoneS = s;
 	const size_t from = hits.size(), fs = sndSpots.size(), fm = meterRects.size();
-	const RectF sa = sndArea, pa = platArea, ca = chatR, ta = nvTileView;
+	const RectF sa = sndArea, pa = platArea, fa = confArea, la = liveArea, ga = gArea, ca = chatR, ta = nvTileView;
 	bool pv[5];
 	for (int i = 0; i < 5; i++) pv[i] = preVisible[i];
 	fn(RectF(0, 0, b.Width / s, b.Height / s));
@@ -909,6 +909,9 @@ static void NvFit(RectF b, float s, std::function<void(RectF)> fn)
 	auto moved = [](const RectF &p, const RectF &q) { return p.X != q.X || p.Y != q.Y || p.Width != q.Width || p.Height != q.Height; };
 	if (moved(sa, sndArea)) sndArea = out(sndArea);
 	if (moved(pa, platArea)) platArea = out(platArea);
+	if (moved(fa, confArea)) confArea = out(confArea); // onde a rodinha vale
+	if (moved(la, liveArea)) liveArea = out(liveArea);
+	if (moved(ga, gArea)) gArea = out(gArea);
 	if (moved(ca, chatR)) chatR = out(chatR);
 	if (moved(ta, nvTileView)) nvTileView = out(nvTileView);
 	zoneOn = z0; zoneX = zx; zoneY = zy; zoneS = zs;
@@ -2799,7 +2802,7 @@ static void NvPaint()
 	freeOn = tallOn = false;
 	slotOn = false;
 	navR = slotR[P_NAV] = useRect = prevR = nvPreR = nvTileView = nvSecView = RectF();
-	pageR = sideR = platArea = sndArea = RectF();
+	pageR = sideR = platArea = sndArea = confArea = liveArea = gArea = RectF();
 	SlotClear();
 	nvBallSeen = false;
 	nvTiles = false;

@@ -1849,3 +1849,7 @@
 1849|Je kunt de vertraging tijdens de livestream wijzigen. Als je de vertraging vergroot, staat het beeld stil totdat de ingestelde vertraging is bereikt.
 1850|De stream stopt zodra de resterende vertraagde inhoud is verzonden. Klik nogmaals op Beëindigen om de stream nu te stoppen.
 1851|Ontwikkeld door Marlon Dias
+1852|Betaal met Pix
+1853|Betalen gaat via Pix. Richt de camera van je bank-app hierop en kies het bedrag. Werkt met Braziliaanse banken.
+1854|Pix-code kopiëren
+1855|Pix-code gekopieerd. Plak hem nu in je bank-app.

@@ -1849,3 +1849,7 @@
 1849|Vous pouvez modifier le délai pendant le direct. Si vous l’augmentez, l’image reste figée jusqu’à ce que le délai défini soit atteint.
 1850|Le direct prendra fin une fois le contenu en différé entièrement envoyé. Pour y mettre fin maintenant, cliquez à nouveau sur Terminer.
 1851|Développé par Marlon Dias
+1852|Payer avec Pix
+1853|Le paiement se fait par Pix. Visez avec l'appareil photo de l'app de votre banque et choisissez le montant. Fonctionne avec les banques du Brésil.
+1854|Copier le code Pix
+1855|Code Pix copié. Il ne reste qu'à le coller dans l'app de la banque.
