@@ -76,18 +76,18 @@ function Meu($diz, $como) { $ok = Espera 10 { (Ajuste tema_meu0) -match $como };
 $q = Start-Process "$app\BeleroStream.exe" -PassThru; $h = Janela FywStudio 60; Start-Sleep 5
 [J]::Tamanho($h, 1455, 818); [J]::SetForegroundWindow($h) | Out-Null; Start-Sleep 2 # neste tamanho, cada botão tem lugar certo
 [J]::Clica($h, 346, 764, $false); Start-Sleep 2; Foto 8-temas
-[J]::Clica($h, 860, 338, $false); Start-Sleep 1; Meu 'o botão Criar tema criou' '^\d+\|0\|.*\|Meu tema$'
-[J]::Clica($h, 849, 510, $false); Start-Sleep 1; [Windows.Forms.SendKeys]::SendWait('FF5A1F{ENTER}'); Meu 'a cor escrita pintou o claro e o escuro' '^\d+\|0\|\w+ \w+ FF5A1F .*\|\w+ \w+ FF5A1F .*\|'
-[J]::Clica($h, 676, 364, $false); Meu 'virou degradê' '^\d+\|1\|'
+[J]::Clica($h, 637, 410, $false); Start-Sleep 1; Meu 'o botão Criar tema criou' '^\d+\|0\|.*\|Meu tema$'
+[J]::Clica($h, 540, 614, $false); Start-Sleep 1; [Windows.Forms.SendKeys]::SendWait('FF5A1F{ENTER}'); Meu 'a cor escrita pintou o claro e o escuro' '^\d+\|0\|\w+ \w+ FF5A1F .*\|\w+ \w+ FF5A1F .*\|'
+[J]::Clica($h, 587, 364, $false); Meu 'virou degradê' '^\d+\|1\|'
 [J]::Clica($h, 153, 257, $false); Start-Sleep 1; [Windows.Forms.SendKeys]::SendWait('Do teste{ENTER}'); Meu 'mudou o nome' '\|Do teste$'
 Start-Sleep 2; Foto 8-meu-tema
-[J]::Clica($h, 420, 434, $false); Start-Sleep 1; [J]::Clica($h, 787, 378, $false); Meu 'clicou no Chat da miniatura e pintou só ele' ' p\d+=\*?2A4BE8'
+[J]::Clica($h, 328, 400, $false); Start-Sleep 1; [J]::Clica($h, 632, 426, $false); Meu 'clicou no Chat da miniatura e pintou só ele' ' p\d+=\*?2A4BE8'
 Start-Sleep 2; Foto 8-so-o-chat
 [J]::SetForegroundWindow($h) | Out-Null; Tecla 17, 90; $ok = Espera 10 { (Ajuste tema_meu0) -notmatch ' p\d+=' }; Confere $ok "Ctrl+Z desfez: $(Ajuste tema_meu0)"
 Start-Sleep 1; Tecla 17, 89; Meu 'Ctrl+Y refez' ' p\d+=\*?2A4BE8'
-[J]::Arrasta($h, 560, 520, 690, 560); $ok = Espera 10 { (Ajuste tema_meu0) -notmatch '2A4BE8' -and (Ajuste tema_meu0) -match ' p\d+=' }; Confere $ok "arrastou no quadro de cor: $(Ajuste tema_meu0)"
+[J]::Arrasta($h, 450, 520, 560, 560); $ok = Espera 10 { (Ajuste tema_meu0) -notmatch '2A4BE8' -and (Ajuste tema_meu0) -match ' p\d+=' }; Confere $ok "arrastou no quadro de cor: $(Ajuste tema_meu0)"
 [J]::Clica($h, 256, 180, $true); Start-Sleep 1; Foto 8-botao-direito; Tecla 27; Start-Sleep 1
-[J]::Clica($h, 1236, 33, $false); $ok = Espera 10 { (Ajuste modo) -eq '1' }; Start-Sleep 2; Foto 8-claro; Confere $ok "o botão do sol trocou para o claro do mesmo tema: modo $(Ajuste modo), mescla $(Ajuste mescla)"
+[J]::Clica($h, 1182, 33, $false); $ok = Espera 10 { (Ajuste modo) -eq '1' }; Start-Sleep 2; Foto 8-claro; Confere $ok "o botão do sol trocou para o claro do mesmo tema: modo $(Ajuste modo), mescla $(Ajuste mescla)"
 $antes = Ajuste tema_meu0; Fecha $q $h; Confere ((Ajuste tema_meu0) -eq $antes -and $antes) 'fechou com o tema guardado'
 Remove-Item Env:FYW_DADOS, Env:FYW_AQUI
 
