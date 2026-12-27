@@ -31,7 +31,7 @@ static const NvIcon NVI[] = {
 	{L'c', L"\uE8BD", L"Chat", 2, 4}, {L'e', L"\uE8A9", L"Cenas", 2, 0}, {L'n', L"\uE81E", L"Nesta cena", 2, NB_SRC}, {L'u', L"\uE9D9", L"Números", 2, NB_USE},
 	{L'g', L"\uE70F", L"Organizar", 0, 0}, {L'm', L"\uE720", L"Simone", 0, 0}, {L'd', L"\uE706", L"Claro", 0, 0}, {L'y', L"\uE9A6", L"Tela cheia", 0, 0}, {L'z', L"\uE7B3", L"Esconder", 0, 0}, {L'+', L"\uE710", L"Adicionar bloco", 0, 0}, {L'@', L"\uE939", L"Mandar feedback", 0, 0}};
 static const wchar_t *NV_LAY = L";0,60,1;4;"; // a prévia grande, com cenas, nesta cena e som embaixo, e o chat na direita, de cima a baixo
-static const wchar_t *NV_BAR = L"qhwstkGjfa"; // a barra de quem ainda não mexeu nela
+static const wchar_t *NV_BAR = L"qhwstkGja"; // a barra de quem ainda não mexeu nela
 static const NvIcon *NvIconOf(wchar_t k) { for (auto &q : NVI) if (q.k == k) return &q; return nullptr; }
 static const wchar_t *NvName(int b) { return b == NB_SRC ? L"Nesta cena" : b == NB_LIVE ? L"Live" : b == NB_USE ? L"Números" : b == NB_PRE ? L"Prévia" : !b ? L"Cenas" : b == 4 ? L"Chat" : PanName(b); }
 static const wchar_t *NvPic(int b) { if (b == NB_LIVE) return L"\uE93E"; for (auto &q : NVI) if (q.kind == 2 && q.v == b) return q.icon; return b == 1 ? L"\uE767" : b < PAN_N ? PanIcon(b) : L"\uE8A9"; }
@@ -59,13 +59,14 @@ static void NvLoad()
 	}
 	put();
 }
+static bool NvFixed(wchar_t k) { return k == L'o' || k == L'd' || k == L'f'; } // têm lugar certo: um monitor e claro ou escuro junto da pausa, o café junto do nome de quem fez
 static void NvBarLoad()
 {
 	static std::wstring seen = L"?";
 	if (seen == cfg.nvBar) return;
 	seen = cfg.nvBar;
 	nvOrd.clear();
-	for (wchar_t c : cfg.nvBar.empty() ? std::wstring(NV_BAR) : cfg.nvBar) if (c != L'o' && c != L'd' && NvIconOf(c) && nvOrd.find(c) == nvOrd.npos) nvOrd += c;
+	for (wchar_t c : cfg.nvBar.empty() ? std::wstring(NV_BAR) : cfg.nvBar) if (!NvFixed(c) && NvIconOf(c) && nvOrd.find(c) == nvOrd.npos) nvOrd += c;
 }
 static void NvBarSave() { if (NvShut()) return; cfg.nvBar = nvOrd == NV_BAR ? L"" : nvOrd.empty() ? L"-" : nvOrd; SaveCfg(); Redraw(); }
 static bool NvHas(int b) { for (auto &v : nvB) for (int k : v) if (k == b) return true; return false; }
@@ -1299,7 +1300,7 @@ static void NvLiveButton(RectF r)
 	Ring(L"live", r, r.Height / 2);
 	Add(L"live", r, [r] { NvLiveGo(r); });
 }
-// Quem fez, embaixo dos botões da janela. O clique leva para o X.
+// Quem fez e o café, embaixo dos botões da janela. O nome leva para o X.
 static const wchar_t *DEV = L"Desenvolvido por Marlon Dias";
 static void DevX() { if (!testing) ShellExecuteW(wnd, L"open", L"https://x.com/eudragaorj", nullptr, nullptr, SW_SHOWNORMAL); }
 static float NvDev(bool thin)
@@ -1310,8 +1311,8 @@ static float NvDev(bool thin)
 	while (!pre.empty() && pre.back() == L' ') pre.pop_back();
 	const bool raw = rawText;
 	rawText = true;
-	const float m = CW < 1200 ? 12.f : 16.f, one = TextW(pre, 12, REG) + 4 + TextW(who, 12, SEMI), z = thin ? min(12.f, 12 * 146 / max(1.f, one)) : 12.f, k = z / 12;
-	const float nw = TextW(who, 12, SEMI) * k + 2, pw = TextW(pre, 12, REG) * k + 2, R = CW - m;
+	const float m = CW < 1200 ? 12.f : 16.f, one = TextW(pre, 12, REG) + 4 + TextW(who, 12, SEMI), cup = 28, z = thin ? min(12.f, 12 * (150 - cup) / max(1.f, one)) : 12.f, k = z / 12;
+	const float nw = TextW(who, 12, SEMI) * k + 2, pw = TextW(pre, 12, REG) * k + 2, R = CW - m - cup - 2;
 	const RectF n(R - nw, 42, nw, 18), b(n.X - 3, 40, nw + 8, 22), t(n.X - 2 - pw, 42, pw, 18);
 	const float hot = Anim(L"nvdev~on", hoverId == L"nvdev" ? 1.f : 0.f, 160);
 	Txt(pre, t, z, REG, M().soft, 2);
@@ -1321,6 +1322,14 @@ static float NvDev(bool thin)
 	hovNow.push_back(L"nvdev"); // o sublinhado já é o destaque: fica sem contorno
 	Ring(L"nvdev", b, 6);
 	Add(L"nvdev", b, DevX);
+	{
+		const RectF c(CW - m - cup + 3, 37, cup, cup);
+		Shrink sh(L"cafe", c);
+		Hover(L"cafe", c, cup / 2);
+		Icon(L"\uE0FF", c, 17 * Pop(L"cafe"), DarkMode() ? CafeTone() : Mix(CafeTone(), 0xFF000000, .3f));
+		Ring(L"cafe", c, cup / 2);
+		Add(L"cafe", c, Coffee);
+	}
 	return t.X - 6;
 }
 static void NvTop(bool thin)
@@ -2394,7 +2403,7 @@ static void NvTiles(RectF a, float gap, int cols, float th, const std::wstring &
 static void NvPopMore()
 {
 	std::wstring keys;
-	for (auto &q : NVI) if (nvShown.find(q.k) == nvShown.npos && ((q.k != L'o' && q.k != L'd') || CW < 600)) keys += q.k;
+	for (auto &q : NVI) if (nvShown.find(q.k) == nvShown.npos && (!NvFixed(q.k) || (CW < 600 && q.k != L'f'))) keys += q.k;
 	const bool back = !undo.empty();
 	const int cols = CW < 700 ? 3 : 4, rows = ((int)keys.size() + cols - 1) / cols;
 	const float gap = 8, foot = 58.f + (back ? 46 : 0), th = min(66.f, (CH - 60 - 32 - foot) / max(1, rows) - gap), w = min(CW - 24, cols * 104.f + 32);
@@ -2411,7 +2420,7 @@ static void NvPopMore()
 static void NvPopBar()
 {
 	std::wstring keys;
-	for (auto &q : NVI) if (q.k != L'o' && q.k != L'd') keys += q.k; // Um monitor e claro ou escuro têm lugar certo, junto da pausa
+	for (auto &q : NVI) if (!NvFixed(q.k)) keys += q.k;
 	const int cols = CW < 700 ? 4 : 6, rows = ((int)keys.size() + cols - 1) / cols;
 	const wchar_t *how = L"Clique para pôr ou tirar. Na barra, arraste para mudar a ordem.";
 	const float gap = 8, w = min(CW - 24, cols * 98.f + 40), hh = TextH(Tr(how), w - 40, 13, REG) + 4, top = 62 + 26 + 42 + 18 + 26 + hh + 8, foot = 68;
