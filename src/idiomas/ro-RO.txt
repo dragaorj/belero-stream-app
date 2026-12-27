@@ -1806,11 +1806,14 @@
 1806|Mod clasic
 1807|Simplu
 1808|Aspectul aplicației
-1809|Nou: simplu, cu bara în lateral.
+1809|Nou: un aspect aerisit, cu o singură bară.
 1810|Mod clasic: cu bara jos.
 1811|Nou
 1812|Aspect nou! Îl găsești pe cel vechi în Setări, Teme, Mod clasic.
-1813|Fiecare buton deschide o secțiune: Chat, Live, Cameră web, Sunet, Teme și Clipuri. În Mai multe găsești Deck, Invitați și restul opțiunilor.
+1813|Fiecare buton deschide o secțiune din Belero. Găsești restul în „Mai multe”. Tot acolo alegi ce apare pe bară.
 1814|Aceeași transmisie în format vertical, pentru TikTok, Shorts și Reels. În Preview, alege Ambele ca să vezi și să ajustezi ambele versiuni.
-Readu panourile la implicit
-Panourile sunt deja la implicit.
+1815|Readu panourile la implicit
+1816|Panourile sunt deja la implicit.
+1817|Ce apare pe bară
+1818|Dă clic pentru a adăuga sau a elimina. Trage butoanele pe bară pentru a le schimba ordinea.
+1819|Resetează

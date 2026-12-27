@@ -1806,11 +1806,14 @@
 1806|Modo clássico
 1807|Limpo
 1808|Aspeto da aplicação
-1809|Novo: limpo, com a barra de lado.
+1809|Novo: um visual simples com uma só barra.
 1810|Modo clássico: com a barra em baixo.
 1811|Novo
 1812|Novo aspeto! Encontras o anterior em Ajustes, Temas, Modo clássico.
-1813|Cada botão abre uma secção: Chat, Live, Webcam, Som, Temas e Clipes. Em Mais encontras o Deck, os Convidados e o resto.
+1813|Cada botão abre uma secção do Belero. Em Mais encontras o resto e é lá que escolhes o que aparece na barra.
 1814|O mesmo direto na vertical, para TikTok, Shorts e Reels. Na prévia, escolhe Ambos para veres e ajustares as duas versões.
-Repor os painéis predefinidos
-Os painéis já estão na predefinição.
+1815|Repor os painéis predefinidos
+1816|Os painéis já estão na predefinição.
+1817|O que aparece na barra
+1818|Clica para adicionar ou remover. Arrasta os botões na barra para mudar a ordem.
+1819|Repor

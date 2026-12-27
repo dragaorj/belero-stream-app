@@ -1806,11 +1806,14 @@
 1806|Klassischer Modus
 1807|Schlicht
 1808|Aussehen der App
-1809|Neu: schlicht, mit der Leiste an der Seite.
+1809|Neu: übersichtlich mit nur einer Leiste.
 1810|Klassischer Modus: mit der Leiste unten.
 1811|Neu
 1812|Neues Aussehen! Das bisherige findest du unter Einstellungen, Designs, Klassischer Modus.
-1813|Jede Schaltfläche öffnet einen Bereich: Chat, Stream, Webcam, Audio, Designs und Clips. Unter Mehr findest du Deck, Gäste und den Rest.
+1813|Jeder Button öffnet einen Bereich von Belero. Den Rest findest du unter „Mehr“. Dort wählst du auch aus, was in der Leiste angezeigt wird.
 1814|Derselbe Stream im Hochformat für TikTok, Shorts und Reels. Wähle in der Vorschau Beide, um beide Versionen zu sehen und anzupassen.
-Panels auf Standard zurücksetzen
-Die Panels sind schon auf Standard.
+1815|Panels auf Standard zurücksetzen
+1816|Die Panels sind schon auf Standard.
+1817|Was in der Leiste angezeigt wird
+1818|Klicke zum Hinzufügen oder Entfernen. Ziehe die Buttons in der Leiste, um ihre Reihenfolge zu ändern.
+1819|Zurücksetzen

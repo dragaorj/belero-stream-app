@@ -1806,11 +1806,14 @@
 1806|Modo clásico
 1807|Limpio
 1808|Aspecto de la app
-1809|Nuevo: limpio, con la barra a un lado.
+1809|Nuevo: un diseño limpio con una sola barra.
 1810|Modo clásico: con la barra abajo.
 1811|Nuevo
 1812|¡Nuevo aspecto! El anterior está en Ajustes, Temas, Modo clásico.
-1813|Cada botón abre una sección: Chat, Directo, Webcam, Audio, Temas y Clips. En Más encontrarás Deck, Invitados y el resto.
+1813|Cada botón abre una sección de Belero. En Más encontrarás el resto y podrás elegir qué aparece en la barra.
 1814|El mismo directo en vertical para TikTok, Shorts y Reels. En la previa, elige Ambos para ver y ajustar las dos versiones.
-Restablecer los paneles
-Los paneles ya están como vienen de fábrica.
+1815|Restablecer los paneles
+1816|Los paneles ya están como vienen de fábrica.
+1817|Qué aparece en la barra
+1818|Haz clic para añadir o quitar. Arrastra los botones en la barra para cambiar el orden.
+1819|Restablecer

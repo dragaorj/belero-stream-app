@@ -1806,11 +1806,14 @@
 1806|Klasický režim
 1807|Čistý
 1808|Vzhled aplikace
-1809|Nový: čistý, s lištou po straně.
+1809|Novinka: přehledný vzhled s jedinou lištou.
 1810|Klasický režim: s lištou dole.
 1811|Nový
 1812|Nový vzhled! Původní najdeš v nabídce Nastavení, Motivy, Klasický režim.
-1813|Každé tlačítko otevře jednu část: Chat, Stream, Webkamera, Zvuk, Motivy a Klipy. V nabídce Více najdeš Deck, Hosté a další možnosti.
+1813|Každé tlačítko otevře část aplikace Belero. Zbytek najdeš pod tlačítkem Další. Tam si taky vybereš, co se zobrazí na liště.
 1814|Stejné vysílání na výšku pro TikTok, Shorts a Reels. V náhledu vyber Obě a můžeš si prohlédnout a upravit obě verze.
-Vrátit panely do výchozího stavu
-Panely už jsou ve výchozím stavu.
+1815|Vrátit panely do výchozího stavu
+1816|Panely už jsou ve výchozím stavu.
+1817|Co se zobrazí na liště
+1818|Kliknutím přidáš nebo odebereš tlačítko. Přetažením na liště změníš pořadí.
+1819|Obnovit

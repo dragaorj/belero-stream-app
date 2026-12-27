@@ -1806,11 +1806,14 @@
 1806|Tryb klasyczny
 1807|Prosty
 1808|Wygląd aplikacji
-1809|Nowy: prosty, z paskiem z boku.
+1809|Nowość: przejrzysty wygląd z jednym paskiem.
 1810|Tryb klasyczny: z paskiem na dole.
 1811|Nowy
 1812|Nowy wygląd! Poprzedni znajdziesz w menu Ustawienia, Motywy, Tryb klasyczny.
-1813|Każdy przycisk otwiera jedną sekcję: Czat, Stream, Kamerka, Dźwięk, Motywy i Klipy. W menu Więcej znajdziesz Deck, Goście i resztę.
+1813|Każdy przycisk otwiera jedną z sekcji Belero. Resztę znajdziesz pod przyciskiem „Więcej”. Tam też wybierzesz, co widać na pasku.
 1814|Ta sama transmisja w pionie na TikTok, Shorts i Reels. Na podglądzie wybierz Oba, żeby zobaczyć i dopasować obie wersje.
-Przywróć domyślne panele
-Panele są już domyślne.
+1815|Przywróć domyślne panele
+1816|Panele są już domyślne.
+1817|Co widać na pasku
+1818|Kliknij, aby dodać lub usunąć. Przeciągaj przyciski na pasku, aby zmienić ich kolejność.
+1819|Przywróć

@@ -8187,7 +8187,7 @@ static void Look(RectF a)
 		// O visual novo e o de antes: muda só a aparência, e dá para voltar quando quiser.
 		const float sw = min(280.f, (a.Width - 48) * .55f), lw = a.Width - 48 - sw - 12;
 		Txt(L"Visual do app", RectF(x, y - 2, lw, 22), 14, SEMI, M().text);
-		const wchar_t *how = Novo() ? L"Novo: limpo, com a barra do lado." : L"Modo legado: com a barra embaixo.";
+		const wchar_t *how = Novo() ? L"Novo: limpo, com uma barra só." : L"Modo legado: com a barra embaixo.";
 		Txt(how, RectF(x, y + 19, lw, 20), min(13.f, max(11.f, 13 * lw / TextW(how, 13, REG))), REG, M().soft);
 		Seg(L"visual", RectF(a.GetRight() - 24 - sw, y - 2, sw, 42), {L"Novo", L"Modo legado"}, cfg.legado, [](int i) { NvLegacy(i == 1); });
 		y += 54;
@@ -9101,10 +9101,20 @@ static float DrawMark(float x, float y, float h, DWORD c)
 	G->FillEllipse(&b, o.X - r, o.Y - r, 2 * r, 2 * r);
 	return W * k;
 }
+// O nome e a logo ficam na linha de cima, direto no fundo da janela: a cor vem dele, e não da cor pintada na barra.
+static bool BrandDark()
+{
+	const Skin *was = skin;
+	skin = nullptr;
+	const bool d = Glass() ? AppDark() : Lumi(M().base) < .18f;
+	skin = was;
+	return d;
+}
+static DWORD BrandInk() { return BrandDark() ? 0xFFF4F6F5 : 0xFF000000; }
 static float DrawLogo(float x, float y, float h)
 {
 	const float live = Anim(L"marca~vivo", liveSince ? 1.f : 0.f, 400);
-	return DrawMark(x, y, h, Mix(DarkMode() ? 0xFFC0FF2C : 0xFF000000, 0xFFFF2C30, live * LivePulse()));
+	return DrawMark(x, y, h, Mix(BrandDark() ? 0xFFC0FF2C : 0xFF000000, 0xFFFF2C30, live * LivePulse()));
 }
 // O nome em neon: cada letra é um tubo só, o mesmo desenho do letreiro do site. As medidas são as do desenho.
 static const wchar_t *TUBO[] = {
@@ -9225,7 +9235,7 @@ static float NavTop()
 	float x = Gap() + 8, lh = 30;
 	logoAt = RectF(x, 18, lh * 1.1f, lh);
 	x += DrawLogo(x, 18, lh) + 11;
-	const float bw = BrandNeon(x + 2, 23.5f, 19) + 2;
+	const float bw = BrandWave(x, 14, 36, 22, BrandInk());
 	brandR = RectF(x - 2, 6, bw + 8, 48);
 	Add(L"marca", RectF(logoAt.X - 4, 10, brandR.GetRight() - logoAt.X + 4, 46), [] { Web(lang ? L"en/" : L""); });
 	x += bw + 18;
@@ -13954,7 +13964,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 				SetCursor(Cur(d == 3 || d == 12 ? IDC_SIZENWSE : d == 6 || d == 9 ? IDC_SIZENESW : d == 1 || d == 4 ? IDC_SIZEWE : IDC_SIZENS));
 			}
 			else if (bare == L"cantop") SetCursor(Cur(IDC_SIZENESW));
-			else SetCursor(Cur(!t ? IDC_ARROW : !t->grab || bare.compare(0, 3, L"nvi") == 0 ? IDC_HAND : bare.compare(0, 3, L"cor") == 0 ? IDC_CROSS : t->row ? IDC_SIZENS : IDC_SIZEWE));
+			else SetCursor(Cur(!t ? IDC_ARROW : !t->grab || bare.compare(0, 3, L"nvi") == 0 ? IDC_HAND : bare == L"nvbarra" ? IDC_ARROW : bare.compare(0, 3, L"cor") == 0 ? IDC_CROSS : t->row ? IDC_SIZENS : IDC_SIZEWE));
 			return TRUE;
 		}
 		break;

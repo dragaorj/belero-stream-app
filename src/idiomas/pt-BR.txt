@@ -1806,11 +1806,14 @@
 1806|Modo legado
 1807|Limpo
 1808|Visual do app
-1809|Novo: limpo, com a barra do lado.
+1809|Novo: limpo, com uma barra só.
 1810|Modo legado: com a barra embaixo.
 1811|Novo
 1812|Visual novo! O de antes está em Ajustes, Temas, Modo legado.
-1813|Cada botão abre uma parte: chat, live, webcam, som, temas e clipes. Em Mais ficam o Deck, os convidados e o resto.
+1813|Cada botão abre uma parte do Belero. Em Mais fica o resto, e é lá que você escolhe o que aparece na barra.
 1814|A mesma live em pé, para TikTok, Shorts e Reels. Na prévia, escolha Ambos para ver e arrumar as duas.
-Voltar os painéis ao padrão
-Os painéis já estão no padrão.
+1815|Voltar os painéis ao padrão
+1816|Os painéis já estão no padrão.
+1817|O que fica na barra
+1818|Clique para pôr ou tirar. Na barra, arraste para mudar a ordem.
+1819|Redefinir

@@ -1806,11 +1806,14 @@
 1806|Mode classique
 1807|Épuré
 1808|Apparence de l’appli
-1809|Nouveau : épuré, avec la barre sur le côté.
+1809|Nouveau : une interface épurée avec une seule barre.
 1810|Mode classique : avec la barre en bas.
 1811|Nouveau
 1812|Nouvelle interface ! Retrouve l’ancienne dans Réglages, Thèmes, Mode classique.
-1813|Chaque bouton ouvre une section : Chat, Direct, Webcam, Audio, Thèmes et Clips. Dans Plus, tu trouveras Deck, Invités et le reste.
+1813|Chaque bouton ouvre une section de Belero. Tu trouveras le reste dans « Plus ». C’est aussi là que tu choisis ce qui apparaît dans la barre.
 1814|Le même direct au format vertical pour TikTok, Shorts et Reels. Dans l’aperçu, choisis Les deux pour voir et ajuster les deux versions.
-Réinitialiser les panneaux
-Les panneaux sont déjà par défaut.
+1815|Réinitialiser les panneaux
+1816|Les panneaux sont déjà par défaut.
+1817|Ce qui apparaît dans la barre
+1818|Clique pour ajouter ou retirer un bouton. Fais glisser les boutons dans la barre pour changer leur ordre.
+1819|Réinitialiser

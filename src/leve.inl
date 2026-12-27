@@ -102,7 +102,7 @@ static const struct { const wchar_t *t, *s; } TOUR[] = {
 	{L"Onde a live aparece", L"Entre com a Twitch ou cole a chave das outras. Tire da lista as que você não usa."},
 	{L"Tudo o mais fica aqui", L"Webcam, som, opções e, em Mais, clipes, Deck e convidados."},
 	{L"Quando estiver pronto", L"Este botão começa a live. Para testar antes sem ninguém ver, ligue “Testar sem aparecer”."}};
-static const wchar_t *TourSay(int i) { return Novo() && i == 5 ? L"Cada botão abre uma parte: chat, live, webcam, som, temas e clipes. Em Mais ficam o Deck, os convidados e o resto." : TOUR[i].s; }
+static const wchar_t *TourSay(int i) { return Novo() && i == 5 ? L"Cada botão abre uma parte do Belero. Em Mais fica o resto, e é lá que você escolhe o que aparece na barra." : TOUR[i].s; }
 enum { TOUR_N = sizeof TOUR / sizeof *TOUR };
 static void TourEnd() { tour = -1; cfg.toured = true; SaveCfg(); StartFade(); Redraw(); }
 static void TourGo(int i) { if (i >= TOUR_N) { TourEnd(); return; } tour = max(0, i); tourAt = Now(); focusId = L"tprox"; fade = 0; Redraw(); UpdateWindow(wnd); }
@@ -127,7 +127,7 @@ static RectF TourSpot()
 		break;
 	case 2: for (int i = 0; i < 4; i++) if (preVisible[i]) { if (r.Width < 1) r = preRect[i]; else { RectF u; RectF::Union(u, r, preRect[i]); r = u; } } if (r.Width > 1) r.Inflate(9, 9); break; // a prévia é uma janela por cima: a borda passa por fora
 	case 3: r = slotR[1]; break;
-	case 4: r = slotR[3]; if (Novo() && r.Width < 1) { r = hit(L"nvil"); if (r.Width > 1) r.Inflate(6, 6); } break;
+	case 4: r = slotR[3]; if (Novo() && r.Width < 1) { r = hit(L"nvil"); if (r.Width < 1) r = hit(L"nvij"); if (r.Width > 1) r.Inflate(6, 6); } break;
 	case 5: if (Novo()) { r = navR; if (r.Width > 1) r.Inflate(4, 4); break; } else { for (auto &h : hits) if (DotOf(Bare(h.id)) > -9 || Bare(h.id) == L"dotmais") { if (r.Width < 1) r = h.r; else { RectF u; RectF::Union(u, r, h.r); r = u; } } if (r.Width > 1) r.Inflate(8, 8); break; }
 	case 6: r = hit(L"live"); if (r.Width > 1) r.Inflate(8, 8); break;
 	}

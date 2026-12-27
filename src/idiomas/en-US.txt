@@ -1806,11 +1806,14 @@
 1806|Legacy mode
 1807|Clean
 1808|App appearance
-1809|New: clean, with the bar on the side.
+1809|New: a clean look with just one bar.
 1810|Legacy mode: bar at the bottom.
 1811|New
 1812|New look! Find the previous one under Settings, Themes, Legacy mode.
-1813|Each button opens a section: Chat, Stream, Webcam, Audio, Themes and Clips. Under More, you’ll find Deck, Guests and everything else.
+1813|Each button opens a section of Belero. You’ll find the rest under More, where you can also choose what shows up on the bar.
 1814|The same stream in portrait mode for TikTok, Shorts and Reels. Choose Both in the preview to see and adjust both versions.
-Reset panels to default
-The panels are already at default.
+1815|Reset panels to default
+1816|The panels are already at default.
+1817|What’s on the bar
+1818|Click to add or remove. Drag buttons on the bar to reorder them.
+1819|Reset

@@ -1806,11 +1806,14 @@
 1806|Klasszikus mód
 1807|Letisztult
 1808|Az app megjelenése
-1809|Új: letisztult, oldalsó sávval.
+1809|Új: letisztult felület egyetlen sávval.
 1810|Klasszikus mód: alul lévő sávval.
 1811|Új
 1812|Új megjelenés! A régit itt találod: Beállítások, Témák, Klasszikus mód.
-1813|Minden gomb egy részt nyit meg: Chat, Stream, Webkamera, Hang, Témák és Klipek. A Több menüben találod a Deck és a Vendégek pontot, valamint a többi lehetőséget.
+1813|Minden gomb a Belero egy részét nyitja meg. A többit a Továbbiak alatt találod, és ott választhatod ki azt is, mi jelenjen meg a sávon.
 1814|Ugyanaz az adás álló formátumban TikTok, Shorts és Reels videókhoz. Az előnézetben válaszd a Mindkettő lehetőséget, így mindkét változatot láthatod és beállíthatod.
-Panelek visszaállítása alaphelyzetbe
-A panelek már alaphelyzetben vannak.
+1815|Panelek visszaállítása alaphelyzetbe
+1816|A panelek már alaphelyzetben vannak.
+1817|Mi jelenjen meg a sávon?
+1818|Kattints a hozzáadáshoz vagy eltávolításhoz. A sávon húzással változtathatod meg a gombok sorrendjét.
+1819|Visszaállítás

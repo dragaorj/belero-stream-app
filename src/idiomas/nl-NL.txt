@@ -1806,11 +1806,14 @@
 1806|Klassieke modus
 1807|Strak
 1808|Uiterlijk van de app
-1809|Nieuw: strak, met de balk aan de zijkant.
+1809|Nieuw: een overzichtelijk ontwerp met maar één balk.
 1810|Klassieke modus: met de balk onderaan.
 1811|Nieuw
 1812|Nieuw uiterlijk! Je vindt het oude onder Instellingen, Thema's, Klassieke modus.
-1813|Elke knop opent een onderdeel: Chat, Stream, Webcam, Geluid, Thema's en Clips. Onder Meer vind je Deck, Gasten en de rest.
+1813|Elke knop opent een onderdeel van Belero. De rest vind je onder Meer. Daar kies je ook wat er op de balk staat.
 1814|Dezelfde stream, maar dan staand voor TikTok, Shorts en Reels. Kies in het voorbeeld Beide om beide versies te bekijken en aan te passen.
-Panelen terugzetten naar standaard
-De panelen staan al op standaard.
+1815|Panelen terugzetten naar standaard
+1816|De panelen staan al op standaard.
+1817|Wat er op de balk staat
+1818|Klik om toe te voegen of te verwijderen. Sleep de knoppen op de balk om de volgorde te wijzigen.
+1819|Herstellen

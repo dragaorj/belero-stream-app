@@ -1806,11 +1806,14 @@
 1806|Klassiskt läge
 1807|Avskalat
 1808|Appens utseende
-1809|Nytt: avskalat, med fältet på sidan.
+1809|Nytt: en stilren design med ett enda fält.
 1810|Klassiskt läge: med fältet längst ned.
 1811|Nytt
 1812|Nytt utseende! Det gamla finns under Inställningar, Teman, Klassiskt läge.
-1813|Varje knapp öppnar en del: Chatt, Stream, Webbkamera, Ljud, Teman och Klipp. Under Mer finns Deck, Gäster och resten.
+1813|Varje knapp öppnar en del av Belero. Resten hittar du under Mer. Där väljer du också vad som visas i fältet.
 1814|Samma sändning i stående format för TikTok, Shorts och Reels. Välj Båda i vyn för att se och justera båda versionerna.
-Återställ panelerna till standard
-Panelerna är redan i standardläge.
+1815|Återställ panelerna till standard
+1816|Panelerna är redan i standardläge.
+1817|Det som visas i fältet
+1818|Klicka för att lägga till eller ta bort. Dra knapparna i fältet för att ändra ordningen.
+1819|Återställ

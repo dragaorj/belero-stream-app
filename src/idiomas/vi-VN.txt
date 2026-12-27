@@ -1806,11 +1806,14 @@
 1806|Chế độ cũ
 1807|Tinh gọn
 1808|Giao diện ứng dụng
-1809|Mới: gọn gàng, có thanh ở bên cạnh.
+1809|Mới: giao diện gọn gàng với một thanh công cụ duy nhất.
 1810|Chế độ cũ: thanh ở dưới.
 1811|Mới
 1812|Giao diện mới! Để dùng giao diện trước đây, vào Tùy chỉnh > Giao diện > Chế độ cũ.
-1813|Mỗi nút mở một mục: Chat, Live, Webcam, Tiếng, Giao diện và Clip. Trong mục Thêm có Deck, Khách mời và các mục khác.
+1813|Mỗi nút mở một mục trong Belero. Bạn sẽ tìm thấy các mục còn lại trong phần Thêm và cũng có thể chọn những gì hiển thị trên thanh công cụ ở đó.
 1814|Vẫn là buổi live đó, nhưng ở dạng dọc cho TikTok, Shorts và Reels. Trong Xem trước, chọn Cả hai để xem và chỉnh cả hai bản.
-Đưa các bảng về mặc định
-Các bảng đã ở mặc định.
+1815|Đưa các bảng về mặc định
+1816|Các bảng đã ở mặc định.
+1817|Nội dung hiển thị trên thanh công cụ
+1818|Nhấp để thêm hoặc bỏ. Kéo các nút trên thanh công cụ để đổi thứ tự.
+1819|Đặt lại
