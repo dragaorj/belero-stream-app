@@ -54,7 +54,7 @@ fecha
 echo "# 3. Tema feito pela pessoa, no escuro e no claro"
 meu='7|1|FFE1E2 FFFFFF F43F5E FF9EA5 FAA7EA C8BDFF 0|1D0305 2B1012 F43F5E 962D39 792669 543890 0 p1=*FFD23F|Chá das cinco'
 for t in "115 0" "114 1"; do set -- $t # 100 + 2 x número do tema, + 1 no escuro
-	mkdir -p "$d/tema-$1"; printf '[app]\ntemas_meus=1\ntema_meu0=%s\nminha_cor=16007006\nmescla=%s\nmodo=%s\ntema=8\nidioma=pt-BR\nduas_versoes=0\ntela_leve=1\n' "$meu" "$1" "$2" > "$d/tema-$1/config.ini"
+	mkdir -p "$d/tema-$1"; printf '[app]\nvisual_legado=1\ntemas_meus=1\ntema_meu0=%s\nminha_cor=16007006\nmescla=%s\nmodo=%s\ntema=8\nidioma=pt-BR\nduas_versoes=0\ntela_leve=1\n' "$meu" "$1" "$2" > "$d/tema-$1/config.ini"
 	BELERO_QUADROS=10 FYW_DADOS="$d/tema-$1" "$app/Contents/MacOS/Belero Stream" > "$d/saida.txt" 2>&1 & p=$!
 	passo "7-tema-$1" "" 14; "$d/prova" cores "$d/7-tema-$1.png"; fecha
 	if [ "$(tr -d '\r' < "$d/tema-$1/config.ini" | grep -cxF -e "tema_meu0=$meu" -e "mescla=$1")" = 2 ]; then echo "tema $1: continua guardado e em uso"; else echo "FALHOU: o tema $1 não ficou guardado"; ruim=1; fi

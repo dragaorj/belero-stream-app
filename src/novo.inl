@@ -1493,7 +1493,9 @@ static void NvRow(RectF r, bool thin = false)
 	static const wchar_t *N[] = {L"Horizontal", L"Vertical", L"Ambos"};
 	float w[3], all = 8, x[4] = {};
 	for (int i = 0; i < 3; i++) all += w[i] = TextW(N[i], 14, SEMI) + 50;
-	const bool names = all <= r.Width - (two ? 0 : thin ? 52 : 110);
+	const float must = two ? 0 : thin ? 52 : 3 * (H + 8) + 8; // ao lado do seletor ficam sempre os três pontinhos, o olho e o atraso
+	if (all > r.Width - must) { for (float &q : w) q -= 8; all -= 24; }
+	const bool names = all <= r.Width - must;
 	if (!names) { all = 8; for (float &q : w) all += q = 52; }
 	if (thin || two) { const float more = (r.Width - (two ? 0 : 54) - all) / 3; if (more > 0) { for (float &q : w) q += more; all += 3 * more; } }
 	for (int i = 0; i < 3; i++) x[i + 1] = x[i] + w[i];
@@ -1536,13 +1538,15 @@ static void NvRow(RectF r, bool thin = false)
 		b.show();
 	});
 	if (thin) return;
-	if (home && right - H >= wall + 8) { round(L"nvmove", L"\uE7C2", nvDrag == NB_PRE, NvPreMenu); hits.back().grab = carry; }
-	if (!cfg.nvLock) round(L"enquadra", L"\uE799", false, FrameStart);
+	// Linha curta: mudar de lugar e enquadrar ficam só nos três pontinhos, e o olho e o atraso continuam à mão.
+	const float need = (cfg.view == 2 ? 180.f : 74.f) + 2 * (H + 8), spare = right - wall - 8;
+	if (home && spare - 2 * (H + 8) >= need) { round(L"nvmove", L"\uE7C2", nvDrag == NB_PRE, NvPreMenu); hits.back().grab = carry; }
+	if (!cfg.nvLock && spare - (H + 8) >= need) round(L"enquadra", L"\uE799", false, FrameStart);
 	float left = two ? r.X : wall + 8; // o quanto da prévia aparece fica ao lado de Ambos
 	for (int k = 0; k < 2; k++) {
 		if (cfg.view != 2 && k != (cfg.view == 1)) continue;
 		const float zw = cfg.view == 2 ? 82.f : 66.f;
-		if (left + zw > right) break;
+		if (left + zw > right - 2 * (H + 8)) break;
 		const RectF c(left, ty, zw, H);
 		const std::wstring id = L"pvz" + std::to_wstring(k), t = std::to_wstring((int)lroundf(pvZ[k] * 100)) + L"%";
 		const bool on = pvZ[k] > 1.001f;
@@ -1562,10 +1566,15 @@ static void NvRow(RectF r, bool thin = false)
 		left += H + 8;
 	}
 	DWORD dot = 0;
-	const std::wstring t = NvState(dot);
-	const float tw = TextW(t, 13.5f, SEMI) + 44;
+	std::wstring t = NvState(dot);
+	float tw = TextW(t, 13.5f, SEMI) + 44;
 	const bool busy = AnyLive() || OutState(O_REC) || markSince || paused; // no ar, o tempo fica à vista mesmo com o consumo escondido
-	if (((cfg.use & 1) || busy || nvPop == POP_USE) && right - tw >= left) {
+	if (right - tw - 8 - H < left) { // linha curta: só o número, para o atraso caber ao lado
+		const size_t a = t.find_first_of(L"0123456789"), z = a == t.npos ? a : t.find_first_not_of(L"0123456789:", a);
+		if (a != t.npos) t = t.substr(a, z == t.npos ? z : z - a);
+		tw = TextW(t, 13.5f, SEMI) + 44;
+	}
+	if (((cfg.use & 1) || busy || nvPop == POP_USE) && right - tw - 8 - H >= left) {
 		const RectF c(right - tw, ty, tw, H);
 		Shrink z(L"nvuso", c);
 		Fill(c, H / 2, nvPop == POP_USE ? SelBg() : face);
@@ -1578,6 +1587,29 @@ static void NvRow(RectF r, bool thin = false)
 		Ring(L"nvuso", c, H / 2);
 		Add(L"nvuso", c, [c] { NvPop(POP_USE, c); });
 		useRect = c;
+		right = c.X - 8;
+	}
+	{ // o atraso da live, ao lado dos quadros: com o nome, só com o valor ou só o reloginho, conforme o espaço
+		const std::wstring name = Tr(L"Atraso"), val = DelayText();
+		const float nw = TextW(name, 13.5f, SEMI), vw = TextW(val, 13.5f, SEMI), full = 38 + nw + 6 + vw + 16, mid = 38 + vw + 16;
+		const int how = right - full >= left ? 2 : right - mid >= left ? 1 : right - H >= left ? 0 : -1;
+		const bool on = cfg.delay > 0;
+		if (!how) NvRound(L"nvatr", RectF(right - H, ty, H, H), L"\uE916", on, MenuDelay, 17);
+		else if (how > 0) {
+			const float dw = how == 2 ? full : mid;
+			const RectF c(right - dw, ty, dw, H);
+			Shrink z(L"nvatr", c);
+			Fill(c, H / 2, on ? SelBg() : face);
+			Hover(L"nvatr", c, H / 2);
+			Icon(L"\uE916", RectF(c.X + 13, ty, 20, H), 16, on ? SelFg() : M().text);
+			float tx = c.X + 38;
+			rawText = true;
+			if (how == 2) { Txt(name, RectF(tx, ty, nw + 4, H), 13.5f, SEMI, on ? SelFg() : M().soft); tx += nw + 6; }
+			Txt(val, RectF(tx, ty, vw + 4, H), 13.5f, SEMI, on ? SelFg() : M().text);
+			rawText = false;
+			Ring(L"nvatr", c, H / 2);
+			Add(L"nvatr", c, MenuDelay);
+		}
 	}
 }
 static void NvPreview(RectF to)
@@ -3022,6 +3054,7 @@ static const wchar_t *NvTip(const std::wstring &at)
 	if (at == L"grav" && OutState(O_REC)) return L"Parar";
 	if (at == L"clipe" && markSince) return L"Terminar clipe";
 	if (at == L"pausa") return paused ? L"Voltei" : L"Pausar";
+	if (at == L"nvatr") return L"Atraso da live";
 	if (at == L"nvolho") return cfg.hideApp ? L"Mostrar o Belero Stream na live" : L"Esconder o Belero Stream da live";
 	if (at == L"nvgrade") return L"Mudar o jeito das cenas";
 	if (at == L"nvtranca") return cfg.nvLock ? L"Destrancar os painéis" : L"Trancar os painéis";
