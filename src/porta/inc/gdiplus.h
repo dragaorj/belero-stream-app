@@ -166,9 +166,11 @@ protected:
 	Brush() {}
 };
 class SolidBrush : public Brush { public: SolidBrush(const Color &c); Status SetColor(const Color &c); };
+struct ColorMatrix { REAL m[5][5]; };
 class TextureBrush : public Brush { // guarda uma cópia da imagem
 public:
 	TextureBrush(Image *i, WrapMode w = WrapModeTile);
+	TextureBrush(Image *i, const Rect &part, const class ImageAttributes *a);
 	Status SetTransform(const Matrix *m);
 	Status TranslateTransform(REAL x, REAL y, MatrixOrder o = MatrixOrderPrepend);
 	Status ScaleTransform(REAL x, REAL y, MatrixOrder o = MatrixOrderPrepend);
@@ -177,6 +179,7 @@ class LinearGradientBrush : public Brush { // repete dos dois lados: WrapModeTil
 public:
 	LinearGradientBrush(const PointF &a, const PointF &b, const Color &c1, const Color &c2);
 	LinearGradientBrush(const RectF &r, const Color &c1, const Color &c2, LinearGradientMode m);
+	LinearGradientBrush(const RectF &r, const Color &c1, const Color &c2, REAL deg);
 	Status SetInterpolationColors(const Color *c, const REAL *at, INT n);
 	Status SetBlend(const REAL *f, const REAL *at, INT n);
 	Status SetWrapMode(WrapMode w);
@@ -213,6 +216,7 @@ public:
 	~FontFamily();
 	PX_SO_UM(FontFamily);
 	BOOL IsAvailable() const; // o app testa isto antes de usar uma letra
+	BOOL IsStyleAvailable(INT) const { return IsAvailable(); } // sem o peso pedido, vale o mais perto
 	Status GetLastStatus() const;
 };
 class Font {
@@ -242,7 +246,7 @@ public:
 	INT GetFormatFlags() const;
 	Status SetTrimming(StringTrimming t);
 };
-class ImageAttributes { public: struct Px; Px *d; ImageAttributes(); ~ImageAttributes(); PX_SO_UM(ImageAttributes); Status SetWrapMode(WrapMode w); };
+class ImageAttributes { public: struct Px; Px *d; ImageAttributes(); ~ImageAttributes(); PX_SO_UM(ImageAttributes); Status SetWrapMode(WrapMode w); Status SetColorMatrix(const ColorMatrix *m); }; // da matriz só vale a transparência, que é o que o app usa
 class Image {
 public:
 	struct Px; Px *d = nullptr;
@@ -299,11 +303,14 @@ public:
 	Status ResetClip();
 	Status GetClip(Region *r) const;
 	Status GetClipBounds(RectF *r) const;
+	BOOL IsVisible(const RectF &r) const { RectF c; return GetClipBounds(&c) != Ok || c.IntersectsWith(r); }
 	Status Clear(const Color &c); // troca, sem misturar; respeita o recorte
 	Status DrawLine(const Pen *p, REAL x1, REAL y1, REAL x2, REAL y2);
 	Status DrawLine(const Pen *p, const PointF &a, const PointF &b) { return DrawLine(p, a.X, a.Y, b.X, b.Y); }
 	Status DrawLines(const Pen *p, const PointF *v, INT n);
 	Status DrawPolygon(const Pen *p, const PointF *v, INT n);
+	Status DrawBezier(const Pen *p, REAL x1, REAL y1, REAL x2, REAL y2, REAL x3, REAL y3, REAL x4, REAL y4);
+	Status DrawCurve(const Pen *p, const PointF *v, INT n);
 	Status DrawArc(const Pen *p, REAL x, REAL y, REAL w, REAL h, REAL from, REAL sweep);
 	Status DrawArc(const Pen *p, const RectF &r, REAL from, REAL sweep) { return DrawArc(p, r.X, r.Y, r.Width, r.Height, from, sweep); }
 	Status DrawEllipse(const Pen *p, REAL x, REAL y, REAL w, REAL h);
@@ -312,6 +319,7 @@ public:
 	Status DrawPath(const Pen *p, const GraphicsPath *g);
 	Status FillRectangle(const Brush *b, REAL x, REAL y, REAL w, REAL h);
 	Status FillRectangle(const Brush *b, const RectF &r) { return FillRectangle(b, r.X, r.Y, r.Width, r.Height); }
+	Status FillPie(const Brush *b, const RectF &r, REAL from, REAL sweep);
 	Status FillEllipse(const Brush *b, REAL x, REAL y, REAL w, REAL h);
 	Status FillEllipse(const Brush *b, const RectF &r) { return FillEllipse(b, r.X, r.Y, r.Width, r.Height); }
 	Status FillPolygon(const Brush *b, const PointF *v, INT n);

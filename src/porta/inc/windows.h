@@ -190,6 +190,7 @@ inline __time64_t _mkgmtime64(tm *t) { return timegm(t); }
 FILE *_wfopen(LPCWSTR f, LPCWSTR mode); // aceita "a, ccs=UTF-8"
 const wchar_t *_wgetenv(LPCWSTR k); // guarda uma cópia por nome; nullptr se não existe
 inline int _wtoi(const wchar_t *s) { return s ? (int)wcstol(s, nullptr, 10) : 0; }
+inline double _wtof(const wchar_t *s) { return s ? wcstod(s, nullptr) : 0; }
 inline long long _wtoi64(const wchar_t *s) { return s ? wcstoll(s, nullptr, 10) : 0; }
 inline int _wcsicmp(const wchar_t *a, const wchar_t *b) { return wcscasecmp(a, b); }
 inline int _wcsnicmp(const wchar_t *a, const wchar_t *b, size_t n) { return wcsncasecmp(a, b, n); }

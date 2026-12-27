@@ -18,6 +18,8 @@ typedef int SOCKET;
 #define WSAETIMEDOUT 10060
 struct WSADATA { WORD wVersion, wHighVersion; };
 int WSAStartup(WORD ver, WSADATA *d); // também ignora o SIGPIPE
+inline int WSACleanup() { return 0; }
+#define SD_SEND 1 // SHUT_WR
 int WSAGetLastError(); // EAGAIN (o tempo de SO_RCVTIMEO acabou) e ETIMEDOUT viram WSAETIMEDOUT
 int closesocket(SOCKET s); // acorda quem está preso em recv, como no Windows: shutdown e close
 int ioctlsocket(SOCKET s, long cmd, u_long *v);

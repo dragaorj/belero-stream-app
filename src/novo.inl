@@ -2143,8 +2143,12 @@ static void NvWallLoad()
 	if (nvWallBusy.exchange(true)) return;
 	std::thread([m = NvMon()] {
 		const bool com = SUCCEEDED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED));
+		std::unique_ptr<Bitmap> b;
+		bool whole = false; // a imagem inteira, com sobra nos lados
+		COLORREF bg = RGB(38, 44, 42);
+#ifdef _WIN32
 		std::wstring file;
-		COLORREF bg = GetSysColor(COLOR_DESKTOP);
+		bg = GetSysColor(COLOR_DESKTOP);
 		DESKTOP_WALLPAPER_POSITION how = DWPOS_FILL;
 		IDesktopWallpaper *d = nullptr;
 		if (com && SUCCEEDED(CoCreateInstance(CLSID_DesktopWallpaper, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&d)))) {
@@ -2162,9 +2166,9 @@ static void NvWallLoad()
 			d->GetBackgroundColor(&bg);
 			d->Release();
 		}
+		whole = how == DWPOS_FIT;
 		wchar_t p[MAX_PATH] = L"";
 		if (file.empty()) { SystemParametersInfoW(SPI_GETDESKWALLPAPER, MAX_PATH, p, 0); file = p; }
-		std::unique_ptr<Bitmap> b;
 		if (!file.empty()) {
 			b.reset(Bitmap::FromFile(file.c_str()));
 			if (!b || b->GetLastStatus() != Ok || !b->GetWidth()) { // formato que o app não abre, ou disco desligado: a cópia que o Windows guarda
@@ -2173,7 +2177,8 @@ static void NvWallLoad()
 				if (b && (b->GetLastStatus() != Ok || !b->GetWidth())) b.reset();
 			}
 		}
-		const float asp = (m.right - m.left) / (float)max(1L, m.bottom - m.top);
+#endif
+		const float asp = (m.right - m.left) / (float)max(1, (int)(m.bottom - m.top));
 		const int w = asp >= 1 ? 1280 : max(2, (int)(1280 * asp)), h = max(2, (int)(w / asp));
 		auto out = std::make_shared<Bitmap>(w, h, PixelFormat32bppRGB);
 		{
@@ -2182,7 +2187,7 @@ static void NvWallLoad()
 			if (b) {
 				g.SetInterpolationMode(InterpolationModeHighQualityBicubic);
 				g.SetPixelOffsetMode(PixelOffsetModeHalf);
-				const float iw = (float)b->GetWidth(), ih = (float)b->GetHeight(), z = how == DWPOS_FIT ? min(w / iw, h / ih) : max(w / iw, h / ih);
+				const float iw = (float)b->GetWidth(), ih = (float)b->GetHeight(), z = whole ? min(w / iw, h / ih) : max(w / iw, h / ih);
 				g.DrawImage(b.get(), RectF((w - iw * z) / 2, (h - ih * z) / 2, iw * z, ih * z));
 			}
 		}
@@ -2258,7 +2263,7 @@ static void NvDrawScreen(RectF r)
 	RectF q = r;
 	q.Inflate(-28, -28);
 	const RECT mon = NvMon();
-	const float mw = (float)max(1L, mon.right - mon.left), asp = min(2.4f, max(.5f, mw / max(1L, mon.bottom - mon.top)));
+	const float mw = (float)max(1, (int)(mon.right - mon.left)), asp = min(2.4f, max(.5f, mw / max(1, (int)(mon.bottom - mon.top))));
 	const float h = min(q.Height - 44, q.Width / asp), w = h * asp;
 	if (h < 60) return;
 	const RectF s(q.X + (q.Width - w) / 2, q.Y + (q.Height - 44 - h) / 2, w, h);

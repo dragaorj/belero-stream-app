@@ -13,7 +13,7 @@ include(cmake/recursos.cmake)
 # 200 e 201: as redes que recortam a pessoa. Voltam quando o fundo_px.cpp souber usar.
 belero_recursos("${CMAKE_SOURCE_DIR}/src/app.rc" "${CMAKE_BINARY_DIR}/recursos.cpp" PULAR 200 201)
 
-set(COMUNS main engine chat conta numeros nitido troca caixa)
+set(COMUNS main engine chat conta numeros nitido troca atraso arte caixa)
 set(PORTA gdip janela sistema rede motor apps_px vidro_px musica_px fundo_px voice_px uso_px imagens_px editar_px)
 list(TRANSFORM COMUNS PREPEND src/)
 list(TRANSFORM COMUNS APPEND .cpp)
@@ -24,6 +24,11 @@ add_executable(BeleroStream ${COMUNS} ${PORTA} "${CMAKE_BINARY_DIR}/recursos.cpp
 target_include_directories(BeleroStream BEFORE PRIVATE src/porta/inc)
 target_include_directories(BeleroStream PRIVATE src src/porta)
 target_compile_definitions(BeleroStream PRIVATE UNICODE _UNICODE $<$<BOOL:${FYW_MEDIR}>:FYW_MEDIR>)
+# O número do Belero Stream no login do Google. Fica num arquivo fora do repositório; sem ele, o botão não aparece.
+include("${CMAKE_SOURCE_DIR}/deps/google.cmake" OPTIONAL)
+if(GOOGLE_ID)
+  target_compile_definitions(BeleroStream PRIVATE GOOGLE_ID="${GOOGLE_ID}" GOOGLE_CHAVE="${GOOGLE_CHAVE}")
+endif()
 # O compilador do Windows não aproveita estas duas regras do C++, e o código comum foi feito com ele.
 target_compile_options(BeleroStream PRIVATE -fno-strict-aliasing -fwrapv -Wall -Wno-parentheses -Wno-unused-function
   -Wno-unused-variable -Wno-unused-but-set-variable -Wno-sign-compare -Wno-switch -Wno-reorder -Wno-unknown-pragmas -Wno-misleading-indentation)

@@ -352,6 +352,8 @@ BOOL SetForegroundWindow(HWND h);
 BOOL AllowSetForegroundWindow(DWORD pid);
 DWORD GetWindowThreadProcessId(HWND h, DWORD *pid);
 BOOL SetPropW(HWND h, LPCWSTR k, HANDLE v);
+BOOL GetUpdateRect(HWND h, RECT *r, BOOL erase); // TRUE: ainda há o que pintar
+inline BOOL GetWindowDisplayAffinity(HWND, DWORD *how) { *how = 0; return TRUE; }
 BOOL SetWindowDisplayAffinity(HWND h, DWORD how); // FALSE quando a plataforma não esconde a janela da captura
 int SetWindowRgn(HWND h, HRGN r, BOOL paint); // passa a ser dona da região
 BOOL SetLayeredWindowAttributes(HWND h, COLORREF, BYTE alpha, DWORD fl);

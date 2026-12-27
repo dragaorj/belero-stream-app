@@ -936,10 +936,34 @@
   "v": "1.0.0",
   "data": "",
   "nome": {
-   "pt": "Login, atualização com um clique e modo ultra leve",
-   "en": "Sign-in, one-click updates and ultra light mode"
+   "pt": "Visual novo, Google e atualização com um clique",
+   "en": "New look, Google sign-in and one-click updates"
   },
   "novo": [
+   {
+    "pt": "Visual novo, mais limpo, com barra só de ícones e painéis que você arruma do seu jeito. O de antes continua no Modo legado",
+    "en": "A new, cleaner look, with an icon-only bar and panels you arrange your way. The previous one stays in Legacy mode"
+   },
+   {
+    "pt": "Mude o atraso da live sem encerrar a transmissão",
+    "en": "Change the stream delay without ending your broadcast"
+   },
+   {
+    "pt": "Em janela em pé, a barra vai sozinha para o topo e ocupa a largura toda",
+    "en": "In a tall window, the bar moves to the top by itself and fills the whole width"
+   },
+   {
+    "pt": "Cenas prontas para adicionar com um clique",
+    "en": "Ready-made scenes you add with one click"
+   },
+   {
+    "pt": "Um cadeado tranca painéis e cenas, para nada sair do lugar no meio da live",
+    "en": "A lock holds panels and scenes, so nothing moves in the middle of a stream"
+   },
+   {
+    "pt": "Me pague um café agora aceita Pix, com QR code. É opcional: o app é grátis",
+    "en": "Buy me a coffee now takes Pix, with a QR code. It is optional: the app is free"
+   },
    {
     "pt": "Overlays animados: moldura da webcam, nome, redes sociais, textos e telas de início em dez estilos, com as suas cores e a sua letra",
     "en": "Animated overlays: webcam frame, name, socials, texts and starting screens in ten styles, with your colors and your font"
@@ -1033,6 +1057,10 @@
    {
     "pt": "Avisos de erro aparecem grandes, em cima da barra",
     "en": "Error messages show up large, above the bar"
+   },
+   {
+    "pt": "Com o app aparecendo na live, a prévia dentro da prévia fica desfocada, e não mais um bloco preto",
+    "en": "When the app shows on stream, the preview inside the preview is blurred instead of a black block"
    }
   ],
   "corrigido": [
@@ -1055,6 +1083,10 @@
    {
     "pt": "O menu do modo lento não fecha mais na hora em que abre",
     "en": "The slow mode menu no longer closes the moment it opens"
+   },
+   {
+    "pt": "A webcam vai para a posição escolhida mesmo quando está agrupada com outra peça",
+    "en": "The webcam goes to the chosen spot even when it is grouped with another item"
    }
   ]
  }

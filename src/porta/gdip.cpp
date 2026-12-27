@@ -639,10 +639,11 @@ Status Bitmap::GetHICON(HICON *i)
 	if (q.hbmMask) DeleteObject(q.hbmMask);
 	return *i ? Ok : Win32Error;
 }
-struct ImageAttributes::Px { WrapMode wrap = WrapModeClamp; };
+struct ImageAttributes::Px { WrapMode wrap = WrapModeClamp; double see = 1; };
 ImageAttributes::ImageAttributes() : d(new Px) {}
 ImageAttributes::~ImageAttributes() { delete d; }
 Status ImageAttributes::SetWrapMode(WrapMode w) { d->wrap = w; return Ok; }
+Status ImageAttributes::SetColorMatrix(const ColorMatrix *m) { if (!m) return InvalidParameter; d->see = std::min(1., std::max(0., (double)m->m[3][3])); return Ok; }
 
 // ---------- pincéis ----------
 struct Stop { double at, c[4]; }; // azul, verde, vermelho (já multiplicados pela transparência) e transparência
@@ -742,6 +743,29 @@ TextureBrush::TextureBrush(Image *i, WrapMode w)
 	d->img.reset(s, cairo_surface_destroy);
 	d->kind = Px::IMAGE;
 }
+TextureBrush::TextureBrush(Image *i, const Rect &part, const ImageAttributes *a)
+{
+	d = new Px;
+	d->kind = Px::NONE;
+	if (!i || !i->d || !i->d->s) return;
+	const auto &q = *i->d;
+	const int x0 = std::max(0, (int)part.X), y0 = std::max(0, (int)part.Y), w = std::min((int)part.Width, q.w - x0), h = std::min((int)part.Height, q.h - y0), see = a ? (int)(a->d->see * 256 + .5) : 256;
+	if (w < 1 || h < 1) return;
+	cairo_surface_flush(q.s);
+	cairo_surface_t *s = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, w, h);
+	if (cairo_surface_status(s)) { cairo_surface_destroy(s); return; }
+	for (int y = 0; y < h; y++) {
+		const uint32_t *from = (const uint32_t *)q.Row(y0 + y) + x0;
+		uint32_t *to = (uint32_t *)(cairo_image_surface_get_data(s) + (ptrdiff_t)y * cairo_image_surface_get_stride(s));
+		for (int x = 0; x < w; x++) {
+			const uint32_t c = q.rgb ? from[x] | 0xFF000000 : from[x];
+			to[x] = ((c & 0xFF00FF) * see >> 8 & 0xFF00FF) | ((c >> 8 & 0xFF00FF) * see & 0xFF00FF00); // já multiplicada: os quatro canais encolhem juntos
+		}
+	}
+	cairo_surface_mark_dirty(s);
+	d->img.reset(s, cairo_surface_destroy);
+	d->kind = Px::IMAGE;
+}
 Status TextureBrush::SetTransform(const Matrix *m) { if (!m) return InvalidParameter; d->t = Of(*m); return Ok; }
 Status TextureBrush::TranslateTransform(REAL x, REAL y, MatrixOrder o) { return Put(d->t, Move(x, y), o); }
 Status TextureBrush::ScaleTransform(REAL x, REAL y, MatrixOrder o) { return Put(d->t, Grow(x, y), o); }
@@ -764,6 +788,16 @@ LinearGradientBrush::LinearGradientBrush(const RectF &r, const Color &c1, const 
 		d->a = PointF(s > 0 ? r.X : r.GetRight(), r.Y);
 		d->b = PointF(d->a.X + s * h * k, d->a.Y + w * k);
 	}
+}
+LinearGradientBrush::LinearGradientBrush(const RectF &r, const Color &c1, const Color &c2, REAL deg)
+{
+	d = new Px;
+	d->kind = r.IsEmptyArea() ? Px::NONE : Px::LINE;
+	d->c = c1.GetValue(); d->c2 = c2.GetValue();
+	// A linha passa pelo meio e vai até onde os cantos alcançam.
+	const float k = deg * 3.14159265f / 180, x = cosf(k), y = sinf(k), half = (fabsf(r.Width * x) + fabsf(r.Height * y)) / 2, mx = r.X + r.Width / 2, my = r.Y + r.Height / 2;
+	d->a = PointF(mx - x * half, my - y * half);
+	d->b = PointF(mx + x * half, my + y * half);
 }
 Status LinearGradientBrush::SetInterpolationColors(const Color *c, const REAL *at, INT n) { return d->Many(c, at, n); }
 Status LinearGradientBrush::SetBlend(const REAL *f, const REAL *at, INT n) { return d->Blend(f, at, n); }
@@ -1311,6 +1345,15 @@ Status Graphics::DrawLines(const Pen *p, const PointF *v, INT n)
 	return d->Line(p);
 }
 Status Graphics::DrawPolygon(const Pen *p, const PointF *v, INT n) { GraphicsPath g; const Status s = g.AddPolygon(v, n); return s ? s : DrawPath(p, &g); }
+Status Graphics::DrawBezier(const Pen *p, REAL x1, REAL y1, REAL x2, REAL y2, REAL x3, REAL y3, REAL x4, REAL y4) { GraphicsPath g; g.AddBezier(x1, y1, x2, y2, x3, y3, x4, y4); return DrawPath(p, &g); }
+Status Graphics::DrawCurve(const Pen *p, const PointF *v, INT n) // passa por todos os pontos, com a tensão de fábrica (0,5)
+{
+	if (!v || n < 2) return InvalidParameter;
+	GraphicsPath g;
+	auto pull = [&](int i) { const PointF &a = v[std::max(0, i - 1)], &b = v[std::min(n - 1, i + 1)]; return PointF((b.X - a.X) / 6, (b.Y - a.Y) / 6); };
+	for (int i = 0; i + 1 < n; i++) { const PointF a = pull(i), b = pull(i + 1); g.AddBezier(v[i].X, v[i].Y, v[i].X + a.X, v[i].Y + a.Y, v[i + 1].X - b.X, v[i + 1].Y - b.Y, v[i + 1].X, v[i + 1].Y); }
+	return DrawPath(p, &g);
+}
 Status Graphics::DrawArc(const Pen *p, REAL x, REAL y, REAL w, REAL h, REAL from, REAL sweep) { GraphicsPath g; const Status s = g.AddArc(x, y, w, h, from, sweep); return s ? s : DrawPath(p, &g); }
 Status Graphics::DrawEllipse(const Pen *p, REAL x, REAL y, REAL w, REAL h) { GraphicsPath g; g.AddEllipse(x, y, w, h); return DrawPath(p, &g); }
 Status Graphics::DrawRectangle(const Pen *p, const RectF &r) { GraphicsPath g; g.AddRectangle(r); return DrawPath(p, &g); }
@@ -1327,6 +1370,16 @@ Status Graphics::FillRectangle(const Brush *b, REAL x, REAL y, REAL w, REAL h)
 	PX_PRONTO;
 	cairo_rectangle(d->c, x, y, w, h);
 	return d->Fill(b);
+}
+Status Graphics::FillPie(const Brush *b, const RectF &r, REAL from, REAL sweep)
+{
+	if (r.IsEmptyArea()) return Ok;
+	const float k = from * 3.14159265f / 180, x = r.X + r.Width / 2, y = r.Y + r.Height / 2;
+	GraphicsPath g;
+	g.AddLine(x, y, x + cosf(k) * r.Width / 2, y + sinf(k) * r.Height / 2);
+	g.AddArc(r, from, sweep);
+	g.CloseFigure();
+	return FillPath(b, &g);
 }
 Status Graphics::FillEllipse(const Brush *b, REAL x, REAL y, REAL w, REAL h) { if (!(w > 0 && h > 0)) return Ok; GraphicsPath g; g.AddEllipse(x, y, w, h); return FillPath(b, &g); }
 Status Graphics::FillPolygon(const Brush *b, const PointF *v, INT n) { GraphicsPath g; const Status s = g.AddPolygon(v, n); return s ? s : FillPath(b, &g); }

@@ -789,6 +789,13 @@ BOOL InvalidateRect(HWND h, const RECT *r, BOOL erase)
 	Acorda();
 	return TRUE;
 }
+BOOL GetUpdateRect(HWND h, RECT *r, BOOL)
+{
+	Win *w = J(h);
+	std::lock_guard<std::recursive_mutex> g(mx);
+	if (r) *r = w && w->inval ? w->bad : RECT{};
+	return w && w->inval;
+}
 BOOL UpdateWindow(HWND h)
 {
 	Win *w = J(h);
