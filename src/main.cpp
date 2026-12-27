@@ -524,8 +524,24 @@ static float Prog(double t0, float dur) { return !motion ? 1 : (float)min(1.0, m
 static double enterAt; // quando a tela atual entrou
 static float Out4(float p) { p = 1 - p; return 1 - p * p * p * p; }                    // power4.out
 static float OutBack(float p) { p -= 1; return 1 + 2.6f * p * p * p + 1.6f * p * p; } // back.out(1.6)
+#ifdef FYW_MEDIR
+// Dois desenhos com o mesmo nome puxam a animação cada um para um lado, sem parar. O teste anota quem fizer isso.
+static int animTurn;
+static void AnimMeet(const std::wstring &id, float to)
+{
+	static std::map<std::wstring, std::pair<int, float>> seen;
+	auto &q = seen[id];
+	const wchar_t *d = _wgetenv(L"FYW_DADOS");
+	if (d && q.first == animTurn && animTurn && fabsf(q.second - to) > .001f)
+		if (FILE *f = _wfopen((std::wstring(d) + L"\\briga.txt").c_str(), L"a, ccs=UTF-8")) { fwprintf(f, L"%ls %.1f %.1f\n", id.c_str(), q.second, to); fclose(f); }
+	q = {animTurn, to};
+}
+#endif
 static float Anim(const std::wstring &id, float to, float dur = 260)
 {
+#ifdef FYW_MEDIR
+	AnimMeet(id, to);
+#endif
 	auto it = anim.find(id);
 	if (it == anim.end()) { anim[id] = {to, to, -1e9}; return to; }
 	Tween &w = it->second;
@@ -13602,6 +13618,9 @@ static void Render(HWND h, HDC dc, RECT rc, RECT area)
 		MotionSync();
 		moving = false;
 		said.clear();
+#ifdef FYW_MEDIR
+		animTurn++;
+#endif
 	}
 	G = &g;
 	dirty = full ? RectF(0, 0, 1e6f, 1e6f) : RectF(area.left / K, area.top / K, (area.right - area.left) / K, (area.bottom - area.top) / K);

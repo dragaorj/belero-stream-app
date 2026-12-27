@@ -2316,7 +2316,7 @@ static void NvDrawScreen(RectF r)
 	const int d = cfg.oneBlock ? 4 : min(3, max(0, cfg.barDock));
 	const float L = 330 * u, T = 46 * u, m = 14 * u;
 	RectF b = d == 0 ? RectF(game.GetRight() - T - m, game.Y + (game.Height - L) / 2, T, L) : d == 1 ? RectF(game.X + (game.Width - L) / 2, game.Y + m, L, T) : d == 2 ? RectF(game.X + (game.Width - L) / 2, game.GetBottom() - T - m, L, T) : d == 3 ? RectF(game.X + m, game.GetBottom() - T - m, L, T) : RectF(game.GetRight() - 190 * u - m, game.GetBottom() - 120 * u - m, 190 * u, 120 * u);
-	b = RectF(Anim(L"nvum~x", b.X, 420), Anim(L"nvum~y", b.Y, 420), Anim(L"nvum~w", b.Width, 420), Anim(L"nvum~h", b.Height, 420));
+	b = RectF(Anim(L"umdesenho~x", b.X, 420), Anim(L"umdesenho~y", b.Y, 420), Anim(L"umdesenho~w", b.Width, 420), Anim(L"umdesenho~h", b.Height, 420));
 	RectF face; // no lugar e no tamanho em que ela vai aparecer de verdade
 	if (cfg.oneCam) {
 		const float z = game.Width / mw;
@@ -2346,8 +2346,8 @@ static void NvDrawScreen(RectF r)
 			Icon(L"\uE714", c, z * .3f, 0xFF8B918F);
 		}
 	}
-	if (const float v = Anim(L"nvum~chat", cfg.oneChat ? 1.f : 0.f, 320); v > .01f) { // o chat, do lado que a webcam deixa livre
-		const float cw = 168 * u, ch = 104 * u, side = Anim(L"nvum~lado", d == 0 ? T + 10 * u : 0, 420);
+	if (const float v = Anim(L"umdesenho~chat", cfg.oneChat ? 1.f : 0.f, 320); v > .01f) { // o chat, do lado que a webcam deixa livre
+		const float cw = 168 * u, ch = 104 * u, side = Anim(L"umdesenho~lado", d == 0 ? T + 10 * u : 0, 420);
 		const RectF t(right ? game.X + m : game.GetRight() - cw - m - side, game.GetBottom() - ch - m - (right && d == 3 ? T + m : 0) + (1 - v) * 14, cw, ch);
 		Fill(t, 12 * u, Fade(0xF0101213, v));
 		static const float ln[] = {.62f, .8f, .5f};
