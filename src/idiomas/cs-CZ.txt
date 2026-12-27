@@ -1735,21 +1735,21 @@
 1735|Pro tahle slova tu nic není
 1736|Zkus jen jedno slovo, třeba „zvuk“ nebo „klip“. Pořád si nevíš rady? Napiš nám.
 1737|Tahle aplikace jede na kávu
-1738|Ahoj! Věnuju se webdesignu na seniorské úrovni a UX/UI. Ve volném čase vyvíjím hry ve dvojici s Claude.
-1739|Streamuju hry a chyběla mi možnost rychle stříhat klipy na šířku i na výšku. Tak vznikl Belero Stream pro lidi, jako jsem já.
-1740|Je zdarma, bez reklam a bez háčků. Už ti někdy zachránil stream? Koupíš mi kávu?
+1738|Ahoj! Tady Marlon Dias. V práci navrhuju obrazovky aplikací. Ve volnu streamuju hry.
+1739|Belero vzniklo z potřeby rychle vystřihnout klip na šířku i na výšku. Ze začátku to bylo jen jedno tlačítko. Teď už se dokonce kouří z hrnku.
+1740|Belero je zdarma, bez reklam a bez háčků. Jestli ti někdy pomohlo při streamování, kafe mi udělá radost. A udrží mi oči otevřené.
 1741|1 káva
 1742|2 kávy
 1743|3 kávy
 1744|Co dokáže každá káva
 1745|Koupit kávu
-1746|Nemáš peníze? V pohodě. Řekni o Beleru někomu, kdo taky streamuje. I to má cenu jedné kávy.
-1747|Přeloženo: já poprosím, Claude programuje a já říkám, že to byla dřina.
-1748|O něco požádám Claude.
-1749|Vytvořím agenta, aby o to Claude požádal.
-1750|Vytvořím dalšího agenta, aby hlídal toho prvního.
+1746|Nejsou peníze? Fakt v pohodě. Už jen to, že používáš Belero a někomu o něm řekneš, vydá za kafe. A ještě nemusím mýt hrnek.
+1747|Já přijdu s nápadem, Claude programuje a oba děláme, že to byla hračka.
+1748|Opravím jednu chybu. S trochou štěstí přitom nevyrobím další.
+1749|Opravím chybu, kterou způsobilo první kafe.
+1750|Posunu tlačítko o dva pixely vedle a prohlásím to za novou verzi.
 1751|1 kýbl
-1752|Čtu kód. Kecám: poprosím Claude, ať ho přečte a převypráví mi ho.
+1752|Slibuju, že už jen něco doladím a jdu spát. Ve tři ráno to slíbím znovu.
 1753|Všechno je zase na svém místě.
 1754|Kvalita a klíče
 1755|Zobrazit vše a vybrat
@@ -1843,3 +1843,8 @@
 1843|Hra s chatem
 1844|Pokec
 1845|Scéna je připravená. Uprav si ji, jak chceš.
+1846|Zpoždění se zvyšuje. Divákům se obraz zastaví, dokud se nedosáhne nastaveného zpoždění.
+1847|Zpoždění se snižuje. Divákům se přeskočí část živého vysílání.
+1848|Zpoždění bylo změněno. Živé vysílání pokračovalo bez přerušení.
+1849|Zpoždění lze změnit během živého vysílání. Při zvýšení se obraz zastaví, dokud se nedosáhne nastaveného zpoždění.
+1850|Vysílání se ukončí po odeslání zbývající části se zpožděním. Chcete-li ho ukončit hned, klikněte znovu na Ukončit.

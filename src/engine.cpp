@@ -25,6 +25,7 @@ using std::min;
 #include <cstdarg>
 #include <cstdio>
 #include "arte.h"
+#include "atraso.h"
 #include <obs.h>
 #include <graphics/matrix4.h>
 #include <obs-audio-controls.h>
@@ -4384,7 +4385,7 @@ bool OutLate(int i, int run) { return i < 0 || i >= O_COUNT || run != outRun[i];
 static void Post(void *p, int ev, int code) { const intptr_t v = (intptr_t)p; PostMessageW(wnd, WM_ENGINE, (WPARAM)((v >> 8) << 16 | ((v & 255) * 16 + ev)), code); }
 static void SigStart(void *p, calldata_t *) { Post(p, EV_START, 0); }
 static void SigStop(void *p, calldata_t *c) { Post(p, EV_STOP, (int)calldata_int(c, "code")); }
-static void SigRe(void *p, calldata_t *) { Post(p, EV_RECONNECT, 0); }
+static void SigRe(void *p, calldata_t *c) { DelayAgain((obs_output_t *)calldata_ptr(c, "output")); Post(p, EV_RECONNECT, 0); }
 static void SigBack(void *p, calldata_t *) { Post(p, EV_BACK, 0); }
 static void SigSaved(void *p, calldata_t *) { Post(p, EV_SAVED, 0); }
 
@@ -4639,7 +4640,7 @@ bool VideoRedo()
 }
 void OutputEnded(int i)
 {
-	if (outs[i].out) obs_output_release(outs[i].out);
+	if (outs[i].out) { obs_output_t *const o = outs[i].out; obs_output_release(o); DelayFree(o); }
 	if (outs[i].svc) obs_service_release(outs[i].svc);
 	outs[i] = {};
 	FreeEncoders();
@@ -4701,6 +4702,12 @@ bool AnyLive()
 	return false;
 }
 
+static const int DELAY_S[] = {0, 10, 30, 60, 120};
+bool DelayCan() { for (int i = 0; i < P_COUNT; i++) if (outs[i].out && !DelayHas(outs[i].out)) return false; return true; }
+void DelayNow() { DelayTo(DELAY_S[cfg.delay]); }
+int DelayWait() { return DelayLeft(); }
+bool DelayEnding() { for (int i = 0; i < P_COUNT; i++) if (outs[i].out && !outs[i].cut && DelayStill(outs[i].out)) return true; return false; }
+void DelayTick() { for (int i = 0; i < P_COUNT; i++) if (outs[i].out && !outs[i].cut && DelayDone(outs[i].out)) obs_output_stop(outs[i].out); }
 static bool Begin(int i, const char *type, obs_data_t *settings, obs_service_t *svc)
 {
 	for (int attempt = 0; attempt < 2; attempt++) {
@@ -4715,9 +4722,8 @@ static bool Begin(int i, const char *type, obs_data_t *settings, obs_service_t *
 				if (i == P_TWITCH && cfg.vodMus) obs_output_set_audio_encoder(o, aencSem, 1); // a segunda faixa é a do VOD
 				if ((i == O_REC || i == O_RECV) && cfg.cut && aencVoz) obs_output_set_audio_encoder(o, aencVoz, 1);
 				if (svc) {
-					static const int D[] = {0, 10, 30, 60, 120};
 					obs_output_set_service(o, svc);
-					obs_output_set_delay(o, D[cfg.delay], 0);
+					if (!DelayHook(o, DELAY_S[cfg.delay])) { blog(LOG_WARNING, "Belero: o atraso so muda parado"); obs_output_set_delay(o, DELAY_S[cfg.delay], 0); }
 					obs_output_set_reconnect_settings(o, cfg.aTries, 3);
 				}
 				signal_handler_t *sh = obs_output_get_signal_handler(o);
@@ -4787,7 +4793,7 @@ void EndLive()
 {
 	for (int i = 0; i < P_COUNT; i++) {
 		if (!outs[i].out || outs[i].cut) continue;
-		if (outs[i].state == ST_ON) { obs_output_stop(outs[i].out); continue; }
+		if (outs[i].state == ST_ON) { if (!DelayEnd(outs[i].out)) obs_output_stop(outs[i].out); continue; }
 		// Enquanto conecta não há nada para terminar de enviar: corta na hora.
 		// Sem internet, o corte espera a conexão desistir, o que leva vários segundos: fora da linha da janela, o app não congela.
 		obs_output_t *o = obs_output_get_ref(outs[i].out);

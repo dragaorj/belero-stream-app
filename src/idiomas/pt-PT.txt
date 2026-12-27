@@ -1735,21 +1735,21 @@
 1735|Não encontrei nada com essas palavras
 1736|Experimenta uma só palavra, como «som» ou «clipe». Se a dúvida continuar, escreve-nos.
 1737|Esta aplicação funciona a café
-1738|Olá! Sou Web Designer Sénior e trabalho em UX/UI. Nos tempos livres, faço jogos com uma ajudinha do Claude.
-1739|Faço diretos de jogos e queria editar os meus clipes depressa, na horizontal e na vertical. Foi assim que nasceu o Belero Stream, para pessoas como eu.
-1740|É grátis, sem anúncios nem truques. Se já te salvou um direto, pagas-me um café?
+1738|Olá! Aqui é Marlon Dias. O meu trabalho é desenhar ecrãs. Nos tempos livres, faço transmissões de jogos em direto.
+1739|O Belero nasceu porque queria recortar um clipe num instante, na horizontal e na vertical. Era só um botão. Agora até sai um bocadinho de vapor da chávena.
+1740|O Belero é grátis, sem anúncios nem truques. Se já te deu uma ajuda num direto, um café deixa-me feliz. E de olhos abertos.
 1741|1 café
 1742|2 cafés
 1743|3 cafés
 1744|O que faz cada café
 1745|Pagar um café
-1746|Sem dinheiro? Não faz mal. Falar do Belero a outra pessoa que faça diretos já vale um café.
-1747|Traduzindo: eu peço, o Claude programa e eu digo que deu trabalho.
-1748|Peço uma coisa ao Claude.
-1749|Crio um agente para pedir a coisa ao Claude.
-1750|Crio outro agente para vigiar o primeiro.
+1746|Sem dinheiro? Não faz mal, a sério. Só por usares o Belero e falares dele a alguém, já é como se me pagasses um café. E nem preciso de lavar a chávena.
+1747|Eu dou a ideia, o Claude programa e os dois fingimos que foi fácil.
+1748|Corrijo um erro. Com sorte, sem criar outro.
+1749|Corrijo o erro que o primeiro café criou.
+1750|Desloco um botão dois píxeis para o lado e chamo-lhe uma nova versão.
 1751|1 balde
-1752|Leio o código. Mentira: peço ao Claude para ler e me contar.
+1752|Prometo que é só mais um ajuste e vou dormir. Às três da manhã, volto a prometer.
 1753|Tudo voltou ao lugar.
 1754|Qualidade e chaves
 1755|Ver tudo e escolher
@@ -1843,3 +1843,8 @@
 1843|Jogo com chat
 1844|Conversa
 1845|A cena está pronta. Altera o que quiseres.
+1846|O atraso está a aumentar. Os espectadores veem a imagem parada até ser atingido o atraso definido.
+1847|O atraso está a diminuir. Os espectadores saltam uma parte da transmissão em direto.
+1848|Atraso alterado. A transmissão continuou em direto.
+1849|Podes alterar o atraso durante a transmissão em direto. Ao aumentá-lo, a imagem fica parada até ser atingido o atraso definido.
+1850|A transmissão terminará assim que o conteúdo em atraso acabar de ser enviado. Para terminar já, clique novamente em Terminar.

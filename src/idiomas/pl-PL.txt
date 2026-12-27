@@ -1735,21 +1735,21 @@
 1735|Brak wyników dla tych słów
 1736|Spróbuj wpisać jedno słowo, na przykład „dźwięk” lub „klip”. Nadal masz pytanie? Napisz do nas.
 1737|Ta aplikacja działa na kawę
-1738|Hej! Na co dzień zajmuję się projektowaniem stron na poziomie senior i UX/UI. Po godzinach tworzę gry do spółki z Claude.
-1739|Streamuję gry i zależało mi na szybkim wycinaniu klipów w poziomie i w pionie. Tak powstał Belero Stream, dla ludzi takich jak ja.
-1740|Aplikacja jest darmowa, bez reklam i haczyków. Belero uratowało już kiedyś twoją transmisję? Może postawisz mi kawę?
+1738|Cześć! Tu Marlon Dias. Zawodowo projektuję ekrany aplikacji. W wolnym czasie streamuję gry.
+1739|Belero powstało, bo brakowało mi sposobu na szybkie wycięcie klipu w poziomie i w pionie. Na początku był tylko jeden przycisk. Teraz z filiżanki unosi się nawet odrobina pary.
+1740|Belero jest za darmo, bez reklam i bez haczyków. Jeśli kiedyś pomogło Ci podczas streamu, kawa sprawi mi radość. I pomoże utrzymać oczy otwarte.
 1741|1 kawa
 1742|2 kawy
 1743|3 kawy
 1744|Co daje każda kawa
 1745|Postaw kawę
-1746|Krucho z kasą? Spokojnie. Opowiedz o Belero komuś, kto też streamuje. To już jest warte kawy.
-1747|Czyli: ja proszę, Claude programuje, a ja mówię, że to ciężka praca.
-1748|Proszę o coś Claude'a.
-1749|Tworzę agenta, żeby poprosił Claude'a.
-1750|Tworzę drugiego agenta, żeby pilnował pierwszego.
+1746|Krucho z kasą? Naprawdę nie ma sprawy. Wystarczy, że używasz Belero i powiesz o nim komuś, a to już dla mnie jak kawa w prezencie. I nawet nie muszę myć filiżanki.
+1747|Ja podrzucam pomysł, Claude pisze kod i oboje udajemy, że to była bułka z masłem.
+1748|Naprawiam jeden błąd. Przy odrobinie szczęścia nie tworzę przy tym kolejnego.
+1749|Naprawiam błąd, który powstał przez pierwszą kawę.
+1750|Przesuwam przycisk o dwa piksele w bok i nazywam to nową wersją.
 1751|1 wiadro
-1752|Czytam kod. Żartuję: proszę Claude'a, żeby przeczytał i mi opowiedział.
+1752|Obiecuję, że jeszcze tylko jedna poprawka i idę spać. O trzeciej nad ranem obiecuję to samo.
 1753|Wszystko wróciło na swoje miejsce.
 1754|Jakość i klucze
 1755|Zobacz wszystko i wybierz
@@ -1843,3 +1843,8 @@
 1843|Gra z czatem
 1844|Pogaduchy
 1845|Scena jest gotowa. Zmień w niej, co chcesz.
+1846|Opóźnienie się zwiększa. U widzów obraz zatrzymuje się do momentu osiągnięcia ustawionego opóźnienia.
+1847|Opóźnienie się zmniejsza. Widzowie pomijają część transmisji na żywo.
+1848|Zmieniono opóźnienie. Transmisja na żywo trwała bez przerwy.
+1849|Możesz zmienić opóźnienie podczas transmisji na żywo. Gdy je zwiększasz, obraz zatrzymuje się do momentu osiągnięcia ustawionego opóźnienia.
+1850|Transmisja zakończy się po wysłaniu pozostałej części materiału z opóźnieniem. Aby zakończyć ją teraz, kliknij ponownie Zakończ.

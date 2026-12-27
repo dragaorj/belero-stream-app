@@ -191,15 +191,15 @@ static void CafePage(float x, float y, float w)
 	const float th = TextH(Tr(L"Este app é movido a café"), w - 88, 24, SEMI);
 	Txt(L"Este app é movido a café", RectF(x + 84, y + max(0.f, (68 - th) / 2), w - 88, th + 8), 24, SEMI, M().text, 0, true);
 	y += max(68.f, th) + 20;
-	text(L"Oi! Eu sou Web Designer Sênior & UX/UI. Nas horas vagas, Game Dev de Claude.", 15, M().text, 12);
-	text(L"Traduzindo: eu peço, o Claude programa e eu falo que deu trabalho.", 15, M().text, 12);
-	text(L"Eu faço live de jogos e queria cortar meus clipes rápido, na horizontal e na vertical. Foi daí que nasceu o Belero Stream: ele é para gente que nem eu.", 15, M().text, 12);
-	text(L"Ele é grátis, sem anúncio e sem pegadinha. Se ele já salvou a sua live, me paga um café?", 15, M().text, 22);
+	text(L"Oi! Aqui é Marlon Dias. Meu trabalho é desenhar telas. Minha folga é fazer live de jogos.", 15, M().text, 12);
+	text(L"O Belero nasceu porque eu queria cortar um clipe rápido, na horizontal e na vertical. Era só um botão. Agora tem até fumacinha saindo da xícara.", 15, M().text, 12);
+	text(L"Eu dou a ideia, o Claude programa e nós dois fingimos que foi fácil.", 15, M().text, 12);
+	text(L"Ele é grátis, sem anúncio e sem pegadinha. Se já te ajudou numa live, um café me deixa feliz. E de olho aberto.", 15, M().text, 22);
 	static const struct { const wchar_t *n, *t; } C[] = {
-		{L"1 café", L"Peço uma coisa para o Claude."},
-		{L"2 cafés", L"Crio um agente para pedir a coisa para o Claude."},
-		{L"3 cafés", L"Crio outro agente para vigiar o primeiro."},
-		{L"1 balde", L"Leio o código. Mentira: peço para o Claude ler e me contar."}};
+		{L"1 café", L"Conserto um bug. Com sorte, sem criar outro."},
+		{L"2 cafés", L"Conserto o bug que o primeiro café criou."},
+		{L"3 cafés", L"Mexo um botão dois pixels para o lado e chamo de versão nova."},
+		{L"1 balde", L"Prometo que é só mais um ajuste e vou dormir. Às três da manhã, prometo de novo."}};
 	Label(L"O que cada café faz", x + 4, y, w);
 	y += 28;
 	for (int i = 0; i < 4; i++) {
@@ -213,6 +213,6 @@ static void CafePage(float x, float y, float w)
 	const float bw = max(190.f, TextW(Tr(L"Pagar um café"), 15, SEMI) + 70);
 	Button(L"cafepg", RectF(x, y, bw, 48), L"Pagar um café", 1, CoffeeWeb, L"\uE0FF");
 	y += 66;
-	text(L"Sem grana? Sem crise. Contar do Belero para outra pessoa que faz live já vale um café.", 14, M().soft, 10);
+	text(L"Sem grana? Tranquilo, de verdade. Usar o Belero e contar para alguém já vale um café. E eu nem preciso lavar a xícara.", 14, M().soft, 10);
 	pageEnd = y;
 }

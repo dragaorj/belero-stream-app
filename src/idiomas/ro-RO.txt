@@ -1735,21 +1735,21 @@
 1735|N-am găsit nimic pentru aceste cuvinte
 1736|Încearcă un singur cuvânt, cum ar fi „sunet” sau „clip”. Dacă mai ai întrebări, scrie-ne.
 1737|Aplicația asta merge pe cafea
-1738|Salut! Lucrez în web design la nivel senior și în UX/UI. În timpul liber fac jocuri cot la cot cu Claude.
-1739|Fac live-uri cu jocuri și voiam să-mi pot decupa rapid clipurile, atât pe orizontală, cât și pe verticală. Așa s-a născut Belero Stream, pentru oameni ca mine.
-1740|E gratis, fără reclame și fără capcane. Dacă ți-a salvat vreodată live-ul, îmi dai o cafea?
+1738|Salut! Sunt Marlon Dias. La serviciu, proiectez interfețe pentru aplicații. În timpul liber, fac live-uri cu jocuri.
+1739|Belero a apărut fiindcă voiam să decupez rapid un clip, și pe orizontală, și pe verticală. La început era doar un buton. Acum ies până și aburi din ceașcă.
+1740|Belero e gratis, fără reclame și fără capcane. Dacă te-a ajutat vreodată la un live, o cafea mi-ar face ziua mai frumoasă. Și mi-ar ține ochii deschiși.
 1741|1 cafea
 1742|2 cafele
 1743|3 cafele
 1744|Ce face fiecare cafea
 1745|Oferă o cafea
-1746|N-ai bani? Nicio problemă. Spune-i despre Belero cuiva care face și el live-uri. Asta valorează deja cât o cafea.
-1747|Tradus: eu cer, Claude programează și eu spun că a fost greu.
-1748|Îi cer ceva lui Claude.
-1749|Creez un agent care să-i ceară lui Claude.
-1750|Creez alt agent care să-l supravegheze pe primul.
+1746|Nu prea ai bani? Chiar nu-i nicio problemă. Dacă folosești Belero și îi povestești cuiva despre el, e ca și cum mi-ai face cinste cu o cafea. Și nici nu trebuie să spăl ceașca.
+1747|Eu vin cu ideea, Claude scrie codul și amândoi ne prefacem că a fost floare la ureche.
+1748|Repar un bug. Cu puțin noroc, fără să creez altul.
+1749|Repar bugul pe care l-a provocat prima cafea.
+1750|Mut un buton cu doi pixeli mai încolo și îi spun versiune nouă.
 1751|1 găleată
-1752|Citesc codul. Glumesc: îi cer lui Claude să-l citească și să-mi povestească.
+1752|Promit că mai fac doar o mică ajustare și mă duc la culcare. La trei dimineața, promit din nou.
 1753|Totul a revenit la loc.
 1754|Calitate și chei
 1755|Vezi tot și alege
@@ -1843,3 +1843,8 @@
 1843|Joc cu chat
 1844|La povești
 1845|Scena e gata. Schimbă ce vrei în ea.
+1846|Întârzierea crește. Spectatorii văd imaginea blocată până când se atinge întârzierea setată.
+1847|Întârzierea scade. Spectatorii sar peste o parte din transmisiunea live.
+1848|Întârzierea a fost modificată. Transmisiunea live a continuat fără întrerupere.
+1849|Poți modifica întârzierea în timpul transmisiunii live. Când o mărești, imaginea rămâne blocată până când se atinge întârzierea setată.
+1850|Transmisiunea se va încheia după ce tot conținutul întârziat va fi trimis. Pentru a o încheia acum, apasă din nou pe Încheie.

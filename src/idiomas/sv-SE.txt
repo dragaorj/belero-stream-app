@@ -1735,21 +1735,21 @@
 1735|Inga träffar på de här orden
 1736|Testa ett enda ord, som ”ljud” eller ”klipp”. Har du fortfarande frågor? Hör av dig till oss.
 1737|Den här appen går på kaffe
-1738|Hej! Jag jobbar som senior webbdesigner och UX/UI-designer. På fritiden är jag spelutvecklare med god hjälp av Claude.
-1739|Jag streamar spel och ville kunna fixa mina klipp snabbt, både liggande och stående. Så föddes Belero Stream, för folk som jag.
-1740|Appen är gratis, utan reklam eller dolda hakar. Har den räddat din stream någon gång? Vill du bjuda mig på en kaffe?
+1738|Hej! Marlon Dias här. Till vardags designar jag gränssnitt för appar. På fritiden streamar jag spel.
+1739|Belero kom till för att jag ville kunna klippa ut ett klipp snabbt, både i liggande och stående format. Från början var det bara en knapp. Nu stiger det till och med lite ånga ur koppen.
+1740|Belero är gratis, utan reklam och utan några dolda villkor. Om det någon gång har hjälpt dig under en stream blir jag glad för en kopp kaffe. Och så håller jag ögonen öppna.
 1741|1 kaffe
 1742|2 kaffe
 1743|3 kaffe
 1744|Vad varje kaffe gör
 1745|Bjud på en kaffe
-1746|Ont om pengar? Ingen fara. Berätta om Belero för någon annan som streamar. Det är också värt en kaffe.
-1747|Översatt: jag ber, Claude kodar och jag säger att det var jobbigt.
-1748|Jag ber Claude om något.
-1749|Jag bygger en agent som ber Claude om det.
-1750|Jag bygger en agent till som vaktar den första.
+1746|Lite ont om pengar? Det är verkligen ingen fara. Bara att du använder Belero och berättar om det för någon är värt en kopp kaffe för mig. Och jag slipper till och med diska koppen.
+1747|Jag kommer med idén, Claude kodar och vi låtsas båda två att det var hur lätt som helst.
+1748|Jag fixar en bugg. Med lite tur utan att skapa en ny.
+1749|Jag fixar buggen som den första koppen kaffe orsakade.
+1750|Jag flyttar en knapp två pixlar åt sidan och kallar det en ny version.
 1751|1 hink
-1752|Jag läser koden. Skojar: jag ber Claude läsa den och berätta.
+1752|Jag lovar att jag bara ska finjustera en sista grej och sedan gå och lägga mig. Klockan tre på natten lovar jag samma sak igen.
 1753|Allt är tillbaka på sin plats.
 1754|Kvalitet och nycklar
 1755|Visa allt och välj
@@ -1843,3 +1843,8 @@
 1843|Spel med chatt
 1844|Bara snack
 1845|Din scen är klar. Ändra vad du vill.
+1846|Fördröjningen ökar. Bilden fryser för tittarna tills den inställda fördröjningen har uppnåtts.
+1847|Fördröjningen minskar. Tittarna hoppar över en del av livesändningen.
+1848|Fördröjningen har ändrats. Livesändningen fortsatte utan avbrott.
+1849|Du kan ändra fördröjningen under livesändningen. Om du ökar den fryser bilden tills den inställda fördröjningen har uppnåtts.
+1850|Sändningen avslutas när allt fördröjt innehåll har skickats. Klicka på Avsluta igen för att avsluta direkt.

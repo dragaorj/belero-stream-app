@@ -1717,7 +1717,7 @@ static bool PlatMissing();
 static void ToggleLive()
 {
 	if (AnyLive()) {
-		Confirm(liveTest ? L"Encerrar o teste agora?" : L"Encerrar a live agora?", L"Encerrar", [] { EndLive(); Say(L"Encerrando a live…"); });
+		Confirm(liveTest ? L"Encerrar o teste agora?" : L"Encerrar a live agora?", L"Encerrar", [] { EndLive(); Say(DelayEnding() ? L"Encerrando quando o atraso terminar de sair. Para encerrar já, clique em encerrar de novo." : L"Encerrando a live…"); });
 		return;
 	}
 	SaveCfg();
@@ -1740,6 +1740,7 @@ static void Hotkeys();
 // O primeiro toque já liga os clipes; ninguém precisa procurar a chave.
 // Live ou gravação em andamento. Os clipes não contam: eles religam sozinhos com a qualidade nova.
 static bool recMine; // a gravação que está rodando começou junto com a live
+static void DelayPick(int i);
 static bool Busy() { return AnyLive() || OutState(O_REC) || OutState(O_RECV) || OutState(O_MARK) || OutState(O_MARKV); }
 static std::wstring QualKey()
 {
@@ -6722,9 +6723,15 @@ static void Live(RectF a)
 		y += 28;
 	}
 	head(L"Atraso da live");
-	Seg(L"atr", RectF(x, y, w, 42), {L"Sem", L"10 s", L"30 s", L"1 min", L"2 min"}, cfg.delay, [](int i) { cfg.delay = i; Redraw(); }, !busy);
+	Seg(L"atr", RectF(x, y, w, 42), {L"Sem", L"10 s", L"30 s", L"1 min", L"2 min"}, cfg.delay, DelayPick, DelayCan());
 	y += 48;
-	if (busy) Txt(L"Para mudar, encerre a live, a gravação e os clipes.", RectF(x + 8, y, w - 16, 20), 13, SEMI, M().warn);
+	if (AnyLive() && DelayCan()) {
+		const wchar_t *const t = L"Dá para mudar com a live no ar. Ao aumentar, a imagem fica parada até completar.";
+		const float h = TextH(Tr(t), w - 16, 13, REG);
+		Txt(t, RectF(x + 8, y, w - 16, h + 6), 13, REG, M().soft, 0, true);
+		y += max(0.f, h - 18);
+	}
+	else if (AnyLive()) Txt(L"Para mudar, encerre a live, a gravação e os clipes.", RectF(x + 8, y, w - 16, 20), 13, SEMI, M().warn);
 	else Txt(L"Contra ghost: quem assiste vê o jogo atrasado.", RectF(x + 8, y, w - 16, 20), 13, REG, M().soft);
 	y += 30;
 	{
@@ -13693,7 +13700,7 @@ static void VoiceDo(int w)
 		case VOICE_VOL: { const int v = min(100, max(0, _wtoi(arg.c_str()))); SndSet(-2, v / 100.f); SaveCfg(); Say(L"Som do PC em " + std::to_wstring(v) + L"%."); return; }
 		// Entrar e sair da live, só depois de um "sim".
 		case VOICE_GOLIVE: if (AnyLive()) Say(L"Você já está ao vivo."); else VoiceSure(L"Quer entrar ao vivo agora? Diga sim ou não.", [] { if (!AnyLive()) ToggleLive(); }); return;
-		case VOICE_ENDLIVE: if (!AnyLive()) Say(L"Você não está ao vivo."); else VoiceSure(L"Quer mesmo encerrar a live? Diga sim ou não.", [] { if (AnyLive()) { EndLive(); Say(L"Encerrando a live…"); } }); return;
+		case VOICE_ENDLIVE: if (!AnyLive()) Say(L"Você não está ao vivo."); else VoiceSure(L"Quer mesmo encerrar a live? Diga sim ou não.", [] { if (AnyLive()) { EndLive(); Say(DelayEnding() ? L"Encerrando quando o atraso terminar de sair. Para encerrar já, clique em encerrar de novo." : L"Encerrando a live…"); } }); return;
 		case VOICE_YES: if (voiceAsk && Now() - voiceAskAt < 15000) { auto f = voiceAsk; voiceAsk = nullptr; f(); } return;
 		case VOICE_NO: voiceAsk = nullptr; Say(L"Tudo bem, deixei como estava."); return;
 		case VOICE_REC: if (!OutState(O_REC)) ToggleRec(); return;
@@ -13940,6 +13947,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		if (w == 1) {
 			SetPropW(h, L"FywOcupado", (HANDLE)(INT_PTR)(Busy() ? 2 : 1)); // o instalador lê isto e não mexe no app no meio de uma live
 			BoxBeat();
+			DelayBeat();
 			GuestWatch();
 			if (!twLive.empty() && !OutState(P_TWITCH)) { // a live acabou: agora vale a chave nova
 				twLive.clear();

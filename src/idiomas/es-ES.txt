@@ -1735,21 +1735,21 @@
 1735|No he encontrado nada con esas palabras
 1736|Prueba con una sola palabra, como «audio» o «clip». Si sigues con dudas, escríbenos.
 1737|Esta app funciona a base de café
-1738|¡Hola! Me dedico al diseño web y UX/UI a nivel sénior. En mis ratos libres, desarrollo videojuegos con un poquito de ayuda de Claude.
-1739|Hago directos de videojuegos y quería editar mis clips rápido, tanto en horizontal como en vertical. Así nació Belero Stream, para gente como yo.
-1740|Es gratis, sin anuncios ni trampa ni cartón. Si alguna vez te ha salvado el directo, ¿me invitas a un café?
+1738|¡Hola! Soy Marlon Dias. Me dedico a diseñar pantallas de aplicaciones. En mis ratos libres hago directos de videojuegos.
+1739|Belero nació porque quería recortar un clip rápido, en horizontal y en vertical. Era solo un botón. Ahora hasta sale un poquito de vapor de la taza.
+1740|Belero es gratis, sin anuncios ni letra pequeña. Si alguna vez te ha echado una mano en un directo, un café me alegra el día. Y me mantiene los ojos abiertos.
 1741|1 café
 1742|2 cafés
 1743|3 cafés
 1744|Lo que consigue cada café
 1745|Invitar a un café
-1746|¿Sin pasta? No pasa nada. Hablarle de Belero a otra persona que haga directos ya vale un café.
-1747|Traducido: yo pido, Claude programa y yo digo que costó mucho.
-1748|Le pido algo a Claude.
-1749|Creo un agente para que se lo pida a Claude.
-1750|Creo otro agente para vigilar al primero.
+1746|¿Vas justo de pasta? No pasa nada, de verdad. Con que uses Belero y se lo cuentes a alguien, ya me has invitado a un café. Y encima me ahorro fregar la taza.
+1747|Yo pongo la idea, Claude programa y los dos hacemos como si hubiera sido facilísimo.
+1748|Arreglo un bug. Con suerte, sin crear otro.
+1749|Arreglo el bug que provocó el primer café.
+1750|Muevo un botón dos píxeles hacia un lado y lo llamo nueva versión.
 1751|1 cubo
-1752|Leo el código. Mentira: le pido a Claude que lo lea y me lo cuente.
+1752|Prometo que hago un último retoque y me voy a dormir. A las tres de la mañana vuelvo a prometerlo.
 1753|Todo ha vuelto a su sitio.
 1754|Calidad y claves
 1755|Ver todo y elegir
@@ -1843,3 +1843,8 @@
 1843|Juego con chat
 1844|De charla
 1845|Tu escena está lista. Cambia lo que quieras.
+1846|El retraso está aumentando. Los espectadores ven la imagen congelada hasta que se alcanza el retraso configurado.
+1847|El retraso está disminuyendo. Los espectadores se saltan una parte del directo.
+1848|Retraso modificado. El directo continuó sin interrupciones.
+1849|Puedes cambiar el retraso durante el directo. Al aumentarlo, la imagen se congela hasta que se alcanza el retraso configurado.
+1850|La emisión finalizará cuando se termine de enviar el contenido con retraso. Para finalizarla ahora, haz clic de nuevo en Finalizar.

@@ -14,7 +14,7 @@ enable_language(RC)
 set(OBS_DIR "C:/Program Files/obs-studio" CACHE PATH "Pasta do OBS instalado")
 set(OBS_SRC "${CMAKE_SOURCE_DIR}/deps/obs-studio/libobs")
 
-add_executable(BeleroStream WIN32 src/main.cpp src/engine.cpp src/chat.cpp src/conta.cpp src/numeros.cpp src/musica.cpp src/apps.cpp src/uso.cpp src/imagens.cpp src/fundo.cpp src/nitido.cpp src/vidro.cpp src/troca.cpp src/arte.cpp src/caixa.cpp src/voice.cpp src/editar.cpp src/app.rc src/app.manifest)
+add_executable(BeleroStream WIN32 src/main.cpp src/engine.cpp src/chat.cpp src/conta.cpp src/numeros.cpp src/musica.cpp src/apps.cpp src/uso.cpp src/imagens.cpp src/fundo.cpp src/nitido.cpp src/vidro.cpp src/troca.cpp src/atraso.cpp src/arte.cpp src/caixa.cpp src/voice.cpp src/editar.cpp src/app.rc src/app.manifest)
 target_include_directories(BeleroStream PRIVATE "${OBS_SRC}")
 target_compile_definitions(BeleroStream PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN
   OBS_DIR_U8="${OBS_DIR}")

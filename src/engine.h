@@ -422,6 +422,11 @@ bool ThumbGet(int &what, int &k, int &tag, std::vector<unsigned char> &px, int &
 extern bool liveTest; // live de teste: só a Twitch recebe e ninguém vê
 std::wstring GoLive(); // devolve o erro, ou vazio
 void EndLive();
+bool DelayCan(); // dá para mudar o atraso agora, mesmo com a live no ar
+void DelayNow(); // aplica cfg.delay na live que está no ar
+int DelayWait(); // segundos até o atraso novo valer; -1: nada mudando
+void DelayTick();
+bool DelayEnding(); // encerrando, mas ainda mandando o que o atraso segurou
 std::wstring StartRec();
 void StopRec();
 std::wstring ClipsOn();

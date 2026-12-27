@@ -709,7 +709,7 @@ static void NvLive(RectF r)
 	const float x = r.X + 12, w = r.Width - 24;
 	float fy = r.GetBottom() - (room ? foot : 50);
 	if (room) {
-		NvLine(L"nvatraso", RectF(x, fy, w, 42), L"\uE916", L"Atraso da live", Tr(DELAYS[min(4, max(0, cfg.delay))]), MenuDelay); fy += 42;
+		NvLine(L"nvatraso", RectF(x, fy, w, 42), L"\uE916", L"Atraso da live", DelayText(), MenuDelay); fy += 42;
 		NvLineOn(L"nvteste", RectF(x, fy, w, 42), L"\uE7B3", L"Testar sem aparecer", liveTest, [] { if (AnyLive()) return; liveTest = !liveTest; Say(liveTest ? L"Teste ligado: só a Twitch recebe, e ninguém vê." : L"Teste desligado: a próxima live é de verdade."); Redraw(); }); fy += 42;
 		NvLine(L"nvconv", RectF(x, fy, w, 42), L"\uE716", L"Convidados", L"", [] { Go(PG_GUEST); }); fy += 42;
 		NvLine(L"nvdash", RectF(x, fy, w, 42), L"\uE9D2", L"Painel da live", L"", [] { Go(PG_DASH); }); fy += 42;

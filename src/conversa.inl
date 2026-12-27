@@ -87,7 +87,34 @@ static void ChatSay()
 }
 // ---------- ajustes ----------
 static const wchar_t *DELAYS[] = {L"Sem", L"10 s", L"30 s", L"1 min", L"2 min"};
-static void DelayItems(MenuB &b, int to) { for (int i = 0; i < 5; i++) b.add(to, DELAYS[i], [i] { cfg.delay = i; SaveCfg(); Redraw(); }, cfg.delay == i, !Busy()); }
+static bool delayAsked; // mudou com a live no ar: avisa quando completar
+static void DelayPick(int i)
+{
+	if (i == cfg.delay || !DelayCan()) return;
+	const bool more = i > cfg.delay;
+	cfg.delay = i;
+	SaveCfg();
+	if (AnyLive()) { delayAsked = true; DelayNow(); Say(more ? L"O atraso está aumentando. Quem assiste vê a imagem parada até ele completar." : L"O atraso está diminuindo. Quem assiste pula um pedaço da live."); }
+	Redraw();
+}
+// O que a pastilha do atraso mostra: o valor e, enquanto muda, quantos segundos faltam.
+static std::wstring DelayText()
+{
+	const int n = DelayWait();
+	return std::wstring(Tr(DELAYS[min(4, max(0, cfg.delay))])) + (n > 0 ? L" (" + std::to_wstring(n) + L")" : L"");
+}
+static void DelayBeat()
+{
+	static int was = -1;
+	DelayTick();
+	const int n = DelayWait();
+	if (n == was) return;
+	if (n < 0 && AnyLive() && delayAsked) Say(L"Atraso mudado. A live continuou no ar.");
+	if (n < 0) delayAsked = false;
+	was = n;
+	Redraw();
+}
+static void DelayItems(MenuB &b, int to) { for (int i = 0; i < 5; i++) b.add(to, DELAYS[i], [i] { DelayPick(i); }, cfg.delay == i, DelayCan()); }
 static const struct { int s; const wchar_t *t; } SLOWS[] = {{0, L"Sem"}, {3, L"3 s"}, {10, L"10 s"}, {30, L"30 s"}, {60, L"1 min"}, {120, L"2 min"}};
 static void SlowItems(MenuB &b, int to)
 {
@@ -151,7 +178,7 @@ static float ChatFoot(RectF H)
 			Add(id, r, fn);
 			px += pw + 6;
 		};
-		pill(L"chatatr", Tr(L"Atraso"), Tr(DELAYS[min(4, max(0, cfg.delay))]), false, MenuDelay);
+		pill(L"chatatr", Tr(L"Atraso"), DelayText(), false, MenuDelay);
 		std::wstring slow = L"";
 		if (chatMode.code == 200) { slow = std::to_wstring(chatMode.slow) + L" s"; for (auto &q : SLOWS) if (q.s == chatMode.slow) slow = Tr(q.t); }
 		pill(L"chatlen", Tr(L"Modo lento"), slow, false, MenuSlow);

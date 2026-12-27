@@ -1735,21 +1735,21 @@
 1735|Zu diesen Wörtern habe ich nichts gefunden
 1736|Versuch es mit einem einzelnen Wort wie „Audio“ oder „Clip“. Wenn du noch Fragen hast, schreib uns.
 1737|Diese App läuft mit Kaffee
-1738|Hi! Ich arbeite im Web- und UX/UI-Design auf Senior-Level. In meiner Freizeit mache ich GameDev mit tatkräftiger Hilfe von Claude.
-1739|Ich streame Spiele und wollte meine Clips schnell schneiden können, im Quer- und Hochformat. So ist Belero Stream entstanden, für Leute wie mich.
-1740|Die App ist kostenlos, ohne Werbung und ohne Haken. Wenn sie schon mal deinen Stream gerettet hat, spendierst du mir einen Kaffee?
+1738|Hi! Hier ist Marlon Dias. Beruflich gestalte ich Benutzeroberflächen. In meiner Freizeit streame ich Games.
+1739|Belero ist entstanden, weil ich schnell einen Clip schneiden wollte, im Quer- und im Hochformat. Am Anfang war’s nur ein Button. Inzwischen steigt sogar Dampf aus der Tasse.
+1740|Belero ist kostenlos, ohne Werbung und ohne Haken. Wenn’s dir schon mal beim Streamen geholfen hat, freu ich mich über einen Kaffee. Der hält mir auch die Augen offen.
 1741|1 Kaffee
 1742|2 Kaffees
 1743|3 Kaffees
 1744|Was jeder Kaffee bewirkt
 1745|Einen Kaffee spendieren
-1746|Gerade knapp bei Kasse? Kein Problem. Erzähl jemandem, der auch streamt, von Belero. Das ist mir schon einen Kaffee wert.
-1747|Übersetzt: Ich frage, Claude programmiert und ich sage, es war harte Arbeit.
-1748|Ich bitte Claude um etwas.
-1749|Ich baue einen Agenten, der Claude darum bittet.
-1750|Ich baue noch einen Agenten, der den ersten überwacht.
+1746|Gerade knapp bei Kasse? Echt kein Problem. Wenn du Belero nutzt und jemandem davon erzählst, ist das schon einen Kaffee wert. Und ich muss nicht mal die Tasse spülen.
+1747|Ich liefere die Idee, Claude programmiert und wir tun beide so, als wär’s ein Kinderspiel gewesen.
+1748|Ich behebe einen Bug. Mit etwas Glück, ohne einen neuen einzubauen.
+1749|Ich behebe den Bug, den der erste Kaffee verursacht hat.
+1750|Ich verschiebe einen Button um zwei Pixel zur Seite und nenne das eine neue Version.
 1751|1 Eimer
-1752|Ich lese den Code. Quatsch: Ich lasse Claude lesen und mir davon erzählen.
+1752|Ich verspreche, nur noch eine Kleinigkeit zu ändern und dann ins Bett zu gehen. Um drei Uhr morgens verspreche ich’s noch mal.
 1753|Alles ist wieder an seinem Platz.
 1754|Qualität und Stream-Keys
 1755|Alle ansehen und auswählen
@@ -1843,3 +1843,8 @@
 1843|Spiel mit Chat
 1844|Plaudern
 1845|Deine Szene ist fertig. Passe sie nach Belieben an.
+1846|Die Verzögerung wird erhöht. Bei den Zuschauern bleibt das Bild stehen, bis die eingestellte Verzögerung erreicht ist.
+1847|Die Verzögerung wird verringert. Bei den Zuschauern wird ein Teil des Livestreams übersprungen.
+1848|Verzögerung geändert. Der Livestream lief weiter.
+1849|Die Verzögerung lässt sich während des Livestreams ändern. Beim Erhöhen bleibt das Bild stehen, bis die eingestellte Verzögerung erreicht ist.
+1850|Der Stream endet, sobald die restlichen verzögerten Inhalte gesendet wurden. Um ihn sofort zu beenden, klicke erneut auf „Beenden“.

@@ -1735,21 +1735,21 @@
 1735|Geen resultaten voor deze woorden
 1736|Probeer één woord, zoals ‘geluid’ of ‘clip’. Zit je nog met een vraag? Stuur hem ons gerust.
 1737|Deze app draait op koffie
-1738|Hoi! Ik werk als senior webdesigner en UX/UI-designer. In mijn vrije tijd ben ik gamedeveloper met dank aan Claude.
-1739|Ik stream games en wilde snel clips kunnen knippen, zowel liggend als staand. Zo is Belero Stream ontstaan, voor mensen zoals ik.
-1740|De app is gratis, zonder reclame of kleine lettertjes. Heeft Belero je stream al eens gered? Trakteer je me dan op een kop koffie?
+1738|Hoi! Marlon Dias hier. Voor mijn werk ontwerp ik schermen voor apps. In mijn vrije tijd stream ik games.
+1739|Belero is ontstaan omdat ik snel een clip wilde knippen, zowel liggend als staand. Het begon met één knop. Inmiddels komt er zelfs een beetje stoom uit het kopje.
+1740|Belero is gratis, zonder advertenties en zonder addertjes onder het gras. Heeft het je weleens geholpen tijdens een stream? Dan maak je me blij met een kop koffie. En blijven mijn ogen ook nog open.
 1741|1 kop koffie
 1742|2 koppen koffie
 1743|3 koppen koffie
 1744|Wat elk kopje koffie doet
 1745|Op koffie trakteren
-1746|Krap bij kas? Geen probleem. Vertel een andere streamer over Belero. Dat is ook een kop koffie waard.
-1747|Vertaald: ik vraag, Claude programmeert en ik zeg dat het hard werken was.
-1748|Ik vraag Claude iets.
-1749|Ik maak een agent die het aan Claude vraagt.
-1750|Ik maak nog een agent die de eerste in de gaten houdt.
+1746|Even krap bij kas? Echt geen probleem. Alleen al dat je Belero gebruikt en er iemand over vertelt, is me een kop koffie waard. En ik hoef het kopje niet eens af te wassen.
+1747|Ik bedenk het idee, Claude schrijft de code en we doen allebei alsof het een eitje was.
+1748|Ik los een bug op. Met een beetje geluk zonder er een nieuwe bij te maken.
+1749|Ik los de bug op die de eerste kop koffie heeft veroorzaakt.
+1750|Ik schuif een knop twee pixels op en noem het een nieuwe versie.
 1751|1 emmer
-1752|Ik lees de code. Grapje: ik vraag Claude om te lezen en het me te vertellen.
+1752|Ik beloof dat ik nog één dingetje aanpas en dan naar bed ga. Om drie uur ’s nachts beloof ik het opnieuw.
 1753|Alles staat weer op zijn plek.
 1754|Kwaliteit en sleutels
 1755|Alles bekijken en kiezen
@@ -1843,3 +1843,8 @@
 1843|Game met chat
 1844|Even kletsen
 1845|Je scène is klaar. Pas aan wat je wilt.
+1846|De vertraging wordt vergroot. Bij kijkers staat het beeld stil totdat de ingestelde vertraging is bereikt.
+1847|De vertraging wordt verkleind. Kijkers slaan een deel van de livestream over.
+1848|Vertraging gewijzigd. De livestream ging gewoon door.
+1849|Je kunt de vertraging tijdens de livestream wijzigen. Als je de vertraging vergroot, staat het beeld stil totdat de ingestelde vertraging is bereikt.
+1850|De stream stopt zodra de resterende vertraagde inhoud is verzonden. Klik nogmaals op Beëindigen om de stream nu te stoppen.

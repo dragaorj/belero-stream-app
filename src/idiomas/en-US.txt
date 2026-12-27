@@ -1735,21 +1735,21 @@
 1735|I couldn't find anything with those words
 1736|Try a single word like “audio” or “clip.” If you still have questions, send them our way.
 1737|This app runs on coffee
-1738|Hi! I'm a Senior Web & UX/UI Designer. In my spare time, I'm a game dev by way of Claude.
-1739|I stream games and wanted a quick way to edit my clips in both landscape and portrait. That's how Belero Stream was born. It's for people like me.
-1740|It's free, with no ads and no catch. If it's ever saved your stream, how about buying me a coffee?
+1738|Hey! Marlon Dias here. I design app screens for a living. In my downtime, I stream games.
+1739|Belero started because I wanted to quickly cut a clip in both landscape and portrait. It was just one button. Now there’s even a little steam coming off the coffee cup.
+1740|Belero is free. No ads, no catch. If it’s ever helped you out on a stream, a coffee would make my day. And keep my eyes open.
 1741|1 coffee
 1742|2 coffees
 1743|3 coffees
 1744|What each coffee does
 1745|Buy a coffee
-1746|Short on cash? No worries. Telling another streamer about Belero is worth a coffee to me.
-1747|In other words: I ask, Claude codes, and I say it was hard work.
-1748|I ask Claude for something.
-1749|I build an agent to ask Claude for it.
-1750|I build another agent to watch the first one.
+1746|Short on cash? Seriously, no worries. Just using Belero and telling someone about it is worth a coffee to me. And I don’t even have to wash the cup.
+1747|I come up with the idea, Claude writes the code, and we both pretend it was easy.
+1748|I fix a bug. With any luck, without creating another one.
+1749|I fix the bug the first coffee caused.
+1750|I move a button two pixels to the side and call it a new release.
 1751|1 bucket
-1752|I read the code. Just kidding: I ask Claude to read it and tell me.
+1752|I promise it’s just one more tweak and then I’m off to bed. At 3 a.m., I make the same promise again.
 1753|Everything’s back in place.
 1754|Quality and stream keys
 1755|See all and choose
@@ -1843,3 +1843,8 @@
 1843|Game with chat
 1844|Just chatting
 1845|Your scene is ready. Change anything you like.
+1846|Stream delay is increasing. Viewers see a frozen image until the new delay is reached.
+1847|Stream delay is decreasing. Viewers skip part of the live stream.
+1848|Stream delay changed. The stream stayed live.
+1849|You can change the delay while live. When you increase it, the image freezes until the new delay is reached.
+1850|The stream will end once the remaining delayed content is sent. To end it now, click End again.

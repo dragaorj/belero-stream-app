@@ -1735,21 +1735,21 @@
 1735|Non ho trovato nulla con queste parole
 1736|Prova con una sola parola, come «audio» o «clip». Se hai ancora dubbi, scrivici.
 1737|Quest’app va a caffè
-1738|Ciao! Mi occupo di web design e UX/UI a livello senior. Nel tempo libero faccio game dev con lo zampino di Claude.
-1739|Faccio live di videogiochi e volevo montare le mie clip in fretta, sia in orizzontale che in verticale. È così che è nato Belero Stream, per chi è come me.
-1740|È gratis, senza pubblicità e senza fregature. Se ti ha già salvato una live, mi offri un caffè?
+1738|Ciao! Sono Marlon Dias. Di lavoro disegno le schermate delle app. Nel tempo libero faccio dirette di videogiochi.
+1739|Belero è nato perché volevo ritagliare al volo una clip, sia in orizzontale che in verticale. All’inizio era solo un pulsante. Ora dalla tazzina esce persino un filo di vapore.
+1740|Belero è gratis, senza pubblicità e senza fregature. Se ti ha già dato una mano durante una diretta, un caffè mi fa felice. E mi tiene gli occhi aperti.
 1741|1 caffè
 1742|2 caffè
 1743|3 caffè
 1744|Cosa fa ogni caffè
 1745|Offri un caffè
-1746|A corto di soldi? Nessun problema. Parlare di Belero a un’altra persona che fa live vale già un caffè.
-1747|Tradotto: io chiedo, Claude programma e io dico che è stata dura.
-1748|Chiedo una cosa a Claude.
-1749|Creo un agente per chiederla a Claude.
-1750|Creo un altro agente per controllare il primo.
+1746|Sei a corto di soldi? Nessun problema, davvero. Già usare Belero e parlarne a qualcuno equivale a offrirmi un caffè. E non devo neanche lavare la tazzina.
+1747|Io ci metto l’idea, Claude scrive il codice e tutti e due facciamo finta che sia stata una passeggiata.
+1748|Correggo un bug. Con un po’ di fortuna, senza crearne un altro.
+1749|Correggo il bug causato dal primo caffè.
+1750|Sposto un pulsante di due pixel e la chiamo nuova versione.
 1751|1 secchio
-1752|Leggo il codice. Scherzo: chiedo a Claude di leggerlo e raccontarmelo.
+1752|Prometto che faccio solo un ultimo ritocco e poi vado a dormire. Alle tre di notte lo prometto di nuovo.
 1753|Tutto è tornato al suo posto.
 1754|Qualità e chiavi di streaming
 1755|Vedi tutto e scegli
@@ -1843,3 +1843,8 @@
 1843|Gioco con chat
 1844|Due chiacchiere
 1845|La tua scena è pronta. Cambia quello che vuoi.
+1846|Il ritardo sta aumentando. Gli spettatori vedono l’immagine ferma finché non viene raggiunto il ritardo impostato.
+1847|Il ritardo sta diminuendo. Gli spettatori saltano una parte della diretta.
+1848|Ritardo modificato. La diretta è proseguita senza interruzioni.
+1849|Puoi modificare il ritardo durante la diretta. Se lo aumenti, l’immagine resta ferma finché non viene raggiunto il ritardo impostato.
+1850|La diretta terminerà una volta completato l'invio dei contenuti in ritardo. Per terminarla subito, fai di nuovo clic su Termina.

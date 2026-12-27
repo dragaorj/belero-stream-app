@@ -1735,21 +1735,21 @@
 1735|Aku nggak menemukan apa pun dengan kata-kata itu
 1736|Coba satu kata saja, seperti “suara” atau “klip”. Kalau masih bingung, tanya kami, ya.
 1737|Aplikasi ini berbahan bakar kopi
-1738|Hai! Aku desainer web senior sekaligus desainer UX/UI. Di waktu luang, aku jadi game dev bermodal Claude.
-1739|Aku sering live main game dan ingin bisa cepat bikin klip horizontal dan vertikal. Dari situlah lahir Belero Stream, buat orang-orang sepertiku.
-1740|Gratis, tanpa iklan, tanpa jebakan. Kalau Belero pernah menyelamatkan live kamu, mau traktir aku kopi?
+1738|Hai! Aku Marlon Dias. Kerjaanku mendesain tampilan aplikasi. Kalau lagi senggang, aku live streaming sambil main game.
+1739|Belero lahir karena aku ingin bisa memotong klip dengan cepat, dalam format horizontal dan vertikal. Awalnya cuma satu tombol. Sekarang bahkan ada uap tipis yang mengepul dari cangkir.
+1740|Belero gratis, tanpa iklan dan tanpa jebakan. Kalau Belero pernah membantumu saat live, secangkir kopi bakal bikin aku senang. Sekalian bikin mata tetap melek.
 1741|1 kopi
 1742|2 kopi
 1743|3 kopi
 1744|Efek tiap cangkir kopi
 1745|Traktir kopi
-1746|Lagi bokek? Santai. Ceritain Belero ke teman yang juga suka live, itu sudah senilai secangkir kopi.
-1747|Artinya: aku minta, Claude yang ngoding, lalu aku bilang kerjanya berat.
-1748|Aku minta sesuatu ke Claude.
-1749|Aku bikin agen untuk minta ke Claude.
-1750|Aku bikin agen lagi untuk mengawasi yang pertama.
+1746|Lagi nggak ada uang? Santai, beneran. Pakai Belero dan ceritakan ke seseorang saja sudah setara dengan mentraktirku kopi. Aku juga nggak perlu cuci cangkir.
+1747|Aku yang kasih ide, Claude yang ngoding, lalu kami berdua pura-pura semuanya gampang.
+1748|Aku memperbaiki satu bug. Kalau beruntung, tanpa bikin bug baru.
+1749|Aku memperbaiki bug yang muncul gara-gara kopi pertama.
+1750|Aku geser satu tombol dua piksel, lalu kusebut versi baru.
 1751|1 ember
-1752|Aku baca kodenya. Bercanda: aku minta Claude baca lalu cerita.
+1752|Aku janji, cuma satu sentuhan terakhir, habis itu tidur. Jam tiga pagi, aku janji lagi.
 1753|Semuanya kembali ke tempat semula.
 1754|Kualitas dan kunci
 1755|Lihat semua dan pilih
@@ -1843,3 +1843,8 @@
 1843|Game dengan chat
 1844|Ngobrol santai
 1845|Adeganmu sudah siap. Ubah sesukamu.
+1846|Jeda siaran bertambah. Gambar di layar penonton membeku hingga durasi jeda yang baru tercapai.
+1847|Jeda siaran berkurang. Penonton melewatkan sebagian siaran langsung.
+1848|Jeda siaran diubah. Siaran langsung tetap berjalan.
+1849|Jeda bisa diubah saat siaran langsung berlangsung. Saat jeda ditambah, gambar membeku hingga durasi jeda yang baru tercapai.
+1850|Siaran akan berakhir setelah sisa konten yang tertunda selesai dikirim. Untuk mengakhirinya sekarang, klik Akhiri lagi.

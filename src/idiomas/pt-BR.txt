@@ -1735,21 +1735,21 @@
 1735|Não achei nada com essas palavras
 1736|Tente uma palavra só, como “som” ou “clipe”. Se a dúvida continuar, mande para a gente.
 1737|Este app é movido a café
-1738|Oi! Eu sou Web Designer Sênior & UX/UI. Nas horas vagas, Game Dev de Claude.
-1739|Eu faço live de jogos e queria cortar meus clipes rápido, na horizontal e na vertical. Foi daí que nasceu o Belero Stream: ele é para gente que nem eu.
-1740|Ele é grátis, sem anúncio e sem pegadinha. Se ele já salvou a sua live, me paga um café?
+1738|Oi! Aqui é Marlon Dias. Meu trabalho é desenhar telas. Minha folga é fazer live de jogos.
+1739|O Belero nasceu porque eu queria cortar um clipe rápido, na horizontal e na vertical. Era só um botão. Agora tem até fumacinha saindo da xícara.
+1740|Ele é grátis, sem anúncio e sem pegadinha. Se já te ajudou numa live, um café me deixa feliz. E de olho aberto.
 1741|1 café
 1742|2 cafés
 1743|3 cafés
 1744|O que cada café faz
 1745|Pagar um café
-1746|Sem grana? Sem crise. Contar do Belero para outra pessoa que faz live já vale um café.
-1747|Traduzindo: eu peço, o Claude programa e eu falo que deu trabalho.
-1748|Peço uma coisa para o Claude.
-1749|Crio um agente para pedir a coisa para o Claude.
-1750|Crio outro agente para vigiar o primeiro.
+1746|Sem grana? Tranquilo, de verdade. Usar o Belero e contar para alguém já vale um café. E eu nem preciso lavar a xícara.
+1747|Eu dou a ideia, o Claude programa e nós dois fingimos que foi fácil.
+1748|Conserto um bug. Com sorte, sem criar outro.
+1749|Conserto o bug que o primeiro café criou.
+1750|Mexo um botão dois pixels para o lado e chamo de versão nova.
 1751|1 balde
-1752|Leio o código. Mentira: peço para o Claude ler e me contar.
+1752|Prometo que é só mais um ajuste e vou dormir. Às três da manhã, prometo de novo.
 1753|Tudo voltou para o lugar.
 1754|Qualidade e chaves
 1755|Ver tudo e escolher
@@ -1843,3 +1843,8 @@
 1843|Jogo com chat
 1844|Conversa
 1845|Cena pronta. Mude o que quiser nela.
+1846|O atraso está aumentando. Quem assiste vê a imagem parada até ele completar.
+1847|O atraso está diminuindo. Quem assiste pula um pedaço da live.
+1848|Atraso mudado. A live continuou no ar.
+1849|Dá para mudar com a live no ar. Ao aumentar, a imagem fica parada até completar.
+1850|Encerrando quando o atraso terminar de sair. Para encerrar já, clique em encerrar de novo.

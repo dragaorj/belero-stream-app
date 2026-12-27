@@ -1735,21 +1735,21 @@
 1735|Ezekre a szavakra nincs találat
 1736|Próbálj egyetlen szót keresni, például „hang” vagy „klip”. Ha még mindig van kérdésed, írj nekünk.
 1737|Ez az app kávéval működik
-1738|Szia! Szenior webdesigner vagyok, UX/UI-tervezéssel is foglalkozom. Szabadidőmben játékfejlesztő, hála Claude-nak.
-1739|Játékokat streamelek, és szerettem volna gyorsan klipeket vágni fekvő és álló formátumban is. Így született a Belero Stream, olyanoknak, mint én.
-1740|Ingyenes, nincs benne reklám, és semmi trükk. Megmentette már az adásodat? Meghívsz egy kávéra?
+1738|Szia! Marlon Dias vagyok. A munkám az, hogy alkalmazások képernyőit tervezem. Szabadidőmben játékokat streamelek.
+1739|A Belero azért született, mert gyorsan ki akartam vágni egy klipet, fekvő és álló formátumban is. Eleinte csak egy gomb volt az egész. Most már még a kávé is gőzölög a csészében.
+1740|A Belero ingyenes, reklámok és apró betűs trükkök nélkül. Ha már segített neked egy stream során, egy kávéval örömet szerzel nekem. És a szemem is nyitva marad.
 1741|1 kávé
 1742|2 kávé
 1743|3 kávé
 1744|Mire elég egy-egy kávé?
 1745|Meghívlak egy kávéra
-1746|Nincs rá keret? Semmi gond. Mesélj a Beleróról valakinek, aki szintén streamel. Ez már felér egy kávéval.
-1747|Lefordítva: én kérek, Claude programoz, én meg azt mondom, kemény munka volt.
-1748|Kérek valamit Claude-tól.
-1749|Készítek egy ügynököt, hogy kérje meg Claude-ot.
-1750|Készítek még egy ügynököt, hogy figyelje az elsőt.
+1746|Most nincs rá keret? Tényleg semmi gond. Már az is felér egy kávéval, ha használod a Belerót, és mesélsz róla valakinek. És még a csészét sem kell elmosogatnom.
+1747|Én hozom az ötletet, Claude programoz, és mindketten úgy teszünk, mintha gyerekjáték lett volna.
+1748|Kijavítok egy hibát. Kis szerencsével anélkül, hogy csinálnék egy másikat.
+1749|Kijavítom azt a hibát, amit az első kávé okozott.
+1750|Arrébb tolok egy gombot két pixellel, és elnevezem új verziónak.
 1751|1 vödör
-1752|Elolvasom a kódot. Dehogy: megkérem Claude-ot, hogy olvassa el és mesélje el.
+1752|Megígérem, hogy már csak egy apróságot igazítok meg, aztán megyek aludni. Hajnali háromkor újra megígérem.
 1753|Minden visszakerült a helyére.
 1754|Minőség és kulcsok
 1755|Összes megtekintése és választás
@@ -1843,3 +1843,8 @@
 1843|Játék csevegéssel
 1844|Beszélgetés
 1845|Kész a jeleneted. Változtass rajta, amit csak szeretnél.
+1846|A késleltetés nő. A nézőknél a kép kimerevedik, amíg a késleltetés el nem éri a beállított értéket.
+1847|A késleltetés csökken. A nézőknél kimarad az élő közvetítés egy része.
+1848|A késleltetés megváltozott. Az élő közvetítés folytatódott.
+1849|A késleltetés élő közvetítés közben is módosítható. Növeléskor a kép kimerevedik, amíg a késleltetés el nem éri a beállított értéket.
+1850|A közvetítés a késleltetett tartalom elküldése után véget ér. Az azonnali befejezéshez kattints újra a Befejezés gombra.

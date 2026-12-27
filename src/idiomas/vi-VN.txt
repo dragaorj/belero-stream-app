@@ -1735,21 +1735,21 @@
 1735|Mình không tìm thấy gì với những từ này
 1736|Thử một từ thôi, như “tiếng” hoặc “clip”. Nếu vẫn còn thắc mắc, cứ gửi câu hỏi cho tụi mình nhé.
 1737|Ứng dụng này chạy bằng cà phê
-1738|Chào bạn! Mình là nhà thiết kế web cấp cao kiêm thiết kế UX/UI. Lúc rảnh thì làm game dev nhờ Claude.
-1739|Mình hay live game và muốn cắt clip thật nhanh, cả ngang lẫn dọc. Thế là Belero Stream ra đời, dành cho những người giống mình.
-1740|Miễn phí, không quảng cáo, không chiêu trò. Nếu Belero từng cứu buổi live của bạn, mời mình ly cà phê nhé?
+1738|Chào bạn! Mình là Marlon Dias. Công việc của mình là thiết kế giao diện ứng dụng. Lúc rảnh, mình livestream chơi game.
+1739|Belero ra đời vì mình muốn cắt nhanh một đoạn clip theo cả chiều ngang lẫn chiều dọc. Ban đầu chỉ có một nút thôi. Giờ thì đến tách cà phê cũng có cả làn hơi nghi ngút.
+1740|Belero miễn phí, không quảng cáo, không chiêu trò. Nếu Belero từng giúp bạn trong một buổi livestream, một tách cà phê sẽ khiến mình vui lắm. Mà còn giúp mình tỉnh cả ngủ nữa.
 1741|1 ly cà phê
 1742|2 ly cà phê
 1743|3 ly cà phê
 1744|Mỗi ly cà phê làm được gì
 1745|Mời ly cà phê
-1746|Đang kẹt tiền? Không sao hết. Kể cho một người khác cũng hay live về Belero là đã đáng một ly cà phê rồi.
-1747|Dịch ra là: mình nhờ, Claude viết code, rồi mình bảo là vất vả lắm.
-1748|Mình nhờ Claude một việc.
-1749|Mình tạo một agent để nhờ Claude.
-1750|Mình tạo thêm một agent để canh agent đầu tiên.
+1746|Đang kẹt tiền à? Thật sự không sao đâu. Chỉ cần bạn dùng Belero và giới thiệu cho ai đó là coi như đã mời mình một tách cà phê rồi. Mình còn chẳng phải rửa tách nữa.
+1747|Mình nghĩ ra ý tưởng, Claude viết code, rồi cả hai cùng giả vờ như chuyện đó dễ ợt.
+1748|Mình sửa một lỗi. Nếu may mắn thì không tạo thêm lỗi mới.
+1749|Mình sửa cái lỗi do tách cà phê đầu tiên gây ra.
+1750|Mình dịch một cái nút sang bên cạnh hai pixel rồi gọi đó là phiên bản mới.
 1751|1 xô
-1752|Mình đọc code. Đùa thôi: mình nhờ Claude đọc rồi kể lại.
+1752|Mình hứa chỉ chỉnh thêm một chút nữa thôi rồi đi ngủ. Ba giờ sáng, mình lại hứa lần nữa.
 1753|Mọi thứ đã về đúng chỗ.
 1754|Chất lượng và khóa
 1755|Xem tất cả và chọn
@@ -1843,3 +1843,8 @@
 1843|Chơi game có khung chat
 1844|Trò chuyện
 1845|Cảnh đã sẵn sàng. Bạn cứ chỉnh sửa tùy thích.
+1846|Độ trễ đang tăng. Hình ảnh trên màn hình của người xem sẽ đứng yên cho đến khi đạt độ trễ đã đặt.
+1847|Độ trễ đang giảm. Người xem sẽ bỏ qua một phần của buổi phát trực tiếp.
+1848|Đã thay đổi độ trễ. Buổi phát trực tiếp vẫn tiếp tục mà không bị gián đoạn.
+1849|Bạn có thể thay đổi độ trễ khi đang phát trực tiếp. Khi tăng độ trễ, hình ảnh sẽ đứng yên cho đến khi đạt độ trễ đã đặt.
+1850|Buổi phát trực tiếp sẽ kết thúc sau khi gửi hết nội dung bị trễ. Để kết thúc ngay, hãy nhấp vào Kết thúc lần nữa.

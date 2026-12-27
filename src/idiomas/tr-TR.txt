@@ -1735,21 +1735,21 @@
 1735|Bu kelimelerle bir şey bulamadım
 1736|“Ses” veya “klip” gibi tek bir kelime dene. Hâlâ aklına takılan bir şey varsa bize yaz.
 1737|Bu uygulama kahveyle çalışıyor
-1738|Selam! Kıdemli web tasarımcısıyım, UX/UI da yapıyorum. Boş zamanlarımda da Claude sağ olsun, oyun geliştiricisiyim.
-1739|Oyun yayını yapıyorum ve kliplerimi hem yatay hem dikey olarak hızlıca kesmek istiyordum. Belero Stream böyle doğdu. Benim gibiler için.
-1740|Ücretsiz, reklamsız, sürprizsiz. Yayınını kurtardıysa bana bir kahve ısmarlar mısın?
+1738|Selam! Ben Marlon Dias. İşim uygulama ekranları tasarlamak. Boş zamanlarımda da oyun yayını yapıyorum.
+1739|Belero, hem yatay hem de dikey formatta hızlıca klip kesmek istememle ortaya çıktı. Başta sadece bir düğmeydi. Şimdi fincandan hafif hafif buhar bile çıkıyor.
+1740|Belero ücretsiz. Reklam yok, işin içinde bir bit yeniği de yok. Bir yayında işine yaradıysa bir kahve beni mutlu eder. Gözlerimi de açık tutar.
 1741|1 kahve
 1742|2 kahve
 1743|3 kahve
 1744|Her kahve ne işe yarıyor?
 1745|Kahve ısmarla
-1746|Para mı yok? Hiç sorun değil. Yayın yapan birine Belero’dan bahsetmen de bir kahveye bedel.
-1747|Yani: ben isterim, Claude kodlar, ben de çok uğraştım derim.
-1748|Claude'dan bir şey isterim.
-1749|Claude'dan istesin diye bir ajan yaparım.
-1750|İlkini gözetlesin diye bir ajan daha yaparım.
+1746|Bütçen mi sıkışık? Gerçekten hiç sorun değil. Belero’yu kullanıp birine anlatman bile bana bir kahve ısmarlamış kadar değerli. Üstelik fincanı yıkamam da gerekmiyor.
+1747|Fikir benden, kod Claude’dan. Sonra da ikimiz birden çok kolaymış gibi davranıyoruz.
+1748|Bir hatayı düzeltiyorum. Şansım yaver giderse yeni bir hata çıkarmadan.
+1749|İlk kahvenin yol açtığı hatayı düzeltiyorum.
+1750|Bir düğmeyi iki piksel yana kaydırıp adına yeni sürüm diyorum.
 1751|1 kova
-1752|Kodu okurum. Şaka: Claude'a okutup anlattırırım.
+1752|Son bir ayar yapıp yatacağıma söz veriyorum. Gece üçte bir daha söz veriyorum.
 1753|Her şey yerine döndü.
 1754|Kalite ve anahtarlar
 1755|Tümünü gör ve seç
@@ -1843,3 +1843,8 @@
 1843|Sohbetli oyun
 1844|Sohbet
 1845|Sahnen hazır. İstediğin her şeyi değiştirebilirsin.
+1846|Yayın gecikmesi artırılıyor. Ayarlanan gecikme süresine ulaşılana kadar izleyicilerin ekranındaki görüntü donar.
+1847|Yayın gecikmesi azaltılıyor. İzleyiciler canlı yayının bir bölümünü atlar.
+1848|Yayın gecikmesi değiştirildi. Canlı yayın kesintisiz devam etti.
+1849|Gecikmeyi canlı yayın sırasında değiştirebilirsin. Gecikmeyi artırdığında ayarlanan süreye ulaşılana kadar görüntü donar.
+1850|Gecikmeli içeriğin kalanı gönderildiğinde yayın sona erecek. Hemen sonlandırmak için Sonlandır'a tekrar tıklayın.
