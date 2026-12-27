@@ -1848,3 +1848,4 @@
 1848|Stream delay changed. The stream stayed live.
 1849|You can change the delay while live. When you increase it, the image freezes until the new delay is reached.
 1850|The stream will end once the remaining delayed content is sent. To end it now, click End again.
+1851|Developed by Marlon Dias

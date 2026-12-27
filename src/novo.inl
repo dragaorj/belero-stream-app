@@ -1299,6 +1299,30 @@ static void NvLiveButton(RectF r)
 	Ring(L"live", r, r.Height / 2);
 	Add(L"live", r, [r] { NvLiveGo(r); });
 }
+// Quem fez, embaixo dos botões da janela. O clique leva para o X.
+static const wchar_t *DEV = L"Desenvolvido por Marlon Dias";
+static void DevX() { if (!testing) ShellExecuteW(wnd, L"open", L"https://x.com/eudragaorj", nullptr, nullptr, SW_SHOWNORMAL); }
+static float NvDev(bool thin)
+{
+	static const wchar_t *who = L"Marlon Dias"; // só o nome é o link
+	std::wstring pre = Tr(DEV);
+	pre = pre.substr(0, pre.find(who));
+	while (!pre.empty() && pre.back() == L' ') pre.pop_back();
+	const bool raw = rawText;
+	rawText = true;
+	const float m = CW < 1200 ? 12.f : 16.f, one = TextW(pre, 12, REG) + 4 + TextW(who, 12, SEMI), z = thin ? min(12.f, 12 * 146 / max(1.f, one)) : 12.f, k = z / 12;
+	const float nw = TextW(who, 12, SEMI) * k + 2, pw = TextW(pre, 12, REG) * k + 2, R = CW - m;
+	const RectF n(R - nw, 42, nw, 18), b(n.X - 3, 40, nw + 8, 22), t(n.X - 2 - pw, 42, pw, 18);
+	const float hot = Anim(L"nvdev~on", hoverId == L"nvdev" ? 1.f : 0.f, 160);
+	Txt(pre, t, z, REG, M().soft, 2);
+	Txt(who, n, z, SEMI, M().text, 2);
+	rawText = raw;
+	if (hot > .01f) Fill(RectF(R - (nw - 2) * hot, n.GetBottom() - 1, (nw - 2) * hot, 1), 0, M().text);
+	hovNow.push_back(L"nvdev"); // o sublinhado já é o destaque: fica sem contorno
+	Ring(L"nvdev", b, 6);
+	Add(L"nvdev", b, DevX);
+	return t.X - 6;
+}
 static void NvTop(bool thin)
 {
 	Dye dye(L"barra");
@@ -1314,7 +1338,7 @@ static void NvTop(bool thin)
 	float x = m + 8;
 	logoAt = RectF(x, 24, 28.6f, 26);
 	x += DrawLogo(x, 24, 26) + 10;
-	const float right = CW - 146;
+	const float right = min(CW - 146.f, NvDev(thin) + (thin ? 6.f : -2.f));
 	const float tools = thin ? 2 * 46.f : 0.f; // fora do celular, os botões da live ficam na barra
 	const bool brand = thin ? CW > 420 : CW >= 900;
 	if (brand) { const float bw = BrandWave(x, 19, 36, 21, BrandInk()); brandR = RectF(x - 2, 10, bw + 8, 50); x += bw + 14; } else brandR = RectF();

@@ -9595,6 +9595,7 @@ static void TipNow()
 	else if (at == L"livre") t = L"Modo livre: arraste qualquer bloco e puxe pelas beiradas.";
 	else if (at == L"livretr") t = cfg.freeLock ? L"Destrancar" : L"Trancar no lugar";
 	else if (at == L"marca") t = L"Abrir o site do Belero Stream";
+	else if (at == L"nvdev") t = L"x.com/eudragaorj";
 	else if (at == L"desfaz") t = L"Desfazer (Ctrl+Z)";
 	else if (at == L"dobrat") t = (cfg.fold & 7) == 7 ? L"Abrir os painéis" : L"Recolher os painéis";
 	else if (at == L"cantop" && dragId.empty()) t = L"Puxe para mudar o tamanho da prévia. Botão direito volta ao automático.";

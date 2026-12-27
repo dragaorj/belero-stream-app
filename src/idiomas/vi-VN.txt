@@ -1848,3 +1848,4 @@
 1848|Đã thay đổi độ trễ. Buổi phát trực tiếp vẫn tiếp tục mà không bị gián đoạn.
 1849|Bạn có thể thay đổi độ trễ khi đang phát trực tiếp. Khi tăng độ trễ, hình ảnh sẽ đứng yên cho đến khi đạt độ trễ đã đặt.
 1850|Buổi phát trực tiếp sẽ kết thúc sau khi gửi hết nội dung bị trễ. Để kết thúc ngay, hãy nhấp vào Kết thúc lần nữa.
+1851|Phát triển bởi Marlon Dias

@@ -1848,3 +1848,4 @@
 1848|Verzögerung geändert. Der Livestream lief weiter.
 1849|Die Verzögerung lässt sich während des Livestreams ändern. Beim Erhöhen bleibt das Bild stehen, bis die eingestellte Verzögerung erreicht ist.
 1850|Der Stream endet, sobald die restlichen verzögerten Inhalte gesendet wurden. Um ihn sofort zu beenden, klicke erneut auf „Beenden“.
+1851|Entwickelt von Marlon Dias

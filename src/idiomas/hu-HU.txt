@@ -1848,3 +1848,4 @@
 1848|A késleltetés megváltozott. Az élő közvetítés folytatódott.
 1849|A késleltetés élő közvetítés közben is módosítható. Növeléskor a kép kimerevedik, amíg a késleltetés el nem éri a beállított értéket.
 1850|A közvetítés a késleltetett tartalom elküldése után véget ér. Az azonnali befejezéshez kattints újra a Befejezés gombra.
+1851|Fejlesztő: Marlon Dias

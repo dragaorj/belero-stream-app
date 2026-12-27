@@ -1848,3 +1848,4 @@
 1848|Yayın gecikmesi değiştirildi. Canlı yayın kesintisiz devam etti.
 1849|Gecikmeyi canlı yayın sırasında değiştirebilirsin. Gecikmeyi artırdığında ayarlanan süreye ulaşılana kadar görüntü donar.
 1850|Gecikmeli içeriğin kalanı gönderildiğinde yayın sona erecek. Hemen sonlandırmak için Sonlandır'a tekrar tıklayın.
+1851|Geliştiren: Marlon Dias

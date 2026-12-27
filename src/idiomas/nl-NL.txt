@@ -1848,3 +1848,4 @@
 1848|Vertraging gewijzigd. De livestream ging gewoon door.
 1849|Je kunt de vertraging tijdens de livestream wijzigen. Als je de vertraging vergroot, staat het beeld stil totdat de ingestelde vertraging is bereikt.
 1850|De stream stopt zodra de resterende vertraagde inhoud is verzonden. Klik nogmaals op Beëindigen om de stream nu te stoppen.
+1851|Ontwikkeld door Marlon Dias

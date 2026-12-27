@@ -1848,3 +1848,4 @@
 1848|Jeda siaran diubah. Siaran langsung tetap berjalan.
 1849|Jeda bisa diubah saat siaran langsung berlangsung. Saat jeda ditambah, gambar membeku hingga durasi jeda yang baru tercapai.
 1850|Siaran akan berakhir setelah sisa konten yang tertunda selesai dikirim. Untuk mengakhirinya sekarang, klik Akhiri lagi.
+1851|Dikembangkan oleh Marlon Dias

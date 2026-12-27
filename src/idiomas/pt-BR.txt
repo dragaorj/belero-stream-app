@@ -1848,3 +1848,4 @@
 1848|Atraso mudado. A live continuou no ar.
 1849|Dá para mudar com a live no ar. Ao aumentar, a imagem fica parada até completar.
 1850|Encerrando quando o atraso terminar de sair. Para encerrar já, clique em encerrar de novo.
+1851|Desenvolvido por Marlon Dias

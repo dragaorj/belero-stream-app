@@ -1848,3 +1848,4 @@
 1848|Délai modifié. Le direct s’est poursuivi sans interruption.
 1849|Vous pouvez modifier le délai pendant le direct. Si vous l’augmentez, l’image reste figée jusqu’à ce que le délai défini soit atteint.
 1850|Le direct prendra fin une fois le contenu en différé entièrement envoyé. Pour y mettre fin maintenant, cliquez à nouveau sur Terminer.
+1851|Développé par Marlon Dias
