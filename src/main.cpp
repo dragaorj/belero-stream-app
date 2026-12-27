@@ -1,5 +1,6 @@
 #include <thread>
 #include <atomic>
+#include <mutex>
 #include <array>
 #include <set>
 // Belero Stream: janela, menus e desenho. As cores e medidas vêm do sistema de design no Figma.
@@ -11402,6 +11403,14 @@ static void StudioMenu(void *m)
 #include "leve.inl"
 #include "ajuda.inl"
 #include "arte.inl"
+static bool oneOn;
+struct OneMap { float s, mx, my; int k; };
+static float ballBox[4] = {0, 0, 1, .5625f}; // webcam e o que está com ela, em larguras da webcam
+static std::vector<unsigned char> ballLast; // o último quadro da webcam flutuante
+static int ballLw, ballLh;
+static RECT OneArea();
+static OneMap OneScale();
+static int BallH(int w);
 #include "novo.inl"
 static void FolSync();
 static void DashGot(int view, int fol) { dashTw = view; if (fol >= 0) dashFol = fol; FolSync(); Redraw(); }
@@ -11415,7 +11424,6 @@ static std::wstring barHot;
 static const wchar_t *VOZ_ON[] = {L"mic ligado", L"pc ligado"}, *VOZ_OFF[] = {L"mic mudo", L"pc mudo"};
 static RectF sndSpot[2];
 static float sndNow[2]; // de 0 a 1, já amaciado
-static bool oneOn;
 static double oneAt;
 static HMONITOR homeMon; // o monitor em que o app estava por último, antes de minimizar
 static RECT OneArea()
@@ -11461,7 +11469,6 @@ static void PaintOver(HWND h, std::function<void(float, float)> fn)
 }
 // A webcam flutuante e a da live são a mesma coisa em dois lugares: mexer em uma mexe na outra.
 // Conta feita sobre a tela do monitor, do mesmo jeito que ela aparece na live.
-struct OneMap { float s, mx, my; int k; };
 static OneMap OneScale()
 {
 	RECT a = OneArea();
@@ -11474,7 +11481,6 @@ static OneMap OneScale()
 }
 static float CamForm() { float x, y, w, h; CamRect(OneScale().k, x, y, w, h); return w / h; } // com o corte
 static int BallH(int w) { return max(1, (int)(w / CamForm() + .5f)); }
-static float ballBox[4] = {0, 0, 1, .5625f}; // webcam e o que está com ela, em larguras da webcam
 static RECT BallRect()
 {
 	const float w = (float)cfg.oneW;
@@ -11506,8 +11512,6 @@ static void LiveToOne()
 	cfg.oneY += max<int>(0, a.top - r.top) - max<int>(0, r.bottom - max(a.bottom, a.top + r.bottom - r.top));
 }
 // Chegou um quadro da câmera: troca imagem, lugar e tamanho de uma vez, com a borda lisa.
-static std::vector<unsigned char> ballLast;
-static int ballLw, ballLh;
 static bool ballSizing; // a mão está mudando o tamanho
 static void BallDraw();
 // Durante o ajuste a câmera continua sendo lida no mesmo tamanho; trocar a cada movimento travava.
@@ -11520,7 +11524,9 @@ static void BallAsk()
 }
 static void BallPaint()
 {
-	if (BallGet(ballLast, ballLw, ballLh)) BallDraw();
+	if (!BallGet(ballLast, ballLw, ballLh)) return;
+	BallDraw();
+	NvBallTick();
 }
 // Estica uma imagem de 32 bits misturando os quatro vizinhos; bem mais rápido que o GDI+.
 static void Stretch(const BYTE *src, int sw, int sh, BYTE *dst, int w, int h)

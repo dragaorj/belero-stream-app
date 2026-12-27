@@ -1672,45 +1672,193 @@ static void NvPanels(float x, float &y, float w)
 }
 
 // ---------- um monitor ----------
+// O desenho do monitor usa o papel de parede e a webcam da pessoa. Nada é guardado nem sai do PC.
+static std::mutex nvWallMx;
+static std::shared_ptr<Bitmap> nvWall; // pequeno, já no formato do monitor; com nvWallMx
+static bool nvWallNew; // com nvWallMx
+static std::atomic<bool> nvWallBusy{false};
+static RECT NvMon() // o monitor em que a barrinha vai ficar
+{
+	const RECT a = OneArea();
+	MONITORINFO mi{sizeof mi};
+	GetMonitorInfoW(MonitorFromRect(&a, MONITOR_DEFAULTTONEAREST), &mi);
+	return mi.rcMonitor;
+}
+// Lê a imagem do Windows em outra linha de execução: ela pode ser grande ou estar num disco lento.
+static void NvWallLoad()
+{
+	if (nvWallBusy.exchange(true)) return;
+	std::thread([m = NvMon()] {
+		const bool com = SUCCEEDED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED));
+		std::wstring file;
+		COLORREF bg = GetSysColor(COLOR_DESKTOP);
+		DESKTOP_WALLPAPER_POSITION how = DWPOS_FILL;
+		IDesktopWallpaper *d = nullptr;
+		if (com && SUCCEEDED(CoCreateInstance(CLSID_DesktopWallpaper, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&d)))) {
+			UINT n = 0;
+			d->GetMonitorDevicePathCount(&n);
+			for (UINT i = 0; i < n && file.empty(); i++) {
+				LPWSTR id = nullptr, p = nullptr;
+				RECT r{};
+				if (FAILED(d->GetMonitorDevicePathAt(i, &id))) continue;
+				if (d->GetMonitorRECT(id, &r) == S_OK && EqualRect(&r, &m) && SUCCEEDED(d->GetWallpaper(id, &p)) && p) file = p;
+				CoTaskMemFree(p);
+				CoTaskMemFree(id);
+			}
+			d->GetPosition(&how);
+			d->GetBackgroundColor(&bg);
+			d->Release();
+		}
+		wchar_t p[MAX_PATH] = L"";
+		if (file.empty()) { SystemParametersInfoW(SPI_GETDESKWALLPAPER, MAX_PATH, p, 0); file = p; }
+		std::unique_ptr<Bitmap> b;
+		if (!file.empty()) {
+			b.reset(Bitmap::FromFile(file.c_str()));
+			if (!b || b->GetLastStatus() != Ok || !b->GetWidth()) { // formato que o app não abre, ou disco desligado: a cópia que o Windows guarda
+				GetEnvironmentVariableW(L"APPDATA", p, MAX_PATH);
+				b.reset(Bitmap::FromFile((std::wstring(p) + L"\\Microsoft\\Windows\\Themes\\TranscodedWallpaper").c_str()));
+				if (b && (b->GetLastStatus() != Ok || !b->GetWidth())) b.reset();
+			}
+		}
+		const float asp = (m.right - m.left) / (float)max(1L, m.bottom - m.top);
+		const int w = asp >= 1 ? 1280 : max(2, (int)(1280 * asp)), h = max(2, (int)(w / asp));
+		auto out = std::make_shared<Bitmap>(w, h, PixelFormat32bppRGB);
+		{
+			Graphics g(out.get());
+			g.Clear(Color(GetRValue(bg), GetGValue(bg), GetBValue(bg)));
+			if (b) {
+				g.SetInterpolationMode(InterpolationModeHighQualityBicubic);
+				g.SetPixelOffsetMode(PixelOffsetModeHalf);
+				const float iw = (float)b->GetWidth(), ih = (float)b->GetHeight(), z = how == DWPOS_FIT ? min(w / iw, h / ih) : max(w / iw, h / ih);
+				g.DrawImage(b.get(), RectF((w - iw * z) / 2, (h - ih * z) / 2, iw * z, ih * z));
+			}
+		}
+		b.reset();
+		if (com) CoUninitialize();
+		{ std::lock_guard<std::mutex> g(nvWallMx); nvWall = out; nvWallNew = true; }
+		nvWallBusy = false;
+		Redraw();
+	}).detach();
+}
+// O papel de parede no tamanho exato em que aparece: esticar a cada quadro da webcam pesaria.
+static bool NvWallDraw(RectF r, float rad)
+{
+	static std::shared_ptr<Bitmap> fit;
+	std::shared_ptr<Bitmap> b;
+	bool fresh;
+	{ std::lock_guard<std::mutex> g(nvWallMx); b = nvWall; fresh = nvWallNew; nvWallNew = false; }
+	if (!b) return false;
+	const int w = max(2, (int)ceilf(r.Width * K)), h = max(2, (int)ceilf(r.Height * K));
+	if (fresh || !fit || (int)fit->GetWidth() != w || (int)fit->GetHeight() != h) {
+		fit = std::make_shared<Bitmap>(w, h, PixelFormat32bppRGB);
+		Graphics g(fit.get());
+		g.SetInterpolationMode(InterpolationModeHighQualityBilinear);
+		g.SetPixelOffsetMode(PixelOffsetModeHalf);
+		g.DrawImage(b.get(), RectF(-1, -1, w + 2.f, h + 2.f));
+	}
+	NvPhoto(fit.get(), r, rad);
+	return true;
+}
+// A webcam no desenho é a mesma da tela: mesmo formato, mesma moldura, ao vivo. Só com ela já ligada no app.
+static bool nvBall; // o desenho está pedindo quadros
+static bool nvBallSeen; // ele apareceu neste quadro da janela
+static RECT nvBallR;
+static void NvBallStop()
+{
+	if (!nvBall) return;
+	nvBall = false;
+	if (!oneOn) { BallSet(false, 0, 0); ballLast.clear(); }
+}
+static void NvBallTick() // chegou um quadro da câmera e o modo um monitor está desligado
+{
+	if (!nvBall) return;
+	if (IsIconic(wnd) || !IsWindowVisible(wnd)) { NvBallStop(); return; } // volta no próximo desenho
+	static double at;
+	if (Now() - at < (cfg.ultra ? 200 : GetForegroundWindow() == wnd ? 30 : 95)) return;
+	at = Now();
+	InvalidateRect(wnd, &nvBallR, FALSE);
+}
+static void NvBallDraw(RectF t)
+{
+	const int w = max(2, Px(t.Width)), h = max(2, Px(t.Height));
+	PointF p[2] = {{t.X, t.Y}, {t.GetRight(), t.GetBottom()}};
+	Matrix m;
+	G->GetTransform(&m);
+	m.TransformPoints(p, 2);
+	nvBallR = {(LONG)floorf(p[0].X) - 2, (LONG)floorf(p[0].Y) - 2, (LONG)ceilf(p[1].X) + 2, (LONG)ceilf(p[1].Y) + 2};
+	nvBall = true;
+	if (!oneOn) BallSet(true, w, h); // com a barrinha na tela, a webcam flutuante já pede os quadros
+	if (ballLast.empty() || ballLw < 2 || ballLh < 2) {
+		const float z = min(t.Width, t.Height);
+		const RectF c(t.X + (t.Width - z) / 2, t.Y + (t.Height - z) / 2, z, z);
+		Fill(c, z / 2, 0xE0101213);
+		Icon(L"\uE714", c, z * .3f, 0xFFFFFFFF);
+		return;
+	}
+	Bitmap b(ballLw, ballLh, ballLw * 4, PixelFormat32bppPARGB, ballLast.data());
+	G->DrawImage(&b, t);
+}
 static void NvDrawScreen(RectF r)
 {
 	Dye dye(L"pag");
 	Panel(r);
 	RectF q = r;
 	q.Inflate(-28, -28);
-	const float h = min(q.Height - 44, q.Width * 9 / 16), w = h * 16 / 9;
+	const RECT mon = NvMon();
+	const float mw = (float)max(1L, mon.right - mon.left), asp = min(2.4f, max(.5f, mw / max(1L, mon.bottom - mon.top)));
+	const float h = min(q.Height - 44, q.Width / asp), w = h * asp;
 	if (h < 60) return;
 	const RectF s(q.X + (q.Width - w) / 2, q.Y + (q.Height - 44 - h) / 2, w, h);
-	const float u = w / 900;
+	const float u = min(w / 900, h / 506);
+	static double seen = -1e9; // a pessoa pode ter trocado o papel de parede: confere cada vez que a página abre
+	if (Now() - seen > 1500) NvWallLoad();
+	seen = Now();
 	Fill(s, 18 * u + 4, DarkMode() ? 0xFF050606 : 0xFFD5D8DA);
 	RectF game = s;
 	game.Inflate(-10 * u, -10 * u);
-	{
+	if (!NvWallDraw(game, 12 * u + 2)) {
 		GraphicsPath p;
 		RoundPath(p, game, 12 * u + 2);
 		LinearGradientBrush b(RectF(game.X - 1, game.Y - 1, game.Width + 2, game.Height + 2), Color(0xFF1E3A4C), Color(0xFF3B2A57), LinearGradientModeForwardDiagonal);
 		G->FillPath(&b, &p);
-		Region was;
-		G->GetClip(&was);
-		G->SetClip(&p, CombineModeIntersect);
-		SolidBrush m1(Color(0xFF173042)), m2(Color(0xFF102330)), sun(Color(0xFFE9C46A));
-		G->FillEllipse(&sun, game.X + game.Width * .62f, game.Y + game.Height * .2f, 90 * u, 90 * u);
-		PointF a[] = {{game.X, game.GetBottom()}, {game.X, game.Y + game.Height * .62f}, {game.X + game.Width * .25f, game.Y + game.Height * .4f}, {game.X + game.Width * .52f, game.Y + game.Height * .72f}, {game.X + game.Width * .8f, game.Y + game.Height * .48f}, {game.GetRight(), game.Y + game.Height * .7f}, {game.GetRight(), game.GetBottom()}};
-		G->FillPolygon(&m1, a, 7);
-		PointF c[] = {{game.X, game.GetBottom()}, {game.X, game.Y + game.Height * .82f}, {game.X + game.Width * .4f, game.Y + game.Height * .7f}, {game.GetRight(), game.Y + game.Height * .88f}, {game.GetRight(), game.GetBottom()}};
-		G->FillPolygon(&m2, c, 5);
-		G->SetClip(&was);
 	}
 	// A barrinha vai para o lugar escolhido na hora.
 	const int d = cfg.oneBlock ? 4 : min(3, max(0, cfg.barDock));
 	const float L = 330 * u, T = 46 * u, m = 14 * u;
 	RectF b = d == 0 ? RectF(game.GetRight() - T - m, game.Y + (game.Height - L) / 2, T, L) : d == 1 ? RectF(game.X + (game.Width - L) / 2, game.Y + m, L, T) : d == 2 ? RectF(game.X + (game.Width - L) / 2, game.GetBottom() - T - m, L, T) : d == 3 ? RectF(game.X + m, game.GetBottom() - T - m, L, T) : RectF(game.GetRight() - 190 * u - m, game.GetBottom() - 120 * u - m, 190 * u, 120 * u);
 	b = RectF(Anim(L"nvum~x", b.X, 420), Anim(L"nvum~y", b.Y, 420), Anim(L"nvum~w", b.Width, 420), Anim(L"nvum~h", b.Height, 420));
-	if (cfg.oneMini) { const float v = 1; const RectF t(game.X + m, d == 1 ? game.Y + m : game.Y + m, 170 * u, 96 * u); Fill(t, 10 * u, Fade(0xFF0B0F10, v)); Stroke(t, 10 * u, 0x50FFFFFF, 1); Icon(L"\uE93E", t, 22 * u, 0xFFFFFFFF); }
-	if (cfg.oneCam) { const float z = 120 * u; const RectF t(game.X + m, game.GetBottom() - z - m - (d == 3 ? T + m : 0), z, z); Fill(t, z / 2, 0xFFF3F5F4); Icon(L"\uE77B", t, 46 * u, 0xFF111313); }
+	RectF face; // no lugar e no tamanho em que ela vai aparecer de verdade
+	if (cfg.oneCam) {
+		const float z = game.Width / mw;
+		const bool on = CamShown() && !paused;
+		if (on) BallAround(OneScale().k, ballBox);
+		const float bw = cfg.oneW * z, x0 = on ? ballBox[0] : 0, y0 = on ? ballBox[1] : 0, x1 = on ? ballBox[2] : 1, y1 = on ? ballBox[3] : BallH(1000) / 1000.f;
+		float cx = game.X + (cfg.oneX - mon.left) * z, cy = game.Y + (cfg.oneY - mon.top) * z;
+		if (cfg.oneX == -1 && cfg.oneY == -1) { cx = game.X + m; cy = game.GetBottom() - m - bw * y1; }
+		face = RectF(cx + bw * x0, cy + bw * y0, bw * (x1 - x0), bw * (y1 - y0));
+		face.X = max(game.X + 4, min(game.GetRight() - 4 - face.Width, face.X));
+		face.Y = max(game.Y + 4, min(game.GetBottom() - 4 - face.Height, face.Y));
+	}
+	const bool right = face.Width > 0 && face.X + face.Width / 2 > game.X + game.Width / 2;
+	if (cfg.oneMini) {
+		RectF t(game.X + m, game.Y + m, 170 * u, 96 * u);
+		if (face.Width > 0 && face.IntersectsWith(t)) t.X = game.GetRight() - m - t.Width - (d == 0 ? T + m : 0);
+		auto live = nvPics.find(SceneAir() * 2 + (cfg.view == 1));
+		if (live != nvPics.end()) NvPhoto(live->second.get(), t, 10 * u); else { Fill(t, 10 * u, 0xFF0B0F10); Icon(L"\uE93E", t, 22 * u, 0xFFFFFFFF); }
+		Stroke(t, 10 * u, 0x50FFFFFF, 1);
+	}
+	if (face.Width > 0) {
+		if (CamShown() && !paused) { nvBallSeen = true; NvBallDraw(face); }
+		else {
+			const float z = min(face.Width, face.Height);
+			const RectF c(face.X + (face.Width - z) / 2, face.Y + (face.Height - z) / 2, z, z);
+			Fill(c, z / 2, 0xE0101213);
+			Icon(L"\uE714", c, z * .3f, 0xFF8B918F);
+		}
+	}
 	if (const float v = Anim(L"nvum~chat", cfg.oneChat ? 1.f : 0.f, 320); v > .01f) { // o chat, do lado que a webcam deixa livre
 		const float cw = 168 * u, ch = 104 * u, side = Anim(L"nvum~lado", d == 0 ? T + 10 * u : 0, 420);
-		const RectF t(game.GetRight() - cw - m - side, game.GetBottom() - ch - m + (1 - v) * 14, cw, ch);
+		const RectF t(right ? game.X + m : game.GetRight() - cw - m - side, game.GetBottom() - ch - m - (right && d == 3 ? T + m : 0) + (1 - v) * 14, cw, ch);
 		Fill(t, 12 * u, Fade(0xF0101213, v));
 		static const float ln[] = {.62f, .8f, .5f};
 		for (int i = 0; i < 3; i++) { const float y = t.Y + (14 + i * 29) * u; Fill(RectF(t.X + 14 * u, y, t.Width * .24f, 6 * u), 3 * u, Fade(0xFF8B918F, v)); Fill(RectF(t.X + 14 * u, y + 11 * u, t.Width * ln[i], 7 * u), 3.5f * u, Fade(0xFFF3F5F4, v)); }
@@ -2127,6 +2275,7 @@ static void NvPaint()
 	navR = slotR[P_NAV] = useRect = prevR = nvPreR = nvTileView = nvSecView = RectF();
 	pageR = sideR = platArea = sndArea = RectF();
 	SlotClear();
+	nvBallSeen = false;
 	nvTiles = false;
 	headPad = 0;
 	platSide = platRoom = false;
@@ -2165,6 +2314,7 @@ static void NvPaint()
 		Fill(b, 19, A().bg);
 		Txt(s, b, 14.5f, SEMI, A().fg, 1);
 	}
+	if (!nvBallSeen) NvBallStop();
 	skin = nullptr;
 	GrabDraw();
 	NvPopDraw();
