@@ -1130,19 +1130,20 @@ static void Body(RectF r, float rad) // o fundo de um bloco: liso ou com as duas
 	b.SetWrapMode(WrapModeTileFlipXY);
 	G->FillPath(&b, &p);
 }
+static float panRad; // o canto do próximo painel, quando não é o de sempre: a barra é redonda como as bolinhas dela
 static void Panel(RectF r)
 {
 	if (hostOn || zoneOn) return; // o fundo do painel já foi desenhado
-	float q = cfg.tight ? 10.f : 22.f;
+	float q = panRad > 0 ? panRad : cfg.tight ? 10.f : 22.f;
 	if (!Glass()) { Body(r, q); if (cfg.contrast) Stroke(RectF(r.X + .5f, r.Y + .5f, r.Width - 1, r.Height - 1), q, M().border, 1); return; }
 	if (Skip(r)) return;
 	// Vidro: uma camada lisa e fina, e o que está atrás aparece embaçado através dela.
-	if (tiles) { Tile(0, r, 0, PanelGlass); return; }
+	if (tiles) { Tile(0, r, (int)(panRad * 10), PanelGlass); return; }
 	PanelGlass(r);
 }
 static void PanelGlass(RectF r)
 {
-	const float q = cfg.tight ? 10.f : 22.f;
+	const float q = panRad > 0 ? panRad : cfg.tight ? 10.f : 22.f;
 	Frost(r, q);
 	GraphicsPath p;
 	const float d = min(q, min(r.Width, r.Height) / 2) * 2;
@@ -9364,10 +9365,11 @@ static float TopTools(float left)
 	return x0;
 }
 static HWND tipW;
+static int NvTipSide(const std::wstring &at, RectF &bar); // -1: não é da barra; 0 esquerda, 1 direita, 2 em cima, 3 embaixo
 static bool tipOn;
 // A dica é uma janelinha por cima de tudo: a prévia e os campos também são janelas e tapavam o desenho.
 // Ela aparece embaixo do botão; sem espaço no app ou no monitor, sobe.
-static void TipDraw(const std::wstring &t, RectF at, float v)
+static void TipDraw(const std::wstring &t, RectF at, float v, int side = -1)
 {
 	static Dib d;
 	static std::wstring seen;
@@ -9388,6 +9390,11 @@ static void TipDraw(const std::wstring &t, RectF at, float v)
 	const int pw = Px(w), ph = Px(H);
 	int x = max((int)lim.left, min((int)lim.right - pw, (int)(q.left + q.right - pw) / 2)), y = q.bottom + Px(6);
 	if (y + ph > lim.bottom) y = q.top - Px(6) - ph;
+	if (side >= 0) { // saindo de trás da barra, no lado de dentro da janela
+		const int gap = Px(10 - 8 * (1 - min(1.f, v)));
+		if (side < 2) { x = side ? q.left - gap - pw : q.right + gap; y = max((int)lim.top, min((int)lim.bottom - ph, (int)(q.top + q.bottom - ph) / 2)); }
+		else y = side == 2 ? q.bottom + gap : q.top - gap - ph;
+	}
 	const std::wstring key = t + L"/" + std::to_wstring(x) + L"/" + std::to_wstring(y) + L"/" + std::to_wstring((int)(v * 100)) + (DarkMode() ? L"e" : L"c");
 	if (tipOn && key == seen) return;
 	seen = key;
@@ -9507,7 +9514,9 @@ static void TipNow()
 	static double since;
 	if (hoverId != whole) { whole = hoverId; since = Now(); }
 	const std::wstring at = Bare(whole);
-	const double wait = !at.compare(0, 2, L"aj") ? .05 : .25;
+	RectF barR;
+	const int side = NvTipSide(at, barR);
+	const double wait = side >= 0 ? .02 : !at.compare(0, 2, L"aj") ? .05 : .25; // na barra o nome é a legenda: vem na hora
 	std::wstring t;
 	if (at == L"dotmais" || at == L"ferram") t = L"Mais";
 	else if (at == L"painelmais") t = L"Adicionar painel";
@@ -9593,7 +9602,9 @@ static void TipNow()
 	if (Now() - since <= wait) { SetTimer(wnd, 3, (UINT)(wait * 1000) + 20, nullptr); return; }
 	if (v < .02f) return;
 	tipKept = true;
-	TipDraw(t, h->r, v);
+	if (side < 0) { TipDraw(t, h->r, v); return; }
+	const RectF c = h->r;
+	TipDraw(t, side < 2 ? RectF(barR.X, c.Y, barR.Width, c.Height) : RectF(c.X, barR.Y, c.Width, barR.Height), v, side);
 }
 // Painel da live (painel.inl)
 static void Dash(RectF a);

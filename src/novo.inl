@@ -972,25 +972,39 @@ static void NvItemGo(wchar_t k)
 	}
 	Redraw();
 }
-// Ícone em cima, nome embaixo. sel: a página em que a pessoa está; lit: ligado.
-static void NvCell(const std::wstring &id, RectF q, const wchar_t *icon, const wchar_t *name, float sel, bool lit, DWORD tint, bool face)
+// A barra é uma cápsula: as pontas têm o mesmo centro da primeira e da última bolinha, com a mesma folga em volta.
+static const float NB_D = 48, NB_PAD = 8, NB_T = NB_D + 2 * NB_PAD, NB_STEP = 56;
+static void NvPill(RectF r) { panRad = min(r.Width, r.Height) / 2; Panel(r); panRad = 0; }
+// Só o ícone, numa bolinha; o nome aparece ao passar o mouse. sel: a página em que a pessoa está; lit: ligado.
+static void NvCell(const std::wstring &id, RectF q, const wchar_t *icon, float sel, bool lit, DWORD tint, bool face)
 {
 	Shrink z(id, q);
-	const float ih = 30, all = ih + 17, y = q.Y + (q.Height - all) / 2, pw = min(54.f, q.Width - 10);
-	const RectF p(q.X + (q.Width - pw) / 2, y, pw, ih);
-	if (sel < .5f) Hover(id, p, ih / 2);
+	if (sel < .5f) Hover(id, q, NB_D / 2);
 	const DWORD ink = Mix(M().text, SelFg(), sel);
-	if (face) { const RectF c(p.X + (pw - 24) / 2, p.Y + 3, 24, 24); DotFace(c); }
-	else Icon(icon, p, 17.5f * Pop(id), tint && sel < .5f ? tint : ink);
+	if (face) { RectF c = q; c.Inflate(-9, -9); DotFace(c); }
+	else Icon(icon, q, 19 * Pop(id), tint && sel < .5f ? tint : ink);
 	const float on = Anim(id + L"~lig", lit ? 1.f : 0.f, 220);
-	if (on > .01f) { const float d = 7 * on; Fill(RectF(p.X + pw / 2 + 10, p.Y + 3, d, d), d / 2, A().bg | 0xFF000000); }
-	const float room = q.Width - 6, tw = TextW(name, 11.5f, SEMI), fs = tw > room ? max(9.f, 11.5f * room / tw) : 11.5f;
-	Txt(name, RectF(q.X + 3, y + ih, room, 17), fs, SEMI, Mix(M().soft, M().text, max(sel, on * .7f)), 1);
-	Ring(id, q, 14);
+	if (on > .01f) { const float d = 7 * on; Fill(RectF(q.GetRight() - 14 - d / 2, q.Y + 12 - d / 2, d, d), d / 2, A().bg | 0xFF000000); }
+	Ring(id, q, NB_D / 2);
 }
 static void NvRail(RectF r)
 {
 	const bool low = nvRailAt > 1;
+	NvLoad();
+	NvBarLoad();
+	struct E { std::wstring id; const wchar_t *icon; std::function<void()> fn; bool on; DWORD tint; };
+	std::vector<E> end;
+	if (verSt) end.push_back({L"novav", L"\uE896", [] { Go(PG_CONF); confTab = 0; confOff = 0; Redraw(); }, false, M().live});
+	if (page == PG_STUDIO && !fxOn && !nvOneTab && !NvPlain()) end.push_back({L"nvzera", L"\uE72C", NvReset, false, 0});
+	end.push_back({L"nvmais", L"\uE712", nullptr, nvPop == POP_MORE || nvPop == POP_BAR, 0});
+	// Quem não cabe vai para Mais: as bolinhas nunca encolhem, para as pontas continuarem encaixando.
+	const float full = (low ? r.Width : r.Height) - 2 * NB_PAD - NB_D;
+	const int fit = max(1, (int)(full / (NB_D + 2)) + 1 - (int)end.size());
+	nvShown = nvOrd.substr(0, fit);
+	const int n = (int)nvShown.size(), all = n + (int)end.size();
+	const float step = min(NB_STEP, full / max(1, all - 1));
+	const RectF row = r;
+	if (low) { const float w = 2 * NB_PAD + NB_D + (all - 1) * step; r = RectF(r.X + (r.Width - w) / 2, r.Y, w, r.Height); } // deitada, ela tem o tamanho do que tem dentro
 	const RectF to = r;
 	r = NvSlide(L"barrai", r);
 	nvRailR = r;
@@ -998,12 +1012,10 @@ static void NvRail(RectF r)
 	nvWay[L"barrai"] = nvRailAt == 3 ? PointF(0, 26) : nvRailAt == 2 ? PointF(0, -26) : PointF(nvRailAt ? 26.f : -26.f, 0);
 	NvIn in(L"barrai", r, nvWay[L"barrai"].X, nvWay[L"barrai"].Y);
 	Dye dye(L"barra");
-	Panel(r);
+	NvPill(r);
 	slotR[P_NAV] = navR = r;
-	NvLoad();
-	NvBarLoad();
 	{ // pelo fundo, a barra inteira muda de beirada
-		Hit h{r, nullptr, nullptr, 0, L"nvbarra"};
+		Hit h{low ? row : r, nullptr, nullptr, 0, L"nvbarra"};
 		h.grab = [](float x, float y) {
 			nvMouse = PointF(x, y);
 			if (nvBarTo < 0 && hypotf(x - slotDown.X, y - slotDown.Y) < 12) return;
@@ -1013,19 +1025,8 @@ static void NvRail(RectF r)
 		};
 		hits.push_back(h);
 	}
-	struct E { std::wstring id; const wchar_t *icon, *t; std::function<void()> fn; bool on; DWORD tint; };
-	std::vector<E> end;
-	if (verSt) end.push_back({L"novav", L"\uE896", L"Atualizar", [] { Go(PG_CONF); confTab = 0; confOff = 0; Redraw(); }, false, M().live});
-	if (page == PG_STUDIO && !fxOn && !nvOneTab && !NvPlain()) end.push_back({L"nvzera", L"\uE72C", L"Redefinir", NvReset, false, 0});
-	end.push_back({L"nvmais", L"\uE712", L"Mais", nullptr, nvPop == POP_MORE || nvPop == POP_BAR, 0});
-	const float len = (low ? r.Width : r.Height) - 16, th = low ? r.Height : r.Width;
-	// Quem não cabe com folga vai para Mais, em vez de todo mundo encolher.
-	const float least = low ? 66.f : 52.f;
-	const int fit = max(1, (int)(len / least) - (int)end.size());
-	nvShown = nvOrd.substr(0, fit);
-	const int n = (int)nvShown.size(), all = n + (int)end.size();
-	const float step = min(low ? 92.f : 62.f, len / max(1, all)), start = 8 + (low ? (len - step * all) / 2 : 0);
-	auto at = [&](float i) { return low ? RectF(r.X + start + i * step, r.Y, step, th) : RectF(r.X, r.Y + start + i * step, th, step); };
+	auto at = [&](float i) { const float p = NB_PAD + i * step; return low ? RectF(r.X + p, r.Y + NB_PAD, NB_D, NB_D) : RectF(r.X + NB_PAD, r.Y + p, NB_D, NB_D); };
+	auto wide = [&](RectF q) { const float k = (step - NB_D) / 2; q.Inflate(low ? k : NB_PAD, low ? NB_PAD : k); return q; }; // onde o clique vale: sem buraco entre uma e outra
 	int sel = -1;
 	for (int i = 0; i < n; i++) if (const NvIcon *q = NvIconOf(nvShown[i])) if (NvAtPage(*q)) { sel = i; break; }
 	// A marca do escolhido corre de um botão para o outro, esticando no caminho.
@@ -1033,25 +1034,25 @@ static void NvRail(RectF r)
 	static float last;
 	if (sel >= 0) last = (float)sel;
 	const float p0 = Anim(L"nvbar~a", last, 240), p1 = Anim(L"nvbar~b", last, 420), a = min(p0, p1), z = max(p0, p1);
-	auto pill = [&](float i) { const RectF q = at(i); const float pw = min(54.f, q.Width - 10); return RectF(q.X + (q.Width - pw) / 2, q.Y + (q.Height - 47) / 2, pw, 30); };
 	if (see > .01f) {
 		RectF u;
-		RectF::Union(u, pill(a), pill(z));
-		u.Inflate(-u.Width / 2 * (1 - see), -15 * (1 - see));
-		Fill(u, min(15.f, u.Height / 2), SelBg());
+		const RectF ra = at(a), rz = at(z);
+		RectF::Union(u, ra, rz);
+		u.Inflate(-NB_D / 2 * (1 - see), -NB_D / 2 * (1 - see));
+		Fill(u, NB_D / 2 * see, SelBg());
 	}
 	for (int i = 0; i < n; i++) {
 		const NvIcon &q = *NvIconOf(nvShown[i]);
 		const std::wstring id = std::wstring(L"nvi") + q.k;
 		float p = Anim(L"nvp" + id, (float)i, 240);
-		if (nvDragI == q.k) p = min(n - 1.f, max(0.f, ((low ? nvMouse.X - r.X : nvMouse.Y - r.Y) - start) / step - .5f));
+		if (nvDragI == q.k) p = min(n - 1.f, max(0.f, ((low ? nvMouse.X - r.X : nvMouse.Y - r.Y) - NB_PAD - NB_D / 2) / step));
 		const RectF c = at(p);
-		NvCell(id, c, NvIconPic(q), NvIconName(q), see * max(0.f, 1 - fabsf(p1 - (float)i)), NvLit(q), q.k == L'f' ? CafeTone() : 0, q.k == L'q');
-		Hit h{c, [id] { NvDrop(id); }, nullptr, 0, id};
-		h.grab = [k = q.k, low, r, step, start, n](float x, float y) {
+		NvCell(id, c, NvIconPic(q), see * max(0.f, 1 - fabsf(p1 - (float)i)), NvLit(q), q.k == L'f' ? CafeTone() : 0, q.k == L'q');
+		Hit h{wide(c), [id] { NvDrop(id); }, nullptr, 0, id};
+		h.grab = [k = q.k, low, r, step, n](float x, float y) {
 			nvMouse = PointF(x, y);
 			if (!nvDragI) { if (hypotf(x - slotDown.X, y - slotDown.Y) < 7) return; nvDragI = k; }
-			const int to = min(n - 1, max(0, (int)(((low ? x - r.X : y - r.Y) - start) / step)));
+			const int to = min(n - 1, max(0, (int)(((low ? x - r.X : y - r.Y) - NB_PAD) / step)));
 			const size_t was = nvOrd.find(nvDragI);
 			if (was != nvOrd.npos && (int)was != to) { nvOrd.erase(was, 1); nvOrd.insert(to, 1, nvDragI); }
 			Redraw();
@@ -1061,11 +1062,11 @@ static void NvRail(RectF r)
 	for (size_t i = 0; i < end.size(); i++) { // no fim da barra, sempre à mão
 		const E &e = end[i];
 		const float left = (float)(end.size() - i);
-		const RectF c = low ? at((float)n + i) : RectF(r.X, r.GetBottom() - 8 - left * step, th, step);
+		const RectF c = low ? at((float)n + i) : RectF(r.X + NB_PAD, r.GetBottom() - NB_PAD - NB_D - (left - 1) * step, NB_D, NB_D);
 		const float on = Anim(e.id + L"~on", e.on ? 1.f : 0.f, 220);
-		if (on > .01f) { const float pw = min(54.f, c.Width - 10) * on; Fill(RectF(c.X + (c.Width - pw) / 2, c.Y + (c.Height - 47) / 2, pw, 30), 15, Fade(SelBg(), on)); }
-		NvCell(e.id, c, e.icon, e.t, on, false, e.tint, false);
-		Add(e.id, c, e.fn ? e.fn : [c] { if (nvPop == POP_BAR) NvPopEnd(); else NvPop(POP_MORE, nvRailAt > 1 ? c : RectF(nvRailR.X, c.Y - 200, nvRailR.Width, c.Height)); });
+		if (on > .01f) { RectF u = c; u.Inflate(-NB_D / 2 * (1 - on), -NB_D / 2 * (1 - on)); Fill(u, NB_D / 2 * on, SelBg()); }
+		NvCell(e.id, c, e.icon, on, false, e.tint, false);
+		Add(e.id, wide(c), e.fn ? e.fn : [c] { if (nvPop == POP_BAR) NvPopEnd(); else NvPop(POP_MORE, nvRailAt > 1 ? c : RectF(nvRailR.X, c.Y - 200, nvRailR.Width, c.Height)); });
 	}
 }
 
@@ -1342,9 +1343,9 @@ static void NvMini(std::vector<std::pair<std::wstring, RectF>> &out, RectF &prev
 {
 	NvLoad();
 	const int at = cfg.nvRail;
-	const float g = 16, top = at == 2 ? 72 + 62 + g : 72, low = at == 3 ? 884 - 62 - g : 884, h = low - top;
-	rail = at == 1 ? RectF(1340, top, 84, h) : at == 2 ? RectF(16, 72, 1408, 62) : at == 3 ? RectF(16, 822, 1408, 62) : RectF(16, top, 84, h);
-	float x = at == 0 ? 116.f : 16.f, r = at == 1 ? 1324.f : 1424.f;
+	const float g = 16, top = at == 2 ? 72 + 64 + g : 72, low = at == 3 ? 884 - 64 - g : 884, h = low - top;
+	rail = at == 1 ? RectF(1360, top, 64, h) : at == 2 ? RectF(436, 72, 568, 64) : at == 3 ? RectF(436, 820, 568, 64) : RectF(16, top, 64, h);
+	float x = at == 0 ? 96.f : 16.f, r = at == 1 ? 1344.f : 1424.f;
 	auto col = [&](const std::vector<int> &v, float cx) { const float bh = v.empty() ? 0 : (h - g * (v.size() - 1)) / v.size(); for (size_t i = 0; i < v.size(); i++) out.push_back({NvKey(v[i]), RectF(cx, top + i * (bh + g), 320, bh)}); };
 	if (!nvB[0].empty()) { col(nvB[0], x); x += 320 + g; }
 	if (!nvB[2].empty()) { r -= 320; col(nvB[2], r); r -= g; }
@@ -2313,24 +2314,17 @@ static void NvToast()
 static void NvFoot(RectF tabs)
 {
 	Dye dye(L"barra");
-	Panel(tabs);
+	NvPill(tabs);
 	nvRailR = navR = tabs;
-	static const wchar_t *PN[] = {L"Chat", L"Cenas", L"Som", L"Ajustes", L"Mais"}, *PI_[] = {L"\uE8BD", L"\uE8A9", L"\uE767", L"\uE713", L"\uE712"};
+	static const wchar_t *PI_[] = {L"\uE8BD", L"\uE8A9", L"\uE767", L"\uE713", L"\uE712"};
 	const bool set = page != PG_STUDIO || fxOn;
-	const float w = (tabs.Width - 12) / 5;
+	const float w = (tabs.Width - 2 * NB_PAD - NB_D) / 4; // a primeira e a última encaixam nas pontas
 	const int cur = set ? 3 : nvOneTab || nvTab >= 100 ? 4 : min(2, max(0, nvTab));
-	const float at = Anim(L"nvpe~a", (float)cur, 320);
-	Fill(RectF(tabs.X + 6 + at * w + (w - 54) / 2, tabs.Y + 6, 54, 28), 14, SelBg());
+	Fill(RectF(tabs.X + NB_PAD + Anim(L"nvpe~a", (float)cur, 320) * w, tabs.Y + NB_PAD, NB_D, NB_D), NB_D / 2, SelBg());
 	for (int i = 0; i < 5; i++) {
-		const RectF q(tabs.X + 6 + i * w, tabs.Y + 6, w, 48);
+		const RectF q(tabs.X + NB_PAD + i * w, tabs.Y + NB_PAD, NB_D, NB_D);
 		const std::wstring id = L"nvpe" + std::to_wstring(i);
-		Shrink z(id, q);
-		if (i != cur) Hover(id, RectF(q.X + (w - 54) / 2, q.Y, 54, 28), 14);
-		const float v = Anim(id + L"~t", i == cur ? 1.f : 0.f, 220);
-		Icon(PI_[i], RectF(q.X, q.Y, w, 28), 17 * Pop(id), Mix(M().text, SelFg(), v));
-		const float tw = TextW(PN[i], 11.5f, SEMI);
-		Txt(PN[i], RectF(q.X + 2, q.Y + 29, w - 4, 18), tw > w - 4 ? max(9.f, 11.5f * (w - 4) / tw) : 11.5f, SEMI, Mix(M().soft, M().text, v), 1);
-		Ring(id, q, 17);
+		NvCell(id, q, PI_[i], Anim(id + L"~t", i == cur ? 1.f : 0.f, 220), false, 0, false);
 		Add(id, q, [i, set] {
 			if (i < 3) { if (set || nvOneTab) Go(PG_STUDIO); nvTab = i; Redraw(); return; }
 			if (i == 3) { if (!set) Go(PG_LIVE); nvList = true; Redraw(); return; }
@@ -2357,7 +2351,7 @@ static void NvSmall(RectF a)
 {
 	const float g = 10;
 	float y = a.Y;
-	RectF tabs(a.X, a.GetBottom() - 60, a.Width, 60);
+	RectF tabs(a.X, a.GetBottom() - NB_T, a.Width, NB_T);
 	const bool set = page != PG_STUDIO || fxOn;
 	if (set || nvOneTab) {
 		const RectF q(a.X, y, a.Width, tabs.Y - g - y);
@@ -2406,7 +2400,7 @@ static void NvPaint()
 	else if (thin) NvSmall(RectF(m, top - 4, CW - 2 * m, CH - top + 4 - m));
 	else {
 		RectF a(m, top, CW - 2 * m, CH - top - m);
-		const float g = m, rt = nvRailAt > 1 ? 62.f : CW < 1000 ? 74.f : 84.f;
+		const float g = m, rt = NB_T;
 		if (nvRailAt == 3) { NvRail(RectF(a.X, a.GetBottom() - rt, a.Width, rt)); a.Height -= rt + g; }
 		else if (nvRailAt == 2) { NvRail(RectF(a.X, a.Y, a.Width, rt)); a.Y += rt + g; a.Height -= rt + g; }
 		else if (nvRailAt == 1) { NvRail(RectF(a.GetRight() - rt, a.Y, rt, a.Height)); a.Width -= rt + g; }
@@ -2497,18 +2491,28 @@ static bool NvRight(PointF p, const std::wstring &id)
 		for (auto &q : nvAt) if (q.r.Contains(p)) { NvMenu(q.b); return true; }
 	return false;
 }
+static int NvTipSide(const std::wstring &at, RectF &bar)
+{
+	if (!Novo() || nvDragI || nvBarTo >= 0) return -1;
+	bar = nvRailR;
+	if (at.size() == 5 && !at.compare(0, 4, L"nvpe") && iswdigit(at[4])) return 3;
+	return (at.size() == 4 && !at.compare(0, 3, L"nvi")) || at == L"nvmais" || at == L"nvzera" || at == L"novav" ? nvRailAt : -1;
+}
 static const wchar_t *NvTip(const std::wstring &at)
 {
 	if (!Novo()) return nullptr;
-	if (const bool pop = at.size() == 5 && !at.compare(0, 4, L"nvmt") || at.size() == 6 && !at.compare(0, 5, L"nvtem"); pop || (at.size() == 4 && !at.compare(0, 3, L"nvi"))) switch (at.back()) { // o nome já está na barra; a dica só explica os que ficam curtos
+	if (const bool pop = at.size() == 5 && !at.compare(0, 4, L"nvmt") || at.size() == 6 && !at.compare(0, 5, L"nvtem"); pop || (at.size() == 4 && !at.compare(0, 3, L"nvi"))) switch (at.back()) {
 		case L'f': return L"Me pague um café";
 		case L'd': return L"Claro ou escuro";
 		case L'z': return L"Esconder o Belero na live";
 		case L'm': return L"Simone por voz";
 		case L'g': return L"Organizar os blocos";
-		default: return nullptr;
+		default: if (at.size() > 4) return nullptr; // na janelinha o nome já está escrito
+			if (const NvIcon *q = NvIconOf(at.back())) return NvIconName(*q);
+			return nullptr;
 	}
-	static const struct { const wchar_t *id, *t; } T[] = {{L"nvzera", L"Voltar os painéis ao padrão"}, {L"cafe", L"Me pague um café"}, {L"ajuda", L"Ajuda"}, {L"claro", L"Claro ou escuro"}, {L"menueu", L"Perfil"}, {L"novav", L"Atualizar"}, {L"enquadra", L"Enquadrar"},
+	if (at.size() == 5 && !at.compare(0, 4, L"nvpe") && iswdigit(at[4])) { static const wchar_t *PN[] = {L"Chat", L"Cenas", L"Som", L"Ajustes", L"Mais"}; return PN[(at[4] - L'0') % 5]; }
+	static const struct { const wchar_t *id, *t; } T[] = {{L"nvzera", L"Voltar os painéis ao padrão"}, {L"nvmais", L"Mais"}, {L"cafe", L"Me pague um café"}, {L"ajuda", L"Ajuda"}, {L"claro", L"Claro ou escuro"}, {L"menueu", L"Perfil"}, {L"novav", L"Atualizar"}, {L"enquadra", L"Enquadrar"},
 		{L"ferram", L"Mais opções"}, {L"grav", L"Gravar no PC"}, {L"clipe", L"Clipar"}, {L"pausa", L"Pausa"}, {L"duck", L"Baixar a música quando eu falo"}, {L"nvpe", L"Barras em pé ou deitadas"}, {L"sadd", L"Adicionar som"}, {L"trocab", L"Transições"}, {L"nvuso", L"Consumo do PC"}, {L"nvpfecha", L"Fechar"}};
 	for (auto &q : T) if (at == q.id) return q.t;
 	return nullptr;

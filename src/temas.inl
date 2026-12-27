@@ -703,7 +703,7 @@ static float LookMine(float x, float y, float w, float end)
 	if (!nv) for (int p = 0; p < PAN_N; p++) if (slot[p].Width > 1) pick(PKey(p), at(slot[p]), 8);
 	const float e = Gap();
 	const RectF bar = at(nv ? nvr : navHome.Width > 1 ? navHome : RectF(e, slotH - e - 76, slotW - 2 * e, 76)), pill = nv ? at(RectF(1150, 12, 168, 44)) : RectF(bar.GetRight() - bar.Width * .125f - bar.Height * .2f, bar.Y + bar.Height * .18f, bar.Width * .125f, bar.Height * .64f);
-	pick(L"barra", bar, nv ? 22 * z : 8);
+	pick(L"barra", bar, nv ? 32 * z : 8);
 	if (nv) { Fill(pill, 99, A().bg); Fill(RectF(pill.X + pill.Width * .26f, pill.Y + pill.Height / 2 - 4.5f * z, pill.Width * .48f, 9 * z), 5 * z, A().fg); }
 	if (dyeKey == L"cor") { RectF o = pill; o.Inflate(3, 3); Stroke(o, 99, M().text, 2); }
 	Add(L"blocor", pill, [] { DyePick(L"cor"); Redraw(); }); // o botão colorido da miniatura é a cor de destaque
