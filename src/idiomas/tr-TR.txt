@@ -1823,3 +1823,5 @@
 1823|Kilit kapalı. Panelleri değiştirmek için aç.
 1824|Panelleri kilitle
 1825|Panellerin kilidini aç
+1826|Sahneler alt alta
+1827|Sahne görünümünü değiştir

@@ -1823,3 +1823,5 @@
 1823|Het slot is dicht. Open het om de panelen te wijzigen.
 1824|Panelen vergrendelen
 1825|Panelen ontgrendelen
+1826|Scènes onder elkaar
+1827|Weergave van scènes wijzigen

@@ -1823,3 +1823,5 @@
 1823|The padlock is closed. Open it to change the panels.
 1824|Lock the panels
 1825|Unlock the panels
+1826|Stacked scenes
+1827|Change how scenes are shown

@@ -1823,3 +1823,5 @@
 1823|Zámek je zavřený. Otevřete ho, chcete-li panely změnit.
 1824|Zamknout panely
 1825|Odemknout panely
+1826|Scény pod sebou
+1827|Změnit zobrazení scén

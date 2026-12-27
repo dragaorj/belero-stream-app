@@ -1823,3 +1823,5 @@
 1823|Ổ khóa đang đóng. Hãy mở để thay đổi các bảng.
 1824|Khóa các bảng
 1825|Mở khóa các bảng
+1826|Cảnh xếp chồng dọc
+1827|Đổi cách hiển thị cảnh

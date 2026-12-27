@@ -1823,3 +1823,5 @@
 1823|A lakat zárva van. Nyisd ki a panelek módosításához.
 1824|Panelek zárolása
 1825|Panelek feloldása
+1826|Jelenetek egymás alatt
+1827|Jelenetek nézetének váltása

@@ -29,7 +29,7 @@ static const NvIcon NVI[] = {
 	{L'b', L"\uE99A", L"Bot do chat", 1, 3}, {L'p', L"\uE9D2", L"Painel da live", 1, 1}, {L'q', L"\uE77B", L"Perfil", 1, 16},
 	{L'c', L"\uE8BD", L"Chat", 2, 4}, {L'e', L"\uE8A9", L"Cenas", 2, 0}, {L'n', L"\uE81E", L"Nesta cena", 2, NB_SRC}, {L'u', L"\uE9D9", L"Números", 2, NB_USE},
 	{L'g', L"\uE70F", L"Organizar", 0, 0}, {L'm', L"\uE720", L"Simone", 0, 0}, {L'd', L"\uE706", L"Claro", 0, 0}, {L'y', L"\uE9A6", L"Tela cheia", 0, 0}, {L'z', L"\uE7B3", L"Esconder", 0, 0}, {L'+', L"\uE710", L"Adicionar bloco", 0, 0}, {L'@', L"\uE939", L"Mandar feedback", 0, 0}};
-static const wchar_t *NV_LAY = L"0,1;4;;"; // cenas e som de um lado; do outro, a prévia com o chat embaixo
+static const wchar_t *NV_LAY = L";0,60,1;4;"; // a prévia grande, com cenas, nesta cena e som embaixo, e o chat na direita, de cima a baixo
 static const wchar_t *NV_BAR = L"qhwstkojaf"; // a barra de quem ainda não mexeu nela
 static const NvIcon *NvIconOf(wchar_t k) { for (auto &q : NVI) if (q.k == k) return &q; return nullptr; }
 static const wchar_t *NvName(int b) { return b == NB_SRC ? L"Nesta cena" : b == NB_LIVE ? L"Live" : b == NB_USE ? L"Números" : b == NB_PRE ? L"Prévia" : !b ? L"Cenas" : b == 4 ? L"Chat" : PanName(b); }
@@ -143,6 +143,11 @@ static void NvPreAt(int at, bool low)
 		all.insert(all.end(), nvB[2].begin(), nvB[2].end());
 		nvB[0].clear();
 		nvB[2].clear();
+		if (const auto q = std::find(all.begin(), all.end(), 4); q != all.end()) { // o chat fica embaixo da prévia
+			all.erase(q);
+			if (all.empty()) all.swap(nvB[1]);
+			nvB[1].push_back(4);
+		}
 		if (!at) nvB[2] = all;
 		else if (at == 2 || all.size() < 2) nvB[0] = all;
 		else { const size_t h = (all.size() + 1) / 2; nvB[0].assign(all.begin(), all.begin() + h); nvB[2].assign(all.begin() + h, all.end()); }
@@ -169,6 +174,7 @@ static void NvReset()
 	for (int &z : cfg.nvSz) z = 0;
 	cfg.nvH.clear();
 	cfg.nvFlip = false;
+	cfg.nvUp = true;
 	cfg.blockZ.clear();
 	SaveCfg();
 	Say(L"Tudo voltou para o lugar.");
@@ -420,14 +426,23 @@ static void NvThumb(int i, RectF r)
 // ---------- cenas ----------
 // A lista reduzida: uma linha por cena, em uma ou mais colunas. Sem espaço, ela rola.
 static int NvListCols(float w) { return w >= 900 ? 3 : w >= 560 ? 2 : 1; }
+static void NvSceneAs(int k) { cfg.nvGrid = k == 2; cfg.nvStack = k == 1; nvTileOff = 0; SaveCfg(); Redraw(); } // 0 lado a lado, 1 uma embaixo da outra, 2 miniaturas
+static void NvSceneAsItems(MenuB &b)
+{
+	const int k = cfg.nvGrid ? 2 : cfg.nvStack ? 1 : 0;
+	b.add(b.m, L"Cenas em lista", [] { NvSceneAs(0); }, k == 0);
+	b.add(b.m, L"Cenas uma embaixo da outra", [] { NvSceneAs(1); }, k == 1);
+	b.add(b.m, L"Cenas com miniaturas", [] { NvSceneAs(2); }, k == 2);
+}
+static void NvSceneAsMenu() { MenuB b; NvSceneAsItems(b); b.show(); }
 static void NvSceneList(RectF v)
 {
 	const auto rows = SceneRows();
 	const int n = (int)rows.size(), all = n + 1, cur = SceneCur();
 	const float gap = 8;
 	float step = 50;
-	int cols = NvListCols(v.Width);
-	const int most = max(cols, min(3, (int)(v.Width / 148)));
+	int cols = cfg.nvStack ? 1 : NvListCols(v.Width);
+	const int most = cfg.nvStack ? 1 : max(cols, min(3, (int)(v.Width / 148)));
 	while (cols < most && (all + cols - 1) / cols * step - 6 > v.Height) cols++;
 	step = min(66.f, max(50.f, (v.Height + 6) / ((all + cols - 1) / cols))); // com espaço, as linhas crescem
 	const float rh = step - 6, cw = (v.Width - (cols - 1) * gap) / cols;
@@ -491,7 +506,7 @@ static void NvScenes(RectF r)
 	{
 		const float w = NvWordW(L"Nesta cena", false, true);
 		if (x - w > r.X + 30 + TextW(L"Cenas", 18, SEMI)) { NvWord(L"nvnesta", RectF(x - w, r.Y + 13, w, 32), L"Nesta cena", nullptr, [] { NvPick(NB_SRC); }, true); x -= w + 8; }
-		if (x - 32 > r.X + 30 + TextW(L"Cenas", 18, SEMI)) { NvRound(L"nvgrade", RectF(x - 32, r.Y + 13, 32, 32), cfg.nvGrid ? L"\uE8FD" : L"\uE8A9", false, [] { cfg.nvGrid = !cfg.nvGrid; nvTileOff = 0; SaveCfg(); Redraw(); }, 14); x -= 40; }
+		if (x - 32 > r.X + 30 + TextW(L"Cenas", 18, SEMI)) { NvRound(L"nvgrade", RectF(x - 32, r.Y + 13, 32, 32), cfg.nvGrid ? L"\uE8A9" : L"\uE8FD", false, NvSceneAsMenu, 14); x -= 40; }
 		if (x - 32 > r.X + 30 + TextW(L"Cenas", 18, SEMI)) { NvRound(L"trocab", RectF(x - 32, r.Y + 13, 32, 32), L"\uE8AB", false, [] { confTab = 10; Go(PG_CONF); }, 14); x -= 40; }
 		if (cfg.scHide && x - 32 > r.X + 30 + TextW(L"Cenas", 18, SEMI)) NvRound(L"cenavolta", RectF(x - 32, r.Y + 13, 32, 32), L"\uED1A", false, MenuScenesBack, 14);
 	}
@@ -610,7 +625,7 @@ static void NvSound(RectF r)
 	if (SndGone()) tool(L"svolta", L"\uED1A", false, MenuSndBack);
 	tool(L"nvpe", cfg.nvUp ? L"\uE76F" : L"\uE784", false, [] { cfg.nvUp = !cfg.nvUp; SaveCfg(); Redraw(); });
 	const RectF in(r.X + 14, r.Y + 54, r.Width - 28, r.Height - 64);
-	if (cfg.nvUp) { SoundList(in, true); return; }
+	if (cfg.nvUp && in.Height >= 150) { SoundList(in, true); return; } // baixo demais para as barras em pé: elas deitam
 	const auto v = Snds();
 	const int n = (int)v.size();
 	sndArea = in;
@@ -816,7 +831,7 @@ static void NvMenu(int s)
 	if (s == 1) { b.add(b.m, L"Adicionar som", MenuAddSound); b.add(b.m, L"Barras em pé", [] { cfg.nvUp = !cfg.nvUp; }, cfg.nvUp); b.add(b.m, L"Abrir a página inteira", [] { Go(PG_SOUND); }); }
 	else if (!s || s == NB_SRC) {
 		b.add(b.m, L"Nova cena", NewScene);
-		b.add(b.m, L"Cenas com miniaturas", [] { cfg.nvGrid = !cfg.nvGrid; nvTileOff = 0; }, cfg.nvGrid);
+		NvSceneAsItems(b);
 		b.add(b.m, L"Adicionar à cena", [] { NvAdd(NB_SRC); OpenPicker(3); });
 		b.add(b.m, L"Escolher a tela", [] { NvAdd(NB_SRC); SrcOpen(1, false); });
 		b.add(b.m, L"Escolher a webcam", [] { NvAdd(NB_SRC); SrcOpen(2, false); });
@@ -1441,11 +1456,8 @@ static void NvPreview(RectF to)
 	const RectF r = NvSlide(L"previa", to, 300);
 	nvPreR = prevR = r;
 	slotR[P_PREV] = RectF();
-	const float asp = cfg.view == 2 ? 0 : cfg.view ? 9 / 16.f : 16 / 9.f;
-	const float have = cfg.view == 2 ? (r.Height * (16 / 9.f + 9 / 16.f) + 12) : r.Height * asp;
-	if (cfg.two || fabsf(have - r.Width) > 6) { Dye d(L"pag"); Fill(r, 22, M().panel); }
 	const InPan here(PrevPan());
-	if (cfg.two) { RectF q = r; q.Inflate(-12, -10); PreviewArea(q); } else PreviewArea(r);
+	PreviewArea(r); // sem fundo atrás: o que sobra é só a cor do app
 	if (nvEdit || nvDrag >= 0) {
 		for (int i = 0; i < 5; i++) if (preVisible[i]) { Fill(preRect[i], 22, DarkMode() ? 0xFF1B1E1E : 0xFFDCDEDF); preVisible[i] = false; }
 		Hit g{r, nullptr, nullptr, 0, L"pegapre"};
@@ -1458,7 +1470,7 @@ static void NvPreview(RectF to)
 // ---------- a tela inicial ----------
 static float NvNeed(int b, float w)
 {
-	if (!b && !cfg.nvGrid) { const int c = NvListCols(w - 28); return 72 + ((int)SceneRows().size() + c) / c * 50.f; }
+	if (!b && !cfg.nvGrid) { const int c = cfg.nvStack ? 1 : NvListCols(w - 28); return 72 + ((int)SceneRows().size() + c) / c * 50.f; }
 	return b == 1 ? 72 + max(1, (int)Snds().size()) * 60.f : b == NB_USE ? 330.f : b == DeckHost() ? 250.f : b == 0 ? 220.f : b == 2 ? 200.f : 0.f; // 0: pega o que sobrar
 }
 static void NvGrip(int i, RectF r, std::function<void(float, float)> fn) { if (!cfg.nvLock && !nvEdit && nvDrag < 0) Grip(i, r, fn); }
@@ -1505,9 +1517,22 @@ static void NvLine2(const std::vector<int> &v, RectF r, float g)
 		if (cfg.nvSz[3]) w[0] = room * cfg.nvSz[3] / 1000;
 		w[0] = min(room - 230, max(230.f, w[0]));
 		w[1] = room - w[0];
+	} else {
+		int sum = 0;
+		bool own = n > 2;
+		for (int b : v) { const auto q = cfg.nvH.find(1000 + b); if (q == cfg.nvH.end()) own = false; else sum += q->second; }
+		if (own) for (int i = 0; i < n; i++) w[i] = room * cfg.nvH[1000 + v[i]] / max(1, sum); // da largura que a pessoa puxou
 	}
 	float x = r.X;
 	for (int i = 0; i < n; i++) { NvBlock(v[i], RectF(x, r.Y, w[i], r.Height), 1, i); x += w[i] + g; }
+	x = r.X;
+	if (n > 2) for (int i = 0; i + 1 < n; i++) {
+		NvGrip(160 + i, RectF(x + w[i], r.Y, g, r.Height), [=](float mx, float) {
+			const float two = w[i] + w[i + 1], least = min(200.f, two * .4f), a = min(two - least, max(least, mx - g / 2 - x));
+			for (int k = 0; k < n; k++) cfg.nvH[1000 + v[k]] = max(1, (int)lroundf((k == i ? a : k == i + 1 ? two - a : w[k]) / room * 1000));
+		});
+		x += w[i] + g;
+	}
 	if (n == 2) NvGrip(74, RectF(r.X + w[0], r.Y, g, r.Height), [=](float mx, float) { cfg.nvSz[3] = min(850, max(150, (int)((mx - r.X - g / 2) / room * 1000))); });
 }
 // O app em miniatura para a página dos temas: os blocos onde a pessoa deixou, num app de 1440 x 900.
@@ -1596,7 +1621,20 @@ static void NvHome(RectF a)
 				const int most = max((int)L.size(), (int)D.size()), rows = (L.empty() || D.empty()) && a.Width >= 540 ? (most + 1) / 2 : most;
 				ph = min(ph, max(a.Height * .34f, a.Height - bar - 2 * g - rows * 160 - (rows - 1) * g));
 			}
-			top(q, ph);
+			const float in = cfg.view == 2 && !cfg.two ? 12.f : 0.f, whole = (a.Width - in) / asp;
+			if (!cfg.two && some && ph < whole - 1) {
+				const float pw = ph * asp + in, left = a.Width - pw - g;
+				if (left < 236) { ph = min(whole, a.Height * .7f); top(q, ph); }
+				else {
+					auto &one = L.empty() ? D : L;
+					const float h = ph + g + bar, y = cfg.nvFlip ? a.GetBottom() - h : a.Y;
+					NvBlock(one[0], RectF(a.X, y, left, h), &one == &L ? sL : sD, 0);
+					one.erase(one.begin());
+					RectF t(a.X + left + g, a.Y, pw, a.Height);
+					top(t, ph);
+					q.Y = t.Y; q.Height = t.Height;
+				}
+			} else top(q, ph);
 			if (some) NvGrip(77, RectF(a.X, cfg.nvFlip ? q.GetBottom() : q.Y - g, a.Width, g), [=](float, float my) { cfg.nvSz[4] = min(700, max(120, (int)(((cfg.nvFlip ? a.GetBottom() - my : my - a.Y) - g / 2 - bar - g) / a.Height * 1000))); });
 		}
 		if (L.empty() && D.empty()) return;
@@ -1622,7 +1660,7 @@ static void NvHome(RectF a)
 	if (lw + rw > full - 420) { const float k = max(.5f, (full - 420) / (lw + rw)); lw *= k; rw *= k; }
 	const float gl = lw > 0 ? g : 0, gr = rw > 0 ? g : 0;
 	const bool chat = std::find(B.begin(), B.end(), 4) != B.end();
-	float low = B.empty() ? 0.f : max(cfg.nvSz[2] ? a.Height * cfg.nvSz[2] / 1000 : chat ? min(280.f, a.Height * .29f) : 188.f, 150.f), most = max(140.f, a.Height - bar - g - (low > 0 ? low + g : 0));
+	float low = B.empty() ? 0.f : max(cfg.nvSz[2] ? a.Height * cfg.nvSz[2] / 1000 : chat ? min(280.f, a.Height * .29f) : max(188.f, min(300.f, a.Height * .31f)), 150.f), most = max(140.f, a.Height - bar - g - (low > 0 ? low + g : 0));
 	auto pull = [&](RectF c) { // puxar a divisa entre a prévia e o que está embaixo dela
 		if (B.empty()) return;
 		const float y = cfg.nvFlip ? c.GetBottom() : c.Y - g;
@@ -1631,7 +1669,7 @@ static void NvHome(RectF a)
 	if (cfg.view == 1 && !cfg.two) {
 		// Vertical: os outros blocos ficam do tamanho que tinham. A prévia em pé ganha uma coluna nova, da altura da tela, e é o chat que encolhe.
 		const float up = a.Height, low1 = CW < 1200 ? 220.f : 262.f, thinnest = 290;
-		float pw1 = cfg.nvSz[5] ? min(full * .6f, max(200.f, full * cfg.nvSz[5] / 1000)) : min(up * 9 / 16, full * .42f), l1 = lw, r1 = rw, mid = full - pw1 - l1 - r1 - gl - gr - g;
+		float pw1 = cfg.nvSz[5] ? min(up * 9 / 16, min(full * .6f, max(260.f, full * cfg.nvSz[5] / 1000))) : min(up * 9 / 16, full * .42f), l1 = lw, r1 = rw, mid = full - pw1 - l1 - r1 - gl - gr - g;
 		if (!B.empty() && mid < thinnest) { // apertado: os lados cedem um pouco, depois a prévia
 			const float give = max(0.f, l1 - low1) + max(0.f, r1 - low1), k = give > 0 ? min(1.f, (thinnest - mid) / give) : 0;
 			l1 -= max(0.f, l1 - low1) * k;
@@ -1642,10 +1680,24 @@ static void NvHome(RectF a)
 		if (!B.empty() && mid >= thinnest - 1) {
 			const int spot = NvPreSpot();
 			const float x0 = a.X + l1 + gl, px = spot < 2 ? x0 : a.GetRight() - pw1, mx0 = spot < 2 ? x0 + pw1 + g : x0;
-			if (mid < 640) bar = 102;
-			NvPreview(RectF(px, a.Y, pw1, up));
-			const float ry = cfg.nvFlip ? a.GetBottom() - bar : a.Y, by = cfg.nvFlip ? a.Y : a.Y + bar + g;
-			NvRow(RectF(mx0, ry, mid, bar));
+			float ph = up;
+			bool under = false; // estreita demais para a altura toda: a linha dela, e às vezes um bloco, vão para baixo
+			RectF spare;
+			if (pw1 < up * 9 / 16 - 1) {
+				under = true;
+				const float b2 = pw1 < 640 ? 102.f : 46.f, left = up - pw1 * 16 / 9 - b2 - g;
+				ph = left < 0 ? up - b2 - g : pw1 * 16 / 9;
+				if (left >= 170 + g && B.size() > 1) spare = RectF(px, a.Y + ph + b2 + 2 * g, pw1, left - g);
+				bar = b2;
+			} else if (mid < 640) bar = 102;
+			NvPreview(RectF(px, a.Y, pw1, ph));
+			if (under) {
+				NvRow(RectF(px, a.Y + ph + g, pw1, bar));
+				if (spare.Height > 0) { NvBlock(B.back(), spare, 1, (int)B.size() - 1); B.pop_back(); }
+				bar = -g;
+			}
+			const float ry = cfg.nvFlip ? a.GetBottom() - bar : a.Y, by = cfg.nvFlip || under ? a.Y : a.Y + bar + g;
+			if (!under) NvRow(RectF(mx0, ry, mid, bar));
 			NvColumn(B, RectF(mx0, by, mid, up - bar - g), 1, g);
 			NvColumn(L, RectF(a.X, a.Y, l1, up), 0, g);
 			NvColumn(R, RectF(a.GetRight() - r1, a.Y, r1, up), 2, g);
@@ -1674,33 +1726,27 @@ static void NvHome(RectF a)
 	}
 	const float asp = cfg.view == 2 ? 16 / 9.f + 9 / 16.f : cfg.view ? 9 / 16.f : 16 / 9.f, in = cfg.view == 2 ? 12.f : 0.f;
 	float cw = full - lw - rw - gl - gr, ph = min(most, (cw - in) / asp);
-	// O que a pessoa puxou fica como ela deixou; quem ainda está no automático é que se ajeita em volta.
-	auto fit = [&] { cw = full - lw - rw - gl - gr; ph = min(most, (cw - in) / asp); };
+	// A largura e a altura da prévia andam juntas. O que sobra vai para os lados e para baixo, nunca para uma faixa em volta dela.
 	if (cfg.two) ph = most;
-	else if (cfg.nvSz[2] && ph < most - 1) { // a prévia foi puxada para baixo: os lados cedem largura a ela
-		const float need = (most - ph) * asp, l0 = lw > 0 && !cfg.nvSz[0] ? max(0.f, lw - least) : 0, r0 = rw > 0 && !cfg.nvSz[1] ? max(0.f, rw - least) : 0, k = l0 + r0 > 0 ? min(1.f, need / (l0 + r0)) : 0;
-		lw -= l0 * k;
-		rw -= r0 * k;
-		fit();
-		ph = most;
-	} else if (const float over = cw - (ph * asp + in); over > 1 && lw + rw > 0) { // sobrou largura: ela vai para os lados
+	else if (const float sides = lw + rw; sides > 0) {
 		const bool own = cfg.nvSz[0] || cfg.nvSz[1];
-		const float base = own ? 150.f : chat ? low : 184.f; // os blocos de baixo cedem um pouco para a prévia
-		if (low > base && !cfg.nvSz[2]) { const float up = min(low - base, over / asp); low -= up; most += up; ph = min(most, (cw - in) / asp); }
-		const float cap = max(480.f, full * .45f), left = max(0.f, cw - (ph * asp + in)), l0 = lw > 0 && !cfg.nvSz[0] ? max(0.f, cap - lw) : 0, r0 = rw > 0 && !cfg.nvSz[1] ? max(0.f, cap - rw) : 0, k = l0 + r0 > 0 ? min(1.f, left / (l0 + r0)) : 0;
-		lw += l0 * k;
-		rw += r0 * k;
-		fit();
+		const float base = own ? min(low, 190.f) : low, roof = most + (!B.empty() && !cfg.nvSz[2] ? max(0.f, low - base) : 0);
+		const float room = full - gl - gr, thin = min(sides, (lw > 0 ? 220.f : 0) + (rw > 0 ? 220.f : 0));
+		const float few = min(room - thin, max(room * .45f, B.size() * 210.f)); // embaixo, os blocos ainda precisam caber
+		cw = cfg.nvSz[2] && !B.empty() ? min(room - thin, max(few, most * asp + in)) : min(cw, max(few, roof * asp + in));
+		ph = min((cw - in) / asp, max(roof, a.Height - bar - 2 * g - 150));
+		const float k = (room - cw) / sides;
+		lw *= k;
+		rw *= k;
 	}
-	if (B.empty()) ph = most;
 	RectF c(a.X + lw + gl, a.Y, cw, a.Height);
 	top(c, ph);
 	NvLine2(B, c, g);
 	pull(c);
 	NvColumn(L, RectF(a.X, a.Y, lw, a.Height), 0, g);
 	NvColumn(R, RectF(a.GetRight() - rw, a.Y, rw, a.Height), 2, g);
-	if (lw > 0) NvGrip(71, RectF(a.X + lw, a.Y, g, a.Height), [=](float mx, float) { cfg.nvSz[0] = min(550, max(150, (int)((mx - a.X - g / 2) / full * 1000))); });
-	if (rw > 0) NvGrip(72, RectF(a.GetRight() - rw - g, a.Y, g, a.Height), [=](float mx, float) { cfg.nvSz[1] = min(550, max(150, (int)((a.GetRight() - mx - g / 2) / full * 1000))); });
+	if (lw > 0) NvGrip(71, RectF(a.X + lw, a.Y, g, a.Height), [=](float mx, float) { cfg.nvSz[2] = 0; if (rw > 0) cfg.nvSz[1] = (int)(rw / full * 1000); cfg.nvSz[0] = min(550, max(150, (int)((mx - a.X - g / 2) / full * 1000))); });
+	if (rw > 0) NvGrip(72, RectF(a.GetRight() - rw - g, a.Y, g, a.Height), [=](float mx, float) { cfg.nvSz[2] = 0; if (lw > 0) cfg.nvSz[0] = (int)(lw / full * 1000); cfg.nvSz[1] = min(550, max(150, (int)((a.GetRight() - mx - g / 2) / full * 1000))); });
 }
 
 // ---------- ajustes ----------
@@ -1809,11 +1855,40 @@ static float NvAsideH(float w, float most)
 	return min(most, cfg.two ? w : (cfg.view == 2 ? w - 12 : w) / asp);
 }
 // A coluna da live nas outras telas: a prévia em cima, o chat embaixo, do lado em que ela está na tela inicial.
+static void NvChatIn(RectF r)
+{
+	nvNow[L"bl4"] = r;
+	nvWay[L"bl4"] = PointF(26, 0);
+	const RectF q = NvSlide(L"bl4", r);
+	NvIn in(L"bl4", q, 26, 0);
+	headPad = 0;
+	ChatPanel(q);
+}
+// A prévia e o chat enchendo um espaço, sem sobra em volta. Quando a prévia fica estreita demais para ele, o chat vai para o lado dela.
+static void NvLiveBox(RectF b, bool row, float g, float most, bool talk = true)
+{
+	const float asp = cfg.view == 2 ? 16 / 9.f + 9 / 16.f : cfg.view ? 9 / 16.f : 16 / 9.f, in = cfg.view == 2 && !cfg.two ? 12.f : 0.f;
+	const float bar = !row ? 0.f : 46.f, line = row ? bar + g : 0, whole = cfg.two ? b.Width * .6f : (b.Width - in) / asp;
+	if (const float pw = b.Height * asp + in, left = b.Width - pw - g; !cfg.two && left >= 250 && b.Height < whole) {
+		NvPreview(RectF(b.GetRight() - pw, b.Y, pw, b.Height));
+		const float bh = row ? 102.f : 0.f;
+		if (row) NvRow(RectF(b.X, b.Y, left, bh), left < 420);
+		NvChatIn(RectF(b.X, b.Y + (row ? bh + g : 0), left, b.Height - (row ? bh + g : 0)));
+		return;
+	}
+	float ph = min(min(whole, most), b.Height - line);
+	const bool chat = talk && b.Height - line - g - 170 >= 150;
+	if (chat) ph = min(ph, b.Height - line - g - max(170.f, min(b.Height * .28f, 260.f)));
+	NvPreview(RectF(b.X, b.Y, b.Width, ph));
+	if (row) NvRow(RectF(b.X, b.Y + ph + g, b.Width, bar), b.Width < 420);
+	if (chat) NvChatIn(RectF(b.X, b.Y + ph + line + g, b.Width, b.Height - ph - line - g));
+}
 static void NvLiveCol(RectF &a, float sw, float g, float rest) // rest: o que as outras colunas precisam
 {
 	NvLoad();
 	if (cfg.nvSz[7]) sw = min(max(280.f, a.Width - g - rest), max(280.f, CW * cfg.nvSz[7] / 1000));
-	const bool left = NvPreSpot() == 0;
+	if (cfg.view == 1 && !cfg.two) sw = max(280.f, min(sw, a.Height * .62f * 9 / 16)); // em pé, a coluna fica da largura da prévia
+	const bool left = false; // nos menus, a prévia e o chat ficam sempre na direita, onde quer que estejam no Início
 	const RectF v(left ? a.X : a.GetRight() - sw, a.Y, sw, NvAsideH(sw, a.Height * .62f));
 	NvPreview(v);
 	const RectF h(v.X, v.GetBottom() + g, sw, a.Height - v.Height - g);
@@ -1851,10 +1926,14 @@ static void NvSet(RectF a)
 	}
 	const float lw = a.Width < 760 ? 196.f : a.Width < 1000 ? 224.f : 264.f;
 	// A live nunca some: sobrando largura ela fica do lado, com o chat embaixo; faltando, em cima da lista.
-	const bool side = !own && a.Width - lw - 2 * g - 300 >= 540 && a.Height >= 440;
-	if (side) { NvLiveCol(a, min(640.f, max(300.f, (a.Width - lw - g) * .38f - g)), g, lw + g + 460); nvRight = true; }
+	const bool tall = a.Height > a.Width * 1.15f, side = !own && !tall && a.Width - lw - 2 * g - 280 >= 420 && a.Height >= 440, over = !own && !side && a.Height >= 640;
+	if (side) { NvLiveCol(a, min(640.f, max(a.Width - lw < 860 ? 280.f : 300.f, (a.Width - lw - g) * .38f - g)), g, lw + g + min(460.f, a.Width - lw - g - 280)); nvRight = true; }
 	RectF c(a.X + lw + g, a.Y, a.Width - lw - g, a.Height), l(a.X, a.Y, lw, a.Height);
-	if (!own && !side) {
+	if (over) { // em pé: a prévia em cima da página e o chat embaixo dela, ainda na direita
+		const float ph = NvAsideH(c.Width, a.Height * .27f), room = a.Height - ph - 2 * g - 620, ch = room >= 170 && !(cfg.view == 1 && !cfg.two) ? min(room, max(200.f, a.Height * .2f)) + g : 0;
+		NvLiveBox(RectF(c.X, c.Y, c.Width, ph + ch), false, g, 9999);
+		c.Y += ph + ch + g; c.Height -= ph + ch + g;
+	} else if (!own && !side) {
 		const float ph = NvAsideH(lw, a.Height * .34f);
 		NvPreview(RectF(l.X, l.Y, lw, ph));
 		l.Y += ph + g; l.Height -= ph + g;
@@ -1874,34 +1953,23 @@ static void NvSet(RectF a)
 static void NvSide(RectF &a, float lw)
 {
 	const float g = 14, bar = 46;
-	const bool up = a.Height > a.Width * 1.15f || a.Width < lw + 330;
-	const float asp = cfg.view == 2 ? 16 / 9.f + 9 / 16.f : cfg.view ? 9 / 16.f : 16 / 9.f;
-	RectF v;
+	const bool up = a.Height > a.Width * 1.15f || a.Width < lw + 330, thin = cfg.view == 1 && !cfg.two;
+	const float asp = cfg.view == 2 ? 16 / 9.f + 9 / 16.f : cfg.view ? 9 / 16.f : 16 / 9.f, in = cfg.view == 2 && !cfg.two ? 12.f : 0.f;
 	if (up) {
-		const float ph = min(a.Height * .32f, cfg.two ? a.Width * .6f : a.Width / asp);
-		v = RectF(a.X, a.Y, a.Width, ph + bar + g);
-		a.Y += v.Height + g; a.Height -= v.Height + g;
-	} else {
-		lw = cfg.nvSz[8] ? min(a.Width - g - 300, max(340.f, a.Width * cfg.nvSz[8] / 1000)) : min(560.f, max(lw, a.Width * .4f));
-		NvGrip(79, RectF(a.X + lw, a.Y, g, a.Height), [=, all = a](float mx, float) { cfg.nvSz[8] = min(800, max(150, (int)((mx - g / 2 - all.X) / all.Width * 1000))); });
-		v = RectF(a.X + lw + g, a.Y, a.Width - lw - g, a.Height);
-		a.Width = lw;
+		const float ph = min(a.Height * (thin ? .32f : .42f), cfg.two ? a.Width * .6f : (a.Width - in) / asp), ch = min(a.Height * .24f, a.Height - ph - bar - 3 * g - 700);
+		const float h = thin && a.Width - ph * asp - g >= 250 ? max(ph, 300.f) : ph + bar + g + (ch >= 170 ? ch + g : 0);
+		NvLiveBox(RectF(a.X, a.Y, a.Width, h), true, g, 9999, ch >= 170);
+		a.Y += h + g; a.Height -= h + g;
+		return;
 	}
-	auto chat = [&](RectF r) {
-		nvNow[L"bl4"] = r;
-		nvWay[L"bl4"] = PointF(26, 0);
-		NvIn in(L"bl4", r, 26, 0);
-		headPad = 0;
-		ChatPanel(r);
-	};
-	const float most = v.Height - bar - g;
-	float ph = min(most, cfg.two ? v.Width * .6f : v.Width / asp);
-	if (!up && most >= 430) ph = min(ph, most - g - max(180.f, most * .28f)); // o chat sempre embaixo da prévia
-	const bool room = !up && most - ph - g >= 170;
-	if (!room) ph = most;
-	NvPreview(RectF(v.X, v.Y, v.Width, ph));
-	NvRow(RectF(v.X, v.Y + ph + g, v.Width, bar), v.Width < 420);
-	if (room) chat(RectF(v.X, v.Y + ph + bar + 2 * g, v.Width, most - ph - g));
+	lw = cfg.nvSz[8] ? min(a.Width - g - 300, max(340.f, a.Width * cfg.nvSz[8] / 1000)) : min(560.f, max(lw, a.Width * .4f));
+	if (!cfg.two && !thin) { // baixa demais para a largura toda: os ajustes ficam com o que sobraria em volta da prévia
+		const float most = a.Height - bar - g, ph = most >= 430 ? most - g - max(180.f, most * .28f) : most, w = ph * asp + in;
+		lw = max(lw, a.Width - g - w);
+	}
+	NvGrip(79, RectF(a.X + lw, a.Y, g, a.Height), [=, all = a](float mx, float) { cfg.nvSz[8] = min(800, max(150, (int)((mx - g / 2 - all.X) / all.Width * 1000))); });
+	NvLiveBox(RectF(a.X + lw + g, a.Y, a.Width - lw - g, a.Height), true, g, 9999);
+	a.Width = lw;
 }
 // Ajustes, Painéis: o que dá para mudar no desenho do visual novo.
 static void NvPanels(float x, float &y, float w)
@@ -1920,7 +1988,8 @@ static void NvPanels(float x, float &y, float w)
 		To(L"nvpbar", L"O que fica na barra", [] { if (!NvShut()) NvPop(POP_BAR, nvRailR); }, L"\uE8A9"),
 		Pick(w, L"nvpprev", L"Lugar da prévia", {L"Esquerda", L"No meio", L"Direita"}, NvPreSpot(), [](int i) { NvPreAt(i, cfg.nvFlip); }),
 		Sw(w, L"nvpbai", L"Prévia embaixo dos blocos", L"", cfg.nvFlip, [] { if (!NvShut()) cfg.nvFlip = !cfg.nvFlip; SaveCfg(); Redraw(); }),
-		Sw(w, L"nvpgra", L"Cenas com miniaturas", L"", cfg.nvGrid, [] { cfg.nvGrid = !cfg.nvGrid; SaveCfg(); Redraw(); }),
+		Sw(w, L"nvpgra", L"Cenas com miniaturas", L"", cfg.nvGrid, [] { NvSceneAs(cfg.nvGrid ? 0 : 2); }),
+		Sw(w, L"nvpemp", L"Cenas uma embaixo da outra", L"", cfg.nvStack && !cfg.nvGrid, [] { NvSceneAs(cfg.nvStack && !cfg.nvGrid ? 0 : 1); }),
 		Pick(w, L"uitam", L"Tamanho da interface", o, (int)(std::min_element(Z, Z + 7, [](int p, int q) { return abs(p - cfg.ui) < abs(q - cfg.ui); }) - Z), [](int i) { UiSet(Z[i]); }),
 		Sw(w, L"nvpsom", L"Barras do som em pé", L"", cfg.nvUp, [] { cfg.nvUp = !cfg.nvUp; SaveCfg(); Redraw(); })});
 	Group(x, y, w, L"", {To(L"nvpnor", L"Voltar ao padrão", NvReset, L"\uE72C", true)});
@@ -2134,16 +2203,22 @@ static void NvOne(RectF a)
 {
 	const float g = CW < 1200 ? 12.f : 16.f;
 	float up = 0;
-	const bool wide = a.Width >= 760, col = a.Width >= 1160 && a.Height >= 440;
-	if (col) NvLiveCol(a, min(480.f, max(300.f, a.Width * .29f)), g, 760);
-	else { // a live continua à vista
+	const bool wide = a.Width >= 760, col = a.Width >= 940 && a.Height >= 440 && a.Height <= a.Width * 1.15f, tall = !col && wide && a.Height >= 760;
+	if (col) NvLiveCol(a, min(480.f, max(300.f, a.Width * .29f)), g, min(760.f, a.Width - 316));
+	else if (!tall) { // a live continua à vista
 		const float w = wide ? min(420.f, a.Width * .42f) : a.Width, ph = NvAsideH(w, wide ? max(96.f, min(a.Height * .4f, a.Height - g - 540)) : a.Height * .25f);
 		NvPreview(RectF(a.X, a.Y, w, ph));
 		if (!wide) { a.Y += ph + g; a.Height -= ph + g; }
 		up = wide ? ph + g : 0;
 	}
 	const RectF l = wide ? RectF(a.X, a.Y + up, min(420.f, a.Width * .42f), a.Height - up) : RectF(a.X, a.Y, a.Width, a.Height > 800 ? 560.f : a.Height);
-	const RectF s = wide ? RectF(l.GetRight() + g, a.Y, a.Width - l.Width - g, a.Height) : RectF(a.X, l.GetBottom() + g, a.Width, a.Height - l.Height - g);
+	if (tall) { // em pé: prévia e chat na direita, e o desenho embaixo
+		const RectF c(l.GetRight() + g, a.Y, a.Width - l.Width - g, a.Height);
+		const float ph = NvAsideH(c.Width, c.Height * .3f), ch = max(200.f, c.Height * .3f);
+		NvLiveBox(RectF(c.X, c.Y, c.Width, ph + g + ch), false, g, 9999);
+		up = ph + ch + 2 * g;
+	}
+	const RectF s = wide ? RectF(l.GetRight() + g, a.Y + (tall ? up : 0), a.Width - l.Width - g, a.Height - (tall ? up : 0)) : RectF(a.X, l.GetBottom() + g, a.Width, a.Height - l.Height - g);
 	if (s.Height > 180) { nvNow[L"umtela"] = s; nvWay[L"umtela"] = PointF(26, 0); NvIn in(L"umtela", s, 26, 0, 60); NvDrawScreen(s); }
 	nvNow[L"umlista"] = l;
 	nvWay[L"umlista"] = PointF(-26, 0);
@@ -2595,6 +2670,7 @@ static void NvSmall(RectF a)
 // ---------- tudo junto ----------
 static void NvPaint()
 {
+	PreBack();
 	NvFirst();
 	nvNow.clear();
 	nvAt.clear();
@@ -2698,7 +2774,7 @@ static bool NvRight(PointF p, const std::wstring &id)
 	if (!id.compare(0, 6, L"divisa")) { // o botão direito na divisa volta ao automático
 		const int n = _wtoi(id.c_str() + 6);
 		if (n < 71 || n > 200) return false;
-		if (n >= 80) cfg.nvH.clear();
+		if (n >= 80) { for (auto q = cfg.nvH.begin(); q != cfg.nvH.end();) if ((q->first >= 1000) == (n >= 160)) q = cfg.nvH.erase(q); else ++q; }
 		else if (n < 75) cfg.nvSz[n - 71] = 0;
 		else if (n < 77) cfg.nvSz[5] = cfg.nvSz[6] = 0;
 		else cfg.nvSz[n == 77 ? 4 : n == 78 ? 7 : 8] = 0;
@@ -2759,7 +2835,7 @@ static const wchar_t *NvTip(const std::wstring &at)
 	if (at == L"grav" && OutState(O_REC)) return L"Parar";
 	if (at == L"clipe" && markSince) return L"Terminar clipe";
 	if (at == L"pausa") return paused ? L"Voltei" : L"Pausar";
-	if (at == L"nvgrade") return cfg.nvGrid ? L"Cenas em lista" : L"Cenas com miniaturas";
+	if (at == L"nvgrade") return L"Mudar o jeito das cenas";
 	if (at == L"nvtranca") return cfg.nvLock ? L"Destrancar os painéis" : L"Trancar os painéis";
 	if (at == L"nvmove") return L"Mudar a prévia de lugar";
 	if (at.size() == 5 && !at.compare(0, 4, L"nvpe") && iswdigit(at[4])) { static const wchar_t *PN[] = {L"Chat", L"Cenas", L"Som", L"Ajustes", L"Mais"}; return PN[(at[4] - L'0') % 5]; }

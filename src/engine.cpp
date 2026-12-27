@@ -304,7 +304,7 @@ void LoadCfg()
 		CutRead(GS(L"app", (L"cam_corte" + n).c_str()), cfg.camCut[k]);
 		cfg.camS[k] = min(1.f, max(.08f, GI((L"cam_t" + n).c_str(), (int)(cfg.camS[k] * 1000)) / 1000.f));
 	}
-	cfg.view = Clamp(GI(L"previa", 0), 3);
+	cfg.view = Clamp(GI(L"previa", 2), 3);
 	cfg.screenOn = GI(L"tela", 1); cfg.showClock = GI(L"contador", 0); cfg.showTitle = GI(L"mostra_titulo", 0);
 	cfg.tight = GI(L"coladinho", 0);
 	cfg.musW = GS(L"app", L"musica_larg");
@@ -554,12 +554,12 @@ void LoadCfg()
 		for (wchar_t c : cfg.dots) if (wcschr(L"abdeik", c)) o += c;
 		cfg.dots = o;
 	} else cfg.lean = lv != 0;
-	cfg.legado = GI(L"visual_legado", 0) != 0; cfg.nvKnow = GI(L"novo_um_monitor", 0) != 0; cfg.nvUp = GI(L"novo_som_em_pe", 0) != 0; cfg.nvFlip = GI(L"novo_previa_baixo", 0) != 0;
+	cfg.legado = GI(L"visual_legado", 0) != 0; cfg.nvKnow = GI(L"novo_um_monitor", 0) != 0; cfg.nvUp = GI(L"novo_som_em_pe", 1) != 0; cfg.nvFlip = GI(L"novo_previa_baixo", 0) != 0;
 	std::wstring nvHs;
 	cfg.nvRail = Clamp(GI(L"novo_barra", 0), 4); cfg.nvBar = GS(L"app", L"novo_itens");
 	if (const std::wstring z = GS(L"app", L"novo_blocos"); !z.empty()) cfg.nvLay = z;
-	cfg.nvGrid = GI(L"novo_cenas_miniaturas", 0) != 0;
-	if (GI(L"novo_versao", 0) < 3 && (!cfg.nvLay.compare(0, 6, L"4;0,1;") || cfg.nvLay == L";0,1;4;")) cfg.nvLay = L"0,1;4;;"; // o chat passou para baixo da prévia; quem mudou os blocos fica como deixou
+	cfg.nvGrid = GI(L"novo_cenas_miniaturas", 0) != 0; cfg.nvStack = GI(L"novo_cenas_empilhadas", 0) != 0;
+	if (GI(L"novo_versao", 0) < 4 && (!cfg.nvLay.compare(0, 6, L"4;0,1;") || cfg.nvLay == L";0,1;4;" || cfg.nvLay == L"0,1;4;;")) { cfg.nvLay = L";0,60,1;4;"; cfg.nvUp = true; } // o padrão mudou; quem mexeu nos blocos fica como deixou
 	cfg.nvLook = GS(L"app", L"novo_tema");
 	cfg.nvLock = GI(L"novo_trancado", 0) != 0;
 	cfg.nvH.clear();
@@ -780,7 +780,7 @@ static void CfgWrite2()
 		PI((L"livre" + n).c_str(), cfg.free[k]); PS(L"app", (L"livre_blocos" + n).c_str(), cfg.freeL[k]);
 		PI((L"barra_lugar" + n).c_str(), cfg.nav[k]); PI((L"barra_altura" + n).c_str(), cfg.navT[k]); PI((L"barra_largura" + n).c_str(), cfg.navW[k]);
 	}
-	 PI(L"fundo_modo", cfg.bgMode); PI(L"fundo_desfoque", cfg.bgBlur); PI(L"nitido", cfg.bgZone); PI(L"tela_leve", cfg.lean); PI(L"visual_legado", cfg.legado); PI(L"novo_um_monitor", cfg.nvKnow); PI(L"novo_som_em_pe", cfg.nvUp); PI(L"novo_previa_baixo", cfg.nvFlip); PI(L"novo_barra", cfg.nvRail); PS(L"app", L"novo_itens", cfg.nvBar); PI(L"novo_versao", 3); PI(L"novo_cenas_miniaturas", cfg.nvGrid); PS(L"app", L"novo_blocos", cfg.nvLay); PS(L"app", L"novo_tema", cfg.nvLook); PI(L"novo_trancado", cfg.nvLock); { std::wstring z; for (auto &q : cfg.nvH) z += (z.empty() ? L"" : L",") + std::to_wstring(q.first) + L":" + std::to_wstring(q.second); PS(L"app", L"novo_alturas", z); } for (int k = 0; k < 9; k++) PI((L"novo_tam" + std::to_wstring(k)).c_str(), cfg.nvSz[k]); PI(L"boas_vindas", cfg.toured); PI(L"tema_windows", cfg.sysMode); PS(L"app", L"ordem_cenas", cfg.scOrd);
+	 PI(L"fundo_modo", cfg.bgMode); PI(L"fundo_desfoque", cfg.bgBlur); PI(L"nitido", cfg.bgZone); PI(L"tela_leve", cfg.lean); PI(L"visual_legado", cfg.legado); PI(L"novo_um_monitor", cfg.nvKnow); PI(L"novo_som_em_pe", cfg.nvUp); PI(L"novo_previa_baixo", cfg.nvFlip); PI(L"novo_barra", cfg.nvRail); PS(L"app", L"novo_itens", cfg.nvBar); PI(L"novo_versao", 4); PI(L"novo_cenas_miniaturas", cfg.nvGrid); PI(L"novo_cenas_empilhadas", cfg.nvStack); PS(L"app", L"novo_blocos", cfg.nvLay); PS(L"app", L"novo_tema", cfg.nvLook); PI(L"novo_trancado", cfg.nvLock); { std::wstring z; for (auto &q : cfg.nvH) z += (z.empty() ? L"" : L",") + std::to_wstring(q.first) + L":" + std::to_wstring(q.second); PS(L"app", L"novo_alturas", z); } for (int k = 0; k < 9; k++) PI((L"novo_tam" + std::to_wstring(k)).c_str(), cfg.nvSz[k]); PI(L"boas_vindas", cfg.toured); PI(L"tema_windows", cfg.sysMode); PS(L"app", L"ordem_cenas", cfg.scOrd);
 	for (int k = 0; k < 3; k++) {
 		std::wstring z;
 		bool any = false;

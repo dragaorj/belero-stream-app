@@ -1823,3 +1823,5 @@
 1823|Le cadenas est fermé. Ouvrez-le pour modifier les panneaux.
 1824|Verrouiller les panneaux
 1825|Déverrouiller les panneaux
+1826|Scènes les unes sous les autres
+1827|Changer l’affichage des scènes

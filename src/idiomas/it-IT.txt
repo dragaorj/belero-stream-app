@@ -1823,3 +1823,5 @@
 1823|Il lucchetto è chiuso. Aprilo per modificare i pannelli.
 1824|Blocca i pannelli
 1825|Sblocca i pannelli
+1826|Scene una sotto l’altra
+1827|Cambia la vista delle scene

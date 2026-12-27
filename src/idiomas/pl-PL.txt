@@ -1823,3 +1823,5 @@
 1823|Kłódka jest zamknięta. Otwórz ją, aby zmienić panele.
 1824|Zablokuj panele
 1825|Odblokuj panele
+1826|Sceny jedna pod drugą
+1827|Zmień widok scen

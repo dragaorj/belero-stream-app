@@ -1823,3 +1823,5 @@
 1823|El candado está cerrado. Ábrelo para cambiar los paneles.
 1824|Bloquear los paneles
 1825|Desbloquear los paneles
+1826|Escenas una debajo de otra
+1827|Cambiar cómo se ven las escenas

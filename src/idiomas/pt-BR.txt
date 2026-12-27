@@ -1823,3 +1823,5 @@
 1823|O cadeado está fechado. Abra para mudar os painéis.
 1824|Trancar os painéis
 1825|Destrancar os painéis
+1826|Cenas uma embaixo da outra
+1827|Mudar o jeito das cenas

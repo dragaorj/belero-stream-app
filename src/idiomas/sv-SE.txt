@@ -1823,3 +1823,5 @@
 1823|Hänglåset är stängt. Öppna det för att ändra panelerna.
 1824|Lås panelerna
 1825|Lås upp panelerna
+1826|Scener under varandra
+1827|Ändra hur scener visas

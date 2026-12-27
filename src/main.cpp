@@ -2711,22 +2711,23 @@ static void Eye(const std::wstring &id, RectF r, const wchar_t *icon, const std:
 	HoverOn(id, over == id || over == id + L"a" || over == id + L"k" || (gripAt < 0 && gripAt != NOGRIP && over == L"gdes" + std::to_wstring(-gripAt)) || (gripAt >= 0 && gripAt != NOGRIP && gripAt == preEl), r, 12);
 	float v = Anim(id + L"~e", on ? 1.f : 0.f);
 	DWORD c = Mix(M().soft, M().text, v);
-	Icon(icon, RectF(r.X + (Lean() ? 7 : gripAt != NOGRIP ? 15 : 10), r.Y, 20, r.Height), 15, c);
+	const float in = gripAt != NOGRIP && !cfg.legado ? 14.f : 0.f; // os seis pontos têm o lugar deles, dentro da linha: fora dela, quem anda é o painel inteiro
+	Icon(icon, RectF(r.X + (in > 0 ? 26 : Lean() ? 7 : gripAt != NOGRIP ? 15 : 10), r.Y, 20, r.Height), 15, c);
 	const RectF all = r;
 	if (gripAt != NOGRIP) {
 		const DWORD d = over == id + L"a" ? M().text : Fade(M().faint, Near(curPan));
-		for (int i = 0; i < 6; i++) Fill(RectF(r.X + (Lean() ? -5 : 5) + (i & 1) * 4.5f, r.Y + r.Height / 2 - 7 + (i / 2) * 5.f, 2.6f, 2.6f), 1.3f, d);
+		for (int i = 0; i < 6; i++) Fill(RectF(r.X + (in > 0 ? 10 : Lean() ? -5 : 5) + (i & 1) * 4.5f, r.Y + r.Height / 2 - 7 + (i / 2) * 5.f, 2.6f, 2.6f), 1.3f, d);
 	}
 	// Qual aparelho está em uso: ao lado quando cabe inteiro, embaixo quando não cabe.
-	float tw = min(TextW(t, 14, SEMI), r.Width - (lockAt >= 0 ? 134 : 104)), room = r.Width - 44 - 68 - tw - (lockAt >= 0 ? 30 : 0);
+	float tw = min(TextW(t, 14, SEMI), r.Width - in - (lockAt >= 0 ? 134 : 104)), room = r.Width - in - 44 - 68 - tw - (lockAt >= 0 ? 30 : 0);
 	bool two = !sub.empty() && TextW(sub, 12, REG) > room;
 	float ty = two ? r.Y - 7 : r.Y;
-	Txt(t, RectF(r.X + 40, ty, r.Width - (open ? 104 : 80) - (lockAt >= 0 ? 30 : 0), r.Height), 14, SEMI, c);
-	if (two) Txt(sub, RectF(r.X + 40, r.Y + 20, r.Width - 88 - (lockAt >= 0 ? 30 : 0), 15), 11, REG, M().soft);
-	else if (!sub.empty()) Txt(sub, RectF(r.X + 68 + tw, r.Y, room, r.Height), 12, REG, M().soft);
+	Txt(t, RectF(r.X + in + 40, ty, r.Width - in - (open ? 104 : 80) - (lockAt >= 0 ? 30 : 0), r.Height), 14, SEMI, c);
+	if (two) Txt(sub, RectF(r.X + in + 40, r.Y + 20, r.Width - in - 88 - (lockAt >= 0 ? 30 : 0), 15), 11, REG, M().soft);
+	else if (!sub.empty()) Txt(sub, RectF(r.X + in + 68 + tw, r.Y, room, r.Height), 12, REG, M().soft);
 	if (open) {
 		// A setinha gira quando a lista está aberta.
-		float q = Anim(id + L"~s", (id == L"fTela" && srcOpen == 1) || (id == L"fCam" && srcOpen == 2) || (gripAt < 0 && gripAt != NOGRIP && !(cfg.grpShut >> -gripAt & 1)) ? 1.f : 0.f, 320), cx = r.X + 54 + tw, cy = ty + r.Height / 2, dd = 2.2f - 4.4f * q;
+		float q = Anim(id + L"~s", (id == L"fTela" && srcOpen == 1) || (id == L"fCam" && srcOpen == 2) || (gripAt < 0 && gripAt != NOGRIP && !(cfg.grpShut >> -gripAt & 1)) ? 1.f : 0.f, 320), cx = r.X + in + 54 + tw, cy = ty + r.Height / 2, dd = 2.2f - 4.4f * q;
 		Pen pn(Color(M().soft), 1.6f);
 		PointF pt[] = {{cx - 4, cy - dd}, {cx, cy + dd}, {cx + 4, cy - dd}};
 		G->DrawLines(&pn, pt, 3);
@@ -9617,6 +9618,18 @@ static int dashOff, dashMax;
 static float dashMx;
 static bool dashLink;
 static RectF dashView;
+// A cor atrás dos cantos da prévia, lida com o fundo do app ainda vazio: no meio de uma animação, o que passa por ali não conta.
+static std::vector<unsigned> preGround; // o fundo, um ponto a cada 6
+static int preGW, preGH;
+static void PreBack()
+{
+	if (Glass() || !now_.bits || dirty.Width < 1e5f) return;
+	if (G) G->Flush(FlushIntentionSync);
+	GdiFlush();
+	preGW = (now_.w + 5) / 6; preGH = (now_.h + 5) / 6;
+	preGround.resize((size_t)preGW * preGH);
+	for (int y = 0; y < preGH; y++) for (int x = 0; x < preGW; x++) preGround[(size_t)y * preGW + x] = ((const unsigned *)now_.bits)[(size_t)y * 6 * now_.w + x * 6] & 0xFFFFFF;
+}
 // Campos e prévias são janelas do Windows: aqui elas vão para o lugar que o desenho pediu.
 static void Kids()
 {
@@ -9641,7 +9654,9 @@ static void Kids()
 		bool smooth = !Glass() && now_.bits && Px(q.X) >= 0 && Px(q.Y) >= 0 && Px(q.GetRight()) <= now_.w && Px(q.GetBottom()) <= now_.h && Px(q.Width) > 1;
 		if (smooth) {
 			if (G) G->Flush(FlushIntentionSync);
-			for (int c = 0; c < 4; c++) under[c] = ((const unsigned *)now_.bits)[(size_t)(c & 2 ? Px(q.GetBottom()) - 1 : Px(q.Y)) * now_.w + (c & 1 ? Px(q.GetRight()) - 1 : Px(q.X))] & 0xFFFFFF;
+			if (Novo() && preGW == (now_.w + 5) / 6 && preGH == (now_.h + 5) / 6)
+				for (int c = 0; c < 4; c++) under[c] = preGround[(size_t)(max(0, c & 2 ? Px(q.GetBottom()) - 1 : Px(q.Y)) / 6) * preGW + max(0, c & 1 ? Px(q.GetRight()) - 1 : Px(q.X)) / 6];
+			else for (int c = 0; c < 4; c++) under[c] = ((const unsigned *)now_.bits)[(size_t)(c & 2 ? Px(q.GetBottom()) - 1 : Px(q.Y)) * now_.w + (c & 1 ? Px(q.GetRight()) - 1 : Px(q.X))] & 0xFFFFFF;
 		}
 		DisplayRound(k, smooth ? Px(PreRad()) : 0, under);
 		if (smooth) key += L"~";

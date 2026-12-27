@@ -1823,3 +1823,5 @@
 1823|Lacătul este închis. Deschide-l ca să modifici panourile.
 1824|Blochează panourile
 1825|Deblochează panourile
+1826|Scene una sub alta
+1827|Schimbă afișarea scenelor
