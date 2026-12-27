@@ -153,7 +153,8 @@ struct Cfg {
 	int rFps = 1, rCut = 0; // quadros da gravação: 0 30, 1 60; e de quantos em quantos minutos começa outro arquivo
 	std::wstring recDir;
 	// Modo um monitor: o que aparece quando o app é minimizado.
-	bool one = false, oneCam = true, oneMini = true, oneHide = false, oneUse = true;
+	bool one = false, oneCam = true, oneMini = true, oneHide = false, oneUse = true, oneUseN = false, oneChat = true;
+	int ochX = -1, ochY = 1000; // o lugar do chat por cima do jogo, em milésimos da tela; -1 escolhe sozinho
 	std::wstring transArte; // as cores, a letra e o nome das transições com tema
 	std::wstring arte; // overlays: o nome, as redes e as cores que a pessoa usou por último
 	std::wstring me; // o nome da pessoa no perfil; vazio usa o da Twitch. A foto é o perfil.png da pasta do app

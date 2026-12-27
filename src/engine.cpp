@@ -455,7 +455,7 @@ void LoadCfg()
 	cfg.rBit = min(150000, max(1000, GI(L"grav_kbps", 20000))); cfg.rCodec = Clamp(GI(L"grav_codec", 0), 3); cfg.rFmt = Clamp(GI(L"grav_formato", 0), 3);
 	cfg.rFps = Clamp(GI(L"grav_fps", 1), 2); cfg.rCut = min(240, max(0, GI(L"grav_dividir", 0)));
 	cfg.recDir = GS(L"app", L"grav_pasta"); PathFix(cfg.recDir);
-	cfg.oneUse = GI(L"um_consumo", 1);
+	cfg.oneUse = GI(L"um_consumo", 1); cfg.oneUseN = GI(L"novo_um_consumo", 0); cfg.oneChat = GI(L"um_chat", 1); cfg.ochX = min(1000, max(-1, GI(L"um_chat_x", -1))); cfg.ochY = min(1000, max(0, GI(L"um_chat_y", 1000)));
 	cfg.one = GI(L"um_monitor", 0); cfg.oneCam = GI(L"um_webcam", 1); cfg.oneMini = GI(L"um_miniatura", 1); cfg.oneHide = GI(L"um_recolhida", 0);
 	cfg.guestLay = min(4, max(0, GI(L"convidados", 3))); cfg.guestBig = GI(L"convidado_destaque", -1);
 	cfg.arte = GS(L"app", L"overlays"); cfg.transArte = GS(L"app", L"troca_tema"); cfg.me = GS(L"app", L"meu_nome"); cfg.goName = GS(L"app", L"google_nome"); cfg.chanOff = GI(L"canal_fora", 0) != 0; cfg.hello = GI(L"saudacao", 0) != 0; cfg.lookWas = GI(L"tema_antes", -1); cfg.twFace = GI(L"foto_twitch", 1) != 0;
@@ -685,7 +685,7 @@ static void CfgWrite2()
 	PI(L"av_codificador", cfg.aEnc); PI(L"av_taxa", cfg.aRate); PI(L"av_quadro_chave", cfg.aKey); PI(L"av_preset", cfg.aPreset); PI(L"av_quadros_b", cfg.aBf);
 	PI(L"av_perfil", cfg.aProf); PI(L"av_escala", cfg.aScale); PI(L"av_som", cfg.aAudio); PI(L"av_religar", cfg.aTries);
 	PI(L"grav_kbps", cfg.rBit); PI(L"grav_codec", cfg.rCodec); PI(L"grav_formato", cfg.rFmt); PI(L"grav_fps", cfg.rFps); PI(L"grav_dividir", cfg.rCut); PS(L"app", L"grav_pasta", cfg.recDir);
-	PI(L"um_consumo", cfg.oneUse); PI(L"um_monitor", cfg.one); PI(L"um_webcam", cfg.oneCam); PI(L"um_miniatura", cfg.oneMini); PI(L"um_recolhida", cfg.oneHide);
+	PI(L"um_consumo", cfg.oneUse); PI(L"novo_um_consumo", cfg.oneUseN); PI(L"um_chat", cfg.oneChat); PI(L"um_chat_x", cfg.ochX); PI(L"um_chat_y", cfg.ochY); PI(L"um_monitor", cfg.one); PI(L"um_webcam", cfg.oneCam); PI(L"um_miniatura", cfg.oneMini); PI(L"um_recolhida", cfg.oneHide);
 	PI(L"convidados", cfg.guestLay); PI(L"convidado_destaque", cfg.guestBig);
 	PS(L"app", L"overlays", cfg.arte); PS(L"app", L"troca_tema", cfg.transArte); PS(L"app", L"meu_nome", cfg.me); PS(L"app", L"google_nome", cfg.goName); PI(L"canal_fora", cfg.chanOff); PI(L"saudacao", cfg.hello); PI(L"tema_antes", cfg.lookWas); PI(L"foto_twitch", cfg.twFace);
 	for (int i = 0; i < 16; i++) {

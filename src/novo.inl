@@ -1138,10 +1138,10 @@ static void NvTop(bool thin)
 static std::wstring NvState(DWORD &c)
 {
 	c = 0;
-	if (AnyLive()) { c = M().live; return (liveTest ? L"Testando há " : L"Ao vivo há ") + Clock(liveSince); }
-	if (OutState(O_REC)) { c = M().live; return L"Gravando há " + Clock(recSince); }
-	if (markSince) { c = M().live; return L"Clipando há " + Clock(markSince); }
-	if (paused) { c = M().warn; return L"Em pausa há " + Clock(pauseSince); }
+	if (AnyLive()) { c = M().live; return Tr((liveTest ? L"Testando há " : L"Ao vivo há ") + Clock(liveSince)); }
+	if (OutState(O_REC)) { c = M().live; return Tr(L"Gravando há " + Clock(recSince)); }
+	if (markSince) { c = M().live; return Tr(L"Clipando há " + Clock(markSince)); }
+	if (paused) { c = M().warn; return Tr(L"Em pausa há " + Clock(pauseSince)); }
 	const int ms = NetMs();
 	const bool bad = ms == -2 || NetFails() >= 2 || ms >= 250;
 	c = bad ? M().live : M().ok;
@@ -1301,6 +1301,24 @@ static void NvLine2(const std::vector<int> &v, RectF r, float g)
 	float x = r.X;
 	for (int i = 0; i < n; i++) { NvBlock(v[i], RectF(x, r.Y, w[i], r.Height), 1, i); x += w[i] + g; }
 	if (n == 2) Grip(74, RectF(r.X + w[0], r.Y, g, r.Height), [=](float mx, float) { cfg.nvSz[3] = min(850, max(150, (int)((mx - r.X - g / 2) / room * 1000))); });
+}
+// O app em miniatura para a página dos temas: os blocos onde a pessoa deixou, num app de 1440 x 900.
+static void NvMini(std::vector<std::pair<std::wstring, RectF>> &out, RectF &prev, RectF &rail)
+{
+	NvLoad();
+	const float g = 16, top = 72, low = 884, h = low - top;
+	rail = cfg.nvRail == 1 ? RectF(1360, top, 64, h) : RectF(16, top, 64, h);
+	float x = cfg.nvRail == 1 ? 16.f : 96.f, r = cfg.nvRail == 1 ? 1344.f : 1424.f;
+	auto col = [&](const std::vector<int> &v, float cx) { const float bh = v.empty() ? 0 : (h - g * (v.size() - 1)) / v.size(); for (size_t i = 0; i < v.size(); i++) out.push_back({NvKey(v[i]), RectF(cx, top + i * (bh + g), 320, bh)}); };
+	if (!nvB[0].empty()) { col(nvB[0], x); x += 320 + g; }
+	if (!nvB[2].empty()) { r -= 320; col(nvB[2], r); r -= g; }
+	const auto &b = nvB[1];
+	const float ph = min(b.empty() ? h - 56 : h - 56 - g - 170, (r - x) * 9 / 16);
+	prev = RectF(x, top, r - x, ph);
+	const float y = top + ph + 56 + g - 2;
+	float all = 0, bx = x;
+	for (int k : b) all += k ? 1.f : 1.7f; // as cenas ficam mais largas
+	for (int k : b) { const float w = (r - x - g * (b.size() - 1)) * (k ? 1.f : 1.7f) / all; out.push_back({NvKey(k), RectF(bx, y, w, low - y)}); bx += w + g; }
 }
 static void NvHome(RectF a)
 {
@@ -1677,15 +1695,22 @@ static void NvDrawScreen(RectF r)
 	b = RectF(Anim(L"nvum~x", b.X, 420), Anim(L"nvum~y", b.Y, 420), Anim(L"nvum~w", b.Width, 420), Anim(L"nvum~h", b.Height, 420));
 	if (cfg.oneMini) { const float v = 1; const RectF t(game.X + m, d == 1 ? game.Y + m : game.Y + m, 170 * u, 96 * u); Fill(t, 10 * u, Fade(0xFF0B0F10, v)); Stroke(t, 10 * u, 0x50FFFFFF, 1); Icon(L"\uE93E", t, 22 * u, 0xFFFFFFFF); }
 	if (cfg.oneCam) { const float z = 120 * u; const RectF t(game.X + m, game.GetBottom() - z - m - (d == 3 ? T + m : 0), z, z); Fill(t, z / 2, 0xFFF3F5F4); Icon(L"\uE77B", t, 46 * u, 0xFF111313); }
+	if (const float v = Anim(L"nvum~chat", cfg.oneChat ? 1.f : 0.f, 320); v > .01f) { // o chat, do lado que a webcam deixa livre
+		const float cw = 168 * u, ch = 104 * u, side = Anim(L"nvum~lado", d == 0 ? T + 10 * u : 0, 420);
+		const RectF t(game.GetRight() - cw - m - side, game.GetBottom() - ch - m + (1 - v) * 14, cw, ch);
+		Fill(t, 12 * u, Fade(0xF0101213, v));
+		static const float ln[] = {.62f, .8f, .5f};
+		for (int i = 0; i < 3; i++) { const float y = t.Y + (14 + i * 29) * u; Fill(RectF(t.X + 14 * u, y, t.Width * .24f, 6 * u), 3 * u, Fade(0xFF8B918F, v)); Fill(RectF(t.X + 14 * u, y + 11 * u, t.Width * ln[i], 7 * u), 3.5f * u, Fade(0xFFF3F5F4, v)); }
+	}
 	Fill(b, min(b.Width, b.Height) / 2, 0xF0101213);
-	static const wchar_t *IC[] = {L"\uE93E", L"\uE720", L"\uE767", L"\uE769", L"\uE8C6", L"\uE714"};
+	static const wchar_t *IC[] = {L"\uE720", L"\uE714", L"\uE8BD", L"\uE8C6", L"\uE769", L"\uE93E"};
 	const bool up = b.Height > b.Width;
-	const int n = cfg.oneUse ? 6 : 5;
+	const int n = 6;
 	if (d < 4) for (int i = 0; i < n; i++) {
 		const float k = (up ? b.Height : b.Width) / n, z = min(b.Width, b.Height);
 		const RectF c = up ? RectF(b.X, b.Y + i * k, z, k) : RectF(b.X + i * k, b.Y, k, z);
-		if (!i) { const float e = z * .72f; Fill(RectF(c.X + (c.Width - e) / 2, c.Y + (c.Height - e) / 2, e, e), e / 2, 0xFFC0FF2C); }
-		Icon(i == 5 ? L"\uE9D9" : IC[i], c, 17 * u + 2, i ? 0xFFFFFFFF : 0xFF0B0F00);
+		if (i == 5) { const float e = z * .72f; Fill(RectF(c.X + (c.Width - e) / 2, c.Y + (c.Height - e) / 2, e, e), e / 2, 0xFFC0FF2C); }
+		Icon(IC[i], c, 17 * u + 2, i < 5 ? 0xFFFFFFFF : 0xFF0B0F00);
 	} else Icon(L"\uE8A9", b, 30 * u, 0xFFFFFFFF);
 	Txt(L"Só você vê a barrinha. Quem assiste vê o jogo.", RectF(q.X, s.GetBottom() + 14, q.Width, 26), 14, SEMI, M().soft, 1);
 }
@@ -1714,15 +1739,16 @@ static void NvOne(RectF a)
 	const int at = cfg.oneBlock || cfg.barDock > 2 ? 3 : cfg.barDock == 1 ? 0 : cfg.barDock == 0 ? 1 : 2;
 	Seg(L"nvlugar", RectF(x, y, w, 42), {L"Em cima", L"Do lado", L"Embaixo", L"Outro"}, at, [](int i) { if (i == 3) { MenuBarAt(); return; } BarForm(i == 0 ? 1 : i == 1 ? 0 : 2); SaveCfg(); Redraw(); });
 	y += 54;
-	const float foot = 60, tip = 96, row = max(36.f, min(48.f, (l.GetBottom() - foot - tip - y) / 4));
+	const float foot = 60, tip = 96, row = max(36.f, min(48.f, (l.GetBottom() - foot - tip - y) / 5));
 	auto sw = [&](const wchar_t *id, const wchar_t *icon, const wchar_t *t, bool on, std::function<void()> fn) { NvLineOn(id, RectF(x - 8, y, w + 16, row), icon, t, on, fn); y += row; };
 	sw(L"onec", L"\uE714", L"Webcam na tela", cfg.oneCam, [] { cfg.oneCam = !cfg.oneCam; SaveCfg(); Redraw(); });
 	sw(L"gone", L"\uE921", L"Começar ao minimizar", cfg.one, [] { OneToggle(); SaveCfg(); Redraw(); });
 	sw(L"onem", L"\uE7F4", L"Miniatura da live", cfg.oneMini, [] { cfg.oneMini = !cfg.oneMini; SaveCfg(); Redraw(); });
-	sw(L"oneu", L"\uE9D9", L"Consumo do PC", cfg.oneUse, [] { cfg.oneUse = !cfg.oneUse; SaveCfg(); Redraw(); });
+	sw(L"onech", L"\uE8BD", L"Chat", cfg.oneChat, [] { cfg.oneChat = !cfg.oneChat; SaveCfg(); Redraw(); });
+	sw(L"oneu", L"\uE9D9", L"Consumo do PC", OneUse(), [] { OneUse() = !OneUse(); SaveCfg(); Redraw(); });
 	const float by = l.GetBottom() - foot, th = by - 12 - (y + 8);
 	if (th > 60) {
-		const RectF c(x, y + 8, w, min(th, 104.f));
+		const RectF c(x, y + 8, w, min(th, TextH(L"Em tela cheia, o jogo cobre a barrinha. Use janela sem borda.", w - 58, 13, REG) + 50));
 		Fill(c, 16, M().block);
 		Icon(L"\uE946", RectF(c.X + 14, c.Y + 14, 20, 20), 15, M().text);
 		Txt(L"Jogo em janela", RectF(c.X + 44, c.Y + 12, w - 56, 22), 14, SEMI, M().text);

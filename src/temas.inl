@@ -458,6 +458,7 @@ static void HexField(RectF r, unsigned now) // o código da cor, que dá para es
 	Add(L"mtcodigo", r, [t = std::wstring(hex)] { NameStart(NAME_HEX, t); });
 }
 // O que aparece dentro de cada bloco da miniatura: um desenho simples do bloco de verdade, com as cores dele.
+static void NvMini(std::vector<std::pair<std::wstring, RectF>> &out, RectF &prev, RectF &rail);
 static void MiniIn(const std::wstring &k, RectF r, float z)
 {
 	if (r.Width < 26 || r.Height < 14) return;
@@ -467,7 +468,11 @@ static void MiniIn(const std::wstring &k, RectF r, float z)
 	const DWORD soft = Fade(M().soft, .55f), faint = Fade(M().soft, .3f);
 	const float u = max(3.f, 9 * z), pad = max(5.f, 20 * z), x = r.X + pad, w = r.Width - 2 * pad, e = r.GetBottom();
 	auto line = [&](float lx, float ly, float lw, DWORD c, float h = 0) { h = h ? h : u; if (lw > 1) Fill(RectF(lx, ly, lw, h), h / 2, c); };
-	if (k == L"barra") {
+	if (k == L"barra" && r.Height > r.Width) { // a barra do lado, do visual novo
+		const float d = r.Width * .62f, st = r.Width * .82f, bx = r.X + (r.Width - d) / 2;
+		for (int i = 0; i < 8 && r.Y + r.Width * .2f + i * st + d < e - 4 * st; i++) Fill(RectF(bx, r.Y + r.Width * .2f + i * st, d, d), d / 2, i ? M().raised : SelBg());
+		for (int i = 0; i < 4; i++) Fill(RectF(bx, e - r.Width * .2f - d - i * st, d, d), d / 2, i == 3 ? Mix(M().raised, CafeTone(), .5f) : M().raised);
+	} else if (k == L"barra") {
 		const float d = r.Height * .56f, y = r.Y + (r.Height - d) / 2;
 		const int n = (int)min(7.f, r.Width * .3f / (d * 1.2f));
 		for (int i = 0; i < n; i++) Fill(RectF(x + i * d * 1.2f, y, d, d), d / 2, i == 1 ? SelBg() : M().raised);
@@ -481,7 +486,22 @@ static void MiniIn(const std::wstring &k, RectF r, float z)
 		float y = r.Y + max(3.f, 12 * z);
 		if (r.Width > 54) Txt(DyeName(k), RectF(r.X + pad * .8f, y, r.Width - pad, th), min(18.f, max(11.f, 22 * z)), SEMI, M().text);
 		y += th + 10 * z;
-		if (k == L"p0") {
+		if (k == L"p0" && Novo() && r.Width > r.Height) { // as cenas em cartões, um do lado do outro
+			const float ch = min(e - y - 34 * z, 96 * z), cw = ch * 16 / 9;
+			for (int i = 0; i < 5 && x + (i + 1) * cw + i * 12 * z < r.GetRight() - pad * .5f && ch > 8; i++) {
+				const RectF q(x + i * (cw + 12 * z), y, cw, ch);
+				Fill(q, 12 * z, M().block);
+				if (!i) Stroke(q, 12 * z, SelBg(), max(1.5f, 3 * z));
+				line(q.X + 4 * z, q.GetBottom() + 9 * z, cw * .6f, i ? soft : M().text, u * .8f);
+			}
+		} else if (k == L"p1" && Novo()) { // o som deitado
+			for (int i = 0; i < 4 && y + 34 * z < e; i++, y += 58 * z) {
+				Fill(RectF(x, y, 36 * z, 36 * z), 18 * z, M().raised);
+				line(x + 50 * z, y + 5 * z, w * .3f, M().text, u * .8f);
+				line(x + 50 * z, y + 24 * z, w - 50 * z, faint, u * .7f);
+				line(x + 50 * z, y + 24 * z, (w - 50 * z) * (.9f - .14f * (i % 3)), M().text, u * .7f);
+			}
+		} else if (k == L"p0") {
 			const float h = 60 * z, st = 66 * z;
 			for (int i = 0; i < 4 && y + h < e; i++, y += st) {
 				if (!i) Fill(RectF(r.X + pad * .6f, y, r.Width - pad * 1.2f, h), 16 * z, SelBg());
@@ -558,6 +578,8 @@ static void MiniLive(RectF r, float z)
 static float LookMine(float x, float y, float w, float end)
 {
 	const MyLook *my = MyAt(cfg.blend);
+	const bool nv = Novo();
+	const float sW = nv ? 1440.f : slotW, sH = nv ? 900.f : slotH; // o tamanho do app que a miniatura desenha
 	if (dyeKey[0] == L'l' && dragId.empty() && !GradOn()) DyePick(L"fundo"); // fundo liso não tem luz para escolher
 	const bool room = cfg.looks.size() < MY_MAX, side = w >= 560;
 	const int n = (int)cfg.looks.size() + room, per = hostOn ? 2 : w < 700 && n < 9 ? 4 : 6;
@@ -611,8 +633,8 @@ static float LookMine(float x, float y, float w, float end)
 	RectF part[7];
 	float lw = stage ? w : side ? min(760.f, roundf(w * .5f)) : w, mw = lw, mh = 0, chips = 0;
 	if (stage) {
-		mh = min(end - y - under, (w - 16 - 190) * slotH / slotW);
-		mw = mh * slotW / slotH;
+		mh = min(end - y - under, (w - 16 - 190) * sH / sW);
+		mw = mh * sW / sH;
 		const float px = x + mw + 16, pw = min(300.f, w - mw - 16), st = min(50.f, (mh + 6) / 8); // a oitava linha é o botão de sortear
 		for (int i = 0; i < 7; i++) part[i] = RectF(px, y + i * st, pw, st - 6);
 	} else {
@@ -630,14 +652,14 @@ static float LookMine(float x, float y, float w, float end)
 			}
 			chips = last * 42.f + 36;
 			mw = lw;
-			mh = mw * slotH / slotW;
+			mh = mw * sH / sW;
 			const float most = side ? max(130.f, end - y - chips - 12 - under) : 260.f;
-			if (mh > most) { mw = most * slotW / slotH; mh = most; }
+			if (mh > most) { mw = most * sW / sH; mh = most; }
 			if (side) lw = max(mw, min(lw, 340.f)); // a miniatura parou de crescer: o resto da largura vai para as cores
 		}
 		for (RectF &r : part) r.Y += y + mh + 12;
 	}
-	const float z = mw / slotW;
+	const float z = mw / sW;
 	const bool picking = dyeKey[0] == L'l';
 	const std::wstring key = dyeKey.back() == L':' ? dyeKey.substr(0, dyeKey.size() - 1) : dyeKey; // a parte, também quando a segunda cor dela está aberta
 	auto pick = [&](const std::wstring &k, RectF r, float rad) {
@@ -657,19 +679,32 @@ static float LookMine(float x, float y, float w, float end)
 	auto at = [&](RectF r) { return RectF(x + r.X * z, y + r.Y * z, r.Width * z, r.Height * z); };
 	pick(L"fundo", RectF(x, y, mw, mh), 16);
 	Stroke(RectF(x, y, mw, mh), 16, M().border, 1);
-	if (prevR.Width > 1) MiniLive(at(prevR), z);
-	if (cafeR.Width > 1) { const RectF c = at(cafeR); Fill(c, 22 * z, Mix(PartColor(L"p4") | 0xFF000000, CafeTone(), .3f)); Fill(RectF(c.X + c.Width * .3f, c.Y + c.Height / 2 - 4 * z, c.Width * .4f, 9 * z), 5 * z, Mix(CafeTone(), 0xFFFFFFFF, .4f)); }
+	std::vector<std::pair<std::wstring, RectF>> nvs;
+	RectF nvp, nvr;
+	if (nv) NvMini(nvs, nvp, nvr);
+	if (const RectF pv = nv ? nvp : prevR; pv.Width > 1) MiniLive(at(pv), z);
+	if (!nv && cafeR.Width > 1) { const RectF c = at(cafeR); Fill(c, 22 * z, Mix(PartColor(L"p4") | 0xFF000000, CafeTone(), .3f)); Fill(RectF(c.X + c.Width * .3f, c.Y + c.Height / 2 - 4 * z, c.Width * .4f, 9 * z), 5 * z, Mix(CafeTone(), 0xFFFFFFFF, .4f)); }
 	{ // o nome do app e os botões de cima, que ficam direto no fundo
 		Dye d(L"fundo");
 		Fill(at(RectF(24, 22, 26, 22)), 6 * z, A().bg);
 		Fill(at(RectF(68, 26, 144, 13)), 7 * z, M().text);
-		for (int i = 0; i < 3; i++) Fill(at(RectF(slotW - 560 + i * 150, 14, 136, 38)), 19 * z, M().raised);
+		if (nv) {
+			Fill(at(RectF(560, 14, 320, 40)), 20 * z, M().panel); // as três telas, com a primeira escolhida
+			Fill(at(RectF(563, 17, 104, 34)), 17 * z, SelBg());
+			for (int i = 0; i < 2; i++) Fill(at(RectF(700 + i * 100, 30, 56, 9)), 5 * z, M().soft);
+			for (int i = 0; i < 3; i++) Fill(at(RectF(1004 + i * 48, 14, 40, 40)), 20 * z, M().raised);
+			Fill(at(RectF(nvp.X, nvp.GetBottom() + 14, 280, 40)), 20 * z, M().panel); // a linha da prévia
+			Fill(at(RectF(nvp.X + 3, nvp.GetBottom() + 17, 100, 34)), 17 * z, SelBg());
+			for (int i = 0; i < 2; i++) Fill(at(RectF(nvp.GetRight() - 88 + i * 48, nvp.GetBottom() + 14, 40, 40)), 20 * z, M().raised);
+		} else for (int i = 0; i < 3; i++) Fill(at(RectF(slotW - 560 + i * 150, 14, 136, 38)), 19 * z, M().raised);
 	}
 	const RectF *slot = hostOn ? slotWas : slotR;
-	for (int p = 0; p < PAN_N; p++) if (slot[p].Width > 1) pick(PKey(p), at(slot[p]), 8);
+	for (auto &q : nvs) pick(q.first, at(q.second), 22 * z);
+	if (!nv) for (int p = 0; p < PAN_N; p++) if (slot[p].Width > 1) pick(PKey(p), at(slot[p]), 8);
 	const float e = Gap();
-	const RectF bar = at(navHome.Width > 1 ? navHome : RectF(e, slotH - e - 76, slotW - 2 * e, 76)), pill(bar.GetRight() - bar.Width * .125f - bar.Height * .2f, bar.Y + bar.Height * .18f, bar.Width * .125f, bar.Height * .64f);
-	pick(L"barra", bar, 8);
+	const RectF bar = at(nv ? nvr : navHome.Width > 1 ? navHome : RectF(e, slotH - e - 76, slotW - 2 * e, 76)), pill = nv ? at(RectF(1150, 12, 168, 44)) : RectF(bar.GetRight() - bar.Width * .125f - bar.Height * .2f, bar.Y + bar.Height * .18f, bar.Width * .125f, bar.Height * .64f);
+	pick(L"barra", bar, nv ? 22 * z : 8);
+	if (nv) { Fill(pill, 99, A().bg); Fill(RectF(pill.X + pill.Width * .26f, pill.Y + pill.Height / 2 - 4.5f * z, pill.Width * .48f, 9 * z), 5 * z, A().fg); }
 	if (dyeKey == L"cor") { RectF o = pill; o.Inflate(3, 3); Stroke(o, 99, M().text, 2); }
 	Add(L"blocor", pill, [] { DyePick(L"cor"); Redraw(); }); // o botão colorido da miniatura é a cor de destaque
 	const float below = y + mh + 12;

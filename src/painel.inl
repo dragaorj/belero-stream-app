@@ -514,9 +514,11 @@ static void DashHealth(RectF R)
 	const float x = c.GetRight() + 22, w = (R.GetRight() - 20 - x - 16) / 2, h = d / 2;
 	for (int i = 0; i < 4; i++) {
 		RectF q(x + (i % 2) * (w + 16), c.Y + (i / 2) * h + (h - 40) / 2, w, 40);
-		const float vw = TextW(B[i].v, 13, SEMI) + 4;
-		const bool tight = TextW(B[i].t, 12, REG) > w - vw - 4;
-		Txt(tight && i == 3 ? L"Rede" : B[i].t, RectF(q.X, q.Y, w - vw, 18), tight ? 11.f : 12.f, REG, M().soft);
+		if (i == 2 && TextW(B[i].t, 12, REG) + TextW(B[i].v, 13, SEMI) + 8 > w) B[i].v = std::to_wstring((int)lroundf(fps)); // apertado: fica só o número
+		const float vw = TextW(B[i].v, 13, SEMI) + 4, room = w - vw - 4;
+		const wchar_t *t = i == 3 && TextW(B[i].t, 12, REG) > room ? L"Rede" : B[i].t;
+		const float tw = TextW(t, 12, REG) + 2;
+		Txt(t, RectF(q.X, q.Y, w - vw, 18), tw > room ? max(9.f, 12 * room / tw) : 12.f, REG, M().soft);
 		Txt(B[i].v, RectF(q.X + w - vw, q.Y, vw, 18), 13, SEMI, M().text, 2);
 		Fill(RectF(q.X, q.Y + 24, w, 10), 5, M().raised);
 		const float p = Anim(L"dbar" + std::to_wstring(i), min(1.f, max(0.f, B[i].p)), 500);

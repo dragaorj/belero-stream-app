@@ -608,6 +608,7 @@ static DWORD MixSee(DWORD a, DWORD b, float t)
 	return o;
 }
 static bool Novo() { return !cfg.legado; } // o visual novo está valendo
+static bool &OneUse() { return Novo() ? cfg.oneUseN : cfg.oneUse; } // o consumo na barrinha: cada visual guarda o seu
 // No visual novo o escolhido é liso: branco no escuro, preto no claro. A cor do tema fica para o que está ligado e para Entrar ao vivo.
 static DWORD SelBg() { if (Novo()) return DarkMode() ? 0xFFF3F5F4 : 0xFF141616; if (Lean() && cfg.blend >= OWN_B) return MixSee(M().raised, A().bg, DarkMode() ? .3f : .34f); return Lean() ? Mix(M().raised, A().bg, DarkMode() ? .26f : .42f) : A().bg; }
 static DWORD SelFg() { if (Novo()) return DarkMode() ? 0xFF111313 : 0xFFFFFFFF; return Lean() ? M().text : A().fg; }
@@ -3156,7 +3157,7 @@ static bool ClosePick()
 	Redraw();
 	return true;
 }
-static HWND oneBar, oneTip, card[2], deckW;
+static HWND oneBar, oneTip, card[2], deckW, oneChatW;
 static void DeckPage(RectF a);
 static void DeckShow(bool on);
 static void DeckDraw();
@@ -3203,7 +3204,7 @@ static bool HideApp(bool on)
 	if (on && !SetWindowDisplayAffinity(wnd, 0x11)) { Falta(L"Esconder o Belero Stream da live"); return false; }
 #endif
 	cfg.showOne = !on;
-	for (HWND h : {oneBar, oneTip, card[0], deckW}) if (h) SetWindowDisplayAffinity(h, on && !NoHide(h) ? 0x11 : 0);
+	for (HWND h : {oneBar, oneTip, card[0], deckW, oneChatW}) if (h) SetWindowDisplayAffinity(h, on && !NoHide(h) ? 0x11 : 0);
 	cfg.hideApp = on;
 	SetWindowDisplayAffinity(wnd, on ? 0x11 : 0);
 	SaveCfg();
@@ -11300,11 +11301,26 @@ static void LiveIcon()
 	if (trayOn) Tray(NIM_MODIFY);
 }
 static void HintMake();
+// A frase pronta da pausa acompanha o idioma. A que a pessoa escreveu fica como está.
+static int PauseReady()
+{
+	const wchar_t *p[] = {L"Fui no banheiro, já volto!", L"Fui beber água, já volto!", L"Volto em 5 minutos", L"Já volto!"};
+	for (int i = 0; i < 4; i++) if (cfg.pauseText == p[i] || cfg.pauseText == Tr(p[i])) return i;
+	return -1;
+}
+static void PauseSay(int i)
+{
+	const wchar_t *p[] = {L"Fui no banheiro, já volto!", L"Fui beber água, já volto!", L"Volto em 5 minutos", L"Já volto!"};
+	if (i >= 0) cfg.pauseText = Tr(p[i]);
+}
 static void LangSet(int i)
 {
 	StartFade();
+	const int ready = PauseReady();
 	cfg.lang = LANGS[i].code;
 	LangLoad(cfg.lang);
+	PauseSay(ready);
+	if (ready >= 0) SetWindowTextW(edits[E_PAUSE], cfg.pauseText.c_str());
 	EngineLang();
 	HintMake();
 	SaveCfg();
@@ -11623,13 +11639,15 @@ static void BallDraw()
 static void BarDraw();
 static const float BARH = 572, BARC = 35; // altura da barrinha e de cada número do consumo
 // Quantos números cabem embaixo dos botões neste monitor.
+static float NvBarTall();
+static float BarTall() { return Novo() ? NvBarTall() : BARH; }
 static int BarUseN()
 {
-	if (!cfg.oneUse || cfg.oneHide) return 0;
+	if (!OneUse() || cfg.oneHide) return 0;
 	int n = 0;
 	for (int b = 2; b <= 32; b *= 2) n += (cfg.use & b) != 0;
 	const RECT a = OneArea();
-	return max(0, min(n, (int)(((a.bottom - a.top) / K - BARH - 30) / BARC)));
+	return max(0, min(n, (int)(((a.bottom - a.top) / K - BarTall() - 30) / BARC)));
 }
 static void OnePlace();
 static float BlkH();
@@ -11649,7 +11667,7 @@ static void OnePlace()
 	const bool flat = BarFlat();
 	RECT a = OneArea();
 	float slide = (1 - Out4(Prog(oneAt, 320))) * 110;
-	int w = Px(cfg.oneHide ? 18.f : 56.f), h = Px(cfg.oneHide ? 72.f : BARH + (BarUseN() ? BarUseN() * BARC + 20 : 0)), gap = cfg.oneHide ? 0 : Px(14);
+	int w = Px(cfg.oneHide ? 18.f : 56.f), h = Px(cfg.oneHide ? 72.f : BarTall() + (BarUseN() ? BarUseN() * BARC + 20 : 0)), gap = cfg.oneHide ? 0 : Px(14);
 	// Nunca passa da beirada: do lado pode haver outro monitor.
 	int x = min((int)a.right - w, (int)a.right - w - gap + Px(slide)), y = a.top + (int)((a.bottom - a.top - h) * (cfg.barY / 1000.f));
 	if (cfg.oneBlock) { const RECT r = BlkRect(); x = r.left; y = r.top; w = r.right - r.left; h = r.bottom - r.top; }
@@ -11730,6 +11748,7 @@ static void OneBye()
 		byeSide[i] = (int)(std::min_element(d, d + 4) - d);
 	}
 }
+static void OchBye(float e);
 static void OneByeStep()
 {
 	const float t = Prog(byeAt, 240), e = t * t * (3 - 2 * t);
@@ -11742,6 +11761,7 @@ static void OneByeStep()
 		BLENDFUNCTION bf{AC_SRC_OVER, 0, (BYTE)(255 * (1 - e)), AC_SRC_ALPHA};
 		UpdateLayeredWindow(h, nullptr, &p, nullptr, nullptr, nullptr, 0, &bf, ULW_ALPHA);
 	}
+	OchBye(e);
 	if (t < 1) SetTimer(oneBar, 3, 10, nullptr); else KillTimer(oneBar, 3);
 }
 static void OneShow(bool on)
@@ -11752,8 +11772,8 @@ static void OneShow(bool on)
 	if (on) {
 		KillTimer(oneBar, 3);
 		int round = 2, none = 0xFFFFFFFE;
-		for (HWND h : {oneBar, oneTip, card[0], card[1]}) {
-			int shape = h == card[1] || h == oneBar ? 1 : round;
+		for (HWND h : {oneBar, oneTip, card[0], card[1], oneChatW}) {
+			int shape = h == card[1] || h == oneBar || h == oneChatW ? 1 : round;
 			DwmSetWindowAttribute(h, 33, &shape, sizeof shape);
 			DwmSetWindowAttribute(h, 34, &none, sizeof none);
 			SetWindowDisplayAffinity(h, NoHide(h) || (cfg.showOne && h != card[1]) ? 0 : 0x11); // só aparece na live se a pessoa pedir
@@ -11783,15 +11803,17 @@ static void OneToggle()
 	Say(cfg.one ? L"Ligado. Clique em Um monitor ou minimize o app." : L"Modo um monitor desligado.");
 	if (IsIconic(wnd)) OneShow(cfg.one);
 }
+static void MenuMore();
 static void MenuOne()
 {
+	if (Novo() && !cfg.oneBlock) { MenuMore(); return; }
 	MenuB b;
 	const int f = b.sub(L"Lugar da barrinha");
 	BarAtItems(b, f);
 	if (cfg.oneBlock) b.add(b.m, L"Bloco no tamanho normal", [] { cfg.blkS = 100; SaveCfg(); }, false, cfg.blkS != 100);
 	b.add(b.m, L"Webcam flutuante", [] { cfg.oneCam = !cfg.oneCam; }, cfg.oneCam);
 	b.add(b.m, L"Miniatura da live", [] { cfg.oneMini = !cfg.oneMini; }, cfg.oneMini);
-	b.add(b.m, L"Consumo do PC", [] { cfg.oneUse = !cfg.oneUse; SaveCfg(); }, cfg.oneUse);
+	b.add(b.m, L"Consumo do PC", [] { OneUse() = !OneUse(); SaveCfg(); }, OneUse());
 	b.add(b.m, cfg.oneBlock ? cfg.oneHide ? L"Mostrar o bloco" : L"Recolher o bloco" : cfg.oneHide ? L"Mostrar a barrinha" : L"Recolher a barrinha", [] { cfg.oneHide = !cfg.oneHide; oneAt = Now(); });
 	b.add(b.m, L"Webcam no canto de baixo", [] { cfg.oneX = cfg.oneY = -1; cfg.oneW = Px(260); OnePlace(); OneToLive(); }, false, !cfg.camLock);
 	b.add(b.m, L"Trancar a webcam", [] { cfg.camLock = cfg.camLock ? 0 : 3; SaveCfg(); }, cfg.camLock != 0);
@@ -11814,7 +11836,7 @@ static void MenuOne()
 static const float BLKW = 320;
 static bool blkHeld; // na mão: não puxa de volta para a tela
 static float BarK() { return BarFlat() ? inWin ? winK : K : cfg.oneBlock && !cfg.oneHide ? K * cfg.blkS / 100.f : K; }
-static float BlkH() { return cfg.oneUse && !UseCells().empty() ? 347.f : 283.f; }
+static float BlkH() { return OneUse() && !UseCells().empty() ? 347.f : 283.f; }
 static RECT BlkRect()
 {
 	const float z = K * cfg.blkS / 100.f;
@@ -11892,7 +11914,7 @@ static void BlkPaint(float w, float h)
 	float x = w - p - 32;
 	dot(L"\uE70D", x, p, 32, L"Recolher", 0, [] { cfg.oneHide = true; oneAt = Now(); });
 	dot(L"\uE90D", x -= 38, p, 32, L"Trocar para a barrinha", 0, [] { BlkForm(false); });
-	dot(L"\uE9D9", x -= 38, p, 32, L"Consumo do PC", cfg.oneUse, [] { cfg.oneUse = !cfg.oneUse; });
+	dot(L"\uE9D9", x -= 38, p, 32, L"Consumo do PC", OneUse(), [] { OneUse() = !OneUse(); });
 	dot(cfg.showOne ? L"\uE7B3" : L"\uED1A", x -= 38, p, 32, cfg.showOne ? L"Esconder o Belero Stream da live" : L"Mostrar o Belero Stream na live", cfg.showOne, [] { HideApp(cfg.showOne); });
 	dot(L"\uE73F", x -= 38, p, 32, L"Sair e abrir o Belero Stream", 1, [] { OpenApp(); });
 	float y = p + 32 + 12;
@@ -11945,7 +11967,7 @@ static void BlkPaint(float w, float h)
 		barHits.push_back({q, [k] { SndMute(-1 - k); }, nullptr, 0, on ? VOZ_ON[k] : VOZ_OFF[k]});
 	}
 	y += half + g;
-	if (!cfg.oneUse) return;
+	if (!OneUse()) return;
 	auto c = UseCells();
 	if (c.empty()) return;
 	const RectF q(p, y, in, 54);
@@ -11974,7 +11996,7 @@ static std::vector<BarIt> BarItems()
 		{L"\uE714", face ? L"Esconder a webcam" : L"Mostrar a webcam", face ? 1 : 0, 95, [face] { cfg.oneCam = true; if (face || !CamShown()) CamToggle(); }},
 		{paused ? L"\uE768" : L"\uE769", paused ? L"Voltei" : L"Pausar", paused ? 1 : 0, 94, [] { SetPause(!paused); }},
 		{L"\uE7F4", cfg.oneMini ? L"Esconder a miniatura" : L"Ver a live", cfg.oneMini ? 1 : 0, 80, [] { cfg.oneMini = !cfg.oneMini; }},
-		{L"\uE9D9", L"Consumo do PC", cfg.oneUse ? 1 : 0, 60, [] { cfg.oneUse = !cfg.oneUse; SaveCfg(); OnePlace(); }},
+		{L"\uE9D9", L"Consumo do PC", OneUse() ? 1 : 0, 60, [] { OneUse() = !OneUse(); SaveCfg(); OnePlace(); }},
 		{L"\uE8C6", L"Clipar agora", 0, 93, Clip},
 		{cfg.showOne ? L"\uE7B3" : L"\uED1A", cfg.showOne ? L"Esconder o Belero Stream da live" : L"Mostrar o Belero Stream na live", cfg.showOne ? 1 : 0, 70, [] { HideApp(cfg.showOne); SaveCfg(); }},
 		{L"\uE8A9", L"Lugar da barrinha", 0, 85, MenuBarAt},
@@ -12008,11 +12030,12 @@ static void BarSound(int k, RectF q)
 	barHits.push_back({q, [k] { SndMute(-1 - k); }, nullptr, 0, id});
 }
 // ---------- barrinha deitada (dock) ----------
-static const float FLATH = 46, FLATC = 48; // altura dela e largura de cada número do consumo
+static const float FLATC = 48; // largura de cada número do consumo
+static float FlatH() { return Novo() ? 54.f : 46.f; } // altura dela
 struct FlatFit { std::vector<BarIt> v; std::vector<UseCell> c; float w; };
 static FlatFit FlatOf(float room)
 {
-	FlatFit f{BarItems(), cfg.oneUse ? UseCells() : std::vector<UseCell>(), 0};
+	FlatFit f{BarItems(), OneUse() ? UseCells() : std::vector<UseCell>(), 0};
 	const float head = AnyLive() || OutState(O_REC) ? 62.f : 20.f;
 	auto wide = [&] { return head + f.v.size() * 40.f + (f.c.empty() ? 0 : 10 + f.c.size() * FLATC) + 6; };
 	while (wide() > room && (f.v.size() > 3 || !f.c.empty())) {
@@ -12023,6 +12046,7 @@ static FlatFit FlatOf(float room)
 	f.w = wide();
 	return f;
 }
+static float FlatW(float room);
 // A barra do Windows: o lugar dela, onde fica o Iniciar e onde começa o relógio.
 struct WinBar { bool ok = false; RECT r{}; int start = 0, apps = 0, tray = 0; };
 static WinBar WinBarGet()
@@ -12067,7 +12091,7 @@ static void BarReserve(bool off)
 	MONITORINFO mi{sizeof mi};
 	GetMonitorInfoW(MonitorFromRect(&a, MONITOR_DEFAULTTONEAREST), &mi);
 	const RECT &m = mi.rcMonitor;
-	const int high = Px(FLATH + 12);
+	const int high = Px(FlatH() + 12);
 	const std::array<int, 6> key{cfg.barDock, high, (int)m.left, (int)m.top, (int)m.right, (int)m.bottom};
 	if (abOn && key == abKey) return;
 	abKey = key;
@@ -12096,18 +12120,18 @@ static RECT FlatRect()
 		if (b.ok) {
 			inWin = true;
 			const int h = (int)(b.r.bottom - b.r.top) - 4, gap = 8;
-			winK = min(K * 1.2f, h / FLATH);
+			winK = min(K * 1.2f, h / FlatH());
 			const bool mid = b.start - b.r.left > (b.r.right - b.r.left) / 6; // ícones no meio: o espaço livre é antes do Iniciar
 			const int from = mid ? b.r.left + gap : b.apps + gap, to = mid ? b.start - gap : b.tray - gap, y = b.r.top + 2;
-			const int w = cfg.oneHide ? (int)(40 * winK) : (int)ceilf(FlatOf(max(160.f, (to - from) / winK)).w * winK);
+			const int w = cfg.oneHide ? (int)(40 * winK) : (int)ceilf(FlatW(max(160.f, (to - from) / winK)) * winK);
 			const int x = cfg.dockT >= 0 ? b.r.left + (int)((b.r.right - b.r.left - w) * (cfg.dockT / 1000.f)) : mid ? to - w : from;
-			return {x, y, x + w, y + (int)(FLATH * winK)};
+			return {x, y, x + w, y + (int)(FlatH() * winK)};
 		}
 		if (!testing) if (HWND t = FindWindowW(L"Shell_TrayWnd", nullptr)) { RECT q; if (GetWindowRect(t, &q) && q.right - q.left > q.bottom - q.top) return {}; }
 	}
 	RECT a = OneArea();
 	const bool top = cfg.barDock == 1;
-	const int w = cfg.oneHide ? Px(72) : (int)ceilf(FlatOf((a.right - a.left) / K - 24).w * K), h = Px(cfg.oneHide ? 18.f : FLATH);
+	const int w = cfg.oneHide ? Px(72) : (int)ceilf(FlatW((a.right - a.left) / K - 24) * K), h = Px(cfg.oneHide ? 18.f : FlatH());
 	const int x = a.left + (int)((a.right - a.left - w) * (cfg.dockX / 1000.f));
 	int y = top ? a.top + (cfg.oneHide ? 0 : Px(8)) : a.bottom - h - (cfg.oneHide ? 0 : Px(8));
 	if (abOn) y = abRc.top + (abRc.bottom - abRc.top - h) / 2;
@@ -12207,9 +12231,13 @@ static void MenuBarAt()
 	b.show();
 	if (oneOn) OnePlace();
 }
+#include "barra.inl"
+static float FlatW(float room) { return Novo() ? NvBarFit(room).w : FlatOf(room).w; }
 static void BarPaint(float w, float h)
 {
 	barHits.clear();
+	sndSpot[0] = sndSpot[1] = RectF();
+	if (Novo() && !cfg.oneBlock && !cfg.oneHide) { NvBarPaint(w, h); return; }
 	if (cfg.oneBlock) { BlkPaint(w, h); return; }
 	if (BarFlat()) { FlatPaint(w, h); return; }
 	if (cfg.oneHide) {
@@ -12279,6 +12307,9 @@ static void BarDraw()
 			p.AddArc(q.GetRight() - D, q.GetBottom() - D, D, D, 0, 90); p.AddArc(q.X, q.GetBottom() - D, D, D, 90, 90);
 			p.CloseFigure();
 		};
+		if (Novo()) { // lisa: sem reflexo e sem borda brilhante
+			Fill(RectF(0, 0, w, h), min(min(w, h) / 2, block ? 36.f : 9999.f), ((Glass() ? PopTint() : M().panel) & 0xFFFFFF) | (block ? 0xFF000000 : 0xF4000000));
+		} else {
 		DWORD base = (Glass() ? PopTint() : M().panel) | 0xFF000000, thick = Glass() ? (cfg.mode == 6 ? 0xA8000000 : 0x96000000) : 0xF2000000;
 		GraphicsPath body, rim, wet;
 		pill(body, RectF(.5f, .5f, w - 1, h - 1));
@@ -12298,6 +12329,7 @@ static void BarDraw()
 		e.SetBlend(f2, at2, 4);
 		Pen p(&e, 1.2f);
 		g.DrawPath(&p, &rim);
+		}
 		BarPaint(w, h);
 		moving = was;
 		G = keep;
@@ -12372,13 +12404,15 @@ static LRESULT CALLBACK OneProc(HWND h, UINT m, WPARAM w, LPARAM l)
 		float dx = fabsf(p.x - (r.left + r.right) / 2.f) / max<LONG>(1, r.right - r.left) * 2, dy = fabsf(p.y - (r.top + r.bottom) / 2.f) / max<LONG>(1, r.bottom - r.top) * 2;
 		return (cfg.shape == SHAPE_ROUND || cfg.shape == SHAPE_HEX ? sqrtf(dx * dx + dy * dy) : max(dx, dy)) > .84f;
 	};
+	LRESULT out;
+	if (ChatProc(h, m, w, l, out)) return out;
 	switch (m) {
 	case WM_APP + 30: if (w == ABN_POSCHANGED) { abKey = {}; OnePlace(); } return 0;
 	case WM_ERASEBKGND: return 1;
 	case WM_MOUSEACTIVATE: return MA_NOACTIVATE;
 	case WM_NCHITTEST: if (h == cardView[0] || tip) return HTTRANSPARENT; break;
 	case WM_PAINT:
-		if (h == cardView[0] || c || h == liftW || h == tipW || bar) break;
+		if (h == cardView[0] || c || h == liftW || h == tipW || h == oneChatW || bar) break;
 		PaintOver(h, [&](float cw, float ch) {
 			if (tip) { Txt(TipText(), RectF(0, 0, cw, ch), 13, SEMI, M().text, 1); return; }
 			Txt(cfg.view == 1 ? L"Na live, horizontal" : L"Na live", RectF(12, 4, cw - 50, 26), 12, SEMI, M().text);
@@ -12393,11 +12427,12 @@ static LRESULT CALLBACK OneProc(HWND h, UINT m, WPARAM w, LPARAM l)
 			for (int k = 0; k < 2; k++) {
 				float now = *SndOn(-1 - k) ? min(1.f, max(0.f, (SndDb(-1 - k) + 50) / 50)) : 0, was = sndNow[k];
 				sndNow[k] = max(now, was - .07f);
-				change = change || fabsf(sndNow[k] - was) > .004f;
+				change = change || (fabsf(sndNow[k] - was) > .004f && (!k || !Novo() || cfg.oneBlock)); // a barrinha nova só mostra o microfone
 			}
 			static int tick;
 			if (tick % 10 == 0) FlatTick();
-			if (++tick % 30 == 0 && cfg.oneUse) change = true; // o consumo anda uma vez por segundo
+			if (++tick % 30 == 0 && OneUse()) change = true; // o consumo anda uma vez por segundo
+			if (Novo()) { change = BarGlow() || change || (tick % (cfg.calm ? 15 : 3) == 0 && (AnyLive() || OutState(O_REC))); ChatOver(); }
 			if (change && !cfg.oneHide) BarDraw();
 			return 0;
 		}
@@ -14350,6 +14385,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	LoadCfg();
 	SceneTidy();
 	LangLoad(cfg.lang);
+	PauseSay(PauseReady());
 #ifndef _WIN32
 	PxTr = [](const std::wstring &s) { return Tr(s); }; // os textos da camada saem no idioma escolhido
 #endif
@@ -14426,6 +14462,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	card[0] = over(L"Belero miniatura");
 	card[1] = over(L"Belero webcam");
 	SetWindowLongPtrW(card[1], GWL_EXSTYLE, GetWindowLongPtrW(card[1], GWL_EXSTYLE) | WS_EX_LAYERED);
+	oneChatW = over(L"Belero chat");
+	SetWindowLongPtrW(oneChatW, GWL_EXSTYLE, GetWindowLongPtrW(oneChatW, GWL_EXSTYLE) | WS_EX_LAYERED);
 	liftW = over(L"Belero painel");
 	// Dona: a janela do app, para a dica ficar sempre logo acima dela e nunca por cima dos outros programas.
 	noteW = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED | WS_EX_TRANSPARENT, L"FywFlutua", L"Belero aviso", WS_POPUP, 0, 0, 10, 10, wnd, nullptr, inst, nullptr);

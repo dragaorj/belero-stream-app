@@ -18,7 +18,7 @@ add_executable(BeleroStream WIN32 src/main.cpp src/engine.cpp src/chat.cpp src/c
 target_include_directories(BeleroStream PRIVATE "${OBS_SRC}")
 target_compile_definitions(BeleroStream PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN
   OBS_DIR_U8="${OBS_DIR}")
-target_compile_options(BeleroStream PRIVATE /utf-8 /W3 /wd4996 /EHsc /MP)
+target_compile_options(BeleroStream PRIVATE /utf-8 /W3 /wd4996 /EHsc /MP /bigobj)
 target_link_libraries(BeleroStream PRIVATE "${CMAKE_SOURCE_DIR}/deps/lib/obs.lib"
   delayimp pdh psapi comdlg32 crypt32 dwmapi gdiplus ws2_32 ole32 shell32 shlwapi strmiids windowsapp)
 # O número do Belero Stream no login do Google. Fica num arquivo fora do repositório; sem ele, o botão não aparece.
