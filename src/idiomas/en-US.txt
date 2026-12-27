@@ -1750,3 +1750,65 @@
 1750|I build another agent to watch the first one.
 1751|1 bucket
 1752|I read the code. Just kidding: I ask Claude to read it and tell me.
+1753|Everything’s back in place.
+1754|Quality and stream keys
+1755|See all and choose
+1756|Screen blocks
+1757|Arrange blocks
+1758|Vertical sliders
+1759|Add block
+1760|Hide this block
+1761|Home
+1762|Drag any block onto another to swap them.
+1763|poor internet
+1764|fair internet
+1765|good internet
+1766|Both
+1767|Preview below blocks
+1768|Hidden blocks
+1769|In Help
+1770|No matches. Try another word.
+1771|All settings
+1772|Preview position
+1773|Vertical audio sliders
+1774|Only you see the toolbar. Viewers see the game.
+1775|Belero turns into a small toolbar over the game. Only you can see it.
+1776|Other
+1777|Webcam on screen
+1778|Start when minimized
+1779|Windowed game
+1780|In fullscreen mode, the game covers the toolbar. Use borderless windowed mode.
+1781|Use now
+1782|Set the game to borderless windowed mode. In fullscreen mode, it covers the toolbar.
+1783|Got it, use now
+1784|Simone voice control
+1785|All set?
+1786|Where to stream
+1787|Also record to PC
+1788|Solid
+1789|Use theme color
+1790|Apply to all
+1791|With one monitor, Belero turns into a small toolbar over the game. It only appears when the game is in windowed or borderless windowed mode.
+1792|To change this, open the game, go to Video or Graphics and change the display mode.
+1793|Set the game to windowed mode
+1794|Borderless windowed
+1795|Don’t show again
+1796|Not now
+1797|Drop to swap with {}
+1798|Bar on the left
+1799|Bar on the right
+1800|Light or dark
+1801|More options
+1802|Lower music when I talk
+1803|Vertical or horizontal sliders
+1804|Legacy mode: the previous look.
+1805|New look.
+1806|Legacy mode
+1807|Clean
+1808|App appearance
+1809|New: clean, with the bar on the side.
+1810|Legacy mode: bar at the bottom.
+1811|New
+1812|New look! Find the previous one under Settings, Themes, Legacy mode.
+1813|Each button opens a section: Chat, Stream, Webcam, Audio, Themes and Clips. Under More, you’ll find Deck, Guests and everything else.
+1814|The same stream in portrait mode for TikTok, Shorts and Reels. Choose Both in the preview to see and adjust both versions.

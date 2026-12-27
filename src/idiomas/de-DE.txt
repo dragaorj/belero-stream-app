@@ -1750,3 +1750,65 @@
 1750|Ich baue noch einen Agenten, der den ersten überwacht.
 1751|1 Eimer
 1752|Ich lese den Code. Quatsch: Ich lasse Claude lesen und mir davon erzählen.
+1753|Alles ist wieder an seinem Platz.
+1754|Qualität und Stream-Keys
+1755|Alle ansehen und auswählen
+1756|Blöcke auf dem Bildschirm
+1757|Blöcke anordnen
+1758|Vertikale Regler
+1759|Block hinzufügen
+1760|Diesen Block ausblenden
+1761|Start
+1762|Zieh einen Block auf einen anderen, um die Plätze zu tauschen.
+1763|schlechte Verbindung
+1764|mäßige Verbindung
+1765|gute Verbindung
+1766|Beide
+1767|Vorschau unter den Blöcken
+1768|Ausgeblendete Blöcke
+1769|In der Hilfe
+1770|Kein Treffer für diesen Namen. Versuch ein anderes Wort.
+1771|Alle Einstellungen
+1772|Position der Vorschau
+1773|Vertikale Lautstärkeregler
+1774|Nur du siehst die Leiste. Dein Publikum sieht das Spiel.
+1775|Belero wird zu einer kleinen Leiste über dem Spiel. Nur du siehst sie.
+1776|Andere
+1777|Webcam auf dem Bildschirm
+1778|Beim Minimieren starten
+1779|Spiel im Fenstermodus
+1780|Im Vollbildmodus verdeckt das Spiel die Leiste. Nutze den randlosen Fenstermodus.
+1781|Jetzt nutzen
+1782|Stell das Spiel auf den randlosen Fenstermodus ein. Im Vollbildmodus verdeckt es die Leiste.
+1783|Verstanden, jetzt nutzen
+1784|Simone per Sprachsteuerung
+1785|Alles bereit?
+1786|Wohin streamen?
+1787|Auch am PC aufnehmen
+1788|Einfarbig
+1789|Designfarbe übernehmen
+1790|Auf alle anwenden
+1791|Mit nur einem Monitor wird Belero zu einer kleinen Leiste über dem Spiel. Sie erscheint nur, wenn das Spiel im Fenstermodus oder im randlosen Fenstermodus läuft.
+1792|So änderst du das: Öffne das Spiel, geh zu Video oder Grafik und ändere den Anzeigemodus.
+1793|Stell das Spiel auf Fenstermodus
+1794|Randloses Fenster
+1795|Nicht mehr anzeigen
+1796|Jetzt nicht
+1797|Loslassen, um mit {} zu tauschen
+1798|Leiste links
+1799|Leiste rechts
+1800|Hell oder dunkel
+1801|Weitere Optionen
+1802|Musik leiser stellen, wenn ich rede
+1803|Vertikale oder horizontale Regler
+1804|Klassischer Modus: das bisherige Aussehen.
+1805|Neues Aussehen.
+1806|Klassischer Modus
+1807|Schlicht
+1808|Aussehen der App
+1809|Neu: schlicht, mit der Leiste an der Seite.
+1810|Klassischer Modus: mit der Leiste unten.
+1811|Neu
+1812|Neues Aussehen! Das bisherige findest du unter Einstellungen, Designs, Klassischer Modus.
+1813|Jede Schaltfläche öffnet einen Bereich: Chat, Stream, Webcam, Audio, Designs und Clips. Unter Mehr findest du Deck, Gäste und den Rest.
+1814|Derselbe Stream im Hochformat für TikTok, Shorts und Reels. Wähle in der Vorschau Beide, um beide Versionen zu sehen und anzupassen.

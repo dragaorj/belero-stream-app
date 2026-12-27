@@ -1750,3 +1750,65 @@
 1750|Vytvořím dalšího agenta, aby hlídal toho prvního.
 1751|1 kýbl
 1752|Čtu kód. Kecám: poprosím Claude, ať ho přečte a převypráví mi ho.
+1753|Všechno je zase na svém místě.
+1754|Kvalita a klíče
+1755|Zobrazit vše a vybrat
+1756|Bloky na obrazovce
+1757|Uspořádat bloky
+1758|Svislé posuvníky
+1759|Přidat blok
+1760|Skrýt tento blok
+1761|Domů
+1762|Přetáhni libovolný blok. Když ho přetáhneš na jiný, vymění si místa.
+1763|špatné připojení
+1764|průměrné připojení
+1765|dobré připojení
+1766|Obě
+1767|Náhled pod bloky
+1768|Skryté bloky
+1769|V nápovědě
+1770|Pod tímhle názvem tu nic není. Zkus jiné slovo.
+1771|Všechna nastavení
+1772|Umístění náhledu
+1773|Svislé posuvníky hlasitosti
+1774|Lištu vidíš jen ty. Diváci vidí hru.
+1775|Belero se změní na malou lištu přes hru. Vidíš ji jen ty.
+1776|Jiné
+1777|Webkamera na obrazovce
+1778|Spustit při minimalizaci
+1779|Hra v okně
+1780|V režimu celé obrazovky hra lištu zakryje. Použij okno bez okrajů.
+1781|Použít teď
+1782|Nastav ve hře okno bez okrajů. V režimu celé obrazovky hra lištu zakryje.
+1783|Jasně, použít teď
+1784|Ovládat Simone hlasem
+1785|Všechno připraveno?
+1786|Kde se bude vysílat
+1787|Nahrávat i na PC
+1788|Jednobarevná
+1789|Vrátit barvu motivu
+1790|Použít na všechny
+1791|Když máš jen jeden monitor, Belero se změní na malou lištu přes hru. Uvidíš ji jen při hraní v okně nebo v okně bez okrajů.
+1792|Jak to změnit: otevři hru, přejdi do sekce Video nebo Grafika a změň režim zobrazení.
+1793|Nastav hru do okna
+1794|Okno bez okrajů
+1795|Příště nezobrazovat
+1796|Teď ne
+1797|Puštěním prohodíš blok s {}
+1798|Lišta vlevo
+1799|Lišta vpravo
+1800|Světlý nebo tmavý
+1801|Další možnosti
+1802|Ztlumit hudbu, když mluvím
+1803|Svislé nebo vodorovné posuvníky
+1804|Klasický režim: původní vzhled.
+1805|Nový vzhled.
+1806|Klasický režim
+1807|Čistý
+1808|Vzhled aplikace
+1809|Nový: čistý, s lištou po straně.
+1810|Klasický režim: s lištou dole.
+1811|Nový
+1812|Nový vzhled! Původní najdeš v nabídce Nastavení, Motivy, Klasický režim.
+1813|Každé tlačítko otevře jednu část: Chat, Stream, Webkamera, Zvuk, Motivy a Klipy. V nabídce Více najdeš Deck, Hosté a další možnosti.
+1814|Stejné vysílání na výšku pro TikTok, Shorts a Reels. V náhledu vyber Obě a můžeš si prohlédnout a upravit obě verze.

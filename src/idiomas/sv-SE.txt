@@ -1750,3 +1750,65 @@
 1750|Jag bygger en agent till som vaktar den första.
 1751|1 hink
 1752|Jag läser koden. Skojar: jag ber Claude läsa den och berätta.
+1753|Allt är tillbaka på sin plats.
+1754|Kvalitet och nycklar
+1755|Visa allt och välj
+1756|Block på skärmen
+1757|Ordna blocken
+1758|Stående reglage
+1759|Lägg till block
+1760|Dölj det här blocket
+1761|Hem
+1762|Dra valfritt block. Drar du det över ett annat byter de plats.
+1763|dålig uppkoppling
+1764|hyfsad uppkoppling
+1765|bra uppkoppling
+1766|Båda
+1767|Vy under blocken
+1768|Dolda block
+1769|I hjälpen
+1770|Inget med det namnet. Prova ett annat ord.
+1771|Alla inställningar
+1772|Vyns placering
+1773|Stående volymreglage
+1774|Bara du ser fältet. Tittarna ser spelet.
+1775|Belero blir ett litet fält ovanpå spelet. Bara du ser det.
+1776|Annat
+1777|Webbkamera på skärmen
+1778|Starta vid minimering
+1779|Spel i fönsterläge
+1780|I helskärmsläge täcker spelet fältet. Använd kantlöst fönsterläge.
+1781|Använd nu
+1782|Välj kantlöst fönsterläge i spelet. I helskärmsläge täcker spelet fältet.
+1783|Okej, använd nu
+1784|Styr Simone med rösten
+1785|Allt klart?
+1786|Var sändningen visas
+1787|Spela även in på PC
+1788|Enfärgad
+1789|Återgå till temats färg
+1790|Använd på alla
+1791|Med bara en skärm blir Belero ett litet fält ovanpå spelet. Det syns bara om du spelar i fönsterläge eller kantlöst fönsterläge.
+1792|Så här ändrar du: öppna spelet, gå till Video eller Grafik och byt skärmläge.
+1793|Välj fönsterläge i spelet
+1794|Kantlöst fönsterläge
+1795|Visa inte igen
+1796|Inte nu
+1797|Släpp för att byta plats med {}
+1798|Fält till vänster
+1799|Fält till höger
+1800|Ljust eller mörkt
+1801|Fler alternativ
+1802|Sänk musiken när jag pratar
+1803|Stående eller liggande reglage
+1804|Klassiskt läge: det gamla utseendet.
+1805|Nytt utseende.
+1806|Klassiskt läge
+1807|Avskalat
+1808|Appens utseende
+1809|Nytt: avskalat, med fältet på sidan.
+1810|Klassiskt läge: med fältet längst ned.
+1811|Nytt
+1812|Nytt utseende! Det gamla finns under Inställningar, Teman, Klassiskt läge.
+1813|Varje knapp öppnar en del: Chatt, Stream, Webbkamera, Ljud, Teman och Klipp. Under Mer finns Deck, Gäster och resten.
+1814|Samma sändning i stående format för TikTok, Shorts och Reels. Välj Båda i vyn för att se och justera båda versionerna.

@@ -1750,3 +1750,65 @@
 1750|Készítek még egy ügynököt, hogy figyelje az elsőt.
 1751|1 vödör
 1752|Elolvasom a kódot. Dehogy: megkérem Claude-ot, hogy olvassa el és mesélje el.
+1753|Minden visszakerült a helyére.
+1754|Minőség és kulcsok
+1755|Összes megtekintése és választás
+1756|Blokkok a képernyőn
+1757|Blokkok elrendezése
+1758|Függőleges csúszkák
+1759|Blokk hozzáadása
+1760|Blokk elrejtése
+1761|Kezdőlap
+1762|Húzd arrébb bármelyik blokkot. Ha egy másikra húzod, helyet cserélnek.
+1763|gyenge internetkapcsolat
+1764|közepes internetkapcsolat
+1765|jó internetkapcsolat
+1766|Mindkettő
+1767|Előnézet a blokkok alatt
+1768|Elrejtett blokkok
+1769|A súgóban
+1770|Nincs ilyen nevű találat. Próbálj másik szót.
+1771|Minden beállítás
+1772|Az előnézet helye
+1773|Függőleges hangerőcsúszkák
+1774|A sávot csak te látod. A nézők a játékot látják.
+1775|A Belero egy kis sávvá alakul a játék felett. Csak te látod.
+1776|Egyéb
+1777|Webkamera a képernyőn
+1778|Indítás kis méretre állításkor
+1779|Játék ablakban
+1780|Teljes képernyőn a játék eltakarja a sávot. Használj keret nélküli ablakot.
+1781|Használat most
+1782|Állítsd a játékot keret nélküli ablakos módra. Teljes képernyőn eltakarja a sávot.
+1783|Értem, használom
+1784|Simone hangvezérlése
+1785|Minden kész?
+1786|Hol lesz látható az adás?
+1787|Felvétel a PC-re is
+1788|Egyszínű
+1789|Téma színének visszaállítása
+1790|Alkalmazás mindegyikre
+1791|Ha csak egy monitorod van, a Belero egy kis sávvá alakul a játék felett. Csak akkor látszik, ha ablakos vagy keret nélküli ablakos módban játszol.
+1792|Így állíthatod át: indítsd el a játékot, keresd meg a Videó vagy a Grafika menüt, és válts képernyőmódot.
+1793|Állítsd a játékot ablakos módra
+1794|Keret nélküli ablak
+1795|Ne jelenjen meg többé
+1796|Most nem
+1797|Engedd el a helycseréhez: {}
+1798|Sáv bal oldalt
+1799|Sáv jobb oldalt
+1800|Világos vagy sötét
+1801|További lehetőségek
+1802|Zene halkítása, ha beszélek
+1803|Függőleges vagy vízszintes csúszkák
+1804|Klasszikus mód: a korábbi megjelenés.
+1805|Új megjelenés.
+1806|Klasszikus mód
+1807|Letisztult
+1808|Az app megjelenése
+1809|Új: letisztult, oldalsó sávval.
+1810|Klasszikus mód: alul lévő sávval.
+1811|Új
+1812|Új megjelenés! A régit itt találod: Beállítások, Témák, Klasszikus mód.
+1813|Minden gomb egy részt nyit meg: Chat, Stream, Webkamera, Hang, Témák és Klipek. A Több menüben találod a Deck és a Vendégek pontot, valamint a többi lehetőséget.
+1814|Ugyanaz az adás álló formátumban TikTok, Shorts és Reels videókhoz. Az előnézetben válaszd a Mindkettő lehetőséget, így mindkét változatot láthatod és beállíthatod.

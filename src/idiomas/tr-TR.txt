@@ -1750,3 +1750,65 @@
 1750|İlkini gözetlesin diye bir ajan daha yaparım.
 1751|1 kova
 1752|Kodu okurum. Şaka: Claude'a okutup anlattırırım.
+1753|Her şey yerine döndü.
+1754|Kalite ve anahtarlar
+1755|Tümünü gör ve seç
+1756|Ekran blokları
+1757|Blokları düzenle
+1758|Dikey kaydırıcılar
+1759|Blok ekle
+1760|Bu bloğu gizle
+1761|Ana sayfa
+1762|İstediğin bloğu sürükle. Başka bir bloğun üzerine getirince yer değiştirirler.
+1763|kötü internet
+1764|orta hızda internet
+1765|iyi internet
+1766|İkisi de
+1767|Önizleme blokların altında
+1768|Gizli bloklar
+1769|Yardımda
+1770|Bu adla bir şey bulunamadı. Başka bir kelime dene.
+1771|Tüm ayarlar
+1772|Önizlemenin yeri
+1773|Dikey ses kaydırıcıları
+1774|Çubuğu yalnızca sen görürsün. İzleyiciler oyunu görür.
+1775|Belero, oyunun üzerinde küçük bir çubuğa dönüşür. Yalnızca sen görürsün.
+1776|Diğer
+1777|Kamera ekranda
+1778|Simge durumuna küçültünce başlat
+1779|Oyun pencereli modda
+1780|Tam ekranda oyun çubuğu kapatır. Kenarlıksız pencere modunu kullan.
+1781|Şimdi kullan
+1782|Oyunu kenarlıksız pencere moduna al. Tam ekranda oyun çubuğu kapatır.
+1783|Anladım, şimdi kullan
+1784|Sesle Simone kontrolü
+1785|Her şey hazır mı?
+1786|Nerede yayınlanacak
+1787|PC'ye de kaydet
+1788|Düz renk
+1789|Tema rengine dön
+1790|Tümüne uygula
+1791|Tek monitör kullanırken Belero, oyunun üzerinde küçük bir çubuğa dönüşür. Çubuk yalnızca oyun pencereli veya kenarlıksız pencere modundayken görünür.
+1792|Nereden değiştirilir: Oyunu aç, Video veya Grafikler bölümüne git ve ekran modunu değiştir.
+1793|Oyunu pencereli moda al
+1794|Kenarlıksız pencere
+1795|Bir daha gösterme
+1796|Şimdi değil
+1797|{} ile yer değiştirmek için bırak
+1798|Çubuk solda
+1799|Çubuk sağda
+1800|Açık veya koyu
+1801|Daha fazla seçenek
+1802|Konuşunca müziği kıs
+1803|Dikey veya yatay kaydırıcılar
+1804|Eski mod: önceki görünüm.
+1805|Yeni görünüm.
+1806|Eski mod
+1807|Sade
+1808|Uygulama görünümü
+1809|Yeni: sade görünüm, çubuk yanda.
+1810|Eski mod: çubuk altta.
+1811|Yeni
+1812|Yeni görünüm! Önceki görünüm için Ayarlar → Temalar → Eski mod yolunu izle.
+1813|Her düğme bir bölüm açar: Sohbet, Yayın, Kamera, Ses, Temalar ve Klipler. Deck, Konuklar ve diğerleri «Daha fazla» bölümünde.
+1814|Aynı yayının TikTok, Shorts ve Reels için dikey hâli. İki görünümü de görmek ve düzenlemek için önizlemede «İkisi de» seçeneğini seç.

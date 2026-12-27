@@ -1750,3 +1750,65 @@
 1750|Ik maak nog een agent die de eerste in de gaten houdt.
 1751|1 emmer
 1752|Ik lees de code. Grapje: ik vraag Claude om te lezen en het me te vertellen.
+1753|Alles staat weer op zijn plek.
+1754|Kwaliteit en sleutels
+1755|Alles bekijken en kiezen
+1756|Blokken op het scherm
+1757|Blokken indelen
+1758|Verticale schuifregelaars
+1759|Blok toevoegen
+1760|Dit blok verbergen
+1761|Start
+1762|Versleep een blok. Sleep je het op een ander blok, dan wisselen ze van plek.
+1763|slechte verbinding
+1764|matige verbinding
+1765|goede verbinding
+1766|Beide
+1767|Voorbeeld onder de blokken
+1768|Verborgen blokken
+1769|In de hulp
+1770|Niets gevonden met die naam. Probeer een ander woord.
+1771|Alle instellingen
+1772|Plaats van het voorbeeld
+1773|Verticale volumeregelaars
+1774|Alleen jij ziet het balkje. Je kijkers zien het spel.
+1775|Belero wordt een balkje over het spel. Alleen jij ziet het.
+1776|Anders
+1777|Webcam op het scherm
+1778|Starten bij minimaliseren
+1779|Spel in venstermodus
+1780|Op volledig scherm bedekt het spel het balkje. Gebruik een randloos venster.
+1781|Nu gebruiken
+1782|Speel in een randloos venster. Op volledig scherm bedekt het spel het balkje.
+1783|Begrepen, nu gebruiken
+1784|Simone met je stem bedienen
+1785|Alles klaar?
+1786|Waar je stream te zien is
+1787|Ook opnemen op PC
+1788|Effen
+1789|Themakleur herstellen
+1790|Op alle blokken toepassen
+1791|Met één monitor wordt Belero een balkje over het spel. Het is alleen zichtbaar als je in een venster of een randloos venster speelt.
+1792|Zo pas je dit aan: open het spel, ga naar Video of Grafische instellingen en wijzig de schermmodus.
+1793|Speel in venstermodus
+1794|Randloos venster
+1795|Niet meer tonen
+1796|Nu niet
+1797|Laat los om te wisselen met {}
+1798|Balk links
+1799|Balk rechts
+1800|Licht of donker
+1801|Meer opties
+1802|Muziek zachter als ik praat
+1803|Verticale of horizontale schuifregelaars
+1804|Klassieke modus: het oude uiterlijk.
+1805|Nieuw uiterlijk.
+1806|Klassieke modus
+1807|Strak
+1808|Uiterlijk van de app
+1809|Nieuw: strak, met de balk aan de zijkant.
+1810|Klassieke modus: met de balk onderaan.
+1811|Nieuw
+1812|Nieuw uiterlijk! Je vindt het oude onder Instellingen, Thema's, Klassieke modus.
+1813|Elke knop opent een onderdeel: Chat, Stream, Webcam, Geluid, Thema's en Clips. Onder Meer vind je Deck, Gasten en de rest.
+1814|Dezelfde stream, maar dan staand voor TikTok, Shorts en Reels. Kies in het voorbeeld Beide om beide versies te bekijken en aan te passen.

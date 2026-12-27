@@ -1750,3 +1750,65 @@
 1750|Tworzę drugiego agenta, żeby pilnował pierwszego.
 1751|1 wiadro
 1752|Czytam kod. Żartuję: proszę Claude'a, żeby przeczytał i mi opowiedział.
+1753|Wszystko wróciło na swoje miejsce.
+1754|Jakość i klucze
+1755|Zobacz wszystko i wybierz
+1756|Bloki na ekranie
+1757|Rozmieść bloki
+1758|Pionowe suwaki
+1759|Dodaj blok
+1760|Ukryj ten blok
+1761|Start
+1762|Przeciągnij dowolny blok. Gdy przeciągniesz go na inny, zamienią się miejscami.
+1763|słaby internet
+1764|przeciętny internet
+1765|dobry internet
+1766|Oba
+1767|Podgląd pod blokami
+1768|Ukryte bloki
+1769|W pomocy
+1770|Nie ma nic o tej nazwie. Spróbuj innego słowa.
+1771|Wszystkie ustawienia
+1772|Położenie podglądu
+1773|Pionowe suwaki głośności
+1774|Tylko ty widzisz pasek. Widzowie widzą grę.
+1775|Belero zmienia się w mały pasek na tle gry. Tylko ty go widzisz.
+1776|Inne
+1777|Kamerka na ekranie
+1778|Uruchom po zminimalizowaniu
+1779|Gra w oknie
+1780|W trybie pełnoekranowym gra zasłania pasek. Wybierz okno bez ramek.
+1781|Użyj teraz
+1782|Ustaw grę w oknie bez ramek. W trybie pełnoekranowym gra zasłania pasek.
+1783|Rozumiem, użyj teraz
+1784|Steruj Simone głosem
+1785|Wszystko gotowe?
+1786|Gdzie będzie widać stream
+1787|Nagrywaj też na PC
+1788|Jednolity
+1789|Przywróć kolor motywu
+1790|Zastosuj do wszystkich
+1791|Gdy masz tylko jeden monitor, Belero zmienia się w mały pasek na tle gry. Widać go tylko wtedy, gdy grasz w oknie lub w oknie bez ramek.
+1792|Jak to zmienić: otwórz grę, przejdź do sekcji Wideo lub Grafika i zmień tryb wyświetlania.
+1793|Ustaw grę w oknie
+1794|Okno bez ramek
+1795|Nie pokazuj ponownie
+1796|Nie teraz
+1797|Upuść, aby zamienić miejscami z {}
+1798|Pasek po lewej
+1799|Pasek po prawej
+1800|Jasny lub ciemny
+1801|Więcej opcji
+1802|Ścisz muzykę, gdy mówię
+1803|Suwaki pionowe lub poziome
+1804|Tryb klasyczny: poprzedni wygląd.
+1805|Nowy wygląd.
+1806|Tryb klasyczny
+1807|Prosty
+1808|Wygląd aplikacji
+1809|Nowy: prosty, z paskiem z boku.
+1810|Tryb klasyczny: z paskiem na dole.
+1811|Nowy
+1812|Nowy wygląd! Poprzedni znajdziesz w menu Ustawienia, Motywy, Tryb klasyczny.
+1813|Każdy przycisk otwiera jedną sekcję: Czat, Stream, Kamerka, Dźwięk, Motywy i Klipy. W menu Więcej znajdziesz Deck, Goście i resztę.
+1814|Ta sama transmisja w pionie na TikTok, Shorts i Reels. Na podglądzie wybierz Oba, żeby zobaczyć i dopasować obie wersje.

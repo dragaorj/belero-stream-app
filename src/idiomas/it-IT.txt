@@ -1750,3 +1750,65 @@
 1750|Creo un altro agente per controllare il primo.
 1751|1 secchio
 1752|Leggo il codice. Scherzo: chiedo a Claude di leggerlo e raccontarmelo.
+1753|Tutto è tornato al suo posto.
+1754|Qualità e chiavi di streaming
+1755|Vedi tutto e scegli
+1756|Blocchi sullo schermo
+1757|Organizza i blocchi
+1758|Cursori verticali
+1759|Aggiungi blocco
+1760|Nascondi questo blocco
+1761|Home
+1762|Trascina un blocco su un altro per scambiarli di posto.
+1763|connessione scarsa
+1764|connessione discreta
+1765|buona connessione
+1766|Entrambi
+1767|Anteprima sotto i blocchi
+1768|Blocchi nascosti
+1769|Nella guida
+1770|Nessun risultato con questo nome. Prova un’altra parola.
+1771|Tutte le impostazioni
+1772|Posizione dell’anteprima
+1773|Cursori audio verticali
+1774|Solo tu vedi la barretta. Chi guarda vede il gioco.
+1775|Belero diventa una barretta sopra il gioco. Solo tu la vedi.
+1776|Altro
+1777|Webcam sullo schermo
+1778|Avvia quando riduci a icona
+1779|Gioco in finestra
+1780|A schermo intero, il gioco copre la barretta. Usa la modalità finestra senza bordi.
+1781|Usa ora
+1782|Imposta il gioco in modalità finestra senza bordi. A schermo intero copre la barretta.
+1783|Capito, usa ora
+1784|Simone con comandi vocali
+1785|Tutto pronto?
+1786|Dove trasmettere
+1787|Registra anche sul PC
+1788|Tinta unita
+1789|Ripristina colore del tema
+1790|Applica a tutti
+1791|Con un solo monitor, Belero diventa una barretta sopra il gioco. Appare solo se il gioco è in modalità finestra o finestra senza bordi.
+1792|Per cambiare modalità, apri il gioco, vai su Video o Grafica e cambia la modalità di visualizzazione.
+1793|Metti il gioco in finestra
+1794|Finestra senza bordi
+1795|Non mostrare più
+1796|Non ora
+1797|Rilascia per scambiare con {}
+1798|Barra a sinistra
+1799|Barra a destra
+1800|Chiaro o scuro
+1801|Altre opzioni
+1802|Abbassa la musica quando parlo
+1803|Cursori verticali o orizzontali
+1804|Modalità classica: l’aspetto precedente.
+1805|Nuovo aspetto.
+1806|Modalità classica
+1807|Pulito
+1808|Aspetto dell’app
+1809|Nuovo: pulito, con la barra di lato.
+1810|Modalità classica: con la barra in basso.
+1811|Nuovo
+1812|Nuovo aspetto! Trovi quello precedente in Impostazioni, Temi, Modalità classica.
+1813|Ogni pulsante apre una sezione: Chat, Diretta, Webcam, Audio, Temi e Clip. In Altro trovi Deck, Ospiti e tutto il resto.
+1814|La stessa live in verticale per TikTok, Shorts e Reels. Nell’anteprima, scegli Entrambi per vedere e sistemare entrambe le versioni.

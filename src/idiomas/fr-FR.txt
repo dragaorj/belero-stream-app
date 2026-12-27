@@ -1750,3 +1750,65 @@
 1750|Je crée un autre agent pour surveiller le premier.
 1751|1 seau
 1752|Je lis le code. Non, je rigole : je demande à Claude de le lire et de me raconter.
+1753|Tout est revenu à sa place.
+1754|Qualité et clés de diffusion
+1755|Tout voir et choisir
+1756|Blocs à l’écran
+1757|Organiser les blocs
+1758|Curseurs verticaux
+1759|Ajouter un bloc
+1760|Masquer ce bloc
+1761|Accueil
+1762|Fais glisser un bloc sur un autre pour les intervertir.
+1763|mauvaise connexion
+1764|connexion moyenne
+1765|bonne connexion
+1766|Les deux
+1767|Aperçu sous les blocs
+1768|Blocs masqués
+1769|Dans l’aide
+1770|Aucun résultat pour ce nom. Essaie un autre mot.
+1771|Tous les réglages
+1772|Position de l’aperçu
+1773|Curseurs audio verticaux
+1774|Toi seul vois la mini-barre. Le public voit le jeu.
+1775|Belero se transforme en mini-barre par-dessus le jeu. Elle n’est visible que pour toi.
+1776|Autre
+1777|Webcam à l’écran
+1778|Démarrer à la réduction
+1779|Jeu en mode fenêtré
+1780|En plein écran, le jeu masque la mini-barre. Utilise le mode fenêtré sans bordure.
+1781|Utiliser maintenant
+1782|Passe le jeu en mode fenêtré sans bordure. En plein écran, il masque la mini-barre.
+1783|Compris, utiliser maintenant
+1784|Simone à la voix
+1785|Tout est prêt ?
+1786|Où diffuser
+1787|Enregistrer aussi sur le PC
+1788|Unie
+1789|Reprendre la couleur du thème
+1790|Appliquer à tous
+1791|Avec un seul moniteur, Belero se transforme en mini-barre par-dessus le jeu. Elle n’apparaît que si le jeu est en mode fenêtré ou fenêtré sans bordure.
+1792|Pour changer ce réglage, ouvre le jeu, va dans Vidéo ou Graphismes et change le mode d’affichage.
+1793|Passe le jeu en mode fenêtré
+1794|Fenêtré sans bordure
+1795|Ne plus afficher
+1796|Pas maintenant
+1797|Relâche pour échanger avec {}
+1798|Barre à gauche
+1799|Barre à droite
+1800|Clair ou sombre
+1801|Plus d’options
+1802|Baisser la musique quand je parle
+1803|Curseurs verticaux ou horizontaux
+1804|Mode classique : l’ancienne interface.
+1805|Nouvelle interface.
+1806|Mode classique
+1807|Épuré
+1808|Apparence de l’appli
+1809|Nouveau : épuré, avec la barre sur le côté.
+1810|Mode classique : avec la barre en bas.
+1811|Nouveau
+1812|Nouvelle interface ! Retrouve l’ancienne dans Réglages, Thèmes, Mode classique.
+1813|Chaque bouton ouvre une section : Chat, Direct, Webcam, Audio, Thèmes et Clips. Dans Plus, tu trouveras Deck, Invités et le reste.
+1814|Le même direct au format vertical pour TikTok, Shorts et Reels. Dans l’aperçu, choisis Les deux pour voir et ajuster les deux versions.

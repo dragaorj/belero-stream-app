@@ -84,6 +84,10 @@ struct Cfg {
 	bool cam4k = false;
 	bool sysMode = false; // claro ou escuro como o Windows
 	bool lean = true, toured = false; // menos botões à vista; boas-vindas já vistas
+	// O visual novo. legado: a pessoa prefere o de antes, com a barra embaixo.
+	bool legado = false, nvKnow = false, nvUp = false, nvFlip = false; // nvKnow: já leu a explicação do Um monitor; nvUp: sons em pé; nvFlip: a prévia embaixo dos blocos
+	int nvRail = 0, nvSz[4] = {}; // a barra de ícones: 0 esquerda, 1 direita; tamanhos puxados: colunas da esquerda e da direita, linha de baixo e a divisão dela (milésimos). 0 é automático
+	std::wstring nvLay = L"4;0,1;", nvLook; // os blocos de cada lugar: esquerda; embaixo; direita. nvLook: o tema do outro visual
 	int dashZ[3][7] = {}; // tamanhos puxados no painel da live: larga, média e estreita; 0 é o automático
 	std::wstring scOrd; // a ordem das cenas na lista: uma letra para cada
 	struct SceneFold { std::wstring in, name; bool shut; };
@@ -409,6 +413,9 @@ void HintShow(bool on);
 void LockIcon(const std::vector<unsigned char> &px, int n); // o cadeado da webcam trancada, já desenhado
 void LockSpot(float x, float y, float w, float h, float s, float &lx, float &ly);
 bool BallGet(std::vector<unsigned char> &px, int &w, int &h);
+// Uma foto pequena para as miniaturas das cenas. what: 0 a live, 1 só a webcam, 2 só a tela; k: deitada ou em pé.
+void ThumbAsk(int what, int k, int tag = -1); // tag: volta junto com a foto
+bool ThumbGet(int &what, int &k, int &tag, std::vector<unsigned char> &px, int &w, int &h);
 
 extern bool liveTest; // live de teste: só a Twitch recebe e ninguém vê
 std::wstring GoLive(); // devolve o erro, ou vazio
@@ -511,7 +518,7 @@ void PastTake(Past &p);
 void PastGo(const Past &p);
 // Estúdios da pessoa: um arquivo para cada, na pasta do app.
 enum { MODE_N = 18, ACC_N = 25 }; // temas e cores de destaque
-static const int BLEND_N = 42; // temas mesclados
+static const int BLEND_N = 44; // temas mesclados
 MyLook *MyAt(int b); // o tema da pessoa que está nesse número de cfg.blend, ou nulo
 int MyId(const std::vector<MyLook> &v); // um número que nenhum tema da lista usa
 struct StudioInfo { std::wstring id, name; int mode = 0, accent = 0; };

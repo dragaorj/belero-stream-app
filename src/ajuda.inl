@@ -66,7 +66,7 @@ static const Gloss GLOSS[] = {
 	{nullptr, L"Tentar reconectar", nullptr, L"internet caiu queda reconnect", [] { HelpSec(PG_CONF, 7); }},
 };
 enum { GLOSS_N = sizeof GLOSS / sizeof *GLOSS };
-static const wchar_t *GlossSay(int i) { if (GLOSS[i].say) return GLOSS[i].say; const int k = HelpOf(GLOSS[i].name); return k < 0 ? L"" : AJUDA[k].say; }
+static const wchar_t *GlossSay(int i) { if (Novo() && !wcscmp(GLOSS[i].name, L"Versão vertical")) return L"A mesma live em pé, para TikTok, Shorts e Reels. Na prévia, escolha Ambos para ver e arrumar as duas."; if (GLOSS[i].say) return GLOSS[i].say; const int k = HelpOf(GLOSS[i].name); return k < 0 ? L"" : AJUDA[k].say; }
 // Minúsculas e sem acento: "microfóne" acha "Microfone".
 static std::wstring Naked(const std::wstring &t)
 {

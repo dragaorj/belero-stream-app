@@ -178,12 +178,16 @@ static const Blend BLENDS[] = {
 	{L"Ladrão de Carro", L"", 0, 22, {0x1A0A2A, 0x1D0F32, 0x1D0F32, 0x1D0F32, 0xC92F76, 0x1D0F32, 0x1D3F9C, 0x1D0F32, 0x1D0F32}, {0xC22F78, 0xA34438, 0x2559D0}},
 	{L"Exílio", L"", 1, 23, {0xDAD6D0, 0xF7F4EF, 0xF7F4EF, 0xF7F4EF, 0x6A2015, 0xF7F4EF, 0xF7F4EF, 0xF7F4EF, 0xF7F4EF}, {0xA8A49E, 0xE8B48A, 0x8C8A8C}},
 	{L"Exílio", L"", 0, 24, {0x08080A, 0x131215, 0x131215, 0x131215, 0x6E1F14, 0x131215, 0x131215, 0x131215, 0x131215}, {0x50545D, 0x9A3A12, 0x1A1512}},
+	// Limpo: o tema do visual novo, claro e escuro. É o Claro e o Escuro da página Temas.
+	{L"Limpo", L"Claro", 1, 0, {0xE8E9EA, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF, 0xFFFFFF}, {}},
+	{L"Limpo", L"Escuro", 0, 0, {0x0A0B0B, 0x151717, 0x151717, 0x151717, 0x151717, 0x151717, 0x151717, 0x151717, 0x151717}, {}},
 };
 static_assert(sizeof BLENDS / sizeof *BLENDS == BLEND_N);
 static int lookSeq; // muda a cada troca de cor: quem guarda um desenho pronto sabe que precisa refazer
 // A outra versão do mesmo tema: clara vira escura e o contrário.
 static int Twin(int b) { return b >= 36 ? b ^ 1 : b < NEVOA ? b + 20 : b < 20 ? b ^ 1 : b - 20; }
 static std::wstring BlendName(int b) { if (const MyLook *t = MyAt(b)) return t->name; const Blend &q = BLENDS[b]; return *q.b ? Tr(q.a) + L" + " + Tr(q.b) : Tr(q.a); }
+enum { LIMPO = 42 }; // o par do visual novo
 enum { OWN_B = 36 + 2, OWN_N = 2 }; // onde começam os pares de nome próprio e quantos são
 static bool BlendDark(int b) { if (b >= MY_B) return b & 1; const int m = BLENDS[b].mode; return m == 0 || (m >= 6 && m <= 13); }
 // A cor de uma parte num lado de um tema da pessoa. Bloco sem cor própria usa a dos blocos.
@@ -562,8 +566,10 @@ static void Redraw() { InvalidateRect(wnd, nullptr, FALSE); }
 static std::wstring noteT; // o aviso grande que está na tela
 static ULONGLONG noteAt;
 static bool noteOk; // o aviso grande é uma boa notícia
+static int sayN; // quantos avisos já saíram
 static void Say(const std::wstring &s, bool bad = false)
 {
+	sayN++;
 	toast = s;
 	toastBad = bad;
 	if (bad && !s.empty()) { noteT = s; noteAt = GetTickCount64(); noteOk = false; } // erro também aparece grande, perto da barra
@@ -601,8 +607,10 @@ static DWORD MixSee(DWORD a, DWORD b, float t)
 	for (int i = 0; i < 24; i += 8) o |= (DWORD)lroundf(((a >> i & 255) * x + (b >> i & 255) * y) / s) << i;
 	return o;
 }
-static DWORD SelBg() { if (Lean() && cfg.blend >= OWN_B) return MixSee(M().raised, A().bg, DarkMode() ? .3f : .34f); return Lean() ? Mix(M().raised, A().bg, DarkMode() ? .26f : .42f) : A().bg; }
-static DWORD SelFg() { return Lean() ? M().text : A().fg; }
+static bool Novo() { return !cfg.legado; } // o visual novo está valendo
+// No visual novo o escolhido é liso: branco no escuro, preto no claro. A cor do tema fica para o que está ligado e para Entrar ao vivo.
+static DWORD SelBg() { if (Novo()) return DarkMode() ? 0xFFF3F5F4 : 0xFF141616; if (Lean() && cfg.blend >= OWN_B) return MixSee(M().raised, A().bg, DarkMode() ? .3f : .34f); return Lean() ? Mix(M().raised, A().bg, DarkMode() ? .26f : .42f) : A().bg; }
+static DWORD SelFg() { if (Novo()) return DarkMode() ? 0xFF111313 : 0xFFFFFFFF; return Lean() ? M().text : A().fg; }
 static bool Skip(const RectF &r) { return !dirty.IntersectsWith(r); }
 // Luz na beirada do vidro: vem do canto de cima à esquerda, some no meio e volta fraquinha no canto oposto.
 static void RimDraw(RectF r, float rad, float k);
@@ -862,6 +870,29 @@ static float TextW(const std::wstring &pt, float size, int w)
 	G->MeasureString(s.c_str(), (int)s.size(), F(size, w), PointF(0, 0), StringFormat::GenericTypographic(), &o);
 	return ceilf(o.Width);
 }
+// Onde há fumaça de café na tela: só esses pedacinhos são redesenhados.
+static std::vector<RECT> steam;
+static void SteamAt(const RectF &r)
+{
+	if (!G->IsVisible(r)) return;
+	Matrix m;
+	G->GetTransform(&m);
+	PointF p[2] = {{r.X, r.Y}, {r.GetRight(), r.GetBottom()}};
+	m.TransformPoints(p, 2);
+	const RECT q{(LONG)floorf(p[0].X), (LONG)floorf(p[0].Y), (LONG)ceilf(p[1].X), (LONG)ceilf(p[1].Y)};
+	for (auto &s : steam) if (EqualRect(&s, &q)) return;
+	if (steam.size() < 6) steam.push_back(q);
+	if (steam.size() == 1) SetTimer(wnd, 9, 50, nullptr);
+}
+static void SteamTick()
+{
+	if (steam.empty() || !motion || cfg.calm) { KillTimer(wnd, 9); steam.clear(); return; }
+	if (IsIconic(wnd) || !IsWindowVisible(wnd)) { KillTimer(wnd, 9); steam.clear(); return; } // volta sozinha no próximo desenho
+	static int n;
+	if (GetForegroundWindow() != wnd && ++n % 2) return; // com outro programa na frente, mais devagar
+	const auto v = steam;
+	for (auto &q : v) { if (GetUpdateRect(wnd, nullptr, FALSE)) return; InvalidateRect(wnd, &q, FALSE); UpdateWindow(wnd); }
+}
 static void Icon(const wchar_t *s, RectF r, float size, DWORD c)
 {
 	if (Skip(r)) return;
@@ -877,7 +908,18 @@ static void Icon(const wchar_t *s, RectF r, float size, DWORD c)
 		q.CloseFigure();
 		G->DrawPath(&p, &q);
 		G->DrawBezier(&p, x + 17 * u, y + 11.5f * u, x + 22 * u, y + 10.5f * u, x + 21.5f * u, y + 16.5f * u, x + 16 * u, y + 16.5f * u);
-		for (int i = 0; i < 2; i++) { const float a = x + (8.5f + i * 4) * u; G->DrawBezier(&p, a, y + 7 * u, a - 1.6f * u, y + 5.6f * u, a + 1.6f * u, y + 4.6f * u, a, y + 3 * u); }
+		if (!motion || cfg.calm) { for (int i = 0; i < 2; i++) { const float a = x + (8.5f + i * 4) * u; G->DrawBezier(&p, a, y + 7 * u, a - 1.6f * u, y + 5.6f * u, a + 1.6f * u, y + 4.6f * u, a, y + 3 * u); } return; }
+		// A fumaça sobe ondulando, sem parar.
+		if (onMain) SteamAt(RectF(x + 5 * u, y - 2 * u, 11.5f * u, 10.2f * u));
+		for (int i = 0; i < 2; i++) {
+			const float a = x + (8.5f + i * 4) * u, t = (float)fmod(Now() / 3000 + i * .37, 1.) * 6.2831853f, top = 1.1f - .9f * sinf(t);
+			PointF q[7];
+			for (int k = 0; k < 7; k++) { const float s = k / 6.f; q[k] = {a + sinf(s * 5.f - t) * (.35f + .85f * s) * u, y + (7 - (7 - top) * s) * u}; }
+			LinearGradientBrush b(PointF(0, y + 7.6f * u), PointF(0, y + (top - .8f) * u), Color(c), Color(Fade(c, .35f)));
+			Pen w(&b, max(1.3f, size * .075f));
+			w.SetStartCap(LineCapRound); w.SetEndCap(LineCapRound); w.SetLineJoin(LineJoinRound);
+			G->DrawCurve(&w, q, 7);
+		}
 		return;
 	}
 	// Voltar e recolher: traço próprio, de pontas redondas, igual em todo lugar.
@@ -1334,7 +1376,7 @@ static void Seg(const std::wstring &id, RectF r, std::vector<std::wstring> opt, 
 	{
 		int a0 = min((int)opt.size() - 1, max(0, (int)at)), a1 = min((int)opt.size() - 1, a0 + 1);
 		float q = at - a0, px = pos[a0] + (pos[a1] - pos[a0]) * q, w0 = pos[a0 + 1] - pos[a0], w1 = pos[a1 + 1] - pos[a1];
-		Fill(RectF(r.X + segIn + px, r.Y + segIn, w0 + (w1 - w0) * q, r.Height - 2 * segIn), 99, calm ? DarkMode() ? Mix(M().raised, M().text, .24f) : 0xFFFFFFFF : SelBg());
+		Fill(RectF(r.X + segIn + px, r.Y + segIn, w0 + (w1 - w0) * q, r.Height - 2 * segIn), 99, calm && !Novo() ? DarkMode() ? Mix(M().raised, M().text, .24f) : 0xFFFFFFFF : SelBg());
 	}
 	for (int i = 0; i < (int)opt.size(); i++) {
 		RectF c(r.X + segIn + pos[i], r.Y + segIn, pos[i + 1] - pos[i], r.Height - 2 * segIn);
@@ -1767,16 +1809,18 @@ static void SimSwitch()
 }
 static void SetMode(int m, int accent = -1);
 // A tela antiga some por cima da nova.
-static void StartFade()
+static void StartFade(bool all = false) // all: a tela inteira muda, como numa troca de tema. No visual novo, o resto tem as próprias entradas e saídas
 {
-	if (!canvas) return;
+	if (!canvas || (Novo() && !all)) return;
 	before.size(now_.w, now_.h);
 	BitBlt(before.dc, 0, 0, now_.w, now_.h, now_.dc, 0, 0, SRCCOPY);
 	fade = 1; // o tempo só conta quando a tela nova estiver pronta
 }
 static bool fxOn, framing, dashFull; // dashFull: a câmera do painel da live na janela inteira
+static bool nvOneTab, nvList; // a aba Um monitor; em tela estreita, a lista dos Ajustes no lugar da página
 static void Go(int i)
 {
+	nvOneTab = nvList = false;
 	fxOn = framing = dashFull = false;
 	SaveCfg();
 	if (i == PG_CONF) { devs[2] = Devices(2); devs[1] = Devices(1); }
@@ -2096,11 +2140,12 @@ static void RoundIcon(const std::wstring &id, RectF r, const wchar_t *icon, std:
 	Ring(id, r, r.Width / 2);
 	Add(id, r, fn);
 }
+static float PreRad() { return Novo() ? 22.f : 14.f; } // os cantos da prévia
 static void PreviewOne(int k, RectF r)
 {
 	preRect[k] = r;
 	preVisible[k] = true;
-	Fill(r, 14, M().block);
+	Fill(r, PreRad(), M().block);
 }
 // Deitada, em pé ou as duas, sempre na proporção certa.
 static void PreviewPair(RectF r, int to)
@@ -2363,7 +2408,7 @@ static void MenuTools();
 static void BarLean(RectF r, float y)
 {
 	const float H = 48, in = 4, h = H - 2 * in;
-	static const wchar_t *N[] = {L"Horizontal", L"Vertical", L"Completo"};
+	const wchar_t *N[] = {L"Horizontal", L"Vertical", Novo() ? L"Ambos" : L"Completo"};
 	const int zn = cfg.view == 2 ? 2 : 1;
 	const float zw = zn == 2 ? 84.f : 64.f;
 	float w[5] = {zn * zw, 0, 0, 0, 44}, all = 0, tw[3];
@@ -2447,7 +2492,7 @@ static void BarDraw(RectF r, float y, float gap)
 	struct T { const wchar_t *id, *icon, *t; void (*f)(); bool on; };
 	const T tool[] = {{L"enqua", L"\uE7A8", L"Enquadrar", FrameStart, false}, {L"empe", L"\uE8EA", L"Versão vertical", MenuStand, false}, {L"doislados", L"\uE89F", L"Modo estúdio", [] { TwoSet(!cfg.two); }, cfg.two}, {L"ferram", L"\uE712", L"", MenuTools, cfg.two}};
 	float w[5] = {cfg.view == 2 ? 372.f : 150.f, 0, 0, 0, 0}, big = 0, all = 0;
-	for (const wchar_t *t : {L"Horizontal", L"Vertical", L"Completo"}) big = max(big, TextW(t, 14, SEMI));
+	for (const wchar_t *t : {L"Horizontal", L"Vertical", Novo() ? L"Ambos" : L"Completo"}) big = max(big, TextW(t, 14, SEMI));
 	const float full = 3 * (big + 43) + 8;
 	// Falta lugar: primeiro somem os nomes dos botões, depois os das versões, e por fim o zoom encolhe.
 	int lv = 0;
@@ -3001,7 +3046,7 @@ static void PickMine(int i)
 	cfg.cur = i;
 	ApplyScene();
 	SaveCfg();
-	Say(cfg.two ? L"Cena na prévia. Aperte Transição para ela entrar." : L"Cena trocada.");
+	if (cfg.two || !Novo()) Say(cfg.two ? L"Cena na prévia. Aperte Transição para ela entrar." : L"Cena trocada.");
 }
 static void NewScene()
 {
@@ -3056,7 +3101,7 @@ static void PickScene(int i)
 	if (paused && !cfg.two) SetPause(false);
 	ApplyScene();
 	SaveCfg();
-	Say(cfg.two ? L"Cena na prévia. Aperte Transição para ela entrar." : L"Cena trocada.");
+	if (cfg.two || !Novo()) Say(cfg.two ? L"Cena na prévia. Aperte Transição para ela entrar." : L"Cena trocada.");
 }
 // ---------- modo estúdio ----------
 static void AirKeep() { airSc = SceneNow(); airCur = cfg.cur; airScene = cfg.tab; }
@@ -3506,8 +3551,11 @@ static void AddPanel(RectF L)
 static void LineSwitch(const std::wstring &id, RectF r, const std::wstring &t, bool on, std::function<void()> fn);
 static void OneToggle();
 static void MenuBarAt();
+static bool OneTell();
+static const wchar_t *NvTip(const std::wstring &at);
 static void OneStart()
 {
+	if (!cfg.nvKnow && OneTell()) return; // primeiro explica: só funciona com o jogo em janela
 	cfg.one = cfg.oneCam = cfg.oneMini = true;
 	cfg.oneHide = false;
 	SaveCfg();
@@ -6128,8 +6176,10 @@ static void FreeGrab(int p, int dir, float x, float y)
 	FreeKeep();
 }
 static void FreeDrop() { if (freeP >= 0 || !guides.empty()) { freeP = -1; guides.clear(); Redraw(); } }
+static void NvEdit(bool on);
 static void FreeSet(bool on)
 {
+	if (Novo()) { NvEdit(on); return; }
 	const int k = FreeK();
 	StartFade();
 	cfg.free[k] = on;
@@ -6687,9 +6737,12 @@ static void DevList(int what, const std::wstring &id, float x, float &y, float w
 	if (y > top) y += 10;
 	if (v.empty()) { Txt(L"Nada encontrado. Conecte e abra esta tela de novo.", RectF(x, y, w, 40), 14, REG, M().soft, 0, true); y += 44; }
 }
+static void NvSide(RectF &a, float lw);
+static void NvPanels(float x, float &y, float w);
 static RectF Split(RectF a, float lw)
 {
 	if (hostOn) return a;
+	if (Novo()) { NvSide(a, lw); Panel(a); return a; }
 	if (Tall()) {
 		float ph = 52 + a.Width * 9 / 16;
 		PreviewBox(RectF(a.X, a.Y, a.Width, ph));
@@ -6997,7 +7050,7 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 		Group(x, y, w, L"Programa", {
 			Sw(w, L"gban", L"Ao fechar, deixar na bandeja", L"O app continua ligado, do lado do relógio.", cfg.tray, [] { TrayToggle(); SaveCfg(); Redraw(); }),
 			Sw(w, L"ghid", L"Esconder o Belero Stream", L"Esta janela não aparece na live nem na gravação.", cfg.hideApp, [] { HideApp(!cfg.hideApp); SaveCfg(); Redraw(); }),
-			Sw(w, L"guso", L"Mostrar o consumo", L"CPU, placa de vídeo, memória e quadros, ao lado do Pausar.", (cfg.use & 1) != 0, [] { UseToggle(); SaveCfg(); Redraw(); }),
+			Sw(w, L"guso", L"Mostrar o consumo", Novo() ? L"" : L"CPU, placa de vídeo, memória e quadros, ao lado do Pausar.", (cfg.use & 1) != 0, [] { UseToggle(); SaveCfg(); Redraw(); }),
 			Sw(w, L"gpro", L"Webcam sempre pronta", L"Aparece na hora. A luz da câmera fica acesa.", cfg.camReady, [] { cfg.camReady = !cfg.camReady; ApplyScene(); SaveCfg(); Redraw(); })});
 		Group(x, y, w, L"Um monitor", {
 			Sw(w, L"gone", L"Modo um monitor", L"Ao minimizar, ficam só a webcam e a barrinha.", cfg.one, [] { OneToggle(); SaveCfg(); Redraw(); }),
@@ -7092,6 +7145,7 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 		}
 		break;
 	case 6: {
+		if (Novo()) { NvPanels(x, y, w); pageEnd = y - 22; break; }
 		Label(L"Arraste um painel para cima de outro", x + 8, y, w); y += 28;
 		// Miniatura da tela inicial: arrastar aqui troca os painéis lá.
 		float mh = 220, l = w * .22f, rr = w * .25f, top = mh * .52f;
@@ -8110,6 +8164,7 @@ static void LookBlends(float x, float y, float w, float end, int from)
 #include "temas.inl"
 static void DyeOpen(const std::wstring &k) { DyePick(k); lookTab = 3; Go(PG_LOOK); }
 static float mineHigh = 900; // a altura que os temas da pessoa pedem, no painel da home
+static void NvLegacy(bool old);
 static void Look(RectF a)
 {
 	Panel(a);
@@ -8121,6 +8176,20 @@ static void Look(RectF a)
 	y += 54;
 	if (lookTab == 1 || lookTab == 2) { LookBlends(x, y + 6, a.Width - 48, a.GetBottom() - 20, lookTab == 2 ? 8 : 0); return; }
 	if (lookTab == 3) { mineHigh = LookMine(x, y, a.Width - 48, a.GetBottom() - 20) - a.Y + 20; return; }
+	if (hostOn && Novo()) { // estreito: o nome em cima e a escolha embaixo
+		Label(L"Visual do app", x, y, a.Width - 48);
+		Seg(L"visual", RectF(x, y + 28, a.Width - 48, 42), {L"Novo", L"Modo legado"}, cfg.legado, [](int i) { NvLegacy(i == 1); });
+		y += 88;
+	}
+	if (!hostOn) {
+		// O visual novo e o de antes: muda só a aparência, e dá para voltar quando quiser.
+		const float sw = min(280.f, (a.Width - 48) * .55f), lw = a.Width - 48 - sw - 12;
+		Txt(L"Visual do app", RectF(x, y - 2, lw, 22), 14, SEMI, M().text);
+		const wchar_t *how = Novo() ? L"Novo: limpo, com a barra do lado." : L"Modo legado: com a barra embaixo.";
+		Txt(how, RectF(x, y + 19, lw, 20), min(13.f, max(11.f, 13 * lw / TextW(how, 13, REG))), REG, M().soft);
+		Seg(L"visual", RectF(a.GetRight() - 24 - sw, y - 2, sw, 42), {L"Novo", L"Modo legado"}, cfg.legado, [](int i) { NvLegacy(i == 1); });
+		y += 54;
+	}
 	// Claro e escuro são o padrão, com cor de destaque à escolha. Os temas já vêm com a cor deles.
 	const int per = hostOn ? 2 : 6, all = MODE_N - 2 + OWN_N, rows = (all + per - 1) / per;
 	const bool side = !hostOn && a.Width >= 760;
@@ -8129,7 +8198,7 @@ static void Look(RectF a)
 		// Claro, escuro ou como o Windows: três telinhas.
 		const float gw = side ? min(440.f, a.Width * .44f) : a.Width - 48, mw3 = (gw - 24) / 3, mh3 = tight ? 58.f : 92.f;
 		Label(L"Aparência", x, y, gw);
-		const int now = cfg.sysMode ? 2 : cfg.blend < 0 && cfg.mode < 2 ? cfg.mode == 1 ? 0 : 1 : -1;
+		const int now = cfg.sysMode ? 2 : Novo() && cfg.blend >= LIMPO && cfg.blend < BLEND_N ? cfg.blend - LIMPO : cfg.blend < 0 && cfg.mode < 2 ? cfg.mode == 1 ? 0 : 1 : -1;
 		for (int i = 0; i < 3; i++) {
 			RectF r(x + i * (mw3 + 12), y + 30, mw3, mh3);
 			const std::wstring id = L"apar" + std::to_wstring(i);
@@ -8157,6 +8226,7 @@ static void Look(RectF a)
 			Ring(id, r, 20);
 			Add(id, RectF(r.X, r.Y, r.Width, r.Height + (tight ? 0 : 38)), [i] {
 				if (i == 2) { StartFade(); cfg.sysMode = true; if (cfg.blend < 0 && cfg.mode > 1) ThemeSet(WinDark() ? 0 : 1); cfg.sysMode = true; SysSync(); }
+				else if (Novo()) { cfg.sysMode = false; cfg.dye.clear(); BlendSet(LIMPO + i); }
 				else ThemeSet(i ? 0 : 1);
 				SaveCfg();
 				Redraw();
@@ -9502,6 +9572,7 @@ static void TipNow()
 		else if (c == L'h') t = L"Esconder do painel. O som continua na live.";
 		else if (c == L'n') t = L"Clique no nome para ver filtros, efeitos e outros ajustes.";
 	}
+	if (t.empty()) if (const wchar_t *q = NvTip(at)) t = q;
 	if (t.empty()) return;
 	Hit *h = nullptr;
 	for (auto &q : hits) if (q.id == whole) h = &q;
@@ -9548,7 +9619,7 @@ static void Kids()
 			if (G) G->Flush(FlushIntentionSync);
 			for (int c = 0; c < 4; c++) under[c] = ((const unsigned *)now_.bits)[(size_t)(c & 2 ? Px(q.GetBottom()) - 1 : Px(q.Y)) * now_.w + (c & 1 ? Px(q.GetRight()) - 1 : Px(q.X))] & 0xFFFFFF;
 		}
-		DisplayRound(k, smooth ? Px(14) : 0, under);
+		DisplayRound(k, smooth ? Px(PreRad()) : 0, under);
 		if (smooth) key += L"~";
 		const bool cuts = key != cutKey[i];
 		cutKey[i] = key;
@@ -9562,7 +9633,7 @@ static void Kids()
 			DisplayResize(k, w, h);
 		}
 		if (cuts) {
-			HRGN all = smooth ? CreateRectRgn(0, 0, n.right - n.left, n.bottom - n.top) : CreateRoundRectRgn(0, 0, n.right - n.left + 1, n.bottom - n.top + 1, Px(28), Px(28));
+			HRGN all = smooth ? CreateRectRgn(0, 0, n.right - n.left, n.bottom - n.top) : CreateRoundRectRgn(0, 0, n.right - n.left + 1, n.bottom - n.top + 1, Px(2 * PreRad()), Px(2 * PreRad()));
 			const int rad = Px(cfg.tight ? 20.f : 44.f);
 			for (RectF c : preCut) if (c.IntersectsWith(q)) {
 				const int cx = Px(c.X) - n.left, cy = Px(c.Y) - n.top;
@@ -9580,9 +9651,22 @@ static void Kids()
 }
 static RectF pageR, sideR; // a página aberta: clicar fora dela volta para o Estúdio
 static bool HelloOn() { return cfg.hello && page == PG_STUDIO && !fxOn && CH >= 760; }
+static void NvKeep();
+static void NvPaint();
+static void NvTick();
+static void NvMenu(int s);
+static void NvAppMenu();
+static bool NvWheel(POINT q, int dir);
+static bool NvKey(WPARAM w);
+static bool NvClick(PointF p);
+static bool NvRight(PointF p, const std::wstring &id);
+static void NvDrop(const std::wstring &id);
+static const wchar_t *NvTip(const std::wstring &at);
+static double nvTouch = -1e9; // a última vez que a pessoa mexeu: só aí guardo o quadro de antes, para as saídas
 static void Paint()
 {
 	TOOK("Paint");
+	if (Novo()) NvKeep();
 	hovNow.clear();
 	MusicLook(DarkMode(), A().bg);
 	hits.clear();
@@ -9606,6 +9690,7 @@ static void Paint()
 	bool tall = tallOn = Tall();
 	freeOn = cfg.free[CH > CW] && !cfg.freeL[CH > CW].empty() && page == PG_STUDIO && !fxOn;
 	DotsLoad();
+	if (Novo()) { NvPaint(); return; }
 	float e = Gap();
 	navR = slotR[P_NAV] = RectF();
 	useRect = RectF();
@@ -10108,6 +10193,7 @@ void MenuB::show()
 	menu = nullptr;
 	if (GetCapture()) ReleaseCapture();
 	if (menuPick) {
+		nvTouch = Now();
 		auto f = menuPick;
 		menuPick = nullptr;
 		f();
@@ -10993,6 +11079,7 @@ static void FreeItems(MenuB &b, int p)
 }
 static void MenuPanel(int s)
 {
+	if (Novo()) { NvMenu(s); return; }
 	const int p = s;
 	MenuB b;
 	if (p == 1) b.add(b.m, L"Adicionar som", MenuAddSound);
@@ -11102,6 +11189,7 @@ static void NavMenu(MenuB &b)
 }
 static void MenuApp(int grip)
 {
+	if (Novo() && grip < 0) { NvAppMenu(); return; }
 	MenuB b;
 	if (grip >= 0) b.add(b.m, L"Tamanho normal aqui", [grip] { cfg.dock[grip] = 0; });
 	if (grip < 0) {
@@ -11298,6 +11386,7 @@ static void StudioMenu(void *m)
 #include "leve.inl"
 #include "ajuda.inl"
 #include "arte.inl"
+#include "novo.inl"
 static void FolSync();
 static void DashGot(int view, int fol) { dashTw = view; if (fol >= 0) dashFol = fol; FolSync(); Redraw(); }
 // ---------- modo um monitor ----------
@@ -13045,7 +13134,7 @@ static void MyShow(bool fade)
 }
 static void SetMode(int m, int accent)
 {
-	StartFade();
+	StartFade(true);
 	lookSeq++;
 	if (MyAt(cfg.blend)) { const Blend q = Bl(cfg.blend); m = q.mode; accent = 8; cfg.accRgb = q.accent & 0xFFFFFF; } // o lado e o destaque são os do tema: um estúdio pode ter guardado os antigos
 	cfg.mode = m;
@@ -13163,7 +13252,10 @@ static void FitScale(HWND h, bool mini)
 {
 	RECT r;
 	float f = 1;
-	if (!mini && GetClientRect(h, &r) && r.right > 0 && r.bottom > 0) f = min(cfg.ui / 100.f, max(FIT_MIN, min(r.right / (1080 * dpiK), r.bottom / (818 * dpiK))));
+	if (Novo()) { // o visual novo se rearruma em vez de encolher; só respeita o tamanho que a pessoa escolheu
+		f = cfg.ui / 100.f;
+		if (!mini && GetClientRect(h, &r) && r.right > 0 && r.bottom > 0) f = min(f, max(.6f, min(r.right / (360 * dpiK), r.bottom / (560 * dpiK))));
+	} else if (!mini && GetClientRect(h, &r) && r.right > 0 && r.bottom > 0) f = min(cfg.ui / 100.f, max(FIT_MIN, min(r.right / (1080 * dpiK), r.bottom / (818 * dpiK))));
 	const float k = dpiK * floorf(f * 100 + .01f) / 100;
 	if (fabsf(k - K) < .001f) return;
 	K = k;
@@ -13179,7 +13271,7 @@ static void UiSet(int v)
 	v = min(140, max(60, v));
 	if (v == cfg.ui) return;
 	cfg.ui = v;
-	StartFade();
+	StartFade(true);
 	UiFit();
 	SaveCfg();
 	Say(Tr(L"Tamanho da interface") + L": " + std::to_wstring(v) + L"%");
@@ -13319,6 +13411,7 @@ static void Render(HWND h, HDC dc, RECT rc, RECT area)
 	}
 	G = &g;
 	dirty = full ? RectF(0, 0, 1e6f, 1e6f) : RectF(area.left / K, area.top / K, (area.right - area.left) / K, (area.bottom - area.top) / K);
+	if (full) steam.clear();
 	tiles = Glass();
 	onMain = true;
 	tileClip = area;
@@ -13535,6 +13628,7 @@ static void SimLine(int kind, const std::wstring &l)
 }
 static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 {
+	if (m == WM_LBUTTONDOWN || m == WM_LBUTTONUP || m == WM_KEYDOWN || m == WM_COMMAND || m == WM_HOTKEY) nvTouch = Now();
 	switch (m) {
 	case WM_ERASEBKGND: return 1;
 	// A barra do Windows some e o app desenha a dele. Arrastar, encaixar e redimensionar continuam do Windows.
@@ -13611,7 +13705,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 				if (FILE *t = _wfopen((std::wstring(_wgetenv(L"FYW_DADOS")) + L"\\semluz.txt").c_str(), L"a")) { fprintf(t, "%d %ls %d,%d %dx%d\n", page, z.id.c_str(), (int)z.r.X, (int)z.r.Y, (int)z.r.Width, (int)z.r.Height); fclose(t); }
 			}
 			hovSeen.clear();
-			fprintf(f, "%llu %.1f %d %d\n", GetTickCount64(), (q1.QuadPart - q0.QuadPart) * 1000.0 / qf.QuadPart, (int)(ps.rcPaint.right - ps.rcPaint.left >= rc.right), page);
+			fprintf(f, "%llu %.1f %d %d %ld,%ld,%ldx%ld\n", GetTickCount64(), (q1.QuadPart - q0.QuadPart) * 1000.0 / qf.QuadPart, (int)(ps.rcPaint.right - ps.rcPaint.left >= rc.right), page, ps.rcPaint.left, ps.rcPaint.top, ps.rcPaint.right - ps.rcPaint.left, ps.rcPaint.bottom - ps.rcPaint.top);
 			fclose(f);
 		}
 #endif
@@ -13636,7 +13730,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			((MINMAXINFO *)l)->ptMaxPosition = {0, 0};
 			((MINMAXINFO *)l)->ptMaxSize = ((MINMAXINFO *)l)->ptMaxTrackSize = {f.right - f.left, f.bottom - f.top};
 		}
-		RECT r{0, 0, (int)(1080 * dpiK * FIT_MIN), (int)(818 * dpiK * FIT_MIN)};
+		RECT r{0, 0, (int)((Novo() ? 360 : 1080 * FIT_MIN) * dpiK), (int)((Novo() ? 560 : 818 * FIT_MIN) * dpiK)};
 		AdjustWindowRectExForDpi(&r, WS_OVERLAPPEDWINDOW, FALSE, 0, (UINT)(dpiK * 96));
 		((MINMAXINFO *)l)->ptMinTrackSize = {r.right - r.left, r.bottom - r.top};
 		return 0;
@@ -13652,6 +13746,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 	case WM_TIMER:
 		if (w == 3) { KillTimer(h, 3); Redraw(); return 0; }
 		if (w == 7) { SetTimer(h, 7, 6 * 3600 * 1000, nullptr); VerAsk(false); return 0; } // ao abrir e a cada 6 horas
+		if (w == 9) { SteamTick(); return 0; }
 		if (w == 6) { // a onda do nome: só este pedacinho é redesenhado
 			if (!BrandMoves()) KillTimer(h, 6);
 			const RECT q{Px(brandR.X), Px(brandR.Y), Px(brandR.GetRight()), Px(brandR.GetBottom())};
@@ -13687,6 +13782,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			NoteDraw();
 			ReadTick();
 			ZoneTick();
+			if (Novo()) NvTick();
 			{ static int n; if (++n % 3 == 0) LiveIcon(); }
 			FolTick();
 			ChatSimTick();
@@ -13773,6 +13869,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		ScreenToClient(h, &q);
 		int dir = GET_WHEEL_DELTA_WPARAM(w) > 0 ? -1 : 1;
 		if (framing) { FrameZoom(FrK(), dir < 0 ? 1.05f : 1 / 1.05f); return 0; }
+		if (Novo() && NvWheel(q, dir)) return 0;
 		if (fxOn) { fxOff = max(0, min(fxMax, fxOff + dir)); Redraw(); return 0; }
 		// Ctrl com a rodinha: em cima de um bloco, muda o tamanho dele.
 		if (GET_KEYSTATE_WPARAM(w) & MK_CONTROL && page == PG_STUDIO) {
@@ -13816,7 +13913,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 				SetCursor(Cur(d == 3 || d == 12 ? IDC_SIZENWSE : d == 6 || d == 9 ? IDC_SIZENESW : d == 1 || d == 4 ? IDC_SIZEWE : IDC_SIZENS));
 			}
 			else if (bare == L"cantop") SetCursor(Cur(IDC_SIZENESW));
-			else SetCursor(Cur(!t ? IDC_ARROW : !t->grab ? IDC_HAND : bare.compare(0, 3, L"cor") == 0 ? IDC_CROSS : t->row ? IDC_SIZENS : IDC_SIZEWE));
+			else SetCursor(Cur(!t ? IDC_ARROW : !t->grab || bare.compare(0, 3, L"nvi") == 0 ? IDC_HAND : bare.compare(0, 3, L"cor") == 0 ? IDC_CROSS : t->row ? IDC_SIZENS : IDC_SIZEWE));
 			return TRUE;
 		}
 		break;
@@ -13839,6 +13936,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		Hit *t = At(GET_X_LPARAM(l), GET_Y_LPARAM(l));
 		if (!t) {
 			const PointF p(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K);
+			if (Novo()) { NvClick(p); return 0; }
 			if (page != PG_STUDIO && page != PG_DASH && !fxOn && !framing && !useOn && tour < 0 && p.Y > TOP && !pageR.Contains(p) && !navR.Contains(p) && !deckBarR.Contains(p) && !useRect.Contains(p) && !chatR.Contains(p)) Go(PG_STUDIO);
 			return 0;
 		}
@@ -13863,6 +13961,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		const bool inside = !id.empty() && id[0] == L'@';
 		id = Bare(id);
 		navId = id;
+		if (Novo() && NvRight(PointF(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K), id)) return 0;
 		navAsk = navR.Contains(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K) != 0;
 		dyeHere = navAsk ? L"barra" : page == PG_DASH && !fxOn ? DashAt(GET_X_LPARAM(l) / K, GET_Y_LPARAM(l) / K) : L"fundo";
 		if (id == L"cantop" || id == L"divisa91") {
@@ -13985,15 +14084,19 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			if (t && t->id == focusId && t->fn) { auto fn = t->fn; fn(); }
 			return 0;
 		}
-		if (!dragId.empty()) { dragId.clear(); FreeDrop(); ReleaseCapture(); SaveCfg(); }
+		if (!dragId.empty()) { if (Novo()) NvDrop(dragId); dragId.clear(); FreeDrop(); ReleaseCapture(); SaveCfg(); }
 		return 0;
-	case WM_CAPTURECHANGED: if (grabDown) { GrabStop(); Redraw(); } dragId.clear(); FreeDrop(); dotDown = -9; dotDrag = false; barDown = -1; barDrag = false; if (moveP >= 0) { SlotDrop(); Redraw(); } return 0;
+	case WM_CAPTURECHANGED: if (Novo()) NvStop(); if (grabDown) { GrabStop(); Redraw(); } dragId.clear(); FreeDrop(); dotDown = -9; dotDrag = false; barDown = -1; barDrag = false; if (moveP >= 0) { SlotDrop(); Redraw(); } return 0;
 	case WM_CLIPBOARDUPDATE: OnClipboard(); return 0;
 	case WM_APP + 78: ShowWindow(edits[E_CHAN], SW_SHOWNA); SetFocus(edits[E_CHAN]); SendMessageW(edits[E_CHAN], EM_SETSEL, 0, -1); return 0;
+#ifdef FYW_MEDIR
+	case WM_APP + 95: SecGo((int)w); nvList = false; return 0; // só nos testes: abre uma página dos ajustes
+#endif
 	case WM_APP + 77: SetFocus(wnd); return 0; // o campo rolou para fora do painel
 	case WM_XBUTTONUP: if (framing) FrameEnd();
 		else if (fxOn || (!ClosePick() && page != PG_STUDIO)) Back(); return TRUE;
 	case WM_KEYDOWN: {
+		if (Novo() && NvKey(w)) return 0;
 		if (w == VK_ESCAPE && grabDown) { GrabStop(); ReleaseCapture(); Redraw(); return 0; }
 		if (w == VK_ESCAPE && tour >= 0) { TourEnd(); return 0; }
 		if (tour >= 0 && (w == VK_RIGHT || w == VK_LEFT)) { if (w == VK_RIGHT) TourGo(tour + 1); else if (tour > 1) TourGo(tour - 1); return 0; }

@@ -554,6 +554,11 @@ void LoadCfg()
 		for (wchar_t c : cfg.dots) if (wcschr(L"abdeik", c)) o += c;
 		cfg.dots = o;
 	} else cfg.lean = lv != 0;
+	cfg.legado = GI(L"visual_legado", 0) != 0; cfg.nvKnow = GI(L"novo_um_monitor", 0) != 0; cfg.nvUp = GI(L"novo_som_em_pe", 0) != 0; cfg.nvFlip = GI(L"novo_previa_baixo", 0) != 0;
+	cfg.nvRail = Clamp(GI(L"novo_barra", 0), 2);
+	if (const std::wstring z = GS(L"app", L"novo_blocos"); !z.empty()) cfg.nvLay = z;
+	cfg.nvLook = GS(L"app", L"novo_tema");
+	for (int k = 0; k < 4; k++) cfg.nvSz[k] = min(4000, max(0, GI((L"novo_tam" + std::to_wstring(k)).c_str(), 0)));
 	{
 		const int d[] = {360, 550, 640, 1000};
 		for (int i = 0; i < 4; i++) cfg.bgZ[i] = min(1000, max(0, GI((L"nitido" + std::to_wstring(i)).c_str(), d[i]))) / 1000.f;
@@ -769,7 +774,7 @@ static void CfgWrite2()
 		PI((L"livre" + n).c_str(), cfg.free[k]); PS(L"app", (L"livre_blocos" + n).c_str(), cfg.freeL[k]);
 		PI((L"barra_lugar" + n).c_str(), cfg.nav[k]); PI((L"barra_altura" + n).c_str(), cfg.navT[k]); PI((L"barra_largura" + n).c_str(), cfg.navW[k]);
 	}
-	 PI(L"fundo_modo", cfg.bgMode); PI(L"fundo_desfoque", cfg.bgBlur); PI(L"nitido", cfg.bgZone); PI(L"tela_leve", cfg.lean); PI(L"boas_vindas", cfg.toured); PI(L"tema_windows", cfg.sysMode); PS(L"app", L"ordem_cenas", cfg.scOrd);
+	 PI(L"fundo_modo", cfg.bgMode); PI(L"fundo_desfoque", cfg.bgBlur); PI(L"nitido", cfg.bgZone); PI(L"tela_leve", cfg.lean); PI(L"visual_legado", cfg.legado); PI(L"novo_um_monitor", cfg.nvKnow); PI(L"novo_som_em_pe", cfg.nvUp); PI(L"novo_previa_baixo", cfg.nvFlip); PI(L"novo_barra", cfg.nvRail); PS(L"app", L"novo_blocos", cfg.nvLay); PS(L"app", L"novo_tema", cfg.nvLook); for (int k = 0; k < 4; k++) PI((L"novo_tam" + std::to_wstring(k)).c_str(), cfg.nvSz[k]); PI(L"boas_vindas", cfg.toured); PI(L"tema_windows", cfg.sysMode); PS(L"app", L"ordem_cenas", cfg.scOrd);
 	for (int k = 0; k < 3; k++) {
 		std::wstring z;
 		bool any = false;
@@ -1799,6 +1804,7 @@ static void PauseLook(bool see)
 static bool chatHas;
 static HWND ballWnd;
 static void BallFrame(void *);
+static void ThumbFrame(void *);
 static float CutW(const float *c) { return 1 - c[0] - c[2]; }
 static float CutH(const float *c) { return 1 - c[1] - c[3]; }
 GuestCam guestCam[2];
@@ -3677,6 +3683,7 @@ bool EngineStart(HWND notify)
 	ballWnd = notify;
 	AppsStart(desk);
 	obs_add_main_rendered_callback(BallFrame, nullptr);
+	obs_add_main_rendered_callback(ThumbFrame, nullptr);
 	obs_add_tick_callback(DisplayPace, nullptr);
 	RegisterCounter();
 	SndApply(-1);
@@ -3868,6 +3875,86 @@ static void BallFrame(void *)
 	gs_texrender_end(tr);
 	gs_stage_texture(st, gs_texrender_get_texture(tr));
 	full = true;
+}
+// As miniaturas das cenas: uma foto pequena por pedido, só na memória.
+static int thumbWant = -1, thumbTag; // com ballMx, junto com a fonte segurada
+static obs_source_t *thumbSrc;
+static std::vector<unsigned char> thumbPx;
+static int thumbGot = -1, thumbGotTag, thumbW, thumbH;
+static void ThumbFrame(void *)
+{
+	static gs_texrender_t *tr;
+	static gs_stagesurf_t *st;
+	static int now = -1, sw, sh, age, tag;
+	if (now >= 0) { // a foto pedida no quadro de antes já chegou na memória
+		if (++age < 3) return;
+		uint8_t *p;
+		uint32_t line;
+		if (gs_stagesurface_map(st, &p, &line)) {
+			std::lock_guard<std::mutex> g(ballMx);
+			thumbPx.resize((size_t)sw * sh * 4);
+			for (int y = 0; y < sh; y++) memcpy(&thumbPx[(size_t)y * sw * 4], p + (size_t)y * line, (size_t)sw * 4);
+			thumbW = sw; thumbH = sh; thumbGot = now; thumbGotTag = tag;
+			gs_stagesurface_unmap(st);
+		}
+		now = -1;
+		return;
+	}
+	int want;
+	obs_source_t *src;
+	{
+		std::lock_guard<std::mutex> g(ballMx);
+		want = thumbWant; tag = thumbTag; src = thumbSrc;
+		thumbWant = -1; thumbSrc = nullptr;
+	}
+	if (want < 0 || !src) return;
+	struct Drop { obs_source_t *s; ~Drop() { obs_source_release(s); } } drop{src};
+	const int k = want & 1, what = want >> 1, w = k ? 162 : 288, h = k ? 288 : 162;
+	obs_source_t *one = what ? src : nullptr;
+	const float ow = one ? (float)obs_source_get_width(one) : (float)CW_[k], oh = one ? (float)obs_source_get_height(one) : (float)CH_[k];
+	if (ow < 2 || oh < 2) return;
+	if (sw != w || sh != h) {
+		if (st) gs_stagesurface_destroy(st);
+		st = gs_stagesurface_create(w, h, GS_BGRA);
+		sw = w; sh = h;
+	}
+	if (!tr) tr = gs_texrender_create(GS_BGRA, GS_ZS_NONE);
+	gs_texrender_reset(tr);
+	if (!st || !gs_texrender_begin(tr, w, h)) return;
+	vec4 zero;
+	vec4_zero(&zero);
+	gs_clear(GS_CLEAR_COLOR, &zero, 0, 0);
+	const float z = one ? max(w / ow, h / oh) : w / ow, vw = w / z, vh = h / z; // a câmera e a tela enchem a foto; o que sobra fica fora
+	gs_ortho((ow - vw) / 2, (ow + vw) / 2, (oh - vh) / 2, (oh + vh) / 2, -100, 100);
+	gs_blend_state_push();
+	gs_reset_blend_state();
+	obs_source_video_render(src);
+	gs_blend_state_pop();
+	gs_texrender_end(tr);
+	gs_stage_texture(st, gs_texrender_get_texture(tr));
+	now = want;
+	age = 0;
+}
+// A fonte vai segurada: se a webcam for trocada antes da foto, o motor não desenha uma que já foi embora.
+void ThumbAsk(int what, int k, int tag)
+{
+	obs_source_t *s = what == 1 ? cam : what == 2 ? obs_sceneitem_get_source(sets[k].screen[0]) : obs_scene_get_source(sets[k].sc);
+	s = s ? obs_source_get_ref(s) : nullptr;
+	std::unique_lock<std::mutex> g(ballMx);
+	std::swap(s, thumbSrc);
+	thumbWant = thumbSrc ? what * 2 + k : -1;
+	thumbTag = tag;
+	g.unlock();
+	if (s) obs_source_release(s);
+}
+bool ThumbGet(int &what, int &k, int &tag, std::vector<unsigned char> &px, int &w, int &h)
+{
+	std::lock_guard<std::mutex> g(ballMx);
+	if (thumbGot < 0) return false;
+	what = thumbGot >> 1; k = thumbGot & 1; tag = thumbGotTag;
+	thumbGot = -1;
+	px = thumbPx; w = thumbW; h = thumbH;
+	return true;
 }
 void BallSet(bool on, int w, int h)
 {
@@ -4784,6 +4871,8 @@ void EngineStop()
 	BallSet(false, 0, 0);
 	obs_remove_tick_callback(DisplayPace, nullptr);
 	obs_remove_main_rendered_callback(BallFrame, nullptr);
+	obs_remove_main_rendered_callback(ThumbFrame, nullptr);
+	if (thumbSrc) { obs_source_release(thumbSrc); thumbSrc = nullptr; }
 	while (!plays.empty()) PlayDrop(plays.begin(), false);
 	while (!vus.empty()) VuDrop(vus.begin()->first);
 	while (!fx.empty()) FiltDrop(fx.begin()->first, false);

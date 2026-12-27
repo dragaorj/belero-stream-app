@@ -1750,3 +1750,65 @@
 1750|Crio outro agente para vigiar o primeiro.
 1751|1 balde
 1752|Leio o código. Mentira: peço para o Claude ler e me contar.
+1753|Tudo voltou para o lugar.
+1754|Qualidade e chaves
+1755|Ver tudo e escolher
+1756|Blocos da tela
+1757|Organizar os blocos
+1758|Barras em pé
+1759|Adicionar bloco
+1760|Esconder este bloco
+1761|Início
+1762|Arraste qualquer bloco. Em cima de outro, eles trocam de lugar.
+1763|internet ruim
+1764|internet regular
+1765|internet boa
+1766|Ambos
+1767|Prévia embaixo dos blocos
+1768|Blocos guardados
+1769|Na ajuda
+1770|Nada com esse nome. Tente outra palavra.
+1771|Todos os ajustes
+1772|Lugar da prévia
+1773|Barras do som em pé
+1774|Só você vê a barrinha. Quem assiste vê o jogo.
+1775|O Belero vira uma barrinha em cima do jogo. Só você vê.
+1776|Outro
+1777|Webcam na tela
+1778|Começar ao minimizar
+1779|Jogo em janela
+1780|Em tela cheia, o jogo cobre a barrinha. Use janela sem borda.
+1781|Usar agora
+1782|Deixe o jogo em janela sem borda: em tela cheia, ele cobre a barrinha.
+1783|Entendi, usar agora
+1784|Simone por voz
+1785|Tudo pronto?
+1786|Onde vai passar
+1787|Gravar também no PC
+1788|Lisa
+1789|Voltar à do tema
+1790|Usar em todos
+1791|Com um monitor só, o Belero vira uma barrinha em cima do jogo. Ela só aparece se o jogo estiver em janela ou em janela sem borda.
+1792|Onde mudar: abra o jogo, vá em Vídeo ou Gráficos e troque o modo de tela.
+1793|Deixe o jogo em janela
+1794|Janela sem borda
+1795|Não mostrar de novo
+1796|Agora não
+1797|Solte para trocar com {}
+1798|Barra na esquerda
+1799|Barra na direita
+1800|Claro ou escuro
+1801|Mais opções
+1802|Baixar a música quando eu falo
+1803|Barras em pé ou deitadas
+1804|Modo legado: o visual de antes.
+1805|Visual novo.
+1806|Modo legado
+1807|Limpo
+1808|Visual do app
+1809|Novo: limpo, com a barra do lado.
+1810|Modo legado: com a barra embaixo.
+1811|Novo
+1812|Visual novo! O de antes está em Ajustes, Temas, Modo legado.
+1813|Cada botão abre uma parte: chat, live, webcam, som, temas e clipes. Em Mais ficam o Deck, os convidados e o resto.
+1814|A mesma live em pé, para TikTok, Shorts e Reels. Na prévia, escolha Ambos para ver e arrumar as duas.

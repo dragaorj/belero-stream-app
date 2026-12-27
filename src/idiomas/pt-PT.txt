@@ -1750,3 +1750,65 @@
 1750|Crio outro agente para vigiar o primeiro.
 1751|1 balde
 1752|Leio o código. Mentira: peço ao Claude para ler e me contar.
+1753|Tudo voltou ao lugar.
+1754|Qualidade e chaves
+1755|Ver tudo e escolher
+1756|Blocos do ecrã
+1757|Organizar os blocos
+1758|Barras verticais
+1759|Adicionar bloco
+1760|Ocultar este bloco
+1761|Início
+1762|Arrasta um bloco para cima de outro para trocarem de lugar.
+1763|internet fraca
+1764|internet razoável
+1765|internet boa
+1766|Ambos
+1767|Prévia por baixo dos blocos
+1768|Blocos ocultos
+1769|Na ajuda
+1770|Nada com esse nome. Experimenta outra palavra.
+1771|Todos os ajustes
+1772|Posição da prévia
+1773|Barras de som verticais
+1774|Só tu vês a barra. Quem assiste vê o jogo.
+1775|O Belero transforma-se numa pequena barra sobre o jogo. Só tu a vês.
+1776|Outro
+1777|Webcam no ecrã
+1778|Iniciar ao minimizar
+1779|Jogo em janela
+1780|Em ecrã inteiro, o jogo tapa a barra. Usa o modo de janela sem margens.
+1781|Usar agora
+1782|Põe o jogo em modo de janela sem margens. Em ecrã inteiro, tapa a barra.
+1783|Percebi, usar agora
+1784|Simone por voz
+1785|Tudo pronto?
+1786|Onde transmitir
+1787|Gravar também no PC
+1788|Lisa
+1789|Repor a cor do tema
+1790|Aplicar a todos
+1791|Com apenas um monitor, o Belero transforma-se numa pequena barra sobre o jogo. Só aparece se o jogo estiver em modo de janela ou de janela sem margens.
+1792|Para alterar, abre o jogo, vai a Vídeo ou Gráficos e muda o modo de ecrã.
+1793|Põe o jogo em modo de janela
+1794|Janela sem margens
+1795|Não voltar a mostrar
+1796|Agora não
+1797|Larga para trocar com {}
+1798|Barra à esquerda
+1799|Barra à direita
+1800|Claro ou escuro
+1801|Mais opções
+1802|Baixar a música quando falo
+1803|Barras verticais ou horizontais
+1804|Modo clássico: o aspeto anterior.
+1805|Novo aspeto.
+1806|Modo clássico
+1807|Limpo
+1808|Aspeto da aplicação
+1809|Novo: limpo, com a barra de lado.
+1810|Modo clássico: com a barra em baixo.
+1811|Novo
+1812|Novo aspeto! Encontras o anterior em Ajustes, Temas, Modo clássico.
+1813|Cada botão abre uma secção: Chat, Live, Webcam, Som, Temas e Clipes. Em Mais encontras o Deck, os Convidados e o resto.
+1814|O mesmo direto na vertical, para TikTok, Shorts e Reels. Na prévia, escolhe Ambos para veres e ajustares as duas versões.

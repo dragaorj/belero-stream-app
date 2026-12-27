@@ -1750,3 +1750,65 @@
 1750|Aku bikin agen lagi untuk mengawasi yang pertama.
 1751|1 ember
 1752|Aku baca kodenya. Bercanda: aku minta Claude baca lalu cerita.
+1753|Semuanya kembali ke tempat semula.
+1754|Kualitas dan kunci
+1755|Lihat semua dan pilih
+1756|Blok layar
+1757|Atur blok
+1758|Slider vertikal
+1759|Tambah blok
+1760|Sembunyikan blok ini
+1761|Beranda
+1762|Seret blok mana saja. Taruh di atas blok lain untuk bertukar posisi.
+1763|internet buruk
+1764|internet sedang
+1765|internet bagus
+1766|Keduanya
+1767|Pratinjau di bawah blok
+1768|Blok tersembunyi
+1769|Di bantuan
+1770|Nama itu tidak ditemukan. Coba kata lain.
+1771|Semua pengaturan
+1772|Posisi pratinjau
+1773|Slider volume vertikal
+1774|Hanya kamu yang melihat bilah kecil ini. Penonton melihat game.
+1775|Belero jadi bilah kecil di atas game. Hanya kamu yang melihatnya.
+1776|Lainnya
+1777|Webcam di layar
+1778|Mulai saat diminimalkan
+1779|Game dalam mode jendela
+1780|Dalam mode layar penuh, game menutupi bilah kecil. Gunakan mode jendela tanpa bingkai.
+1781|Pakai sekarang
+1782|Gunakan mode jendela tanpa bingkai. Dalam mode layar penuh, game menutupi bilah kecil.
+1783|Paham, pakai sekarang
+1784|Simone lewat suara
+1785|Sudah siap?
+1786|Tujuan siaran
+1787|Rekam juga di PC
+1788|Polos
+1789|Kembali ke warna tema
+1790|Pakai di semua blok
+1791|Kalau kamu hanya punya satu monitor, Belero jadi bilah kecil di atas game. Bilah ini hanya muncul dalam mode jendela atau jendela tanpa bingkai.
+1792|Cara mengubahnya: buka game, masuk ke Video atau Grafis, lalu ubah mode tampilan.
+1793|Gunakan mode jendela
+1794|Jendela tanpa bingkai
+1795|Jangan tampilkan lagi
+1796|Nanti saja
+1797|Lepas untuk bertukar posisi dengan {}
+1798|Bilah di kiri
+1799|Bilah di kanan
+1800|Terang atau gelap
+1801|Opsi lainnya
+1802|Kecilkan musik saat saya bicara
+1803|Slider vertikal atau horizontal
+1804|Mode lama: tampilan sebelumnya.
+1805|Tampilan baru.
+1806|Mode lama
+1807|Bersih
+1808|Tampilan aplikasi
+1809|Baru: bersih, dengan bilah di samping.
+1810|Mode lama: bilah di bawah.
+1811|Baru
+1812|Tampilan baru! Tampilan sebelumnya ada di Pengaturan > Tema > Mode lama.
+1813|Tiap tombol membuka satu bagian: Chat, Live, Webcam, Suara, Tema, dan Klip. Di Lainnya ada Deck, Tamu, dan fitur lainnya.
+1814|Live yang sama dalam format vertikal untuk TikTok, Shorts, dan Reels. Di Pratinjau, pilih Keduanya untuk melihat dan mengatur keduanya.

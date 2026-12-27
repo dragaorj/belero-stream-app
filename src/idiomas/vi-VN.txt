@@ -1750,3 +1750,65 @@
 1750|Mình tạo thêm một agent để canh agent đầu tiên.
 1751|1 xô
 1752|Mình đọc code. Đùa thôi: mình nhờ Claude đọc rồi kể lại.
+1753|Mọi thứ đã về đúng chỗ.
+1754|Chất lượng và khóa
+1755|Xem tất cả và chọn
+1756|Các khối trên màn hình
+1757|Sắp xếp các khối
+1758|Thanh trượt dọc
+1759|Thêm khối
+1760|Ẩn khối này
+1761|Trang chủ
+1762|Kéo khối bất kỳ lên một khối khác để đổi chỗ cho nhau.
+1763|mạng yếu
+1764|mạng trung bình
+1765|mạng tốt
+1766|Cả hai
+1767|Xem trước bên dưới các khối
+1768|Các khối đã ẩn
+1769|Trong trợ giúp
+1770|Không tìm thấy tên này. Hãy thử từ khác.
+1771|Tất cả tùy chỉnh
+1772|Vị trí xem trước
+1773|Thanh âm lượng dọc
+1774|Chỉ bạn thấy thanh công cụ nhỏ này. Người xem thấy trò chơi.
+1775|Belero thu thành một thanh công cụ nhỏ trên trò chơi. Chỉ bạn thấy thanh này.
+1776|Khác
+1777|Webcam trên màn hình
+1778|Bắt đầu khi thu nhỏ
+1779|Chơi ở chế độ cửa sổ
+1780|Ở chế độ toàn màn hình, trò chơi sẽ che thanh công cụ. Hãy dùng chế độ cửa sổ không viền.
+1781|Dùng ngay
+1782|Hãy chọn chế độ cửa sổ không viền vì ở chế độ toàn màn hình, trò chơi sẽ che thanh công cụ.
+1783|Đã hiểu, dùng ngay
+1784|Simone qua giọng nói
+1785|Sẵn sàng chưa?
+1786|Nơi phát sóng
+1787|Ghi cả vào PC
+1788|Đơn sắc
+1789|Về màu giao diện
+1790|Dùng cho mọi khối
+1791|Khi chỉ có một màn hình, Belero thu thành một thanh công cụ nhỏ trên trò chơi. Thanh này chỉ hiện khi chơi ở chế độ cửa sổ hoặc cửa sổ không viền.
+1792|Cách đổi: mở trò chơi, vào mục Video hoặc Đồ họa rồi đổi chế độ hiển thị.
+1793|Chọn chế độ cửa sổ
+1794|Cửa sổ không viền
+1795|Không hiện lại
+1796|Để sau
+1797|Thả để đổi chỗ với {}
+1798|Thanh bên trái
+1799|Thanh bên phải
+1800|Sáng hoặc tối
+1801|Thêm tùy chọn
+1802|Giảm nhạc khi tôi nói
+1803|Thanh trượt dọc hoặc ngang
+1804|Chế độ cũ: giao diện trước đây.
+1805|Giao diện mới.
+1806|Chế độ cũ
+1807|Tinh gọn
+1808|Giao diện ứng dụng
+1809|Mới: gọn gàng, có thanh ở bên cạnh.
+1810|Chế độ cũ: thanh ở dưới.
+1811|Mới
+1812|Giao diện mới! Để dùng giao diện trước đây, vào Tùy chỉnh > Giao diện > Chế độ cũ.
+1813|Mỗi nút mở một mục: Chat, Live, Webcam, Tiếng, Giao diện và Clip. Trong mục Thêm có Deck, Khách mời và các mục khác.
+1814|Vẫn là buổi live đó, nhưng ở dạng dọc cho TikTok, Shorts và Reels. Trong Xem trước, chọn Cả hai để xem và chỉnh cả hai bản.

@@ -1750,3 +1750,65 @@
 1750|Creez alt agent care să-l supravegheze pe primul.
 1751|1 găleată
 1752|Citesc codul. Glumesc: îi cer lui Claude să-l citească și să-mi povestească.
+1753|Totul a revenit la loc.
+1754|Calitate și chei
+1755|Vezi tot și alege
+1756|Blocuri pe ecran
+1757|Aranjează blocurile
+1758|Glisoare verticale
+1759|Adaugă bloc
+1760|Ascunde acest bloc
+1761|Acasă
+1762|Trage orice bloc. Dacă îl tragi peste altul, fac schimb de locuri.
+1763|internet slab
+1764|internet acceptabil
+1765|internet bun
+1766|Ambele
+1767|Preview sub blocuri
+1768|Blocuri ascunse
+1769|În ajutor
+1770|Nimic cu acest nume. Încearcă alt cuvânt.
+1771|Toate setările
+1772|Poziția ferestrei de preview
+1773|Glisoare de volum verticale
+1774|Doar tu vezi bara. Spectatorii văd jocul.
+1775|Belero devine o bară mică peste joc. Doar tu o vezi.
+1776|Alta
+1777|Cameră web pe ecran
+1778|Pornește la minimizare
+1779|Joc în fereastră
+1780|Pe ecran complet, jocul acoperă bara. Alege fereastră fără margini.
+1781|Folosește acum
+1782|Setează jocul în fereastră fără margini. Pe ecran complet, acoperă bara.
+1783|Am înțeles, folosește acum
+1784|Controlează Simone prin voce
+1785|Totul e gata?
+1786|Unde se vede live-ul
+1787|Înregistrează și pe PC
+1788|Uniformă
+1789|Revino la culoarea temei
+1790|Aplică tuturor
+1791|Dacă ai un singur monitor, Belero devine o bară mică peste joc. Bara apare doar dacă joci în fereastră sau în fereastră fără margini.
+1792|Cum schimbi: deschide jocul, mergi la Video sau Grafică și schimbă modul de afișare.
+1793|Setează jocul în fereastră
+1794|Fereastră fără margini
+1795|Nu mai arăta
+1796|Nu acum
+1797|Dă drumul pentru a schimba locul cu {}
+1798|Bara în stânga
+1799|Bara în dreapta
+1800|Luminos sau întunecat
+1801|Mai multe opțiuni
+1802|Scade volumul muzicii când vorbesc
+1803|Glisoare verticale sau orizontale
+1804|Mod clasic: aspectul de dinainte.
+1805|Aspect nou.
+1806|Mod clasic
+1807|Simplu
+1808|Aspectul aplicației
+1809|Nou: simplu, cu bara în lateral.
+1810|Mod clasic: cu bara jos.
+1811|Nou
+1812|Aspect nou! Îl găsești pe cel vechi în Setări, Teme, Mod clasic.
+1813|Fiecare buton deschide o secțiune: Chat, Live, Cameră web, Sunet, Teme și Clipuri. În Mai multe găsești Deck, Invitați și restul opțiunilor.
+1814|Aceeași transmisie în format vertical, pentru TikTok, Shorts și Reels. În Preview, alege Ambele ca să vezi și să ajustezi ambele versiuni.
