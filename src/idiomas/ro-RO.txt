@@ -1825,3 +1825,21 @@
 1825|Deblochează panourile
 1826|Scene una sub alta
 1827|Schimbă afișarea scenelor
+1828|Fundal animat
+1829|Rama ecranului
+1830|Se află în spatele ecranului și al camerei web. Micșorează ecranul ca să vezi fundalul.
+1831|Urmărește ecranul și se adaptează la dimensiunea lui.
+1832|Fundal estompat
+1833|Estomparea fundalului a fost dezactivată.
+1834|Estomparea fundalului a fost activată.
+1835|Așa cum arată acum
+1836|Cameră verticală și ecran
+1837|Cameră verticală în dreapta
+1838|Una lângă alta
+1839|Camera în prim-plan
+1840|Lecție
+1841|Reacții
+1842|Joc cu cameră web
+1843|Joc cu chat
+1844|La povești
+1845|Scena e gata. Schimbă ce vrei în ea.

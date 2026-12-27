@@ -85,7 +85,7 @@ struct Cfg {
 	bool sysMode = false; // claro ou escuro como o Windows
 	bool lean = true, toured = false; // menos botões à vista; boas-vindas já vistas
 	// O visual novo. legado: a pessoa prefere o de antes, com a barra embaixo.
-	bool legado = false, nvKnow = false, nvUp = false, nvFlip = false, nvGrid = false, nvStack = false, nvLock = false; std::map<int, int> nvH; // nvLock: o cadeado está fechado; nvH: altura de cada bloco na coluna dele, em milésimos; nvGrid: cenas com miniaturas em vez da lista; nvKnow: já leu a explicação do Um monitor; nvUp: sons em pé; nvFlip: a prévia embaixo dos blocos
+	bool legado = false, nvKnow = false, nvUp = false, nvFlip = false, nvGrid = false, nvStack = false, nvLock = false; int nvGlass = 6, nvFlat = 0; std::map<int, int> nvH; // nvLock: o cadeado está fechado; nvH: altura de cada bloco na coluna dele, em milésimos; nvGrid: cenas com miniaturas em vez da lista; nvKnow: já leu a explicação do Um monitor; nvUp: sons em pé; nvFlip: a prévia embaixo dos blocos
 	int nvRail = 0, nvSz[9] = {}; // a barra: 0 esquerda, 1 direita, 2 em cima, 3 embaixo; nvBar: o que aparece nela, na ordem; tamanhos puxados: colunas da esquerda e da direita, linha de baixo e a divisão dela (milésimos). 0 é automático
 	std::wstring nvLay = L";0,60,1;4;", nvBar, nvLook; // os blocos de cada lugar: esquerda; embaixo; direita. nvLook: o tema do outro visual
 	int dashZ[3][7] = {}; // tamanhos puxados no painel da live: larga, média e estreita; 0 é o automático
@@ -300,6 +300,7 @@ void ElOrder(int e, int to); // passa e para o outro lado de to na pilha; negati
 int GrpOf(int e);            // 0: sozinha
 void GrpJoin(int e, int with);
 void GrpLeave(int e);
+void ElGrow(int e, int k, float f); // aumenta ou diminui, com o grupo junto, sem travar na borda
 void GrpUndo(int g); // desfaz o grupo inteiro
 int GrpNew(const std::wstring &name); // pasta vazia; 0: já tem muitas
 void OrdSet(const std::vector<int> &front, int e, int g); // a pilha inteira, da frente para trás; g: a pasta da peça e, 0 nenhuma, -1 não mexe
@@ -317,7 +318,7 @@ static int &ElLock(int e)
 	return e ? cfg.elLock[e - 1] : cfg.camLock;
 }
 inline int SceneBit() { return 1 << (cfg.cur >= 0 ? 4 + cfg.cur : cfg.tab); }
-inline bool SceneLocked() { return (cfg.lockS & SceneBit()) != 0; }
+inline bool SceneLocked() { return (cfg.nvLock && !cfg.legado) || (cfg.lockS & SceneBit()) != 0; } // o cadeado dos painéis segura também as peças
 // Uma peça trancada segura o grupo inteiro.
 // k: 0 deitada, 1 em pé, -1 qualquer uma.
 inline bool ElFixed(int e, int k = -1)
@@ -552,4 +553,6 @@ void SoftEnd();
 void TrocaAdd(int k, obs_source *scene);
 obs_source *WholeMake(obs_source *cam, obs_source *mask);
 void WholeMask(bool want);
-inline bool SplitOn() { return cfg.vMode && cfg.scene == 0 && cfg.camOn && cfg.screenOn && !paused; }
+static const int SOLTA = 64; // em baseOff: esta cena monta a versão em pé do jeito dela, sem a divisão
+inline int StandNow() { return cfg.baseOff & SOLTA ? 0 : cfg.vMode; }
+inline bool SplitOn() { return StandNow() && cfg.scene == 0 && cfg.camOn && cfg.screenOn && !paused; }

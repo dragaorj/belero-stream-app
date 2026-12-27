@@ -736,6 +736,7 @@ static void DeckNew(int at)
 }
 static void DeckSwap(int a, int b)
 {
+	if (NvShut()) return;
 	if (a < 0 || b < 0 || a >= (int)cfg.deck.size() || b >= (int)cfg.deck.size()) return;
 	std::swap(cfg.deck[a], cfg.deck[b]);
 	deckSel = b;
@@ -840,7 +841,7 @@ static void DeckPage(RectF a)
 	float hw = (w - 8) / 2;
 	Button(L"dkantes", RectF(x, y, hw, 44), L"Antes", 0, [s] { DeckSwap(s, s - 1); }, L"\uE76B");
 	Button(L"dkdepois", RectF(x + hw + 8, y, hw, 44), L"Depois", 0, [s] { DeckSwap(s, s + 1); }, L"\uE76C"); y += 54;
-	Button(L"dktira", RectF(x, y, w, 44), L"Remover este botão", 0, [s] { DeckDrop(s); }, L"\uE74D");
+	Button(L"dktira", RectF(x, y, w, 44), L"Remover este botão", 0, [s] { if (!NvShut()) DeckDrop(s); }, L"\uE74D");
 }
 // Nome ou endereço escrito na página. i vem de NameStart.
 static void DeckNamed(int i, const std::wstring &t)

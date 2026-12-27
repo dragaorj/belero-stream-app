@@ -255,6 +255,10 @@ static int BlendColor(int i, const std::wstring &k)
 }
 static int DyeOf(const std::wstring &k) { auto &m = Dyes(); auto i = m.find(k); return i != m.end() ? i->second : BlendColor(cfg.blend, k); }
 static void MySet(const std::wstring &k, int c);
+static bool NvShut(); // o cadeado dos painéis está fechado? Então avisa, e quem chamou não muda nada
+static void NvLockSet(bool on);
+static bool Locked() { return cfg.nvLock && !cfg.legado; }
+static void SceneAsk(); // Nova cena: a de agora ou uma pronta
 static void DyeSet(const std::wstring &k, int c)
 {
 	if (MyAt(cfg.blend)) { MySet(k, c); return; }
@@ -934,6 +938,19 @@ static void Icon(const wchar_t *s, RectF r, float size, DWORD c)
 				  {{x - a * .3f, y - a}, {x - a * 1.3f, y}, {x - a * .3f, y + a}}};
 		G->DrawLines(&p, v[dir], 3);
 		if (dir == 4) G->DrawLine(&p, x - a * 1.25f, y, x + a * 1.3f, y);
+		return;
+	}
+	// A gota do fundo embaçado: só o contorno, como os outros da barra.
+	if (*s == 0xEB42) {
+		const float x = r.X + r.Width / 2, y = r.Y + r.Height / 2, a = size * .36f, top = y - size * .5f, mid = y + size * .13f;
+		GraphicsPath p;
+		p.AddBezier(x, top, x + a * .35f, top + a * .75f, x + a, mid - a * .75f, x + a, mid);
+		p.AddArc(x - a, mid - a, a * 2, a * 2, 0, 180);
+		p.AddBezier(x - a, mid, x - a, mid - a * .75f, x - a * .35f, top + a * .75f, x, top);
+		p.CloseFigure();
+		Pen w(Color(c), max(1.2f, size * .075f));
+		w.SetLineJoin(LineJoinRound);
+		G->DrawPath(&w, &p);
 		return;
 	}
 	// Mais, menos e fechar: riscos próprios, exatamente no meio.
@@ -2053,6 +2070,7 @@ static void SndMute(int e)
 static void SndSet(int e, float v) { if (float *q = SndVol(e)) { *q = v; ApplyAudio(); } }
 static void SndHide(int e)
 {
+	if (NvShut()) return;
 	if (e == -1) cfg.hideMic = true;
 	else if (e == -2) cfg.hidePc = true;
 	else if (e == -50) cfg.winHide = true;
@@ -2208,7 +2226,7 @@ static int &FrZ(int k) { return FrSplit(k) ? cfg.spZ[frPart] : FrCam() ? cfg.wcZ
 static float &FrX(int k) { return FrSplit(k) ? cfg.spX[frPart] : FrCam() ? cfg.wcX[k] : cfg.frX[k]; }
 static float &FrY(int k) { return FrSplit(k) ? cfg.spY[frPart] : FrCam() ? cfg.wcY[k] : cfg.frY[k]; }
 // Em qual parte está este ponto (0 a 1 na altura)? 0 é a webcam, 1 é a tela.
-static int SplitPart(float y) { float c = cfg.vCut / 100.f; return cfg.vMode == 1 ? y > c : y < 1 - c; }
+static int SplitPart(float y) { float c = cfg.vCut / 100.f; return StandNow() == 1 ? y > c : y < 1 - c; }
 static void LockFlip(int e, int k);
 static bool FrFixed(int k) { return ElFixed(FrCam() || (FrSplit(k) && !frPart) ? 0 : E_SHOT, k); }
 static const wchar_t *FrText() { return FrK() == 1 && SplitOn() ? L"Arraste a webcam ou a tela" : FrCam() ? L"Arraste a webcam" : L"Arraste a tela"; }
@@ -2248,6 +2266,9 @@ static void FrameStart()
 }
 static void StandSet(int i)
 {
+	if (NvShut()) return;
+	if (!i && cfg.baseOff & SOLTA) return; // já é solta nesta cena
+	cfg.baseOff &= ~SOLTA;
 	cfg.vMode = i;
 	if (i && !paused) { cfg.camOn = cfg.screenOn = true; if (cfg.scene) cfg.scene = 0; }
 	ApplyScene();
@@ -2264,7 +2285,7 @@ static void StandPick(RectF r)
 	for (int i = 0; i < 3; i++) {
 		RectF q(r.X, y, w, h), hit(r.X, y, min(r.Width, 118.f), h + 20);
 		std::wstring id = L"pe" + std::to_wstring(i);
-		bool on = cfg.vMode == i;
+		bool on = StandNow() == i;
 		Fill(q, 9, M().raised);
 		DWORD c = on ? A().bg : M().faint;
 		if (i == 0) Fill(RectF(q.X + w * .46f, q.Y + h * .7f, w * .44f, h * .16f), 3, c);
@@ -2687,6 +2708,7 @@ static void MenuLock(int e);
 static bool LockSeen(int e) { return cfg.view == 2 ? ElLock(e) != 0 : (ElLock(e) >> (cfg.view == 1) & 1) != 0; }
 static void LockFlip(int e, int k)
 {
+	if (NvShut()) return;
 	int &l = ElLock(e);
 	l ^= 1 << k;
 	Say(l >> k & 1 ? L"Trancado no lugar." : L"Solto para mover.");
@@ -2714,7 +2736,7 @@ static void Eye(const std::wstring &id, RectF r, const wchar_t *icon, const std:
 	const float in = gripAt != NOGRIP && !cfg.legado ? 14.f : 0.f; // os seis pontos têm o lugar deles, dentro da linha: fora dela, quem anda é o painel inteiro
 	Icon(icon, RectF(r.X + (in > 0 ? 26 : Lean() ? 7 : gripAt != NOGRIP ? 15 : 10), r.Y, 20, r.Height), 15, c);
 	const RectF all = r;
-	if (gripAt != NOGRIP) {
+	if (gripAt != NOGRIP && !Locked()) {
 		const DWORD d = over == id + L"a" ? M().text : Fade(M().faint, Near(curPan));
 		for (int i = 0; i < 6; i++) Fill(RectF(r.X + (in > 0 ? 10 : Lean() ? -5 : 5) + (i & 1) * 4.5f, r.Y + r.Height / 2 - 7 + (i / 2) * 5.f, 2.6f, 2.6f), 1.3f, d);
 	}
@@ -3054,6 +3076,7 @@ static void PickMine(int i)
 }
 static void NewScene()
 {
+	if (NvShut()) return;
 	if (cfg.mine.size() >= 6) { Say(L"Dá para ter até seis cenas suas. Remova uma para criar outra.", true); return; }
 	PausePlain();
 	PadsInit();
@@ -3072,6 +3095,7 @@ static int airCur = -1, airScene;
 static void SceneTidy();
 static void DropScene(int i)
 {
+	if (NvShut()) return;
 	if (i >= (int)cfg.mine.size()) return;
 	PausePlain();
 	if (cfg.cur == i) { PadsInit(); SceneUse(cfg.pad[cfg.tab]); cfg.cur = -1; ApplyScene(); }
@@ -3216,6 +3240,7 @@ static bool HideApp(bool on)
 }
 static void OpenPicker(int p)
 {
+	if (picker != p && NvShut()) return;
 	StartFade();
 	picker = picker == p ? 0 : p;
 	pickOff = 0;
@@ -3263,6 +3288,7 @@ static Item *FolItem();
 static void FolFlip();
 static void AddDone(const std::wstring &name, const std::wstring &data)
 {
+	if (NvShut()) return;
 	if (addId >= 10) {
 		if (Item *t = ItemOf(addId)) t->name = name;
 		ItemSet(addId, data);
@@ -3294,6 +3320,7 @@ static void MyNamed(int i, std::wstring t);
 static void ArtNamed(int i, std::wstring t);
 static void NameStart(int i, const std::wstring &now)
 {
+	if (((i >= 0 && i < 100) || (i >= 200 && i < 204) || (i >= 1000 && i < 3000) || (i >= 5800 && i < 6000)) && NvShut()) return; // cenas, peças, sons e pastas
 	naming = i;
 	SetWindowTextW(edits[E_NAME], L"");
 	MoveWindow(edits[E_NAME], 0, 0, Px(300), Px(22), FALSE); // com largura antes do texto, para ele não rolar
@@ -3405,6 +3432,7 @@ static void FxOpen(int t);
 static void ArtGo(int e);
 static void AddStart(int type, int id = -1)
 {
+	if (NvShut()) return;
 	if (type == IT_ART) { addId = -1; picker = 0; ArtGo(id); return; }
 	addType = type;
 	addId = id;
@@ -3474,6 +3502,7 @@ static std::wstring FolderText(int g) { return g < (int)cfg.grpName.size() && !c
 // e: a peça que já entra nela; -1 nasce vazia.
 static void FolderNew(int e)
 {
+	if (NvShut()) return;
 	PadsInit();
 	int g = GrpNew(Tr(L"Pasta"));
 	if (!g) { Say(L"Não deu para adicionar. Veja o log.txt.", true); return; }
@@ -3678,6 +3707,7 @@ static void PastApply(const Past &p)
 }
 static void UndoGo(bool back)
 {
+	if (NvShut()) return;
 	if (GetCapture() == wnd) ReleaseCapture(); // no meio de um arraste: solta antes, porque a lista vai mudar
 	BoxAct(back ? "desfazer" : "refazer");
 	SetFocus(wnd);
@@ -4237,6 +4267,7 @@ static int SceneRowOf(int i) // a linha da cena; na pasta fechada, a linha dela
 static std::wstring SceneFoldName(int f) { const std::wstring &n = cfg.scFold[f - 1].name; return n.empty() ? Tr(L"Pasta") + L" " + std::to_wstring(f) : n; }
 static void SceneShow(int i, bool on)
 {
+	if (NvShut()) return;
 	if (on) { cfg.scHide &= ~(1 << i); SaveCfg(); Say(L"Cena de volta na lista."); Redraw(); return; }
 	if (i == SceneCur() || (cfg.two && i == SceneAir())) {
 		if (Busy() || cfg.two || i == 3) { Say(L"Troque de cena antes de ocultar esta.", true); return; }
@@ -4291,6 +4322,7 @@ static void Dashed(RectF r, float rad, DWORD c, float w)
 static const int NAME_SCF = 5800; // naming: daqui em diante, o nome de uma pasta de cenas
 static void SceneDrop(int key, int to, int how, bool out)
 {
+	if (NvShut()) return;
 	std::vector<int> seq = SceneSeq(true);
 	int g;
 	bool with;
@@ -4360,7 +4392,7 @@ static void NewSceneAt(RectF r, float rad)
 	Icon(L"\uE710", RectF(x, r.Y, 16, r.Height), 13, M().soft);
 	Txt(slim ? L"Nova" : L"Nova cena", RectF(x + 24, r.Y, tw + 4, r.Height), 14, SEMI, M().soft);
 	Ring(L"cenanova", r, rad);
-	Add(L"cenanova", r, NewScene);
+	Add(L"cenanova", r, SceneAsk);
 }
 // Cenas em pouco espaço: botões em duas colunas.
 static void ScenesSmall(RectF L)
@@ -4494,6 +4526,7 @@ static void MenuGrp(int e);
 static void MenuText(int e, int k);
 static void SrcOpen(int k, bool toggle = true)
 {
+	if (NvShut()) return;
 	if (page != PG_STUDIO) Go(PG_STUDIO);
 	picker = 0;
 	cfg.fold &= ~1;
@@ -4524,6 +4557,7 @@ static void ScreenPick(int w, const std::wstring &id)
 }
 static void SceneLock()
 {
+	if (NvShut()) return;
 	cfg.lockS ^= SceneBit();
 	Say(SceneLocked() ? L"Trancado no lugar." : L"Solto para mover.");
 	SaveCfg();
@@ -4537,6 +4571,7 @@ static void GrabMark(int e, RectF r, const std::wstring &id)
 }
 static void PieceDrop(int key, int to, int how, bool out)
 {
+	if (NvShut()) return;
 	std::vector<int> seq(cfg.z.rbegin(), cfg.z.rend()); // na lista, em cima fica na frente
 	int g;
 	bool with;
@@ -4590,6 +4625,7 @@ static bool BaseGone(int e)
 }
 static void BaseLeave(int e)
 {
+	if (NvShut()) return;
 	if (e == 0) cfg.camOn = false;
 	else if (e == 4) cfg.screenOn = false;
 	else { ElFlag(e) = false; elSeen[e] = false; }
@@ -4718,10 +4754,12 @@ static void Sources(RectF L, float y)
 	};
 	for (int g = 1; g < (int)cfg.grpName.size(); g++) if (!GrpSeen(g)) folder(g, false, true);
 	const std::vector<int> order = cfg.z;
+	std::vector<int> low; // o fundo animado fica atrás da tela: na lista, vem depois dela
 	int inGrp = 0;
 	for (size_t i = order.size(); i--;) {
 	if (Item *q = order[i] >= 10 ? ItemOf(order[i]) : nullptr) if (q->out && !q->on && !SndOnly(q->type)) continue; // é de outra cena
 	const int gr = Listed(order[i]) ? GrpOf(order[i]) : 0;
+	if (Item *q = order[i] >= 10 && !gr && !rest && !BaseGone(4) ? ItemOf(order[i]) : nullptr; q && q->type == IT_ART && q->data.compare(0, 4, L"k=5|") == 0) { low.push_back(order[i]); continue; }
 	x = x0; w = w0;
 	if (gr) {
 		if (gr != inGrp) {
@@ -4827,6 +4865,7 @@ static void Sources(RectF L, float y)
 			opt(L"dtirt", yy, L"\uE74D", L"Remover da cena", false, a(n++), [] { BaseLeave(4); });
 		});
 	}
+	for (int e : low) item(e);
 	for (int i = (int)cfg.items.size() - 1; i >= 0; i--) if (SndOnly(cfg.items[i].type)) item(cfg.items[i].id);
 	G->SetClip(&was);
 	HitClip(from, view);
@@ -5286,6 +5325,7 @@ static void PlatToggle(int i)
 // Quem não usa uma plataforma tira ela da lista. A chave continua guardada.
 static void PlatOut(int i, bool out)
 {
+	if (out && NvShut()) return;
 	if (OutState(i)) { Say(L"Encerre a live para mudar as plataformas."); return; }
 	cfg.platHide[i] = out;
 	if (out) {
@@ -7303,6 +7343,7 @@ static void Config(RectF R)
 static const wchar_t *SPOT[] = {L"Em cima, esquerda", L"Em cima, no centro", L"Em cima, direita", L"No meio, esquerda", L"Bem no centro", L"No meio, direita", L"Embaixo, esquerda", L"Embaixo, no centro", L"Embaixo, direita"};
 static void ElCorner(int e, int c, int k)
 {
+	if (NvShut()) return;
 	float x, y, w, h;
 	if (!ElRect(e, k, x, y, w, h)) return;
 	int cx = c % 3, cy = c / 3;
@@ -7834,7 +7875,7 @@ static void Cam(RectF a)
 		G->FillPath(&b, &p);
 		Txt(SHAPES[k].name, RectF(r.X, r.GetBottom() - 26, r.Width, 20), 13, SEMI, s ? SelFg() : M().text, 1);
 		Ring(id, r, 14);
-		Add(id, r, [i] { cfg.shape = i; ApplyScene(); Redraw(); });
+		Add(id, r, [i] { if (NvShut()) return; cfg.shape = i; ApplyScene(); Redraw(); });
 	}
 	y += rows * st + 8;
 	if (cfg.shape >= SHAPE_TALL) { Button(L"cantos", RectF(x, y, w, 40), L"Mudar os cantos", 0, [] { StartFade(); camTab = 4; Redraw(); }, L"\uE7A8"); y += 56; }
@@ -7845,7 +7886,7 @@ static void Cam(RectF a)
 		Txt(k ? L"Versão vertical" : L"Versão horizontal", RectF(cx + 4, cy, half - 8, 22), 15, SEMI, M().text);
 		cy += 32;
 		if (k) {
-			for (int i = 0; i < 3; i++, cy += 42) Choice(L"cst" + std::to_wstring(i), RectF(cx, cy, half, 36), STANDS[i], cfg.vMode == i, [i] { StandSet(i); });
+			for (int i = 0; i < 3; i++, cy += 42) Choice(L"cst" + std::to_wstring(i), RectF(cx, cy, half, 36), STANDS[i], StandNow() == i, [i] { StandSet(i); });
 			cy += 6;
 			if (SplitOn()) { Button(L"cenq", RectF(cx, cy, half, 40), L"Enquadrar", 0, FrameStart, L"\uE7A8"); continue; }
 		}
@@ -9904,6 +9945,16 @@ struct MenuB {
 	void head(const wchar_t *t) { L[0].push_back({t, nullptr, false, false, true, false, 0}); }
 	void show();
 };
+static bool LockedMenu(std::function<void(MenuB &)> use)
+{
+	if (!Locked()) return false;
+	MenuB b;
+	use(b);
+	if (!b.L[b.m].empty()) b.line();
+	b.add(b.m, L"Destrancar os painéis", [] { NvLockSet(false); });
+	b.show();
+	return true;
+}
 // Uma janelinha do menu. 0 é o menu, 1 é o que abre do lado.
 struct MenuWin { HWND h; int list, hot; double t0; Dib d; RECT r; float w; };
 static MenuWin mw[2];
@@ -10251,7 +10302,7 @@ static void Confirm(const std::wstring &ask, const std::wstring &yes, std::funct
 }
 static void MenuStands(MenuB &b)
 {
-	for (int i = 0; i < 3; i++) b.add(b.m, STANDS[i], [i] { StandSet(i); }, cfg.vMode == i);
+	for (int i = 0; i < 3; i++) b.add(b.m, STANDS[i], [i] { StandSet(i); }, StandNow() == i);
 }
 // Tamanho e lugar de uma peça numa das versões: 0 deitada, 1 em pé.
 static bool Seen(int k) { return cfg.view == 2 || k == (cfg.view == 1); } // esta versão está na prévia?
@@ -10269,12 +10320,21 @@ static void MenuLock(int e)
 static void MenuSpot(MenuB &b, int e, int k)
 {
 	// Com a tela em pé dividida, quem manda no lugar da webcam é a divisão.
-	bool on = ElShown(e) && !ElFixed(e, k) && !(e == 0 && FrSplit(k));
-	auto scale = [e, k](float f) {
-		float x, y, w, h;
-		if (ElRect(e, k, x, y, w, h)) ElPlace(e, k, x + w / 2 - w * f / 2, y + h / 2 - h * f / 2, h * f);
+	const bool split = e == 0 && FrSplit(k), whole = !e && cfg.scene == 1; // dividida ou sozinha na imagem, o tamanho é a parte dela ou a aproximação
+	bool on = !ElFixed(e, k) && (split ? cfg.camOn : whole ? cfg.camOn : ElShown(e));
+	auto scale = [e, k, split, whole](float f) {
+		if (split) { cfg.vCut = min(75, max(15, cfg.vCut + (f > 1 ? 4 : -4))); ApplyScene(); }
+		else if (whole) FrameZoom(k, f > 1 ? 1.1f : 1 / 1.1f);
+		else ElGrow(e, k, f);
 	};
-	auto move = [e, k](float dx, float dy) {
+	auto move = [e, k, split, whole](float dx, float dy) {
+		if (split || whole) {
+			frPart = 0;
+			FrX(k) = min(3.f, max(-3.f, FrX(k) + dx / CW_[k]));
+			FrY(k) = min(3.f, max(-3.f, FrY(k) + dy / CH_[k]));
+			ApplyScene();
+			return;
+		}
 		float x, y, w, h;
 		if (ElRect(e, k, x, y, w, h)) ElPlace(e, k, x + dx, y + dy, h);
 	};
@@ -10282,7 +10342,7 @@ static void MenuSpot(MenuB &b, int e, int k)
 	b.add(t, L"Maior", [=] { scale(1.2f); }, false, on, true);
 	b.add(t, L"Menor", [=] { scale(1 / 1.2f); }, false, on, true);
 	int c = b.sub(L"Posição");
-	for (int i = 0; i < 9; i++) b.add(c, SPOT[i], [=] { ElCorner(e, i, k); }, false, on);
+	for (int i = 0; i < 9; i++) b.add(c, SPOT[i], [=] { ElCorner(e, i, k); }, false, on && !split && !whole);
 	b.line(c);
 	b.add(c, L"Para cima", [=] { move(0, -60); }, false, on, true);
 	b.add(c, L"Para baixo", [=] { move(0, 60); }, false, on, true);
@@ -10358,6 +10418,7 @@ static void GrpMore(MenuB &b, int e)
 }
 static void MenuGrp(int e)
 {
+	if (NvShut()) return;
 	MenuB b;
 	b.head(L"Agrupar com");
 	GrpItems(b, b.m, e);
@@ -10399,6 +10460,7 @@ static void MenuPlace(MenuB &b, int e, int k)
 static void TypeStart(int e, int k);
 static void MenuText(int e, int k)
 {
+	if (LockedMenu([e](MenuB &b) { b.add(b.m, L"Mostrar", [e] { bool &v = ElFlag(e); v = !v; ApplyScene(); SaveCfg(); Redraw(); }, ElFlag(e)); })) return;
 	MenuB b;
 	MenuPlace(b, e, k);
 	bool &v = e == 1 ? cfg.showTitle : e == 2 ? cfg.showClock : cfg.showChat;
@@ -10427,6 +10489,7 @@ static bool ItemElse(int e)
 }
 static void ItemLeave(int e)
 {
+	if (NvShut()) return;
 	Item *q = ItemOf(e);
 	if (!q) return;
 	if (!ItemElse(e)) { ItemRemove(e); Say(L"Removido da cena."); return; }
@@ -10502,6 +10565,7 @@ static void SceneHide(int i)
 }
 static void SceneFresh(int i)
 {
+	if (NvShut()) return;
 	if (SceneCur() != i) PickScene(i);
 	const Cfg d;
 	cfg.scene = i;
@@ -10611,6 +10675,7 @@ static void MenuItem(int e, int k)
 	if (!t) return;
 	if (SndOnly(t->type)) { MenuSnd(e); return; }
 	if (IsGuest(*t)) { MenuGuest(e); return; }
+	if (LockedMenu([e, on = t->on](MenuB &b) { b.add(b.m, L"Mostrar", [e] { if (Item *q = ItemOf(e)) q->on = !q->on; ApplyScene(); SaveCfg(); Redraw(); }, on); })) return;
 	MenuB b;
 	MenuPlace(b, e, k);
 	int type = t->type;
@@ -10645,6 +10710,7 @@ static void ArtMenuCam(MenuB &b);
 static void ArtMenuItem(MenuB &b, int e);
 static void MenuCam(int k)
 {
+	if (LockedMenu([](MenuB &b) { b.add(b.m, CamShown() ? L"Esconder a webcam" : L"Mostrar a webcam", CamToggle); })) return;
 	MenuB b;
 	MenuPlace(b, 0, k);
 	ArtMenuCam(b);
@@ -10696,6 +10762,7 @@ static void MenuTrans()
 // Um clique na webcam da prévia em pé: só o jeito de montar.
 static void MenuStand()
 {
+	if (NvShut()) return;
 	MenuB b;
 	b.head(L"Versão vertical");
 	MenuStands(b);
@@ -10739,6 +10806,12 @@ static void MenuShot(MenuB &b, int k)
 }
 static void MenuScreen(int k)
 {
+	if (LockedMenu([](MenuB &b) {
+		b.add(b.m, L"Modo estúdio", [] { TwoSet(!cfg.two); }, cfg.two);
+		if (cfg.two) b.add(b.m, L"Transição", Take);
+		b.add(b.m, cfg.screenOn ? L"Esconder a tela" : L"Mostrar a tela", [] { cfg.screenOn = !cfg.screenOn; ApplyScene(); SaveCfg(); });
+		b.add(b.m, CamShown() ? L"Esconder a webcam" : L"Mostrar a webcam", CamToggle);
+	})) return;
 	MenuB b;
 	b.add(b.m, L"Modo estúdio", [] { TwoSet(!cfg.two); }, cfg.two);
 	if (cfg.two) b.add(b.m, L"Transição", Take);
@@ -10797,6 +10870,7 @@ static void MenuAppSnd(int e)
 {
 	bool *on = SndOn(e);
 	if (!on) return;
+	if (LockedMenu([e, on](MenuB &b) { b.add(b.m, L"Ligado", [e] { SndMute(e); }, *on); })) return;
 	MenuB b;
 	b.add(b.m, L"Ligado", [e] { SndMute(e); }, *on);
 	if (AppSnd *a = AppOf(e)) {
@@ -10852,6 +10926,7 @@ static void SndMenu(MenuB &b, int e)
 }
 static void MenuSound(bool isMic)
 {
+	if (LockedMenu([isMic](MenuB &b) { bool &on = isMic ? cfg.micOn : cfg.deskOn; b.add(b.m, L"Ligado", [&on] { on = !on; ApplyAudio(); SaveCfg(); }, on); })) return;
 	MenuB b;
 	bool &on = isMic ? cfg.micOn : cfg.deskOn;
 	b.add(b.m, L"Ligado", [&on] { on = !on; ApplyAudio(); }, on);
@@ -10921,6 +10996,7 @@ static void ScenesReady(MenuB &b, int to)
 }
 static void MenuScenesBack()
 {
+	if (NvShut()) return;
 	MenuB b;
 	b.head(L"Cenas prontas");
 	ScenesReady(b, b.m);
@@ -10928,6 +11004,7 @@ static void MenuScenesBack()
 }
 static void MenuScene(int i)
 {
+	if (LockedMenu([i](MenuB &b) { b.add(b.m, L"Mostrar esta cena", [i] { PickScene(i); }, SceneCur() == i); })) return;
 	MenuB b;
 	b.add(b.m, L"Mostrar esta cena", [i] { PickScene(i); }, SceneCur() == i);
 	if (SceneCan(i, -1)) b.add(b.m, L"Mover para cima", [i] { SceneStep(i, -1); });
@@ -10998,6 +11075,7 @@ static void InAdd(const std::wstring &name, const Dev &d)
 }
 static void MenuAddPlug()
 {
+	if (NvShut()) return;
 	MenuB b;
 	for (auto &k : PlugKinds()) b.add(b.m, k.name, [k] {
 		addType = IT_PLUG;
@@ -11023,6 +11101,7 @@ static std::vector<std::pair<std::wstring, std::function<void()>>> SndLost()
 }
 static void MenuSndBack()
 {
+	if (NvShut()) return;
 	auto v = SndLost();
 	if (v.empty()) return;
 	MenuB b;
@@ -11032,6 +11111,7 @@ static void MenuSndBack()
 }
 static void MenuAddSound()
 {
+	if (NvShut()) return;
 	MenuB b;
 	b.add(b.m, L"Música ou efeito", [] { AddStart(IT_MUSIC); });
 	int m = AppsOn() ? b.m : b.sub(L"Som de um app"), n = b.sub(L"Outro microfone");
@@ -11066,6 +11146,7 @@ static void MenuSnd(int e)
 {
 	Item *t = ItemOf(e);
 	if (!t) return;
+	if (LockedMenu([e, on = t->on](MenuB &b) { b.add(b.m, L"Ligado", [e] { SndMute(e); }, on); })) return;
 	MenuB b;
 	b.add(b.m, L"Ligado", [e] { SndMute(e); }, t->on);
 	b.add(b.m, L"Mudar o nome", [e] { Rename(e); });
@@ -11440,6 +11521,7 @@ static void StudioMenu(void *m)
 #include "leve.inl"
 #include "ajuda.inl"
 #include "arte.inl"
+#include "cenas.inl"
 static bool oneOn;
 struct OneMap { float s, mx, my; int k; };
 static float ballBox[4] = {0, 0, 1, .5625f}; // webcam e o que está com ela, em larguras da webcam
@@ -12836,7 +12918,7 @@ static LRESULT CALLBACK PreviewProc(HWND h, UINT m, WPARAM w, LPARAM l)
 	// Modo dividido: a linha entre a webcam e a tela sobe e desce.
 	static bool cut;
 	if (FrSplit(k) && !SceneLocked() && mode < 0) {
-		float H = (float)CH_[k], line = H * (cfg.vMode == 1 ? cfg.vCut : 100 - cfg.vCut) / 100;
+		float H = (float)CH_[k], line = H * (StandNow() == 1 ? cfg.vCut : 100 - cfg.vCut) / 100;
 		bool near_ = fabsf(my - line) < 12 * s;
 		if (m == WM_LBUTTONDOWN && near_) { cut = true; SetFocus(wnd); SetCapture(h); return 0; }
 		if (m == WM_LBUTTONUP && cut) { cut = false; ReleaseCapture(); SaveCfg(); return 0; }
@@ -12845,7 +12927,7 @@ static LRESULT CALLBACK PreviewProc(HWND h, UINT m, WPARAM w, LPARAM l)
 			SetCursor(Cur(IDC_SIZENS));
 			camHover = false;
 			if (cut) {
-				int v = (int)lroundf(100 * (cfg.vMode == 1 ? my : H - my) / H);
+				int v = (int)lroundf(100 * (StandNow() == 1 ? my : H - my) / H);
 				if (abs(v - 32) < 2) v = 32; // aqui cabe a webcam inteira
 				cfg.vCut = min(75, max(15, v));
 				ApplyScene();
@@ -13346,6 +13428,7 @@ static void FitScale(HWND h, bool mini)
 static void UiFit() { FitScale(wnd, IsIconic(wnd) != 0); MakeEditFont(); Redraw(); }
 static void UiSet(int v)
 {
+	if (NvShut()) return;
 	v = min(140, max(60, v));
 	if (v == cfg.ui) return;
 	cfg.ui = v;
@@ -14059,6 +14142,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			int e = -1;
 			bool on = false;
 			for (auto &q : cfg.grp) if (q.second == g) { e = q.first; on |= ElOn(e); }
+			if (LockedMenu([&](MenuB &b) { if (e >= 0) b.add(b.m, on ? L"Esconder o grupo" : L"Mostrar o grupo", [g, on] { GrpShow(g, !on); }); })) return 0;
 			MenuB b;
 			const int in = b.sub(L"O que fica dentro");
 			for (size_t i = cfg.z.size(); i--;) if (const int o = cfg.z[i]; Listed(o)) {
@@ -14079,6 +14163,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		else if (id.size() > 4 && !id.compare(0, 4, L"cpas")) {
 			const int f = _wtoi(id.c_str() + 4);
 			if (f < 1 || f > (int)cfg.scFold.size()) return 0;
+			if (LockedMenu([](MenuB &) {})) return 0;
 			MenuB b;
 			const int in = b.sub(L"O que fica dentro");
 			for (int i : SceneSeq()) { const bool has = SceneFold(i) == f; b.add(in, SceneName(i), [i, f, has] { SceneDrop(i, -f, has ? 2 : 3, false); }, has); }

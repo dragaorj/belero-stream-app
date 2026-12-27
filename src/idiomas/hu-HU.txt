@@ -1825,3 +1825,21 @@
 1825|Panelek feloldása
 1826|Jelenetek egymás alatt
 1827|Jelenetek nézetének váltása
+1828|Animált háttér
+1829|Képernyőkeret
+1830|A képernyő és a webkamera mögött van. Kicsinyítsd le a képernyőt, hogy látható legyen.
+1831|Követi a képernyőt, és igazodik a méretéhez.
+1832|Elmosott háttér
+1833|Háttérelmosás kikapcsolva.
+1834|Háttérelmosás bekapcsolva.
+1835|Ahogy most kinéz
+1836|Álló kamera és képernyő
+1837|Álló kamera jobb oldalt
+1838|Egymás mellett
+1839|Kamera a középpontban
+1840|Tanóra
+1841|Reakció
+1842|Játék webkamerával
+1843|Játék csevegéssel
+1844|Beszélgetés
+1845|Kész a jeleneted. Változtass rajta, amit csak szeretnél.

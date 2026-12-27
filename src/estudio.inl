@@ -219,6 +219,7 @@ static void StudioPage(float x, float y, float w, float end)
 		RoundIcon(id + L"n", RectF(r.GetRight() - 200, by, 32, 32), L"\uE70F", [i, s] { NameStart(4000 + i, s.name); });
 		Button(id + L"s", RectF(r.GetRight() - 162, by - 2, 112, 36), L"Exportar", 0, [s] { StudioOut(s); }, L"\uE898");
 		RoundIcon(id + L"x", RectF(r.GetRight() - 44, by, 32, 32), L"\uE74D", [s] {
+			if (NvShut()) return;
 			Confirm(L"Apagar este estúdio?", L"Apagar", [s] { StudioDrop(s.id); if (cfg.studio == s.id) { cfg.studio.clear(); SaveCfg(); } studioOld = true; Say(L"Estúdio apagado."); });
 		});
 		y += rh;

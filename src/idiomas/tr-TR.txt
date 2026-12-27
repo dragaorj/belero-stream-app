@@ -1825,3 +1825,21 @@
 1825|Panellerin kilidini aç
 1826|Sahneler alt alta
 1827|Sahne görünümünü değiştir
+1828|Hareketli arka plan
+1829|Ekran çerçevesi
+1830|Ekranın ve web kamerasının arkasında yer alır. Arka planı görmek için ekranı küçült.
+1831|Ekranla birlikte hareket eder ve boyutuna uyum sağlar.
+1832|Bulanık arka plan
+1833|Arka plan bulanıklığı kapatıldı.
+1834|Arka plan bulanıklığı açıldı.
+1835|Şu anki görünümüyle
+1836|Dikey kamera ve ekran
+1837|Sağda dikey kamera
+1838|Yan yana
+1839|Kamera ön planda
+1840|Ders
+1841|Tepki videosu
+1842|Web kameralı oyun
+1843|Sohbetli oyun
+1844|Sohbet
+1845|Sahnen hazır. İstediğin her şeyi değiştirebilirsin.

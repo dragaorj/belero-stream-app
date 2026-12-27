@@ -55,7 +55,7 @@ static Set sets[4];
 static std::atomic<bool> studio{false};
 static int edSlot, liveSlot; // qual das duas capturas de tela cada lado usa
 static bool livePaused, liveSee, liveCam;
-static obs_source_t *screens[2], *wins[2], *camE, *maskE;
+static obs_source_t *screens[2], *wins[2], *camE, *maskE, *camV[2], *maskV[2]; // V: a versão em pé tem a sua forma, porque o recorte dela é outro (0 no ar, 1 na prévia)
 static bool Resting2() { return paused && !studio; } // na prévia do modo estúdio a pausa não aparece
 static Set &Ed(int k) { return sets[studio ? k + 2 : k]; }
 bool StudioOn() { return studio; }
@@ -561,7 +561,7 @@ void LoadCfg()
 	cfg.nvGrid = GI(L"novo_cenas_miniaturas", 0) != 0; cfg.nvStack = GI(L"novo_cenas_empilhadas", 0) != 0;
 	if (GI(L"novo_versao", 0) < 4 && (!cfg.nvLay.compare(0, 6, L"4;0,1;") || cfg.nvLay == L";0,1;4;" || cfg.nvLay == L"0,1;4;;")) { cfg.nvLay = L";0,60,1;4;"; cfg.nvUp = true; } // o padrão mudou; quem mexeu nos blocos fica como deixou
 	cfg.nvLook = GS(L"app", L"novo_tema");
-	cfg.nvLock = GI(L"novo_trancado", 0) != 0;
+	cfg.nvLock = GI(L"novo_trancado", 0) != 0; cfg.nvGlass = GI(L"novo_vidro", 6); cfg.nvFlat = max(0, GI(L"novo_liso", 0));
 	cfg.nvH.clear();
 	for (const wchar_t *p = nullptr, *q = (nvHs = GS(L"app", L"novo_alturas")).c_str(); *q && q != p;) { p = q; int b = 0, h = 0, n = 0; if (swscanf(q, L"%d:%d%n", &b, &h, &n) < 2) break; cfg.nvH[b] = min(1000, max(1, h)); q += n; if (*q == L',') q++; }
 	for (int k = 0; k < 9; k++) cfg.nvSz[k] = min(4000, max(0, GI((L"novo_tam" + std::to_wstring(k)).c_str(), 0)));
@@ -780,7 +780,7 @@ static void CfgWrite2()
 		PI((L"livre" + n).c_str(), cfg.free[k]); PS(L"app", (L"livre_blocos" + n).c_str(), cfg.freeL[k]);
 		PI((L"barra_lugar" + n).c_str(), cfg.nav[k]); PI((L"barra_altura" + n).c_str(), cfg.navT[k]); PI((L"barra_largura" + n).c_str(), cfg.navW[k]);
 	}
-	 PI(L"fundo_modo", cfg.bgMode); PI(L"fundo_desfoque", cfg.bgBlur); PI(L"nitido", cfg.bgZone); PI(L"tela_leve", cfg.lean); PI(L"visual_legado", cfg.legado); PI(L"novo_um_monitor", cfg.nvKnow); PI(L"novo_som_em_pe", cfg.nvUp); PI(L"novo_previa_baixo", cfg.nvFlip); PI(L"novo_barra", cfg.nvRail); PS(L"app", L"novo_itens", cfg.nvBar); PI(L"novo_versao", 4); PI(L"novo_cenas_miniaturas", cfg.nvGrid); PI(L"novo_cenas_empilhadas", cfg.nvStack); PS(L"app", L"novo_blocos", cfg.nvLay); PS(L"app", L"novo_tema", cfg.nvLook); PI(L"novo_trancado", cfg.nvLock); { std::wstring z; for (auto &q : cfg.nvH) z += (z.empty() ? L"" : L",") + std::to_wstring(q.first) + L":" + std::to_wstring(q.second); PS(L"app", L"novo_alturas", z); } for (int k = 0; k < 9; k++) PI((L"novo_tam" + std::to_wstring(k)).c_str(), cfg.nvSz[k]); PI(L"boas_vindas", cfg.toured); PI(L"tema_windows", cfg.sysMode); PS(L"app", L"ordem_cenas", cfg.scOrd);
+	 PI(L"fundo_modo", cfg.bgMode); PI(L"fundo_desfoque", cfg.bgBlur); PI(L"nitido", cfg.bgZone); PI(L"tela_leve", cfg.lean); PI(L"visual_legado", cfg.legado); PI(L"novo_um_monitor", cfg.nvKnow); PI(L"novo_som_em_pe", cfg.nvUp); PI(L"novo_previa_baixo", cfg.nvFlip); PI(L"novo_barra", cfg.nvRail); PS(L"app", L"novo_itens", cfg.nvBar); PI(L"novo_versao", 4); PI(L"novo_cenas_miniaturas", cfg.nvGrid); PI(L"novo_cenas_empilhadas", cfg.nvStack); PS(L"app", L"novo_blocos", cfg.nvLay); PS(L"app", L"novo_tema", cfg.nvLook); PI(L"novo_trancado", cfg.nvLock); PI(L"novo_vidro", cfg.nvGlass); PI(L"novo_liso", cfg.nvFlat); { std::wstring z; for (auto &q : cfg.nvH) z += (z.empty() ? L"" : L",") + std::to_wstring(q.first) + L":" + std::to_wstring(q.second); PS(L"app", L"novo_alturas", z); } for (int k = 0; k < 9; k++) PI((L"novo_tam" + std::to_wstring(k)).c_str(), cfg.nvSz[k]); PI(L"boas_vindas", cfg.toured); PI(L"tema_windows", cfg.sysMode); PS(L"app", L"ordem_cenas", cfg.scOrd);
 	for (int k = 0; k < 3; k++) {
 		std::wstring z;
 		bool any = false;
@@ -877,22 +877,22 @@ static bool Squareish(int s) { return s == SHAPE_ROUND || s == SHAPE_SQUARE || s
 static float *CamCut(int k);
 static float CutW(const float *c);
 static float CutH(const float *c);
-static std::wstring MaskFile(int w, int h, int shape)
+static std::wstring MaskFile(int w, int h, int shape, int k)
 {
 	using namespace Gdiplus;
 	std::wstring f = dataDir + L"\\forma_" + std::to_wstring(shape) + L"_" + std::to_wstring(w) + L"x" +
 			 std::to_wstring(h);
-	// Nos cantos à escolha, o corte vale para a parte da câmera que aparece, do jeito que a pessoa vê.
+	// O corte vale para a parte da câmera que aparece, do jeito que a pessoa vê.
 	RectF part(0, 0, (float)w, (float)h);
-	if (shape >= SHAPE_TALL) {
-		static const float NONE[4] = {};
-		const float *c = CamCut(0), *d = CamCut(1);
-		for (int i = 0; i < 4; i++) if (fabsf(c[i] - d[i]) > .002f) { c = NONE; break; }
+	const float *c = CamCut(k);
+	const bool cut = c[0] + c[1] + c[2] + c[3] > .001f;
+	if (shape >= SHAPE_TALL || (cut && !Squareish(shape))) {
 		if (shape == SHAPE_TALL && w > h * TALL) { part.Width = h * TALL; part.X = (w - part.Width) / 2; }
 		const float W = part.Width;
 		part.X += W * c[cfg.mirror ? 2 : 0]; part.Width = W * CutW(c);
 		part.Y = h * c[1]; part.Height = h * CutH(c);
-		f += L"_" + CornText(shape - SHAPE_TALL) + (cfg.mirror ? L"e" : L"");
+		if (shape >= SHAPE_TALL) f += L"_" + CornText(shape - SHAPE_TALL);
+		f += cfg.mirror ? L"_e" : L"_d";
 		for (int i = 0; i < 4; i++) f += L"_" + std::to_wstring(lroundf(c[i] * 1000));
 	}
 	f += L".png";
@@ -1266,7 +1266,7 @@ static void FadeWatch()
 {
 	static std::wstring last;
 	std::wstringstream o;
-	o << cfg.scene << L'|' << cfg.cur << paused << cfg.camOn << cfg.screenOn << cfg.showClock << cfg.showTitle << cfg.showChat << cfg.vMode << L'|' << cfg.winId << L'|' << cfg.monId;
+	o << cfg.scene << L'|' << cfg.cur << paused << cfg.camOn << cfg.screenOn << cfg.showClock << cfg.showTitle << cfg.showChat << StandNow() << L'|' << cfg.winId << L'|' << cfg.monId;
 	for (auto &t : cfg.items) if (!SndOnly(t.type)) o << L'|' << t.id << t.on;
 	std::wstring now = o.str();
 	if (now == last) return;
@@ -2141,6 +2141,7 @@ bool ElShown(int e)
 	if (e >= 10) {
 		Item *t = ItemOf(e);
 		if (t && t->type == IT_ART && t->data.compare(0, 4, L"k=0|") == 0 && !ElShown(0)) return false; // sem webcam, sem moldura
+		if (t && t->type == IT_ART && t->data.compare(0, 4, L"k=6|") == 0 && (!cfg.screenOn || cfg.scene == 1)) return false; // sem tela, sem a moldura dela
 		return t && (t->on || SndOnly(t->type));
 	}
 	return e == 0 ? cfg.camOn && cfg.scene == 0 : e == 1 ? cfg.showTitle && !cfg.title.empty() : e == 2 ? cfg.showClock : cfg.showChat && chatHas;
@@ -2159,8 +2160,10 @@ bool ElStuck(int e)
 bool ElRect(int e, int k, float &x, float &y, float &w, float &h)
 {
 	if (ElStuck(e)) {
-		if (ItemOf(e)->data[2] == L'4') { x = y = 0; w = (float)CW_[k]; h = (float)CH_[k]; return true; }
-		if (!ElRect(0, k, x, y, w, h) || w < 2 || h < 2) return false;
+		const wchar_t kind = ItemOf(e)->data[2];
+		if (kind == L'4' || kind == L'5') { x = y = 0; w = (float)CW_[k]; h = (float)CH_[k]; return true; }
+		if (kind == L'6' ? (k && SplitOn()) || !ShotFull(k, x, y, w, h) : !ElRect(0, k, x, y, w, h)) return false;
+		if (w < 2 || h < 2) return false;
 		const float m = min(w, h) * ArteFolga();
 		x -= m; y -= m; w += m * 2; h += m * 2;
 		return true;
@@ -2342,6 +2345,7 @@ static void ManyPlace(const std::vector<int> &all, int e, int k, float x, float 
 	float l = W, t = H, r = 0, b = 0;
 	for (int q : all) {
 		P p{q};
+		if (ElStuck(q)) continue; // a moldura vai junto sozinha, e passa da borda: contando com ela, a webcam travava
 		if (!ElRect(p.e, k, p.x, p.y, p.w, p.h)) continue;
 		v.push_back(p);
 		l = min(l, p.x); t = min(t, p.y); r = max(r, p.x + p.w); b = max(b, p.y + p.h);
@@ -2365,6 +2369,28 @@ static void ManyPlace(const std::vector<int> &all, int e, int k, float x, float 
 	}
 	holdScene = true;
 	for (auto &p : v) ElPlaceOne(p.e, k, x + (p.x - x0) * f, y + (p.y - y0) * f, p.h * f);
+	holdScene = false;
+	ApplyScene();
+}
+void ElGrow(int e, int k, float f)
+{
+	struct P { int e; float x, y, w, h; };
+	std::vector<P> v;
+	P me{e};
+	if (!ElRect(e, k, me.x, me.y, me.w, me.h)) return;
+	const int g = GrpOf(e);
+	const float W = (float)CW_[k], H = (float)CH_[k];
+	float l = me.x, t = me.y, r = me.x + me.w, b = me.y + me.h, low = 0;
+	auto put = [&](P p) { v.push_back(p); l = min(l, p.x); t = min(t, p.y); r = max(r, p.x + p.w); b = max(b, p.y + p.h); low = max(low, H * (p.e ? .02f : .08f) / max(1.f, p.h)); };
+	put(me);
+	if (g) for (auto &q : cfg.grp) if (P p{q.first}; q.second == g && q.first != e && !ElStuck(q.first) && ElRect(p.e, k, p.x, p.y, p.w, p.h)) put(p);
+	f = min(f, min(W / max(1.f, r - l), H / max(1.f, b - t)));
+	if (f < 1) f = min(1.f, max(f, low));
+	// Cresce do meio dela; o que passaria da borda volta para dentro.
+	const float cx = me.x + me.w / 2, cy = me.y + me.h / 2, L = cx + (l - cx) * f, R = cx + (r - cx) * f, T = cy + (t - cy) * f, B = cy + (b - cy) * f;
+	const float dx = L < 0 ? -L : R > W ? W - R : 0, dy = T < 0 ? -T : B > H ? H - B : 0;
+	holdScene = true;
+	for (auto &p : v) ElPlaceOne(p.e, k, cx + (p.x - cx) * f + dx, cy + (p.y - cy) * f + dy, p.h * f);
 	holdScene = false;
 	ApplyScene();
 }
@@ -2438,7 +2464,7 @@ void SnapLines(int e, int k, std::vector<SnapLine> &X, std::vector<SnapLine> &Y)
 	float x, y, w, h;
 	const int mine = GrpOf(e);
 	for (int o : cfg.z) if (o != e && !ElStuck(o) && !(mine && GrpOf(o) == mine) && ElSeen(o) && ElRect(o, k, x, y, w, h)) put(x, y, w, h);
-	if (k && SplitOn()) { const float c = roundf(H * cfg.vCut / 100); put(0, cfg.vMode == 1 ? 0 : H - c, W, c); } // a webcam da versão em pé dividida
+	if (k && SplitOn()) { const float c = roundf(H * cfg.vCut / 100); put(0, StandNow() == 1 ? 0 : H - c, W, c); } // a webcam da versão em pé dividida
 	Set &z = Ed(k);
 	for (obs_sceneitem_t *it : {z.screen[0], z.win[0], z.screen[1], z.win[1]}) {
 		if (!it || !obs_sceneitem_visible(it)) continue;
@@ -2672,11 +2698,11 @@ static void Layout(int g)
 		CamUpdate(camFallback);
 	}
 	int w = camW ? camW : 1280, h = camH ? camH : 720;
-	if (obs_source_t *mk = g ? maskE : maskF) {
+	for (int k = 0; k < 2; k++) if (obs_source_t *mk = k ? maskV[g != 0] : g ? maskE : maskF) {
 		bool on = cfg.shape != SHAPE_SQUARE && cfg.shape != SHAPE_RECT && !full;
-		static std::wstring lasts[2];
-		std::wstring &last = lasts[g != 0];
-		std::wstring file = on ? MaskFile(w, h, cfg.shape) : last;
+		static std::wstring lasts[4];
+		std::wstring &last = lasts[(g != 0) * 2 + k];
+		std::wstring file = on ? MaskFile(w, h, cfg.shape, k) : last;
 		if (on && file != last) {
 			std::wstring old = file;
 			std::swap(old, last);
@@ -2687,10 +2713,9 @@ static void Layout(int g)
 			obs_source_update(mk, d);
 			obs_data_release(d);
 			// Puxar o tamanho de um canto faz um desenho por passo: o anterior não fica no disco.
-			if (old.find(L"\\forma_" + std::to_wstring(SHAPE_TALL)) != std::wstring::npos || old.find(L"\\forma_" + std::to_wstring(SHAPE_CUTS)) != std::wstring::npos)
-				if (old != lasts[g == 0]) DeleteFileW(old.c_str());
+			if (old.size() > 5 && old.find(L'_', old.rfind(L'x')) != old.npos && std::find(std::begin(lasts), std::end(lasts), old) == std::end(lasts)) DeleteFileW(old.c_str());
 		}
-		if (g) obs_source_set_enabled(mk, on); else WholeMask(on);
+		if (g || k) obs_source_set_enabled(mk, on); else WholeMask(on);
 	}
 	static std::wstring lastTitle = L"\n";
 	if (titleS && lastTitle != cfg.title) {
@@ -2710,7 +2735,7 @@ static void Layout(int g)
 		for (obs_sceneitem_t *it : {t.screen[edSlot], t.win[edSlot]}) {
 			if (!it) continue;
 			obs_sceneitem_set_visible(it, s && (!paused || see) && (it == t.win[edSlot]) == !cfg.winId.empty());
-			if (k && SplitOn()) { float ch = roundf(H * cfg.vCut / 100); Region(it, k, 1, cfg.vMode == 1 ? ch : 0, H - ch); continue; }
+			if (k && SplitOn()) { float ch = roundf(H * cfg.vCut / 100); Region(it, k, 1, StandNow() == 1 ? ch : 0, H - ch); continue; }
 			obs_sceneitem_crop none{};
 			obs_sceneitem_set_crop(it, &none);
 			// O zoom vale para a imagem inteira: afastando, aparece mais dela dos lados.
@@ -2736,6 +2761,7 @@ static void Layout(int g)
 				ArteQuadro(c / d);
 				if (!k) ArteNaTela((int)w, (int)h);
 			}
+			if (float a, b, c, d; stuck && size && ItemOf(m.first)->data[2] == L'6' && ShotFull(k, a, b, c, d) && d > 1) ArteQuadro(c / d, true);
 			obs_sceneitem_set_visible(o, on);
 			if (size) {
 				const float *c = ItemOf(m.first)->cut[k], sw = (float)obs_source_get_width(m.second.src), sh = (float)obs_source_get_height(m.second.src);
@@ -2750,14 +2776,18 @@ static void Layout(int g)
 		static std::vector<int> zNow[4];
 		std::vector<int> zKey = cfg.z;
 		zKey.push_back(paused ? -1 : -2);
+		auto under = [](int e) { const Item *t = e >= 10 ? ItemOf(e) : nullptr; return t && t->type == IT_ART && t->data.compare(0, 3, L"k=5") == 0; }; // o fundo animado fica atrás até da tela
+		for (int e : cfg.z) if (under(e)) zKey.push_back(1000 + e);
 		if (zKey != zNow[k + g]) {
 			zNow[k + g] = zKey;
 			int n = 0;
+			for (int e : cfg.z) if (under(e) && made.count(e) && made[e].it[k + g]) obs_sceneitem_set_order_position(made[e].it[k + g], n++);
 			for (int i = 0; i < 2; i++) n += (t.screen[i] != nullptr) + (t.win[i] != nullptr);
 			if (t.whole) obs_sceneitem_set_order_position(t.whole, n++);
 			// O fundo do aviso cobre a tela; por cima dele, só o que a cena Intervalo mostra.
 			if (t.back && paused) obs_sceneitem_set_order_position(t.back, n++);
 			for (int e : cfg.z) {
+				if (under(e)) continue;
 				obs_sceneitem_t *o = e < 4 ? el[e] : made.count(e) ? made[e].it[k + g] : nullptr;
 				if (o) obs_sceneitem_set_order_position(o, n++);
 			}
@@ -2770,7 +2800,7 @@ static void Layout(int g)
 			obs_sceneitem_set_visible(t.whole, sp);
 			if (sp) {
 				float ch = roundf(H * cfg.vCut / 100);
-				Region(t.whole, k, 0, cfg.vMode == 1 ? 0 : H - ch, ch);
+				Region(t.whole, k, 0, StandNow() == 1 ? 0 : H - ch, ch);
 				if (t.cam) obs_sceneitem_set_visible(t.cam, false);
 				continue;
 			}
@@ -3605,6 +3635,11 @@ bool EngineStart(HWND notify)
 		camE = WholeMake(cam, maskF);
 		maskE = obs_source_create_private("mask_filter_v2", "Forma da prévia", nullptr);
 		if (camE && maskE) obs_source_filter_add(camE, maskE);
+		for (int i = 0; i < 2; i++) {
+			camV[i] = WholeMake(cam, maskF);
+			maskV[i] = obs_source_create_private("mask_filter_v2", i ? "Forma da prévia em pé" : "Forma em pé", nullptr);
+			if (camV[i] && maskV[i]) obs_source_filter_add(camV[i], maskV[i]);
+		}
 	}
 	for (int n = 0; n < 4; n++) {
 		const int k = n & 1;
@@ -3619,7 +3654,7 @@ bool EngineStart(HWND notify)
 			for (auto *q : {z.screen[i], z.win[i]}) if (q) obs_sceneitem_set_scale_filter(q, OBS_SCALE_LANCZOS);
 		}
 		if (k && cam) z.whole = add(WholeMake(cam, maskF));
-		z.cam = add(n < 2 ? cam : camE);
+		z.cam = add(k ? camV[n > 1] : n ? camE : cam);
 		z.title = add(titleS);
 		z.clock = add(clockS);
 		z.chat = add(chatS);
@@ -4900,7 +4935,7 @@ void EngineStop()
 	}
 	SoftEnd();
 	ArteEncerra();
-	for (obs_source_t *s : {countF, maskF, bigF, backF, colorF, sharpF, greenF, noiseF, duckF, maskE, camE, screens[0], screens[1], wins[0], wins[1], cam, mic, desk, text, back, titleS, clockS, chatS})
+	for (obs_source_t *s : {countF, maskF, bigF, backF, colorF, sharpF, greenF, noiseF, duckF, maskE, camE, maskV[0], camV[0], maskV[1], camV[1], screens[0], screens[1], wins[0], wins[1], cam, mic, desk, text, back, titleS, clockS, chatS})
 		if (s) obs_source_release(s);
 	// A cena também fica presa ao "canvas" do OBS; sem o remove, ela só seria solta no desligamento.
 	for (Set &z : sets) {

@@ -1825,3 +1825,21 @@
 1825|Destrancar os painéis
 1826|Cenas uma embaixo da outra
 1827|Mudar o jeito das cenas
+1828|Fundo animado
+1829|Moldura da tela
+1830|Fica atrás da tela e da webcam. Diminua a tela para ele aparecer.
+1831|Acompanha a tela, no tamanho que ela tiver.
+1832|Fundo embaçado
+1833|Fundo embaçado desligado.
+1834|Fundo embaçado ligado.
+1835|Como está agora
+1836|Câmera em pé e tela
+1837|Câmera em pé na direita
+1838|Lado a lado
+1839|Câmera em destaque
+1840|Aula
+1841|Reagindo
+1842|Jogo com webcam
+1843|Jogo com chat
+1844|Conversa
+1845|Cena pronta. Mude o que quiser nela.

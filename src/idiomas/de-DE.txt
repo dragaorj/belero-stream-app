@@ -1825,3 +1825,21 @@
 1825|Bereiche entsperren
 1826|Szenen untereinander
 1827|Anzeige der Szenen ändern
+1828|Animierter Hintergrund
+1829|Bildschirmrahmen
+1830|Er liegt hinter Bildschirm und Webcam. Verkleinere den Bildschirm, damit er sichtbar wird.
+1831|Der Rahmen folgt dem Bildschirm und passt sich seiner Größe an.
+1832|Unscharfer Hintergrund
+1833|Hintergrundunschärfe deaktiviert.
+1834|Hintergrundunschärfe aktiviert.
+1835|Wie es jetzt aussieht
+1836|Hochformatkamera und Bildschirm
+1837|Hochformatkamera rechts
+1838|Nebeneinander
+1839|Kamera im Fokus
+1840|Unterricht
+1841|Reaction
+1842|Spiel mit Webcam
+1843|Spiel mit Chat
+1844|Plaudern
+1845|Deine Szene ist fertig. Passe sie nach Belieben an.

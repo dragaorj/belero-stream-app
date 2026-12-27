@@ -1825,3 +1825,21 @@
 1825|Panelen ontgrendelen
 1826|Scènes onder elkaar
 1827|Weergave van scènes wijzigen
+1828|Bewegende achtergrond
+1829|Schermkader
+1830|De achtergrond staat achter je scherm en webcam. Maak je scherm kleiner om hem te zien.
+1831|Het kader beweegt mee met je scherm en past zich aan het formaat aan.
+1832|Vervaagde achtergrond
+1833|Achtergrondvervaging uitgeschakeld.
+1834|Achtergrondvervaging ingeschakeld.
+1835|Zoals het er nu uitziet
+1836|Verticale camera en scherm
+1837|Verticale camera rechts
+1838|Naast elkaar
+1839|Camera in beeld
+1840|Les
+1841|Reactie
+1842|Game met webcam
+1843|Game met chat
+1844|Even kletsen
+1845|Je scène is klaar. Pas aan wat je wilt.

@@ -1825,3 +1825,21 @@
 1825|Lås upp panelerna
 1826|Scener under varandra
 1827|Ändra hur scener visas
+1828|Animerad bakgrund
+1829|Skärmram
+1830|Den ligger bakom skärmen och webbkameran. Förminska skärmen så syns bakgrunden.
+1831|Ramen följer skärmen och anpassar sig efter dess storlek.
+1832|Suddig bakgrund
+1833|Bakgrundsoskärpa av.
+1834|Bakgrundsoskärpa på.
+1835|Som det ser ut nu
+1836|Stående kamera och skärm
+1837|Stående kamera till höger
+1838|Sida vid sida
+1839|Kameran i fokus
+1840|Lektion
+1841|Reaktion
+1842|Spel med webbkamera
+1843|Spel med chatt
+1844|Bara snack
+1845|Din scen är klar. Ändra vad du vill.

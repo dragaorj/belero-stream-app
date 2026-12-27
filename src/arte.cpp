@@ -692,19 +692,19 @@ static Linha LineOf(const std::wstring &s, const std::wstring &font, int bold)
 	return o;
 }
 // A moldura da webcam, uma para cada proporção.
-struct Quadro { float asp; std::shared_ptr<Sdf> s; };
+struct Quadro { float asp; std::shared_ptr<Sdf> s; bool tela = false; }; // tela: é a moldura da tela, sempre reta
 static std::vector<Quadro> quadros;
 static std::wstring quadroDe;
 static std::vector<std::shared_ptr<Sdf>> velhos; // quem apaga é o desenho, que já está na placa de vídeo
 static const float FOLGA = .2f; // em volta da webcam, em relação ao lado menor
-void ArteQuadro(float asp)
+void ArteQuadro(float asp, bool tela)
 {
 	if (asp < .1f || asp > 10) return;
 	std::lock_guard<std::recursive_mutex> g(gmx);
 	std::wstring key = std::to_wstring(cfg.shape);
 	if (cfg.shape >= SHAPE_TALL) for (int i = 0; i < 4; i++) key += L"," + std::to_wstring(cfg.cornK[cfg.shape - SHAPE_TALL][i]) + L"-" + std::to_wstring(cfg.cornN[cfg.shape - SHAPE_TALL][i]);
 	if (key != quadroDe) { quadroDe = key; for (auto &q : quadros) velhos.push_back(q.s); quadros.clear(); }
-	for (auto &q : quadros) if (fabsf(q.asp / asp - 1) < .006f) return;
+	for (auto &q : quadros) if (q.tela == tela && fabsf(q.asp / asp - 1) < .006f) return;
 	if (quadros.size() > 7) { velhos.push_back(quadros[0].s); quadros.erase(quadros.begin()); }
 	const float m = 230, w = asp >= 1 ? m * asp : m, h = asp >= 1 ? m : m / asp, pad = m * FOLGA;
 	const int W = min(2600, (int)ceilf(w + pad * 2)), H = min(2600, (int)ceilf(h + pad * 2));
@@ -714,18 +714,18 @@ void ArteQuadro(float asp)
 		q.SetSmoothingMode(SmoothingModeAntiAlias);
 		q.SetPixelOffsetMode(PixelOffsetModeHalf);
 		GraphicsPath p;
-		ShapePath(p, RectF((W - w) / 2, (H - h) / 2, w, h), cfg.shape);
+		ShapePath(p, RectF((W - w) / 2, (H - h) / 2, w, h), tela ? SHAPE_RECT : cfg.shape);
 		SolidBrush f(Color(255, 255, 255, 255));
 		q.FillPath(&f, &p);
 	}
 	std::vector<float> a;
 	Alpha(b, a, W, H);
-	Quadro q{asp, std::make_shared<Sdf>()};
+	Quadro q{asp, std::make_shared<Sdf>(), tela};
 	Dist(*q.s, a, W, H, m);
 	quadros.push_back(q);
 }
 float ArteFolga() { return FOLGA; }
-bool ArteCola(const std::wstring &data) { return data.compare(0, 3, L"k=0") == 0 || data.compare(0, 3, L"k=4") == 0; }
+bool ArteCola(const std::wstring &data) { return data.compare(0, 3, L"k=0") == 0 || data.compare(0, 3, L"k=4") == 0 || data.compare(0, 3, L"k=5") == 0 || data.compare(0, 3, L"k=6") == 0; }
 
 // ---------- desenho ----------
 static gs_effect_t *fx;
@@ -833,7 +833,7 @@ ArteP *ArteNova(const std::wstring &data)
 	Arte &a = p->a = ArteLe(data);
 	std::lock_guard<std::recursive_mutex> g(gmx);
 	float w = 0;
-	if (a.k != AK_MOLDURA && a.k != AK_REDES) for (auto &l : Lines(a.text)) { p->main.push_back(LineOf(l, a.font, a.bold)); w = max(w, p->main.back().w); }
+	if (a.k != AK_MOLDURA && a.k != AK_REDES && a.k < AK_FUNDO) for (auto &l : Lines(a.text)) { p->main.push_back(LineOf(l, a.font, a.bold)); w = max(w, p->main.back().w); }
 	if (a.k == AK_NOME || a.k == AK_TELA) p->sub = LineOf(a.sub, a.font, 0);
 	if (a.k == AK_TELA && a.mins) for (int i = 0; i < 11; i++) p->digit[i] = LineOf(std::wstring(1, L"0123456789:"[i]), a.font, a.bold);
 	if (a.k == AK_REDES || a.k == AK_TELA) for (auto &q : a.net) { IconOf(q.first); p->net.push_back(LineOf(q.second, a.font, a.bold)); }
@@ -925,7 +925,7 @@ void ArteDesenha(ArteP *p, float w, float h, float px, double T)
 {
 	std::lock_guard<std::recursive_mutex> g(gmx);
 	if (w < 2 || h < 2) return;
-	if (!Ready()) { if (p->a.k == AK_TELA) Reserva(p->a.c[0], w, h); return; }
+	if (!Ready()) { if (p->a.k == AK_TELA || p->a.k == AK_FUNDO) Reserva(p->a.c[0], w, h); return; }
 	for (auto &q : velhos) if (q->tex) { gs_texture_destroy(q->tex); q->tex = nullptr; }
 	velhos.clear();
 	const Arte &a = p->a;
@@ -939,16 +939,17 @@ void ArteDesenha(ArteP *p, float w, float h, float px, double T)
 	base = {b.t, (float)a.e, a.glow / 50.f, 1, 1, {a.c[0], a.c[1], a.c[2]}};
 	// Aparece e some: entra, fica oito segundos e sai, de tempos em tempos.
 	float in = (float)min(T, 100.) * vel, out = 1;
-	if (a.again && a.k != AK_MOLDURA && a.k != AK_TELA) {
+	if (a.again && a.k != AK_MOLDURA && a.k < AK_TELA) {
 		const float c = (float)fmod(T, (double)max(12, a.again));
 		in = c * vel;
 		out = 1 - Ease((c - 8) / .6f);
 	}
-	if (a.k == AK_MOLDURA) {
+	if (a.k == AK_MOLDURA || a.k == AK_MOLTELA) {
+		const bool tela = a.k == AK_MOLTELA;
 		Quadro *q = nullptr;
 		// A folga em volta é um quinto do lado menor: dela sai a proporção da webcam.
 		const float m = min(w, h) / (1 + 2 * FOLGA), asp = (w - 2 * FOLGA * m) / (h - 2 * FOLGA * m);
-		for (auto &e : quadros) if (!q || fabsf(logf(e.asp / asp)) < fabsf(logf(q->asp / asp))) q = &e;
+		for (auto &e : quadros) if (!q || (e.tela == tela) > (q->tela == tela) || ((e.tela == tela) == (q->tela == tela) && fabsf(logf(e.asp / asp)) < fabsf(logf(q->asp / asp)))) q = &e;
 		gs_texture_t *tx = q ? q->s->Tex() : nullptr;
 		if (tx) {
 			F("aa", .7f / max(1.f, m * px));
@@ -959,6 +960,10 @@ void ArteDesenha(ArteP *p, float w, float h, float px, double T)
 			F2("box", (w / m - 2 * FOLGA) / 2, (h / m - 2 * FOLGA) / 2);
 			Quad("Moldura", tx, w / 2, h / 2, w, h);
 		}
+	} else if (a.k == AK_FUNDO) {
+		F("al", 1);
+		F2("size", w, h);
+		Quad("Fundo", nullptr, w / 2, h / 2, w, h);
 	} else if (a.k == AK_TELA) {
 		F("al", 1);
 		F2("size", w, h);
@@ -1083,6 +1088,8 @@ static void Troca(Fonte *f, obs_data_t *d)
 	}
 	ArteFim(old);
 }
+static bool Cerca(int k) { return k == AK_MOLDURA || k == AK_MOLTELA; } // em volta de outra peça
+static bool Cheia(int k) { return k == AK_TELA || k == AK_FUNDO; }      // a imagem inteira
 void RegisterArte()
 {
 	static obs_source_info i{};
@@ -1094,20 +1101,20 @@ void RegisterArte()
 	i.update = [](void *p, obs_data_t *d) { Troca((Fonte *)p, d); };
 	i.destroy = [](void *p) { Fonte *f = (Fonte *)p; ArteFim(f->p); delete f; };
 	i.show = [](void *p) { ((Fonte *)p)->from = os_gettime_ns(); };
-	i.get_width = [](void *p) { Fonte *f = (Fonte *)p; std::lock_guard<std::mutex> g(f->mx); return f->p->a.k == AK_MOLDURA ? (uint32_t)quadroW : f->p->a.k == AK_TELA ? 1920u : f->w.load(); };
-	i.get_height = [](void *p) { Fonte *f = (Fonte *)p; std::lock_guard<std::mutex> g(f->mx); return f->p->a.k == AK_MOLDURA ? (uint32_t)quadroH : f->p->a.k == AK_TELA ? 1080u : f->h.load(); };
+	i.get_width = [](void *p) { Fonte *f = (Fonte *)p; std::lock_guard<std::mutex> g(f->mx); return Cerca(f->p->a.k) ? (uint32_t)quadroW : Cheia(f->p->a.k) ? 1920u : f->w.load(); };
+	i.get_height = [](void *p) { Fonte *f = (Fonte *)p; std::lock_guard<std::mutex> g(f->mx); return Cerca(f->p->a.k) ? (uint32_t)quadroH : Cheia(f->p->a.k) ? 1080u : f->h.load(); };
 	i.video_render = [](void *p, gs_effect_t *) {
 		Fonte *f = (Fonte *)p;
 		std::lock_guard<std::mutex> g(f->mx);
 		const int k = f->p->a.k;
-		float w = k == AK_MOLDURA ? (float)quadroW : k == AK_TELA ? 1920.f : (float)f->w, h = k == AK_MOLDURA ? (float)quadroH : k == AK_TELA ? 1080.f : (float)f->h;
+		float w = Cerca(k) ? (float)quadroW : Cheia(k) ? 1920.f : (float)f->w, h = Cerca(k) ? (float)quadroH : Cheia(k) ? 1080.f : (float)f->h;
 		// A mesma peça aparece deitada e em pé, com proporções diferentes: o tamanho de verdade vem de onde ela está sendo desenhada.
 		matrix4 m;
 		gs_matrix_get(&m);
 		const float sx = max(.0001f, hypotf(m.x.x, m.x.y)), sy = max(.0001f, hypotf(m.y.x, m.y.y));
 		const double T = (os_gettime_ns() - f->from) / 1e9;
 		gs_matrix_push();
-		if (k == AK_MOLDURA || k == AK_TELA) { gs_matrix_scale3f(1 / sx, 1 / sy, 1); ArteDesenha(f->p, w * sx, h * sy, 1, T); }
+		if (Cerca(k) || Cheia(k)) { gs_matrix_scale3f(1 / sx, 1 / sy, 1); ArteDesenha(f->p, w * sx, h * sy, 1, T); }
 		else ArteDesenha(f->p, w, h, min(sx, sy), T);
 		gs_matrix_pop();
 	};

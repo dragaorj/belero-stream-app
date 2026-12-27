@@ -1825,3 +1825,21 @@
 1825|Sblocca i pannelli
 1826|Scene una sotto l’altra
 1827|Cambia la vista delle scene
+1828|Sfondo animato
+1829|Cornice dello schermo
+1830|Si trova dietro lo schermo e la webcam. Rimpicciolisci lo schermo per vederlo.
+1831|Segue lo schermo e si adatta alle sue dimensioni.
+1832|Sfondo sfocato
+1833|Sfocatura dello sfondo disattivata.
+1834|Sfocatura dello sfondo attivata.
+1835|Così com’è ora
+1836|Telecamera verticale e schermo
+1837|Telecamera verticale a destra
+1838|Fianco a fianco
+1839|Telecamera in primo piano
+1840|Lezione
+1841|Reaction
+1842|Gioco con webcam
+1843|Gioco con chat
+1844|Due chiacchiere
+1845|La tua scena è pronta. Cambia quello che vuoi.

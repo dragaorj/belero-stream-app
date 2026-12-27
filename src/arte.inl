@@ -1,6 +1,6 @@
 // Overlays: escolher um tema animado, trocar as cores, as letras e o movimento, e pôr na live.
-static const wchar_t *ARTK[] = {L"Moldura da webcam", L"Nome na tela", L"Redes sociais", L"Texto animado", L"Tela cheia"};
-static const wchar_t *ARTKS[] = {L"Moldura", L"Nome", L"Redes", L"Texto", L"Tela cheia"};
+static const wchar_t *ARTK[] = {L"Moldura da webcam", L"Nome na tela", L"Redes sociais", L"Texto animado", L"Tela cheia", L"Fundo animado", L"Moldura da tela"};
+static const wchar_t *ARTKS[] = {L"Moldura", L"Nome", L"Redes", L"Texto", L"Tela cheia", L"Fundo animado", L"Moldura da tela"};
 struct ArtStyle { const wchar_t *name; unsigned a, b; const wchar_t *font; int in, loop; };
 static const ArtStyle ARTE[ARTE_E] = {
 	{L"Neon", 0xC0FF2C, 0x7A3CFF, L"Montserrat", 2, 0}, {L"Cometa", 0x22E0FF, 0xFF2BD6, L"Bahnschrift", 6, 0}, {L"Degradê", 0xFF7A18, 0xAF2BFF, L"Montserrat", 3, 1},
@@ -54,6 +54,8 @@ static Arte ArtMake(int k, int e)
 	a.bold = 1; a.plate = 1; a.again = 0; a.vel = a.glow = 50; a.thick = 40; a.mins = 0;
 	if (k == AK_TELA) { a.text = Tr(ARTPH[arPh]); a.sub = arBase.text; a.mins = arPh ? 0 : 5; }
 	if (k == AK_TEXTO) a.sub.clear();
+	if (k >= AK_FUNDO) { a.text.clear(); a.sub.clear(); a.net.clear(); a.loop = 0; }
+	if (k == AK_FUNDO) a.vel = 30; // atrás de tudo, sem chamar atenção
 	return a;
 }
 static void ArtGo(int e)
@@ -113,7 +115,7 @@ static int ArtPut(const Arte &a)
 	const int e = ItemAdd(IT_ART, a.k == AK_TELA ? a.text : Tr(ARTK[a.k]), data);
 	itemAway = false;
 	if (e < 0) { Say(L"Não deu para adicionar. Veja o log.txt.", true); return -1; }
-	if (a.k != AK_TELA) { if (a.k != AK_MOLDURA) ArtPlace(e, a.k); return e; }
+	if (a.k != AK_TELA) { if (a.k != AK_MOLDURA && a.k < AK_FUNDO) ArtPlace(e, a.k); return e; }
 	// A cena nova leva só ela. As outras peças voltam a ficar como estavam.
 	std::vector<std::pair<bool, bool>> was;
 	for (auto &t : cfg.items) { was.push_back({t.on, t.out}); if (!ItSound(t.type)) { t.on = t.id == e; t.out = t.id != e; } }
@@ -310,7 +312,7 @@ static void ArtShow(RectF view)
 	for (size_t i = 0; i < arCards.size(); i++) arCards[i].on = ArtPix(arCardR[i]).IntersectsWith(seen);
 	ArteMinis(arCards, wnd, WM_ARTE);
 	for (size_t i = 0; i < arCards.size(); i++) if (!Skip(arCardR[i])) {
-		if (arCards[i].data[2] != L'4') { ArtePinta(G, (int)i, arCardR[i]); continue; }
+		if (arCards[i].data[2] != L'4' && arCards[i].data[2] != L'5') { ArtePinta(G, (int)i, arCardR[i]); continue; }
 		// A tela cheia ganha os cantos redondos do cartão: a sobra é pintada por cima com a cor do painel.
 		ArtePinta(G, (int)i, arCardR[i]);
 		GraphicsPath p(FillModeAlternate);
@@ -572,13 +574,13 @@ static void ArtEdit(float x, float &y, float w, float top, float high)
 	RoundIcon(L"arvolta", RectF(x, y, 40, 40), L"\uE72B", [] { ArtGo(-1); });
 	Txt(ARTK[arNow.k], RectF(x + 52, y, lw - 52 - 96, 40), 18, SEMI, M().text);
 	RoundIcon(L"arvede", RectF(x + lw - 88, y, 40, 40), L"\uE768", [] { ArteDeNovo(0); ArtSave(false); });
-	RoundIcon(L"arapaga", RectF(x + lw - 40, y, 40, 40), L"\uE74D", [e = arE, out = t->out] { if (out) { ItemRemove(e); Say(L"Removido de todas as cenas."); } else ItemLeave(e); ArtGo(-1); });
+	RoundIcon(L"arapaga", RectF(x + lw - 40, y, 40, 40), L"\uE74D", [e = arE, out = t->out] { if (NvShut()) return; if (out) { ItemRemove(e); Say(L"Removido de todas as cenas."); } else ItemLeave(e); ArtGo(-1); });
 	const float py = side ? max(y + 52, top) : y + 52, ph = side ? min(lw * .72f, high - 174) : min(w * .5f, 250.f);
 	const RectF pr(x, py, lw, ph);
 	ArtBack(pr, 16, arNow.c[0], arNow.c[1]);
 	RectF in = pr;
 	in.Inflate(-10, -10);
-	if (arNow.k == AK_TELA) { in = pr; const float k = min(pr.Width / 16, pr.Height / 9); in = RectF(pr.X + (pr.Width - 16 * k) / 2, pr.Y + (pr.Height - 9 * k) / 2, 16 * k, 9 * k); }
+	if (arNow.k == AK_TELA || arNow.k == AK_FUNDO) { in = pr; const float k = min(pr.Width / 16, pr.Height / 9); in = RectF(pr.X + (pr.Width - 16 * k) / 2, pr.Y + (pr.Height - 9 * k) / 2, 16 * k, 9 * k); }
 	ArtDraw(arNow, in);
 	float yy = py + ph + 12;
 	Button(L"araplica", RectF(x, yy, lw, 46), L"Aplicar", 1, ArtApply, L"\uE73E");
@@ -661,9 +663,10 @@ static void ArtEdit(float x, float &y, float w, float top, float high)
 		}
 		y += 46;
 	}
-	ArtColors(gx, y, gw, k == AK_MOLDURA ? 2 : 3, 1);
+	const bool mute = k == AK_MOLDURA || k >= AK_FUNDO; // sem letras
+	ArtColors(gx, y, gw, mute ? 2 : 3, 1);
 	y += 10;
-	if (k != AK_MOLDURA) {
+	if (!mute) {
 		ArtHead(L"Letra", gx, y, gw);
 		ArtFonts(gx, y, gw, arNow.font, [](const std::wstring &f) { arNow.font = f; ArtSave(); });
 		y += 14;
@@ -683,7 +686,7 @@ static void ArtEdit(float x, float &y, float w, float top, float high)
 		for (int i = 0; i < 7; i++) { std::wstring m = Tr(ARTMIN[i] == 1 ? L"1 min" : i ? L"10 min" : L"Sem contagem"); if (ARTMIN[i] > 1) { const size_t q = m.find(L"10"); if (q != m.npos) m.replace(q, 2, std::to_wstring(ARTMIN[i])); } v.push_back(m); if (ARTMIN[i] == arNow.mins) sel = i; }
 		ArtChips(L"armin", gx, y, gw, v, sel, [](int i) { arNow.mins = ARTMIN[i]; ArtSave(); }, true);
 		y += 14;
-	} else if (k != AK_MOLDURA) {
+	} else if (!mute) {
 		ArtHead(L"Aparecer e sumir", gx, y, gw);
 		const std::wstring v[] = {Tr(L"Sempre na tela"), L"20 s", L"1 min", L"3 min", L"10 min"};
 		int sel = 0;
@@ -701,9 +704,9 @@ static void ArtEdit(float x, float &y, float w, float top, float high)
 	};
 	slide(L"arvel", L"Velocidade", &Arte::vel);
 	slide(L"arluz", L"Brilho", &Arte::glow);
-	if (k == AK_MOLDURA || ((k == AK_NOME || k == AK_REDES) && arNow.plate)) slide(L"argro", L"Grossura", &Arte::thick);
+	if (k == AK_MOLDURA || k == AK_MOLTELA || ((k == AK_NOME || k == AK_REDES) && arNow.plate)) slide(L"argro", L"Grossura", &Arte::thick);
 	if (k == AK_NOME || k == AK_REDES) v.push_back(Sw(gw, L"arfundo", L"Fundo atrás das letras", L"", arNow.plate != 0, [] { arNow.plate = !arNow.plate; ArtSave(); }));
-	if (k != AK_MOLDURA) v.push_back(Sw(gw, L"argrossa", L"Letra grossa", L"", arNow.bold != 0, [] { arNow.bold = !arNow.bold; ArtSave(); }));
+	if (!mute) v.push_back(Sw(gw, L"argrossa", L"Letra grossa", L"", arNow.bold != 0, [] { arNow.bold = !arNow.bold; ArtSave(); }));
 	ArtHead(L"Ajustes", gx, y, gw);
 	Group(gx, y, gw, L"", v);
 	if (y < yy + 54) y = yy + 54;
@@ -714,7 +717,7 @@ static void ArtGallery(float x, float &y, float w)
 	for (auto *s : ARTKS) o.push_back(s);
 	ArtChips(L"arpeca", x, y, w, o, arK + 1, [](int i) { StartFade(); arK = i - 1; ArteDeNovo(0); Redraw(); });
 	y += 4;
-	static const wchar_t *TIP[] = {L"Moldura, nome, redes e tela de início, tudo combinando.", L"Acompanha a webcam, no formato que ela tiver.", L"O seu nome com uma frase embaixo.", L"Mostra uma rede de cada vez.", L"Letras soltas, sem fundo.", L"Entra numa cena só dela."};
+	static const wchar_t *TIP[] = {L"Moldura, nome, redes e tela de início, tudo combinando.", L"Acompanha a webcam, no formato que ela tiver.", L"O seu nome com uma frase embaixo.", L"Mostra uma rede de cada vez.", L"Letras soltas, sem fundo.", L"Entra numa cena só dela.", L"Fica atrás da tela e da webcam. Diminua a tela para ele aparecer.", L"Acompanha a tela, no tamanho que ela tiver."};
 	Txt(TIP[arK + 1], RectF(x + 4, y, w - 8, 22), 14, REG, M().soft);
 	y += 34;
 	if (arK == AK_TELA) { ArtChips(L"arfrase", x, y, w, {ARTPH[0], ARTPH[1], ARTPH[2]}, arPh, [](int i) { arPh = i; Redraw(); }); y += 6; }
@@ -732,7 +735,7 @@ static void ArtGallery(float x, float &y, float w)
 		const std::wstring id = L"arcard" + std::to_wstring(i);
 		Arte a = ArtMake(arK < 0 ? AK_TELA : arK, i);
 		if (arK < 0) { a.text = arBase.text; a.sub = arBase.sub; a.mins = 0; }
-		const bool full = a.k == AK_TELA;
+		const bool full = a.k == AK_TELA || a.k == AK_FUNDO;
 		ArtBack(r, 14, a.c[0], a.c[1]);
 		RectF in = r;
 		if (!full) in.Inflate(-8, -6);
@@ -766,7 +769,7 @@ static void ArtMine(float x, float &y, float w)
 		Ring(q, Soft(r), 14);
 		Add(q, r, [id] { ArtGo(id); });
 		if (ArtHere(*t)) RoundIcon(q + L"o", RectF(r.GetRight() - 96, r.Y + 10, 38, 38), t->on ? L"\uE7B3" : L"\uED1A", [id] { if (Item *q = ItemOf(id)) q->on = !q->on; ApplyScene(); SaveCfg(); Redraw(); });
-		RoundIcon(q + L"x", RectF(r.GetRight() - 50, r.Y + 10, 38, 38), L"\uE74D", [id] { if (Item *q = ItemOf(id)) { if (q->out) { ItemRemove(id); Say(L"Removido de todas as cenas."); } else ItemLeave(id); } Redraw(); });
+		RoundIcon(q + L"x", RectF(r.GetRight() - 50, r.Y + 10, 38, 38), L"\uE74D", [id] { if (NvShut()) return; if (Item *q = ItemOf(id)) { if (q->out) { ItemRemove(id); Say(L"Removido de todas as cenas."); } else ItemLeave(id); } Redraw(); });
 	}});
 	if (!v.empty()) Group(x, y, w, L"Seus overlays", v);
 }

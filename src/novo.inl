@@ -5,7 +5,7 @@ static void NvMenu(int s);
 static void NvPick(int b);
 static void NvFirst();
 static void BarForm(int d);
-enum { POP_NONE, POP_MORE, POP_USE, POP_LIVE, POP_COLOR, POP_ONE, POP_BAR };
+enum { POP_NONE, POP_MORE, POP_USE, POP_LIVE, POP_COLOR, POP_ONE, POP_BAR, POP_SCN };
 struct NvBlk { int b, side, at; RectF r; }; // side: 0 esquerda, 1 embaixo, 2 direita
 static std::vector<int> nvB[3];
 static std::wstring nvOrd; // a ordem dos ícones da barra
@@ -27,10 +27,11 @@ static const NvIcon NVI[] = {
 	{L'o', L"\uE7F4", L"Um monitor", 0, 0}, {L'j', L"\uE713", L"Ajustes", 0, 0}, {L'a', L"\uE897", L"Ajuda", 1, 26}, {L'f', L"\uE0FF", L"Café", 1, 27},
 	{L'l', L"\uE93E", L"Transmitir", 1, 0}, {L'i', L"\uE716", L"Convidados", 1, 2}, {L'x', L"\uE75F", L"Deck", 1, 15}, {L'v', L"\uE771", L"Overlays", 1, 12}, {L'r', L"\uE8AB", L"Transições", 1, 11},
 	{L'b', L"\uE99A", L"Bot do chat", 1, 3}, {L'p', L"\uE9D2", L"Painel da live", 1, 1}, {L'q', L"\uE77B", L"Perfil", 1, 16},
+	{L'G', L"\uEB42", L"Fundo embaçado", 0, 0},
 	{L'c', L"\uE8BD", L"Chat", 2, 4}, {L'e', L"\uE8A9", L"Cenas", 2, 0}, {L'n', L"\uE81E", L"Nesta cena", 2, NB_SRC}, {L'u', L"\uE9D9", L"Números", 2, NB_USE},
 	{L'g', L"\uE70F", L"Organizar", 0, 0}, {L'm', L"\uE720", L"Simone", 0, 0}, {L'd', L"\uE706", L"Claro", 0, 0}, {L'y', L"\uE9A6", L"Tela cheia", 0, 0}, {L'z', L"\uE7B3", L"Esconder", 0, 0}, {L'+', L"\uE710", L"Adicionar bloco", 0, 0}, {L'@', L"\uE939", L"Mandar feedback", 0, 0}};
 static const wchar_t *NV_LAY = L";0,60,1;4;"; // a prévia grande, com cenas, nesta cena e som embaixo, e o chat na direita, de cima a baixo
-static const wchar_t *NV_BAR = L"qhwstkojaf"; // a barra de quem ainda não mexeu nela
+static const wchar_t *NV_BAR = L"qhwstkGjfa"; // a barra de quem ainda não mexeu nela
 static const NvIcon *NvIconOf(wchar_t k) { for (auto &q : NVI) if (q.k == k) return &q; return nullptr; }
 static const wchar_t *NvName(int b) { return b == NB_SRC ? L"Nesta cena" : b == NB_LIVE ? L"Live" : b == NB_USE ? L"Números" : b == NB_PRE ? L"Prévia" : !b ? L"Cenas" : b == 4 ? L"Chat" : PanName(b); }
 static const wchar_t *NvPic(int b) { if (b == NB_LIVE) return L"\uE93E"; for (auto &q : NVI) if (q.kind == 2 && q.v == b) return q.icon; return b == 1 ? L"\uE767" : b < PAN_N ? PanIcon(b) : L"\uE8A9"; }
@@ -64,9 +65,9 @@ static void NvBarLoad()
 	if (seen == cfg.nvBar) return;
 	seen = cfg.nvBar;
 	nvOrd.clear();
-	for (wchar_t c : cfg.nvBar.empty() ? std::wstring(NV_BAR) : cfg.nvBar) if (NvIconOf(c) && nvOrd.find(c) == nvOrd.npos) nvOrd += c;
+	for (wchar_t c : cfg.nvBar.empty() ? std::wstring(NV_BAR) : cfg.nvBar) if (c != L'o' && NvIconOf(c) && nvOrd.find(c) == nvOrd.npos) nvOrd += c;
 }
-static void NvBarSave() { cfg.nvBar = nvOrd == NV_BAR ? L"" : nvOrd.empty() ? L"-" : nvOrd; SaveCfg(); Redraw(); }
+static void NvBarSave() { if (NvShut()) return; cfg.nvBar = nvOrd == NV_BAR ? L"" : nvOrd.empty() ? L"-" : nvOrd; SaveCfg(); Redraw(); }
 static bool NvHas(int b) { for (auto &v : nvB) for (int k : v) if (k == b) return true; return false; }
 static void NvSave()
 {
@@ -88,10 +89,11 @@ static bool NvOn(int b)
 	int s, i;
 	return NvFind(b, s, i) || (b == 2 || b == 3 ? NvFind(NB_LIVE, s, i) : false);
 }
-static void NvTake(int b) { int s, i; if (NvFind(b, s, i)) { nvB[s].erase(nvB[s].begin() + i); NvSave(); } }
+static void NvTake(int b) { if (NvShut()) return; int s, i; if (NvFind(b, s, i)) { nvB[s].erase(nvB[s].begin() + i); NvSave(); } }
 static void NvPulse(int b) { nvPulse = NvHas(b) ? b : NB_LIVE; nvPulseAt = Now(); Redraw(); }
 static void NvPut(int b, int s, int i)
 {
+	if (NvShut()) return;
 	int s0, i0;
 	if (NvFind(b, s0, i0)) { nvB[s0].erase(nvB[s0].begin() + i0); if (s0 == s && i0 < i) i--; }
 	nvB[s].insert(nvB[s].begin() + min(max(0, i), (int)nvB[s].size()), b);
@@ -110,6 +112,7 @@ static void NvAdd(int b)
 }
 static void NvSwap(int a, int b)
 {
+	if (NvShut()) return;
 	int s, i, s2, i2;
 	if (a == b || !NvFind(a, s, i)) return;
 	if (!NvFind(b, s2, i2)) return;
@@ -122,7 +125,7 @@ static void OneToggle();
 static void NvOneSwap() { OneToggle(); if (cfg.one && !cfg.nvKnow) OneTell(); Redraw(); } // liga e desliga; na primeira vez, explica
 static bool NvShut()
 {
-	if (!cfg.nvLock) return false;
+	if (!Locked()) return false;
 	Say(L"O cadeado está fechado. Abra para mudar os painéis.");
 	return true;
 }
@@ -426,7 +429,7 @@ static void NvThumb(int i, RectF r)
 // ---------- cenas ----------
 // A lista reduzida: uma linha por cena, em uma ou mais colunas. Sem espaço, ela rola.
 static int NvListCols(float w) { return w >= 900 ? 3 : w >= 560 ? 2 : 1; }
-static void NvSceneAs(int k) { cfg.nvGrid = k == 2; cfg.nvStack = k == 1; nvTileOff = 0; SaveCfg(); Redraw(); } // 0 lado a lado, 1 uma embaixo da outra, 2 miniaturas
+static void NvSceneAs(int k) { if (NvShut()) return; cfg.nvGrid = k == 2; cfg.nvStack = k == 1; nvTileOff = 0; SaveCfg(); Redraw(); } // 0 lado a lado, 1 uma embaixo da outra, 2 miniaturas
 static void NvSceneAsItems(MenuB &b)
 {
 	const int k = cfg.nvGrid ? 2 : cfg.nvStack ? 1 : 0;
@@ -434,7 +437,7 @@ static void NvSceneAsItems(MenuB &b)
 	b.add(b.m, L"Cenas uma embaixo da outra", [] { NvSceneAs(1); }, k == 1);
 	b.add(b.m, L"Cenas com miniaturas", [] { NvSceneAs(2); }, k == 2);
 }
-static void NvSceneAsMenu() { MenuB b; NvSceneAsItems(b); b.show(); }
+static void NvSceneAsMenu() { if (NvShut()) return; MenuB b; NvSceneAsItems(b); b.show(); }
 static void NvSceneList(RectF v)
 {
 	const auto rows = SceneRows();
@@ -589,7 +592,7 @@ static void NvScenes(RectF r)
 			Icon(L"\uE710", q, 16 * Pop(L"cenanova"), M().soft);
 			Txt(L"Nova cena", RectF(q.X + 2, q.GetBottom() + 5, q.Width - 4, 20), 13, SEMI, M().soft);
 			Ring(L"cenanova", q, 12);
-			Add(L"cenanova", RectF(q.X, q.Y, q.Width, q.Height + name), NewScene);
+			Add(L"cenanova", RectF(q.X, q.Y, q.Width, q.Height + name), SceneAsk);
 		}
 	}
 	G->SetClip(&was);
@@ -623,7 +626,7 @@ static void NvSound(RectF r)
 	tool(L"sadd", L"\uE710", false, MenuAddSound);
 	tool(L"duck", L"\uE992", cfg.duck, [] { cfg.duck = !cfg.duck; ApplyAudio(); SaveCfg(); Redraw(); });
 	if (SndGone()) tool(L"svolta", L"\uED1A", false, MenuSndBack);
-	tool(L"nvpe", cfg.nvUp ? L"\uE76F" : L"\uE784", false, [] { cfg.nvUp = !cfg.nvUp; SaveCfg(); Redraw(); });
+	tool(L"nvpe", cfg.nvUp ? L"\uE76F" : L"\uE784", false, [] { if (NvShut()) return; cfg.nvUp = !cfg.nvUp; SaveCfg(); Redraw(); });
 	const RectF in(r.X + 14, r.Y + 54, r.Width - 28, r.Height - 64);
 	if (cfg.nvUp && in.Height >= 150) { SoundList(in, true); return; } // baixo demais para as barras em pé: elas deitam
 	const auto v = Snds();
@@ -799,13 +802,13 @@ static void NvPick(int b)
 	NvLoad();
 	int s, i;
 	if (CW < 600) { nvTab = b == 4 ? 0 : !b ? 1 : b == 1 ? 2 : 100 + b; Redraw(); return; }
-	if (NvFind(b, s, i)) { if (home) NvTake(b); else NvPulse(b); return; }
+	if (NvFind(b, s, i)) { if (home && !cfg.nvLock) NvTake(b); else NvPulse(b); return; }
 	NvAdd(b);
 }
 static void NvLockSet(bool on)
 {
 	cfg.nvLock = on;
-	if (on) nvEdit = false;
+	if (on) { nvEdit = false; nvPop = POP_NONE; picker = srcOpen = 0; if (framing) FrameEnd(); }
 	SaveCfg();
 	Say(on ? L"Trancado no lugar." : L"Solto para mover.");
 	Redraw();
@@ -827,10 +830,19 @@ static void NvPutMenu()
 }
 static void NvMenu(int s)
 {
+	if (LockedMenu([s](MenuB &b) { // só o que é de usar
+		if (s == 1) b.add(b.m, L"Abrir a página inteira", [] { Go(PG_SOUND); });
+		else if (s == 2 || s == 3 || s == NB_LIVE) {
+			b.add(b.m, L"Mostrar o título na live", [] { cfg.showTitle = !cfg.showTitle; ApplyScene(); }, cfg.showTitle);
+			b.add(b.m, L"Qualidade e chaves", [] { Go(PG_LIVE); });
+			b.add(b.m, L"Abrir a pasta dos vídeos", [] { OpenDir(RecDir()); });
+		} else if (s == 4) b.add(b.m, L"Mostrar o chat na live", [] { cfg.showChat = !cfg.showChat; ApplyScene(); }, cfg.showChat);
+		else if (s && s != NB_SRC && s != NB_USE) b.add(b.m, L"Abrir a página inteira", [s] { SecGo(SecOf(s)); });
+	})) return;
 	MenuB b;
 	if (s == 1) { b.add(b.m, L"Adicionar som", MenuAddSound); b.add(b.m, L"Barras em pé", [] { cfg.nvUp = !cfg.nvUp; }, cfg.nvUp); b.add(b.m, L"Abrir a página inteira", [] { Go(PG_SOUND); }); }
 	else if (!s || s == NB_SRC) {
-		b.add(b.m, L"Nova cena", NewScene);
+		b.add(b.m, L"Nova cena", SceneAsk);
 		NvSceneAsItems(b);
 		b.add(b.m, L"Adicionar à cena", [] { NvAdd(NB_SRC); OpenPicker(3); });
 		b.add(b.m, L"Escolher a tela", [] { NvAdd(NB_SRC); SrcOpen(1, false); });
@@ -848,7 +860,6 @@ static void NvMenu(int s)
 	else b.add(b.m, L"Abrir a página inteira", [s] { SecGo(SecOf(s)); });
 	b.line();
 	b.add(b.m, L"Cor do bloco", [s] { DyePick(NvKey(s)); for (auto &q : nvAt) if (q.b == s) nvPopAt = q.r; nvPop = POP_COLOR; nvPopB = s; });
-	if (cfg.nvLock) { b.line(); b.add(b.m, L"Destrancar os painéis", [] { NvLockSet(false); }); b.show(); return; }
 	if (s < PAN_N) SizeMenu(b, s);
 	int c, i;
 	if (NvFind(s, c, i)) {
@@ -1082,13 +1093,34 @@ static bool NvAtPage(const NvIcon &q)
 	if (!fxOn) for (wchar_t c : nvShown) if (const NvIcon *o = NvIconOf(c)) if (o->kind == 1 && SecAt() == o->v) return false;
 	return true;
 }
+static bool NvFrost() { return !cfg.solid && !cfg.contrast && (cfg.mode == 6 || cfg.mode == 7); } // o app está de vidro, mesmo com este bloco pintado
 static bool NvLit(const NvIcon &q) // ligado, para os que são de ligar e desligar
 {
 	if (q.kind == 2) return NvOn(q.v);
-	return q.k == L'o' ? cfg.one : q.k == L'g' ? nvEdit : q.k == L'm' ? cfg.voice : q.k == L'y' ? appFull : q.k == L'z' ? cfg.hideApp : false;
+	return q.k == L'o' ? cfg.one : q.k == L'g' ? nvEdit : q.k == L'm' ? cfg.voice : q.k == L'y' ? appFull : q.k == L'z' ? cfg.hideApp : q.k == L'G' ? NvFrost() : false;
 }
 static const wchar_t *NvIconPic(const NvIcon &q) { return q.k == L'd' && !AppDark() ? L"\uE708" : q.icon; }
 static const wchar_t *NvIconName(const NvIcon &q) { return q.k == L'd' && !AppDark() ? L"Escuro" : q.t; }
+// O fundo do app: o que está atrás da janela aparecendo embaçado, ou uma cor só. Cada lado lembra do tema em que estava.
+static void NvGlass()
+{
+	const bool on = NvFrost();
+	cfg.sysMode = false;
+	if (on) {
+		cfg.nvGlass = cfg.mode;
+		const int m = cfg.nvFlat & 255, b = (cfg.nvFlat >> 8 & 0xFFFFF) - 1;
+		cfg.solid = cfg.nvFlat >> 28 & 1; cfg.contrast = cfg.nvFlat >> 29 & 1;
+		if (b >= 0 && (b < BLEND_N || MyAt(b))) BlendSet(b);
+		else { cfg.blend = -1; SetMode(m >= MODE_N || ((m == 6 || m == 7) && !cfg.solid && !cfg.contrast) ? m == 7 : m); }
+	} else {
+		cfg.nvFlat = cfg.mode | (cfg.blend + 1) << 8 | (cfg.solid ? 1 << 28 : 0) | (cfg.contrast ? 1 << 29 : 0);
+		cfg.solid = cfg.contrast = false;
+		cfg.blend = -1;
+		SetMode(cfg.nvGlass == 7 ? 7 : 6);
+	}
+	SaveCfg();
+	Say(on ? L"Fundo embaçado desligado." : L"Fundo embaçado ligado.");
+}
 static void NvItemGo(wchar_t k)
 {
 	const NvIcon *q = NvIconOf(k);
@@ -1112,6 +1144,7 @@ static void NvItemGo(wchar_t k)
 	case L'd': cfg.sysMode = false; DarkSet(!AppDark()); SaveCfg(); break;
 	case L'y': AppFull(!appFull); break;
 	case L'z': if (HideApp(!cfg.hideApp)) Say(cfg.hideApp ? L"O Belero Stream não aparece na live." : L"O Belero Stream aparece na live."); break;
+	case L'G': NvGlass(); break;
 	case L'+': NvPutMenu(); break;
 	case L'@': Feedback(); break;
 	default: SecGo(q->v);
@@ -1145,11 +1178,11 @@ static void NvRail(RectF r)
 	if (page == PG_STUDIO && !fxOn && !nvOneTab && !cfg.nvLock && !NvPlain()) end.push_back({L"nvzera", L"\uE72C", NvReset, false, 0});
 	end.push_back({L"nvmais", L"\uE712", nullptr, nvPop == POP_MORE || nvPop == POP_BAR, 0});
 	// Quem não cabe vai para Mais: as bolinhas nunca encolhem, para as pontas continuarem encaixando.
-	// Os quatro da live ficam na outra ponta, com um respiro antes: do fim para o começo, entrar ao vivo, gravar, clipar e pausar.
+	// Os da live ficam na outra ponta, com um respiro antes: do fim para o começo, entrar ao vivo, gravar, clipar, pausar e um monitor.
 	const float gapL = 16, full = (low ? r.Width : r.Height) - 2 * NB_PAD - NB_D - gapL;
-	const int fit = max(1, (int)(full / (NB_D + 2)) + 1 - (int)end.size() - 4);
+	const int fit = max(1, (int)(full / (NB_D + 2)) + 1 - (int)end.size() - 5);
 	nvShown = nvOrd.substr(0, fit);
-	const int n = (int)nvShown.size(), all = n + (int)end.size() + 4;
+	const int n = (int)nvShown.size(), all = n + (int)end.size() + 5;
 	const float step = min(NB_STEP, full / max(1, all - 1));
 	const RectF row = r;
 	if (low) { const float w = 2 * NB_PAD + NB_D + gapL + (all - 1) * step; r = RectF(r.X + (r.Width - w) / 2, r.Y, w, r.Height); } // deitada, ela tem o tamanho do que tem dentro
@@ -1217,7 +1250,7 @@ static void NvRail(RectF r)
 	}
 	auto live = [&](int k) { const float p = NB_PAD + NB_D + k * step; return low ? RectF(r.GetRight() - p, r.Y + NB_PAD, NB_D, NB_D) : RectF(r.X + NB_PAD, r.GetBottom() - p, NB_D, NB_D); };
 	{ // o risquinho que separa os dois grupos
-		const RectF c = live(3);
+		const RectF c = live(4);
 		const float d = (step - NB_D + gapL) / 2 + 1;
 		Fill(low ? RectF(c.X - d, c.Y + 12, 2, NB_D - 24) : RectF(c.X + 12, c.Y - d, NB_D - 24, 2), 1, M().faint);
 	}
@@ -1236,6 +1269,7 @@ static void NvRail(RectF r)
 	act(1, L"grav", L"\uE7C8", OutState(O_REC) != 0, true, ToggleRec);
 	act(2, L"clipe", L"\uE8C6", markSince != 0, true, Clip);
 	act(3, L"pausa", paused ? L"\uE768" : L"\uE769", paused, false, [] { SetPause(!paused); });
+	act(4, L"nvum", L"\uE7F4", cfg.one || (page == PG_STUDIO && !fxOn && nvOneTab), false, [] { NvItemGo(L'o'); });
 }
 
 // ---------- barra de cima ----------
@@ -1401,8 +1435,8 @@ static void NvRow(RectF r, bool thin = false)
 	};
 	round(L"ferram", L"\uE712", cfg.two, [] {
 		MenuB b;
-		b.add(b.m, L"Enquadrar", FrameStart);
-		if (cfg.view) b.add(b.m, L"Versão vertical", MenuStand);
+		if (!cfg.nvLock) b.add(b.m, L"Enquadrar", FrameStart);
+		if (cfg.view && !cfg.nvLock) b.add(b.m, L"Versão vertical", MenuStand);
 		b.add(b.m, L"Modo estúdio", [] { TwoSet(!cfg.two); }, cfg.two);
 		if (cfg.nvLock) ;
 		else if (CW >= 600 && page == PG_STUDIO) NvPreItems(b, b.sub(L"Lugar da prévia"));
@@ -1413,12 +1447,13 @@ static void NvRow(RectF r, bool thin = false)
 	});
 	if (thin) return;
 	if (home && right - H >= wall + 8) { round(L"nvmove", L"\uE7C2", nvDrag == NB_PRE, NvPreMenu); hits.back().grab = carry; }
-	round(L"enquadra", L"\uE799", false, FrameStart);
-	for (int k = 1; k >= 0; k--) {
+	if (!cfg.nvLock) round(L"enquadra", L"\uE799", false, FrameStart);
+	float left = two ? r.X : wall + 8; // o quanto da prévia aparece fica ao lado de Ambos
+	for (int k = 0; k < 2; k++) {
 		if (cfg.view != 2 && k != (cfg.view == 1)) continue;
 		const float zw = cfg.view == 2 ? 82.f : 66.f;
-		if (right - zw < wall + 8) break;
-		const RectF c(right - zw, ty, zw, H);
+		if (left + zw > right) break;
+		const RectF c(left, ty, zw, H);
 		const std::wstring id = L"pvz" + std::to_wstring(k), t = std::to_wstring((int)lroundf(pvZ[k] * 100)) + L"%";
 		const bool on = pvZ[k] > 1.001f;
 		Shrink z(id, c);
@@ -1430,13 +1465,13 @@ static void NvRow(RectF r, bool thin = false)
 		rawText = false;
 		Ring(id, c, H / 2);
 		Add(id, c, [k] { MenuZoom(k); });
-		right -= zw + 8;
+		left += zw + 8;
 	}
 	DWORD dot = 0;
 	const std::wstring t = NvState(dot);
 	const float tw = TextW(t, 13.5f, SEMI) + 44;
 	const bool busy = AnyLive() || OutState(O_REC) || markSince || paused; // no ar, o tempo fica à vista mesmo com o consumo escondido
-	if (((cfg.use & 1) || busy || nvPop == POP_USE) && right - tw > wall + 8) {
+	if (((cfg.use & 1) || busy || nvPop == POP_USE) && right - tw >= left) {
 		const RectF c(right - tw, ty, tw, H);
 		Shrink z(L"nvuso", c);
 		Fill(c, H / 2, nvPop == POP_USE ? SelBg() : face);
@@ -1991,7 +2026,7 @@ static void NvPanels(float x, float &y, float w)
 		Sw(w, L"nvpgra", L"Cenas com miniaturas", L"", cfg.nvGrid, [] { NvSceneAs(cfg.nvGrid ? 0 : 2); }),
 		Sw(w, L"nvpemp", L"Cenas uma embaixo da outra", L"", cfg.nvStack && !cfg.nvGrid, [] { NvSceneAs(cfg.nvStack && !cfg.nvGrid ? 0 : 1); }),
 		Pick(w, L"uitam", L"Tamanho da interface", o, (int)(std::min_element(Z, Z + 7, [](int p, int q) { return abs(p - cfg.ui) < abs(q - cfg.ui); }) - Z), [](int i) { UiSet(Z[i]); }),
-		Sw(w, L"nvpsom", L"Barras do som em pé", L"", cfg.nvUp, [] { cfg.nvUp = !cfg.nvUp; SaveCfg(); Redraw(); })});
+		Sw(w, L"nvpsom", L"Barras do som em pé", L"", cfg.nvUp, [] { if (NvShut()) return; cfg.nvUp = !cfg.nvUp; SaveCfg(); Redraw(); })});
 	Group(x, y, w, L"", {To(L"nvpnor", L"Voltar ao padrão", NvReset, L"\uE72C", true)});
 }
 
@@ -2330,7 +2365,7 @@ static void NvTiles(RectF a, float gap, int cols, float th, const std::wstring &
 static void NvPopMore()
 {
 	std::wstring keys;
-	for (auto &q : NVI) if (nvShown.find(q.k) == nvShown.npos) keys += q.k;
+	for (auto &q : NVI) if (nvShown.find(q.k) == nvShown.npos && (q.k != L'o' || CW < 600)) keys += q.k;
 	const bool back = !undo.empty();
 	const int cols = CW < 700 ? 3 : 4, rows = ((int)keys.size() + cols - 1) / cols;
 	const float gap = 8, foot = 58.f + (back ? 46 : 0), th = min(66.f, (CH - 60 - 32 - foot) / max(1, rows) - gap), w = min(CW - 24, cols * 104.f + 32);
@@ -2347,7 +2382,7 @@ static void NvPopMore()
 static void NvPopBar()
 {
 	std::wstring keys;
-	for (auto &q : NVI) keys += q.k;
+	for (auto &q : NVI) if (q.k != L'o') keys += q.k; // Um monitor tem lugar certo, junto da pausa
 	const int cols = CW < 700 ? 4 : 6, rows = ((int)keys.size() + cols - 1) / cols;
 	const wchar_t *how = L"Clique para pôr ou tirar. Na barra, arraste para mudar a ordem.";
 	const float gap = 8, w = min(CW - 24, cols * 98.f + 40), hh = TextH(Tr(how), w - 40, 13, REG) + 4, top = 62 + 26 + 42 + 18 + 26 + hh + 8, foot = 68;
@@ -2556,6 +2591,53 @@ static void NvPopOne()
 	{ Shrink z(L"nvumnao", b); Fill(b, 24, M().raised); Hover(L"nvumnao", b, 24); Txt(L"Agora não", b, 15, SEMI, M().text, 1); Ring(L"nvumnao", b, 24); Add(L"nvumnao", b, NvPopEnd); }
 	{ Shrink z(L"nvumsim", a); Fill(a, 24, SelBg()); Hover(L"nvumsim", a, 24); Txt(L"Entendi, usar agora", a, 15, SEMI, SelFg(), 1); Ring(L"nvumsim", a, 24); Add(L"nvumsim", a, go); }
 }
+// Nova cena: a que está na tela agora ou uma pronta. Um clique e ela já entra.
+static void NvPopScene()
+{
+	const int all = PRONTA_N + 1;
+	int cols = CW < 700 ? 2 : 5;
+	while (cols < 5 && 90 + (all + cols - 1) / cols * (((min(CW - 24, cols * 196.f + 40) - 40 - 12 * (cols - 1)) / cols) * 9 / 16 + 42) > CH) cols++; // janela baixa: mais por linha
+	const int rows = (all + cols - 1) / cols;
+	const float gap = 12, in = 20, top = 58, name = 30, room = min(CW - 24, cols * 196.f + 2 * in) - 2 * in;
+	float tw = (room - gap * (cols - 1)) / cols;
+	tw = min(tw, max(70.f, ((CH - 40 - top - in + gap) / rows - gap - name) * 16 / 9));
+	const float th = tw * 9 / 16, w = max(300.f, tw * cols + gap * (cols - 1) + 2 * in), h = top + rows * (th + name + gap) - gap + in - 6;
+	const RectF r = NvPopBox(w, h, 3);
+	nvPopR = r;
+	Fill(r, 24, Mix(M().panel | 0xFF000000, M().text, DarkMode() ? .05f : 0.f));
+	hits.push_back({r, [] {}, nullptr, 0, L"solonv"});
+	Txt(L"Nova cena", RectF(r.X + in, r.Y + 14, r.Width - 2 * in - 44, 34), 18, SEMI, M().text);
+	RoundIcon(L"nvpfecha", RectF(r.GetRight() - in - 34, r.Y + 14, 34, 34), L"\uE711", NvPopEnd);
+	const float x0 = r.X + (r.Width - (tw * cols + gap * (cols - 1))) / 2;
+	for (int i = 0; i < all; i++) {
+		const RectF q(x0 + (i % cols) * (tw + gap), r.Y + top + (i / cols) * (th + name + gap), tw, th);
+		NvIn at(Prog(nvBorn[L"pop"] + 18. * i, 300), q, 0, 10);
+		const std::wstring id = L"nvcenap" + std::to_wstring(i);
+		Shrink z(id, q);
+		ReadyDraw(q, i - 1);
+		const float v = Anim(id + L"~h", hoverId == id ? 1.f : 0.f, 200);
+		if (v > .01f) { RectF o = q; o.Inflate(2, 2); Stroke(o, 14, Fade(SelBg() | 0xFF000000, v), 2); }
+		const std::wstring t = Tr(i ? PRONTAS[i - 1].name : L"Como está agora");
+		const float one = TextW(t, 13, SEMI);
+		rawText = true;
+		Txt(t, RectF(q.X, q.GetBottom() + 5, q.Width, 20), one > tw ? max(9.f, 13 * tw / one) : 13.f, SEMI, M().text, 1);
+		rawText = false;
+		Ring(id, q, 12);
+		Add(id, RectF(q.X, q.Y, q.Width, q.Height + name), [i] { nvPop = POP_NONE; if (i) SceneReady(i - 1); else NewScene(); });
+	}
+}
+static void SceneAsk()
+{
+	if (NvShut()) return;
+	if (cfg.mine.size() >= 6) { NewScene(); return; } // ela avisa que não cabe mais
+	if (Novo()) { if (CW >= 600 && page != PG_STUDIO) Go(PG_STUDIO); nvPop = POP_NONE; NvPop(POP_SCN, RectF()); return; }
+	MenuB b;
+	b.head(L"Nova cena");
+	b.add(b.m, L"Como está agora", NewScene);
+	b.line();
+	for (int i = 0; i < PRONTA_N; i++) b.add(b.m, PRONTAS[i].name, [i] { SceneReady(i); });
+	b.show();
+}
 static void NvPopDraw()
 {
 	static int was;
@@ -2568,7 +2650,7 @@ static void NvPopDraw()
 	else for (int i = 0; i < E_COUNT; i++) if (editBox[i].IntersectsWith(nvPopR)) editSeen[i] = false;
 	const size_t from = hits.size();
 	{
-		const float dy = nvPop == POP_USE ? 12.f : nvPop == POP_MORE || nvPop == POP_BAR || nvPop == POP_COLOR ? 0.f : nvPop == POP_ONE ? 26.f : -12.f, dx = nvPop == POP_MORE || nvPop == POP_BAR || nvPop == POP_COLOR ? -14.f : 0.f;
+		const float dy = nvPop == POP_USE ? 12.f : nvPop == POP_MORE || nvPop == POP_BAR || nvPop == POP_COLOR ? 0.f : nvPop == POP_ONE || nvPop == POP_SCN ? 26.f : -12.f, dx = nvPop == POP_MORE || nvPop == POP_BAR || nvPop == POP_COLOR ? -14.f : 0.f;
 		NvIn in(L"pop", nvPop == POP_ONE ? RectF(0, 0, CW, CH) : nvPopR.Width > 1 ? nvPopR : RectF(0, 0, CW, CH), dx, dy, 0, 260);
 		switch (nvPop) {
 		case POP_MORE: NvPopMore(); break;
@@ -2577,6 +2659,7 @@ static void NvPopDraw()
 		case POP_LIVE: NvPopLive(); break;
 		case POP_COLOR: NvPopColor(); break;
 		case POP_ONE: NvPopOne(); break;
+		case POP_SCN: NvPopScene(); break;
 		}
 		nvWay[L"pop"] = PointF(dx, dy);
 	}
@@ -2782,7 +2865,7 @@ static bool NvRight(PointF p, const std::wstring &id)
 		Redraw();
 		return true;
 	}
-	if (nvRailR.Contains(p) && id == L"nvio") {
+	if (nvRailR.Contains(p) && id == L"nvum") {
 		MenuB b;
 		b.add(b.m, L"Modo um monitor", NvOneSwap, cfg.one);
 		b.show();
@@ -2816,7 +2899,7 @@ static int NvTipSide(const std::wstring &at, RectF &bar)
 	if (!Novo() || nvDragI || nvBarTo >= 0) return -1;
 	bar = nvRailR;
 	if (at.size() == 5 && !at.compare(0, 4, L"nvpe") && iswdigit(at[4])) return 3;
-	return (at.size() == 4 && !at.compare(0, 3, L"nvi")) || at == L"nvmais" || at == L"nvzera" || at == L"novav" || (CW >= 600 && (at == L"live" || at == L"grav" || at == L"clipe" || at == L"pausa")) ? nvRailAt : -1;
+	return (at.size() == 4 && !at.compare(0, 3, L"nvi")) || at == L"nvmais" || at == L"nvzera" || at == L"novav" || (CW >= 600 && (at == L"live" || at == L"grav" || at == L"clipe" || at == L"pausa" || at == L"nvum")) ? nvRailAt : -1;
 }
 static const wchar_t *NvTip(const std::wstring &at)
 {
@@ -2840,7 +2923,7 @@ static const wchar_t *NvTip(const std::wstring &at)
 	if (at == L"nvmove") return L"Mudar a prévia de lugar";
 	if (at.size() == 5 && !at.compare(0, 4, L"nvpe") && iswdigit(at[4])) { static const wchar_t *PN[] = {L"Chat", L"Cenas", L"Som", L"Ajustes", L"Mais"}; return PN[(at[4] - L'0') % 5]; }
 	static const struct { const wchar_t *id, *t; } T[] = {{L"nvzera", L"Voltar os painéis ao padrão"}, {L"nvmais", L"Mais"}, {L"cafe", L"Me pague um café"}, {L"ajuda", L"Ajuda"}, {L"claro", L"Claro ou escuro"}, {L"menueu", L"Perfil"}, {L"novav", L"Atualizar"}, {L"enquadra", L"Enquadrar"},
-		{L"ferram", L"Mais opções"}, {L"grav", L"Gravar no PC"}, {L"clipe", L"Clipar"}, {L"pausa", L"Pausa"}, {L"duck", L"Baixar a música quando eu falo"}, {L"nvpe", L"Barras em pé ou deitadas"}, {L"sadd", L"Adicionar som"}, {L"trocab", L"Transições"}, {L"nvuso", L"Consumo do PC"}, {L"nvpfecha", L"Fechar"}};
+		{L"ferram", L"Mais opções"}, {L"grav", L"Gravar no PC"}, {L"clipe", L"Clipar"}, {L"pausa", L"Pausa"}, {L"nvum", L"Um monitor"}, {L"duck", L"Baixar a música quando eu falo"}, {L"nvpe", L"Barras em pé ou deitadas"}, {L"sadd", L"Adicionar som"}, {L"trocab", L"Transições"}, {L"nvuso", L"Consumo do PC"}, {L"nvpfecha", L"Fechar"}};
 	for (auto &q : T) if (at == q.id) return q.t;
 	return nullptr;
 }

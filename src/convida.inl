@@ -291,7 +291,7 @@ static void MenuGuest(int e)
 	b.line();
 	b.add(b.m, L"Conectar de novo", [e] { ItemReload(e); });
 	b.add(b.m, L"Filtros", [e] { FxOpen(e); });
-	b.add(b.m, L"Remover o convidado", [e] { GuestDrop(e); });
+	b.add(b.m, L"Remover o convidado", [e] { if (!NvShut()) GuestDrop(e); });
 	b.show();
 }
 static void MenuGuests()

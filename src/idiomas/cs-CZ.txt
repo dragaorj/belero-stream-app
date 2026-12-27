@@ -1825,3 +1825,21 @@
 1825|Odemknout panely
 1826|Scény pod sebou
 1827|Změnit zobrazení scén
+1828|Animované pozadí
+1829|Rámeček obrazovky
+1830|Je za obrazovkou a webkamerou. Zmenši obrazovku, aby bylo vidět.
+1831|Kopíruje polohu i velikost obrazovky.
+1832|Rozmazané pozadí
+1833|Rozmazání pozadí vypnuto.
+1834|Rozmazání pozadí zapnuto.
+1835|Podle aktuálního vzhledu
+1836|Kamera na výšku a obrazovka
+1837|Kamera na výšku vpravo
+1838|Vedle sebe
+1839|Kamera v hlavní roli
+1840|Výuka
+1841|Reakce
+1842|Hra s webkamerou
+1843|Hra s chatem
+1844|Pokec
+1845|Scéna je připravená. Uprav si ji, jak chceš.

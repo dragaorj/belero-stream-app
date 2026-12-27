@@ -1825,3 +1825,21 @@
 1825|Unlock the panels
 1826|Stacked scenes
 1827|Change how scenes are shown
+1828|Animated background
+1829|Screen frame
+1830|It sits behind your screen and webcam. Make your screen smaller to see it.
+1831|It moves and resizes with your screen.
+1832|Background blur
+1833|Background blur off.
+1834|Background blur on.
+1835|As it looks now
+1836|Portrait camera and screen
+1837|Portrait camera on the right
+1838|Side by side
+1839|Camera spotlight
+1840|Lesson
+1841|Reaction
+1842|Game with webcam
+1843|Game with chat
+1844|Just chatting
+1845|Your scene is ready. Change anything you like.

@@ -13,7 +13,7 @@ static void PieceDrop(int key, int to, int how, bool out);
 static void SceneDrop(int key, int to, int how, bool out);
 static RectF GrabWin(RectF r) { return zoneOn ? RectF(zoneX + r.X * zoneS, zoneY + r.Y * zoneS, r.Width * zoneS, r.Height * zoneS) : r; }
 static bool GrabIs(int kind, int key) { return grabOn && grabNow.kind == kind && grabNow.key == key; }
-static void GrabPut(int kind, int key, int in, RectF r, const std::wstring &id, bool side = false, bool open = false) { grabRows.push_back({GrabWin(r), kind, key, in, id, side, open}); }
+static void GrabPut(int kind, int key, int in, RectF r, const std::wstring &id, bool side = false, bool open = false) { if (Locked()) return; grabRows.push_back({GrabWin(r), kind, key, in, id, side, open}); }
 static void GrabStop()
 {
 	grabDown = grabOn = false;

@@ -4,7 +4,7 @@
 #include <string>
 #include <utility>
 #include <vector>
-enum { AK_MOLDURA, AK_NOME, AK_REDES, AK_TEXTO, AK_TELA, ARTE_K, ARTE_E = 20, ARTE_IN = 8, ARTE_LOOP = 6, REDE_DISCORD = 100, REDE_SITE = 101 };
+enum { AK_MOLDURA, AK_NOME, AK_REDES, AK_TEXTO, AK_TELA, AK_FUNDO, AK_MOLTELA, ARTE_K, ARTE_E = 20, ARTE_IN = 8, ARTE_LOOP = 6, REDE_DISCORD = 100, REDE_SITE = 101 };
 struct Arte {
 	int k = 0, e = 0;
 	unsigned c[3] = {0xC0FF2C, 0x7A3CFF, 0xFFFFFF}; // as duas do tema e a das letras
@@ -15,7 +15,7 @@ struct Arte {
 std::wstring ArteTexto(const Arte &a);
 Arte ArteLe(const std::wstring &s);
 bool ArteCola(const std::wstring &data); // moldura e tela cheia: o lugar não é a pessoa que escolhe
-void ArteQuadro(float asp);              // prepara a moldura para a webcam desta proporção
+void ArteQuadro(float asp, bool tela = false);              // prepara a moldura para a webcam desta proporção
 float ArteFolga();
 std::unique_ptr<Gdiplus::FontFamily> ArteFamilia(const std::wstring &name, bool bold); // a letra, das do app ou das do computador
 void ArteNaTela(int w, int h);

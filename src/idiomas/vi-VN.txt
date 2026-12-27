@@ -1825,3 +1825,21 @@
 1825|Mở khóa các bảng
 1826|Cảnh xếp chồng dọc
 1827|Đổi cách hiển thị cảnh
+1828|Nền động
+1829|Khung màn hình
+1830|Nền nằm sau màn hình và webcam. Thu nhỏ màn hình để thấy nền.
+1831|Khung di chuyển và thay đổi kích thước theo màn hình.
+1832|Làm mờ nền
+1833|Đã tắt làm mờ nền.
+1834|Đã bật làm mờ nền.
+1835|Như hiện tại
+1836|Camera dọc và màn hình
+1837|Camera dọc bên phải
+1838|Cạnh nhau
+1839|Làm nổi bật camera
+1840|Lớp học
+1841|Reaction
+1842|Chơi game có webcam
+1843|Chơi game có khung chat
+1844|Trò chuyện
+1845|Cảnh đã sẵn sàng. Bạn cứ chỉnh sửa tùy thích.

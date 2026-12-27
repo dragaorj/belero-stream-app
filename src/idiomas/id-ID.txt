@@ -1825,3 +1825,21 @@
 1825|Buka kunci panel
 1826|Adegan bertumpuk ke bawah
 1827|Ubah tampilan adegan
+1828|Latar belakang animasi
+1829|Bingkai layar
+1830|Letaknya di belakang layar dan webcam. Perkecil layar agar latarnya terlihat.
+1831|Bingkai mengikuti posisi dan ukuran layar.
+1832|Latar belakang buram
+1833|Efek buram latar belakang dinonaktifkan.
+1834|Efek buram latar belakang diaktifkan.
+1835|Seperti tampilan saat ini
+1836|Kamera vertikal dan layar
+1837|Kamera vertikal di kanan
+1838|Berdampingan
+1839|Fokus pada kamera
+1840|Kelas
+1841|Reaksi
+1842|Game dengan webcam
+1843|Game dengan chat
+1844|Ngobrol santai
+1845|Adeganmu sudah siap. Ubah sesukamu.

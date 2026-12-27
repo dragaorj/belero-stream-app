@@ -1825,3 +1825,21 @@
 1825|Desbloquear los paneles
 1826|Escenas una debajo de otra
 1827|Cambiar cómo se ven las escenas
+1828|Fondo animado
+1829|Marco de la pantalla
+1830|Queda detrás de la pantalla y la webcam. Reduce el tamaño de la pantalla para verlo.
+1831|Se mueve con la pantalla y se adapta a su tamaño.
+1832|Fondo desenfocado
+1833|Desenfoque del fondo desactivado.
+1834|Desenfoque del fondo activado.
+1835|Tal como está ahora
+1836|Cámara vertical y pantalla
+1837|Cámara vertical a la derecha
+1838|Lado a lado
+1839|Cámara destacada
+1840|Clase
+1841|Reacciones
+1842|Juego con webcam
+1843|Juego con chat
+1844|De charla
+1845|Tu escena está lista. Cambia lo que quieras.

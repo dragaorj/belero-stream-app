@@ -1825,3 +1825,21 @@
 1825|Déverrouiller les panneaux
 1826|Scènes les unes sous les autres
 1827|Changer l’affichage des scènes
+1828|Arrière-plan animé
+1829|Cadre de l’écran
+1830|Il se trouve derrière l’écran et la webcam. Réduis la taille de l’écran pour le voir.
+1831|Il suit l’écran et s’adapte à sa taille.
+1832|Arrière-plan flou
+1833|Flou d’arrière-plan désactivé.
+1834|Flou d’arrière-plan activé.
+1835|Tel quel
+1836|Caméra en portrait et écran
+1837|Caméra en portrait à droite
+1838|Côte à côte
+1839|Caméra à l’honneur
+1840|Cours
+1841|Réaction
+1842|Jeu avec webcam
+1843|Jeu avec chat
+1844|Discussion
+1845|Ta scène est prête. Modifie ce que tu veux.

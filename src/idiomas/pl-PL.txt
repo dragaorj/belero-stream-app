@@ -1825,3 +1825,21 @@
 1825|Odblokuj panele
 1826|Sceny jedna pod drugą
 1827|Zmień widok scen
+1828|Animowane tło
+1829|Ramka ekranu
+1830|Znajduje się za ekranem i kamerką. Zmniejsz ekran, żeby zobaczyć tło.
+1831|Ramka podąża za ekranem i dopasowuje się do jego rozmiaru.
+1832|Rozmyte tło
+1833|Rozmycie tła wyłączone.
+1834|Rozmycie tła włączone.
+1835|Tak jak teraz
+1836|Kamera w pionie i ekran
+1837|Kamera w pionie po prawej
+1838|Obok siebie
+1839|Kamera na pierwszym planie
+1840|Lekcja
+1841|Reakcje
+1842|Gra z kamerką
+1843|Gra z czatem
+1844|Pogaduchy
+1845|Scena jest gotowa. Zmień w niej, co chcesz.
