@@ -1089,5 +1089,19 @@
     "en": "The webcam goes to the chosen spot even when it is grouped with another item"
    }
   ]
+ },
+ {
+  "v": "1.0.1",
+  "data": "2026-12-27",
+  "nome": {
+   "pt": "Barrinha parada no lugar",
+   "en": "The small bar stays put"
+  },
+  "corrigido": [
+   {
+    "pt": "Na tela Um monitor, a barrinha do desenho não pisca nem estica mais",
+    "en": "On the One monitor screen, the small bar in the picture no longer flickers or stretches"
+   }
+  ]
  }
 ]
