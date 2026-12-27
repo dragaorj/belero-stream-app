@@ -1812,3 +1812,5 @@
 1812|Tampilan baru! Tampilan sebelumnya ada di Pengaturan > Tema > Mode lama.
 1813|Tiap tombol membuka satu bagian: Chat, Live, Webcam, Suara, Tema, dan Klip. Di Lainnya ada Deck, Tamu, dan fitur lainnya.
 1814|Live yang sama dalam format vertikal untuk TikTok, Shorts, dan Reels. Di Pratinjau, pilih Keduanya untuk melihat dan mengatur keduanya.
+Kembalikan panel ke bawaan
+Panel sudah dalam susunan bawaan.

@@ -1812,3 +1812,5 @@
 1812|Novo aspeto! Encontras o anterior em Ajustes, Temas, Modo clássico.
 1813|Cada botão abre uma secção: Chat, Live, Webcam, Som, Temas e Clipes. Em Mais encontras o Deck, os Convidados e o resto.
 1814|O mesmo direto na vertical, para TikTok, Shorts e Reels. Na prévia, escolhe Ambos para veres e ajustares as duas versões.
+Repor os painéis predefinidos
+Os painéis já estão na predefinição.

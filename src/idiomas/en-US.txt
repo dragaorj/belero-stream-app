@@ -1812,3 +1812,5 @@
 1812|New look! Find the previous one under Settings, Themes, Legacy mode.
 1813|Each button opens a section: Chat, Stream, Webcam, Audio, Themes and Clips. Under More, you’ll find Deck, Guests and everything else.
 1814|The same stream in portrait mode for TikTok, Shorts and Reels. Choose Both in the preview to see and adjust both versions.
+Reset panels to default
+The panels are already at default.

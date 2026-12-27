@@ -1812,3 +1812,5 @@
 1812|Új megjelenés! A régit itt találod: Beállítások, Témák, Klasszikus mód.
 1813|Minden gomb egy részt nyit meg: Chat, Stream, Webkamera, Hang, Témák és Klipek. A Több menüben találod a Deck és a Vendégek pontot, valamint a többi lehetőséget.
 1814|Ugyanaz az adás álló formátumban TikTok, Shorts és Reels videókhoz. Az előnézetben válaszd a Mindkettő lehetőséget, így mindkét változatot láthatod és beállíthatod.
+Panelek visszaállítása alaphelyzetbe
+A panelek már alaphelyzetben vannak.

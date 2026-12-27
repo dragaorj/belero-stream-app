@@ -103,12 +103,22 @@ static void NvSwap(int a, int b)
 	NvSave();
 }
 static bool NvStd() { return cfg.nvLay.compare(0, 7, L"4;0,1;;") == 0 || cfg.nvLay == L"4;0,1;"; }
+static bool NvPlain() // os painéis estão como o Belero vem?
+{
+	for (int z : cfg.nvSz) if (z) return false;
+	NvLoad();
+	std::wstring ord;
+	for (auto &q : NVI) ord += q.k;
+	return NvStd() && nvOrd == ord && !cfg.nvRail && !cfg.nvFlip && cfg.blockZ.empty();
+}
 static void NvReset()
 {
+	if (NvPlain()) { Say(L"Os painéis já estão no padrão."); return; }
 	cfg.nvLay = L"4;0,1;";
 	for (int &z : cfg.nvSz) z = 0;
 	cfg.nvRail = 0;
 	cfg.nvFlip = false;
+	cfg.blockZ.clear();
 	SaveCfg();
 	Say(L"Tudo voltou para o lugar.");
 	Redraw();
@@ -778,11 +788,12 @@ static void NvStop()
 	ShowWindow(liftW, SW_HIDE);
 	Redraw();
 }
-static void NvGrab(int b, float x, float y)
+static void NvGrab(int b, float x, float y, RectF from = RectF())
 {
 	nvMouse = PointF(x, y);
 	if (nvDrag < 0) {
 		if (hypotf(x - slotDown.X, y - slotDown.Y) < 5) return;
+		if (from.Width > 0) LiftStart(from, from.Height / 2); // um bloco guardado, que ainda não está na tela
 		for (auto &q : nvAt) if (q.b == b) LiftStart(q.r, 22);
 		nvDrag = b;
 		nvPop = POP_NONE;
@@ -804,6 +815,10 @@ static void NvBlock(int b, RectF to, int side, int at)
 	nvAt.push_back({b, side, at, to});
 	if (b < PAN_N) slotR[b] = r;
 	if (b == NB_LIVE) slotR[3] = r;
+	// Pegar pelo título leva o bloco. Na mão ele também precisa estar aqui, senão o mouse perde o bloco no primeiro passo.
+	Hit hold{RectF(r.X, r.Y, r.Width, 50), nullptr, nullptr, 0, L"pegab" + std::to_wstring(b)};
+	hold.grab = [b](float x, float y) { NvGrab(b, x, y); };
+	hits.push_back(hold);
 	if (nvDrag == b) { // está na mão: o lugar dele fica marcado
 		Fill(r, 22, Fade(M().panel | 0xFF000000, .45f));
 		RectF q = r;
@@ -815,11 +830,6 @@ static void NvBlock(int b, RectF to, int side, int at)
 	const InPan here(b < PAN_N ? b : -1);
 	Dye dye(NvKey(b));
 	Panel(r);
-	{ // pegar pelo título leva o bloco
-		Hit g{RectF(r.X, r.Y, r.Width, 50), nullptr, nullptr, 0, L"pegab" + std::to_wstring(b)};
-		g.grab = [b](float x, float y) { NvGrab(b, x, y); };
-		hits.push_back(g);
-	}
 	{
 		const size_t from = hits.size();
 		Region was;
@@ -902,6 +912,7 @@ static void NvDrop(const std::wstring &id0)
 	if (!id.compare(0, 3, L"nvi") && id.size() == 4) if (const NvIcon *q = NvIconOf(id[3])) {
 		if (q->b < 0) { RectF at; for (auto &h : hits) if (h.id == id) at = h.r; NvPop(POP_MORE, at); } else { nvPop = POP_NONE; NvPick(q->b); }
 	}
+	if (!id.compare(0, 8, L"nvguarda")) { NvAdd(_wtoi(id.c_str() + 8)); return; }
 	if (id == L"pegapre") { if (hypotf(x - slotDown.X, y - slotDown.Y) > 60 && !nvPreR.Contains(x, y)) { cfg.nvFlip = !cfg.nvFlip; } SaveCfg(); Redraw(); }
 }
 
@@ -935,6 +946,7 @@ static void NvRail(RectF r)
 		top.push_back({std::wstring(L"nvi") + c, q->icon, nullptr, q->b < 0 ? nvPop == POP_MORE : NvFind(q->b, s, i) && !s, 1});
 	}
 	if (!set) end.push_back({L"nvarruma", L"\uE8A9", [] { NvEdit(!nvEdit); }, nvEdit, 0});
+	if (!set) end.push_back({L"nvzera", L"\uE72C", NvReset, false, 0});
 	end.push_back({L"cafe", L"\uE0FF", Coffee, page == PG_CONF && confTab == 20 && !fxOn, 2});
 	end.push_back({L"ajuda", L"\uE897", HelpGo, page == PG_CONF && confTab == 19 && !fxOn, 0});
 	end.push_back({L"claro", DarkMode() ? L"\uE706" : L"\uE708", [] { cfg.sysMode = false; DarkSet(!DarkMode()); SaveCfg(); }, false, 0});
@@ -1343,6 +1355,7 @@ static void NvHome(RectF a)
 			if (x + w > t.GetRight() - 64) break;
 			const std::wstring id = L"nvguarda" + std::to_wstring(b);
 			NvWord(id, RectF(x, t.Y + 11, w, 38), NvName(b), NvPic(b), [b] { NvAdd(b); });
+			hits.back().grab = [b, q = RectF(x, t.Y + 11, w, 38)](float mx, float my) { NvGrab(b, mx, my, q); }; // um clique põe na tela; arrastando, a pessoa escolhe o lugar
 			x += w + 8;
 		}
 		NvRound(L"painelmais", RectF(t.GetRight() - 50, t.Y + 11, 38, 38), L"\uE710", false, NvPutMenu, 14);
@@ -2186,6 +2199,7 @@ static bool NvWheel(POINT q, int dir)
 static bool NvKey(WPARAM w)
 {
 	if (w != VK_ESCAPE || tour >= 0 || useOn || byeOn || grabDown || framing) return false;
+	if (nvDrag >= 0) { dragId.clear(); NvStop(); if (GetCapture() == wnd) ReleaseCapture(); return true; } // desistiu no meio do caminho
 	if (nvPop) { NvPopEnd(); return true; }
 	if (nvEdit) { NvEdit(false); return true; }
 	if (nvOneTab) { nvOneTab = false; Redraw(); return true; }
@@ -2215,7 +2229,7 @@ static const wchar_t *NvTip(const std::wstring &at)
 	if (at.size() == 4 && !at.compare(0, 3, L"nvi")) { const NvIcon *q = NvIconOf(at[3]); return q ? q->t : nullptr; }
 	if (at.size() == 4 && !at.compare(0, 3, L"nvg")) { static const wchar_t *T[] = {L"Live", L"Imagem e som", L"Aparência", L"Programa"}; return T[(at[3] - L'0') & 3]; }
 	if (at.size() == 6 && !at.compare(0, 5, L"nvaba") && CW < 1150) { static const wchar_t *T[] = {L"Início", L"Ajustes", L"Um monitor"}; return T[(at[5] - L'0') % 3]; }
-	static const struct { const wchar_t *id, *t; } T[] = {{L"nvarruma", L"Organizar os blocos"}, {L"cafe", L"Me pague um café"}, {L"ajuda", L"Ajuda"}, {L"claro", L"Claro ou escuro"}, {L"menueu", L"Perfil"}, {L"novav", L"Atualizar"}, {L"enquadra", L"Enquadrar"},
+	static const struct { const wchar_t *id, *t; } T[] = {{L"nvarruma", L"Organizar os blocos"}, {L"nvzera", L"Voltar os painéis ao padrão"}, {L"cafe", L"Me pague um café"}, {L"ajuda", L"Ajuda"}, {L"claro", L"Claro ou escuro"}, {L"menueu", L"Perfil"}, {L"novav", L"Atualizar"}, {L"enquadra", L"Enquadrar"},
 		{L"ferram", L"Mais opções"}, {L"grav", L"Gravar no PC"}, {L"clipe", L"Clipar"}, {L"pausa", L"Pausa"}, {L"duck", L"Baixar a música quando eu falo"}, {L"nvpe", L"Barras em pé ou deitadas"}, {L"sadd", L"Adicionar som"}, {L"trocab", L"Transições"}, {L"nvuso", L"Consumo do PC"}, {L"nvpfecha", L"Fechar"}};
 	for (auto &q : T) if (at == q.id) return q.t;
 	return nullptr;

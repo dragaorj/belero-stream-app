@@ -1812,3 +1812,5 @@
 1812|Nuovo aspetto! Trovi quello precedente in Impostazioni, Temi, Modalità classica.
 1813|Ogni pulsante apre una sezione: Chat, Diretta, Webcam, Audio, Temi e Clip. In Altro trovi Deck, Ospiti e tutto il resto.
 1814|La stessa live in verticale per TikTok, Shorts e Reels. Nell’anteprima, scegli Entrambi per vedere e sistemare entrambe le versioni.
+Ripristina i pannelli predefiniti
+I pannelli sono già quelli predefiniti.

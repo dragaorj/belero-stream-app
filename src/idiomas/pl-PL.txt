@@ -1812,3 +1812,5 @@
 1812|Nowy wygląd! Poprzedni znajdziesz w menu Ustawienia, Motywy, Tryb klasyczny.
 1813|Każdy przycisk otwiera jedną sekcję: Czat, Stream, Kamerka, Dźwięk, Motywy i Klipy. W menu Więcej znajdziesz Deck, Goście i resztę.
 1814|Ta sama transmisja w pionie na TikTok, Shorts i Reels. Na podglądzie wybierz Oba, żeby zobaczyć i dopasować obie wersje.
+Przywróć domyślne panele
+Panele są już domyślne.

@@ -1812,3 +1812,5 @@
 1812|Nieuw uiterlijk! Je vindt het oude onder Instellingen, Thema's, Klassieke modus.
 1813|Elke knop opent een onderdeel: Chat, Stream, Webcam, Geluid, Thema's en Clips. Onder Meer vind je Deck, Gasten en de rest.
 1814|Dezelfde stream, maar dan staand voor TikTok, Shorts en Reels. Kies in het voorbeeld Beide om beide versies te bekijken en aan te passen.
+Panelen terugzetten naar standaard
+De panelen staan al op standaard.

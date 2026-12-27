@@ -1812,3 +1812,5 @@
 1812|Nový vzhled! Původní najdeš v nabídce Nastavení, Motivy, Klasický režim.
 1813|Každé tlačítko otevře jednu část: Chat, Stream, Webkamera, Zvuk, Motivy a Klipy. V nabídce Více najdeš Deck, Hosté a další možnosti.
 1814|Stejné vysílání na výšku pro TikTok, Shorts a Reels. V náhledu vyber Obě a můžeš si prohlédnout a upravit obě verze.
+Vrátit panely do výchozího stavu
+Panely už jsou ve výchozím stavu.

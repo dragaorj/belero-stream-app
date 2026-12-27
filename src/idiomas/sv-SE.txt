@@ -1812,3 +1812,5 @@
 1812|Nytt utseende! Det gamla finns under Inställningar, Teman, Klassiskt läge.
 1813|Varje knapp öppnar en del: Chatt, Stream, Webbkamera, Ljud, Teman och Klipp. Under Mer finns Deck, Gäster och resten.
 1814|Samma sändning i stående format för TikTok, Shorts och Reels. Välj Båda i vyn för att se och justera båda versionerna.
+Återställ panelerna till standard
+Panelerna är redan i standardläge.

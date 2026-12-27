@@ -1812,3 +1812,5 @@
 1812|¡Nuevo aspecto! El anterior está en Ajustes, Temas, Modo clásico.
 1813|Cada botón abre una sección: Chat, Directo, Webcam, Audio, Temas y Clips. En Más encontrarás Deck, Invitados y el resto.
 1814|El mismo directo en vertical para TikTok, Shorts y Reels. En la previa, elige Ambos para ver y ajustar las dos versiones.
+Restablecer los paneles
+Los paneles ya están como vienen de fábrica.

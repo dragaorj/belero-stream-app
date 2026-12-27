@@ -1812,3 +1812,5 @@
 1812|Nouvelle interface ! Retrouve l’ancienne dans Réglages, Thèmes, Mode classique.
 1813|Chaque bouton ouvre une section : Chat, Direct, Webcam, Audio, Thèmes et Clips. Dans Plus, tu trouveras Deck, Invités et le reste.
 1814|Le même direct au format vertical pour TikTok, Shorts et Reels. Dans l’aperçu, choisis Les deux pour voir et ajuster les deux versions.
+Réinitialiser les panneaux
+Les panneaux sont déjà par défaut.

@@ -1812,3 +1812,5 @@
 1812|Neues Aussehen! Das bisherige findest du unter Einstellungen, Designs, Klassischer Modus.
 1813|Jede Schaltfläche öffnet einen Bereich: Chat, Stream, Webcam, Audio, Designs und Clips. Unter Mehr findest du Deck, Gäste und den Rest.
 1814|Derselbe Stream im Hochformat für TikTok, Shorts und Reels. Wähle in der Vorschau Beide, um beide Versionen zu sehen und anzupassen.
+Panels auf Standard zurücksetzen
+Die Panels sind schon auf Standard.

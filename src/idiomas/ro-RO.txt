@@ -1812,3 +1812,5 @@
 1812|Aspect nou! Îl găsești pe cel vechi în Setări, Teme, Mod clasic.
 1813|Fiecare buton deschide o secțiune: Chat, Live, Cameră web, Sunet, Teme și Clipuri. În Mai multe găsești Deck, Invitați și restul opțiunilor.
 1814|Aceeași transmisie în format vertical, pentru TikTok, Shorts și Reels. În Preview, alege Ambele ca să vezi și să ajustezi ambele versiuni.
+Readu panourile la implicit
+Panourile sunt deja la implicit.

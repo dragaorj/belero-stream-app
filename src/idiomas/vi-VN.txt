@@ -1812,3 +1812,5 @@
 1812|Giao diện mới! Để dùng giao diện trước đây, vào Tùy chỉnh > Giao diện > Chế độ cũ.
 1813|Mỗi nút mở một mục: Chat, Live, Webcam, Tiếng, Giao diện và Clip. Trong mục Thêm có Deck, Khách mời và các mục khác.
 1814|Vẫn là buổi live đó, nhưng ở dạng dọc cho TikTok, Shorts và Reels. Trong Xem trước, chọn Cả hai để xem và chỉnh cả hai bản.
+Đưa các bảng về mặc định
+Các bảng đã ở mặc định.

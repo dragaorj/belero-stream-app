@@ -1812,3 +1812,5 @@
 1812|Yeni görünüm! Önceki görünüm için Ayarlar → Temalar → Eski mod yolunu izle.
 1813|Her düğme bir bölüm açar: Sohbet, Yayın, Kamera, Ses, Temalar ve Klipler. Deck, Konuklar ve diğerleri «Daha fazla» bölümünde.
 1814|Aynı yayının TikTok, Shorts ve Reels için dikey hâli. İki görünümü de görmek ve düzenlemek için önizlemede «İkisi de» seçeneğini seç.
+Panelleri varsayılana döndür
+Paneller zaten varsayılan düzende.
