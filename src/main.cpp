@@ -5652,6 +5652,7 @@ static void Grip(int i, RectF r, std::function<void(float, float)> fn)
 		if (overPan >= 0) by |= (overPan == P_PREV ? prevR : slotR[overPan]).IntersectsWith(z) != 0;
 		see = max(t, Anim(id + L"~v", by ? 1.f : 0.f, 200));
 	}
+	if (!cfg.legado) see = max(see, .6f);
 	if (see > .01f) Fill(b, 2, Fade(Mix(M().raised, A().bg, t), see));
 	// Coladinho ou não, a área para pegar tem sempre pelo menos 12 pontos.
 	if (row) r.Inflate(0, max(0.f, (12 - r.Height) / 2));

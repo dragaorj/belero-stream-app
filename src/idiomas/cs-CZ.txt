@@ -1820,3 +1820,6 @@
 1820|Scény s miniaturami
 1821|Scény jako seznam
 1822|Přesunout náhled
+1823|Zámek je zavřený. Otevřete ho, chcete-li panely změnit.
+1824|Zamknout panely
+1825|Odemknout panely

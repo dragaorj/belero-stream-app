@@ -1820,3 +1820,6 @@
 1820|Scene cu miniaturi
 1821|Scene ca listă
 1822|Mută previzualizarea
+1823|Lacătul este închis. Deschide-l ca să modifici panourile.
+1824|Blochează panourile
+1825|Deblochează panourile

@@ -1820,3 +1820,6 @@
 1820|Scene con miniature
 1821|Scene in elenco
 1822|Sposta l’anteprima
+1823|Il lucchetto è chiuso. Aprilo per modificare i pannelli.
+1824|Blocca i pannelli
+1825|Sblocca i pannelli

@@ -1820,3 +1820,6 @@
 1820|Escenas con miniaturas
 1821|Escenas en lista
 1822|Mover la vista previa
+1823|El candado está cerrado. Ábrelo para cambiar los paneles.
+1824|Bloquear los paneles
+1825|Desbloquear los paneles

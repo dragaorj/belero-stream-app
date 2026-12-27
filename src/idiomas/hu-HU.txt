@@ -1820,3 +1820,6 @@
 1820|Jelenetek bélyegképekkel
 1821|Jelenetek listában
 1822|Az előnézet áthelyezése
+1823|A lakat zárva van. Nyisd ki a panelek módosításához.
+1824|Panelek zárolása
+1825|Panelek feloldása

@@ -1820,3 +1820,6 @@
 1820|Scènes avec miniatures
 1821|Scènes en liste
 1822|Déplacer l’aperçu
+1823|Le cadenas est fermé. Ouvrez-le pour modifier les panneaux.
+1824|Verrouiller les panneaux
+1825|Déverrouiller les panneaux

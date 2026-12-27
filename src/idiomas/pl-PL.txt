@@ -1820,3 +1820,6 @@
 1820|Sceny z miniaturami
 1821|Sceny jako lista
 1822|Przenieś podgląd
+1823|Kłódka jest zamknięta. Otwórz ją, aby zmienić panele.
+1824|Zablokuj panele
+1825|Odblokuj panele

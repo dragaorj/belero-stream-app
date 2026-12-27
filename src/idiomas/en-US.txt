@@ -1820,3 +1820,6 @@
 1820|Scenes with thumbnails
 1821|Scenes as a list
 1822|Move the preview
+1823|The padlock is closed. Open it to change the panels.
+1824|Lock the panels
+1825|Unlock the panels

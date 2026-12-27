@@ -1820,3 +1820,6 @@
 1820|Cenas com miniaturas
 1821|Cenas em lista
 1822|Mudar a pré-visualização de lugar
+1823|O cadeado está fechado. Abra-o para mudar os painéis.
+1824|Trancar os painéis
+1825|Destrancar os painéis

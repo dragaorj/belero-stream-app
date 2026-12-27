@@ -1820,3 +1820,6 @@
 1820|Cảnh có hình thu nhỏ
 1821|Cảnh dạng danh sách
 1822|Di chuyển bản xem trước
+1823|Ổ khóa đang đóng. Hãy mở để thay đổi các bảng.
+1824|Khóa các bảng
+1825|Mở khóa các bảng

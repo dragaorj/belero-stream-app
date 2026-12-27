@@ -1820,3 +1820,6 @@
 1820|Küçük resimli sahneler
 1821|Liste halinde sahneler
 1822|Önizlemeyi taşı
+1823|Kilit kapalı. Panelleri değiştirmek için aç.
+1824|Panelleri kilitle
+1825|Panellerin kilidini aç

@@ -1820,3 +1820,6 @@
 1820|Adegan dengan gambar mini
 1821|Adegan dalam daftar
 1822|Pindahkan pratinjau
+1823|Gembok tertutup. Buka untuk mengubah panel.
+1824|Kunci panel
+1825|Buka kunci panel

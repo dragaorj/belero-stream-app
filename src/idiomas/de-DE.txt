@@ -1820,3 +1820,6 @@
 1820|Szenen mit Miniaturen
 1821|Szenen als Liste
 1822|Vorschau verschieben
+1823|Das Schloss ist zu. Öffne es, um die Bereiche zu ändern.
+1824|Bereiche sperren
+1825|Bereiche entsperren

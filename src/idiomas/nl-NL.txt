@@ -1820,3 +1820,6 @@
 1820|Scènes met miniaturen
 1821|Scènes als lijst
 1822|Voorbeeld verplaatsen
+1823|Het slot is dicht. Open het om de panelen te wijzigen.
+1824|Panelen vergrendelen
+1825|Panelen ontgrendelen

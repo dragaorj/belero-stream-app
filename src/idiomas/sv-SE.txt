@@ -1820,3 +1820,6 @@
 1820|Scener med miniatyrer
 1821|Scener som lista
 1822|Flytta förhandsvisningen
+1823|Hänglåset är stängt. Öppna det för att ändra panelerna.
+1824|Lås panelerna
+1825|Lås upp panelerna
