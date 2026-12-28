@@ -349,7 +349,8 @@ struct PlugInfo { std::wstring name; bool on; };
 std::vector<PlugInfo> Plugs();
 std::vector<FiltKind> PlugKinds();
 // Onde as prévias do app estão na tela (em pontos do monitor capturado), para a live não se repetir dentro dela mesma.
-void CoverSet(const std::vector<RECT> &r, const RECT &mon);
+struct CoverBox { RECT r; int rad; }; // onde a prévia está no monitor e o raio dos cantos dela
+void CoverSet(const std::vector<CoverBox> &r, const RECT &mon);
 void RegisterBack();
 bool BackLook(std::vector<uint8_t> &q, int &w, int &h);
 void RegisterNitido();

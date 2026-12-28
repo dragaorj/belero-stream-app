@@ -13608,7 +13608,7 @@ static void CoverTick()
 {
 	static std::wstring last = L"?";
 	static RECT mon{};
-	std::vector<RECT> v;
+	std::vector<CoverBox> v;
 	if (cfg.preSoft && cfg.screenOn && cfg.winId.empty()) {
 		static ULONGLONG when;
 		if (last != cfg.monId || GetTickCount64() - when > 3000) {
@@ -13626,9 +13626,9 @@ static void CoverTick()
 				if (EnumDisplaySettingsW(a.DeviceName, ENUM_CURRENT_SETTINGS, &d)) mon = {d.dmPosition.x, d.dmPosition.y, d.dmPosition.x + (LONG)d.dmPelsWidth, d.dmPosition.y + (LONG)d.dmPelsHeight};
 			}
 		}
-		auto put = [&](HWND w) { RECT r; if (w && IsWindowVisible(w) && GetWindowRect(w, &r) && r.right > r.left) v.push_back(r); };
-		if (!cfg.hideApp && !IsIconic(wnd)) for (HWND w : preview) put(w);
-		if (cfg.showOne) put(cardView[0]);
+		auto put = [&](HWND w, int rad) { RECT r; if (w && IsWindowVisible(w) && GetWindowRect(w, &r) && r.right > r.left) v.push_back({r, rad}); };
+		if (!cfg.hideApp && !IsIconic(wnd)) for (HWND w : preview) put(w, Px(PreRad()));
+		if (cfg.showOne) put(cardView[0], Px(10));
 	}
 	CoverSet(v, mon);
 }

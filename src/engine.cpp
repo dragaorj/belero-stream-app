@@ -4174,15 +4174,15 @@ static void DrawHint(int k, float px)
 	gs_blend_state_pop();
 }
 static std::mutex coverMx;
-static std::vector<RECT> coverR;
+static std::vector<CoverBox> coverR;
 static RECT coverMon;
-void CoverSet(const std::vector<RECT> &r, const RECT &mon)
+void CoverSet(const std::vector<CoverBox> &r, const RECT &mon)
 {
 	std::lock_guard<std::mutex> g(coverMx);
 	coverR = r;
 	coverMon = mon;
 #ifdef FYW_MEDIR
-	if (GI(L"tampa", 0) && cfg.preSoft) { coverMon = {0, 0, 1920, 1080}; coverR = {{900, 120, 1800, 620}, {1200, 700, 1500, 1000}}; } // teste: finge que as prévias estão aqui
+	if (GI(L"tampa", 0) && cfg.preSoft) { coverMon = {0, 0, 1920, 1080}; coverR = {{{900, 120, 1800, 620}, 22}, {{1200, 700, 1500, 1000}, 22}}; } // teste: finge que as prévias estão aqui
 #endif
 }
 // Um pedaço da fonte, bem desfocado: encolhe pela metade várias vezes e volta crescendo, que é leve e sai liso.
@@ -4239,6 +4239,21 @@ static bool DrawSoft(obs_source_t *src, float sx, float sy, float sw, float sh, 
 	gs_blend_state_pop();
 	return ok;
 }
+// Um círculo cheio, para arredondar os cantos do desfoque.
+static gs_texture_t *CoverCorner(int n)
+{
+	static std::map<int, gs_texture_t *> made;
+	if (auto i = made.find(n); i != made.end()) return i->second;
+	if (made.size() > 12) { for (auto &i : made) gs_texture_destroy(i.second); made.clear(); }
+	const int d2 = 2 * n;
+	std::vector<unsigned> px((size_t)d2 * d2);
+	for (int y = 0; y < d2; y++) for (int x = 0; x < d2; x++) {
+		const float X = n - x - .5f, Y = n - y - .5f;
+		px[(size_t)y * d2 + x] = (unsigned)lroundf(255 * min(1.f, max(0.f, n - sqrtf(X * X + Y * Y) + .5f))) * 0x01010101u;
+	}
+	const uint8_t *d = (const uint8_t *)px.data();
+	return made[n] = gs_texture_create(d2, d2, GS_BGRA, 1, &d, 0);
+}
 // Com o app à mostra, a tela capturada traz a própria prévia. Aqui ela aparece desfocada, e a webcam volta por cima.
 static void DrawCover(int k, bool air)
 {
@@ -4254,21 +4269,57 @@ static void DrawCover(int k, bool air)
 	obs_sceneitem_get_draw_transform(scr, &m);
 	obs_sceneitem_crop sc;
 	obs_sceneitem_get_crop(scr, &sc);
-	gs_effect_t *e = obs_get_base_effect(OBS_EFFECT_SOLID);
-	vec4 v;
-	vec4_set(&v, .055f, .06f, .075f, .2f); // um pouco mais escuro a cada volta: a prévia dentro da prévia se apaga em vez de se repetir
-	for (RECT r : coverR) {
-		float x0 = max(0.f, (r.left - coverMon.left) * sw / mw), y0 = max(0.f, (r.top - coverMon.top) * sh / mh), x1 = min(sw, (r.right - coverMon.left) * sw / mw), y1 = min(sh, (r.bottom - coverMon.top) * sh / mh);
-		x0 = max(0.f, x0 - sc.left); y0 = max(0.f, y0 - sc.top);
-		x1 = min(sw - sc.right, x1) - sc.left; y1 = min(sh - sc.bottom, y1) - sc.top;
+	gs_effect_t *e = obs_get_base_effect(OBS_EFFECT_SOLID), *img = obs_get_base_effect(OBS_EFFECT_DEFAULT);
+	gs_eparam_t *color = gs_effect_get_param_by_name(e, "color"), *image = gs_effect_get_param_by_name(img, "image");
+	static gs_texrender_t *whole;
+	if (!whole) whole = gs_texrender_create(GS_BGRA, GS_ZS_NONE);
+	for (const CoverBox &b : coverR) {
+		// O lugar inteiro da prévia na fonte e, dele, a parte que aparece na cena.
+		const float fx = (b.r.left - coverMon.left) * sw / mw - sc.left, fy = (b.r.top - coverMon.top) * sh / mh - sc.top;
+		const float gx = (b.r.right - coverMon.left) * sw / mw - sc.left, gy = (b.r.bottom - coverMon.top) * sh / mh - sc.top;
+		const float x0 = max(0.f, fx), y0 = max(0.f, fy), x1 = min(sw - sc.right - sc.left, gx), y1 = min(sh - sc.bottom - sc.top, gy);
 		if (x1 <= x0 || y1 <= y0) continue;
-		const float X = m.t.x + x0 * m.x.x, Y = m.t.y + y0 * m.y.y, w = (x1 - x0) * m.x.x, h = (y1 - y0) * m.y.y;
-		const bool soft = DrawSoft(screen, x0 + sc.left, y0 + sc.top, x1 - x0, y1 - y0, X, Y, w, h);
-		v.w = soft ? .2f : 1.f;
-		gs_effect_set_vec4(gs_effect_get_param_by_name(e, "color"), &v);
+		const float w = (x1 - x0) * m.x.x, h = (y1 - y0) * m.y.y;
+		if (w < 1 || h < 1) continue;
+		// Montado à parte, para os cantos saírem lisos e com a mesma curva da prévia.
+		gs_texrender_reset(whole);
+		if (!gs_texrender_begin(whole, (uint32_t)ceilf(w), (uint32_t)ceilf(h))) continue;
+		gs_ortho(0, w, 0, h, -100, 100);
+		const bool soft = DrawSoft(screen, x0 + sc.left, y0 + sc.top, x1 - x0, y1 - y0, 0, 0, w, h);
+		vec4 v;
+		vec4_set(&v, .055f, .06f, .075f, soft ? .2f : 1.f); // um pouco mais escuro a cada volta: a prévia dentro da prévia se apaga em vez de se repetir
+		gs_effect_set_vec4(color, &v);
 		gs_blend_state_push();
 		gs_blend_function(GS_BLEND_SRCALPHA, GS_BLEND_INVSRCALPHA);
-		while (gs_effect_loop(e, "Solid")) Bar(X, Y, w, h);
+		while (gs_effect_loop(e, "Solid")) Bar(0, 0, w, h);
+		v.w = 1;
+		gs_effect_set_vec4(color, &v);
+		gs_blend_function_separate(GS_BLEND_ZERO, GS_BLEND_ONE, GS_BLEND_ONE, GS_BLEND_ZERO); // daqui em diante, tudo opaco
+		while (gs_effect_loop(e, "Solid")) Bar(0, 0, w, h);
+		const float rx = min(b.rad * sw / mw * m.x.x, (gx - fx) * m.x.x / 2), ry = min(b.rad * sh / mh * m.y.y, (gy - fy) * m.y.y / 2);
+		gs_texture_t *q = max(rx, ry) >= 1 ? CoverCorner((int)lroundf(max(rx, ry))) : nullptr;
+		gs_blend_function(GS_BLEND_ZERO, GS_BLEND_SRCALPHA);
+		for (int i = 0; i < 4 && q; i++) {
+			gs_effect_set_texture(image, q);
+			gs_matrix_push();
+			gs_matrix_translate3f(i & 1 ? (gx - x0) * m.x.x - rx : (fx - x0) * m.x.x, i & 2 ? (gy - y0) * m.y.y - ry : (fy - y0) * m.y.y, 0);
+			const uint32_t n = gs_texture_get_width(q) / 2;
+			gs_matrix_scale3f(rx / n, ry / n, 1);
+			while (gs_effect_loop(img, "Draw")) gs_draw_sprite_subregion(q, 0, i & 1 ? n : 0, i & 2 ? n : 0, n, n);
+			gs_matrix_pop();
+		}
+		gs_blend_state_pop();
+		gs_texrender_end(whole);
+		gs_texture_t *all = gs_texrender_get_texture(whole);
+		if (!all) continue;
+		gs_effect_set_texture(image, all);
+		gs_blend_state_push();
+		gs_blend_function(GS_BLEND_ONE, GS_BLEND_INVSRCALPHA);
+		gs_matrix_push();
+		gs_matrix_translate3f(m.t.x + x0 * m.x.x, m.t.y + y0 * m.y.y, 0);
+		gs_matrix_scale3f(w, h, 1);
+		while (gs_effect_loop(img, "Draw")) gs_draw_sprite(all, 0, 1, 1);
+		gs_matrix_pop();
 		gs_blend_state_pop();
 	}
 	// A frase da pausa fica por cima da tampa, como fica para quem assiste.
