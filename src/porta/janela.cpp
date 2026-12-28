@@ -2278,9 +2278,11 @@ HCURSOR LoadCursorW(HINSTANCE, LPCWSTR id)
 	if (!i) { i = new Icone; i->std = (int)(uintptr_t)id; i->share = true; }
 	return (HCURSOR)i;
 }
+static Icone *&Setinha() { static Icone *now = (Icone *)LoadCursorW(nullptr, IDC_ARROW); return now; }
+HCURSOR GetCursor() { return (HCURSOR)Setinha(); }
 HCURSOR SetCursor(HCURSOR c)
 {
-	static Icone *now = (Icone *)LoadCursorW(nullptr, IDC_ARROW);
+	Icone *&now = Setinha();
 	Icone *i = (Icone *)c, *was = now;
 	if (i == now && i && i->c) return c;
 	now = i;

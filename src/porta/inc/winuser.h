@@ -90,6 +90,7 @@
 #define MK_RBUTTON 2
 #define MK_SHIFT 4
 #define MK_CONTROL 8
+#define MK_MBUTTON 16
 #define SIZE_RESTORED 0
 #define SIZE_MINIMIZED 1
 #define SIZE_MAXIMIZED 2
@@ -396,6 +397,7 @@ BOOL GetCursorInfo(CURSORINFO *c); // a setinha de agora, até sobre outros prog
 HCURSOR LoadCursorW(HINSTANCE, LPCWSTR id);
 #define LoadCursor LoadCursorW
 HCURSOR SetCursor(HCURSOR c);
+HCURSOR GetCursor();
 BOOL DestroyCursor(HCURSOR c);
 HICON LoadIconW(HINSTANCE, LPCWSTR id);
 HANDLE LoadImageW(HINSTANCE, LPCWSTR id, UINT type, int w, int h, UINT fl);
