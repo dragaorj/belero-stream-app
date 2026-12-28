@@ -38,7 +38,7 @@ static void SimVoz(int v)
 	SimMuda(who);
 	if (!Busy()) SimAmostra();
 }
-static std::wstring Baixo(std::wstring s) { for (auto &c : s) c = (wchar_t)(uintptr_t)CharLowerW((LPWSTR)(uintptr_t)c); return s; }
+static std::wstring Alto(std::wstring s) { for (auto &c : s) c = (wchar_t)(uintptr_t)CharUpperW((LPWSTR)(uintptr_t)c); return s; }
 static void SimNamed(std::wstring t)
 {
 	std::wstring o;
@@ -50,13 +50,13 @@ static void SimNamed(std::wstring t)
 	while (!o.empty() && o.back() == L' ') o.pop_back();
 	if (t.empty()) { o = cfg.simVoz > 2 ? L"Bruno" : L"Simone"; n = 6; } // vazio volta ao de fábrica
 	if (n < 3 || o.size() > 20) { Say(L"O nome precisa ter de 3 a 20 letras.", true); Redraw(); return; } // o campo continua aberto
-	const std::wstring q = Baixo(o);
+	const std::wstring q = Alto(o);
 	bool taken = false;
 	for (auto w : {L"sim", L"não", L"nao", L"live", L"clip", L"música", L"musica", L"belero", L"cena", L"cenas", L"volume", L"pronto", L"pronta"}) taken |= q == w;
 	for (auto &f : FRASES) for (auto s : f.say) if (s) {
 		std::wstringstream in(s);
-		for (std::wstring w; in >> w;) taken |= Baixo(w) == q;
-		taken |= Baixo(s) == q;
+		for (std::wstring w; in >> w;) taken |= Alto(w) == q;
+		taken |= Alto(s) == q;
 	}
 	if (taken) { Say(L"Esse nome é igual a um comando. Escolha outro.", true); Redraw(); return; }
 	naming = -1;
