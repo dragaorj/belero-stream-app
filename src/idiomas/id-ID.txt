@@ -1854,3 +1854,58 @@
 1854|Salin kode Pix
 1855|Kode Pix disalin. Sekarang tinggal tempel di aplikasi bank.
 1856|Di sini webcam memenuhi seluruh layar. Perkecil ukurannya untuk memindahkannya.
+1857|Periksa semua sebelum live
+1858|Sesuaikan kualitas otomatis
+1859|Kalau internet melemah saat live, gambar jadi lebih ringan supaya live tidak putus. Saat membaik, kualitas kembali. Ada di Umum.
+1860|Ingatkan saat mikrofon mati
+1861|Kalau kamu bicara saat live atau merekam dengan mikrofon mati, muncul peringatan, bahkan di atas game. Hanya kamu yang melihat. Ada di Umum.
+1862|Buramkan pratinjau
+1863|Saat aplikasi tampil di live, pratinjau di dalamnya jadi buram. Supaya semua tajam, matikan di Umum atau lewat tombol tetesan di samping mata.
+1864|Melihat apakah internet, mikrofon, webcam, dan kunci sudah siap. Tidak ada yang melihat tes ini.
+1865|Pratinjau tampil buram di live.
+1866|Tanpa buram: pratinjau tampil tajam di live.
+1867|Saat Belero Stream tampil di live, pratinjaunya jadi buram.
+1868|Kalau internet melemah, gambar jadi lebih ringan supaya live tidak putus.
+1869|Saat kamu bicara, live atau merekam, ketika mikrofon mati.
+1870|kualitas dikurangi
+1871|Periksa semua dulu
+1872|Hapus buram pada pratinjau
+1873|Kamu bicara dengan mikrofon mati.
+1874|Internet melemah. Kualitas kuturunkan supaya live tidak putus.
+1875|Internet membaik. Kualitas kembali normal.
+1876|Internet tidak sanggup, dan live bisa tersendat.
+1877|Internet lemah dan live tersendat.
+1878|Tidak ada internet.
+1879|Lemah: tidak kuat {}. Turunkan kualitasnya.
+1880|Pas-pasan untuk {}. Kualitas lebih rendah lebih aman.
+1881|Kuat {}. Dengan semua platform, jadi
+1882|Bagus: mengirim {} tanpa gagal.
+1883|Mengirim {}…
+1884|Respons baik, {} ms.
+1885|Respons lambat, {} ms.
+1886|Tidak bisa diukur.
+1887|Mengukur…
+1888|Sedang mati.
+1889|Tidak ada suara. Pilih yang lain di Suara.
+1890|Katakan sesuatu…
+1891|Suaranya pecah. Kecilkan volumenya.
+1892|Aku mendengarmu.
+1893|Aku belum mendengarmu. Katakan sesuatu.
+1894|Tidak ada di adegan ini.
+1895|Ada gambar.
+1896|Tidak ada gambar. Tutup program lain yang memakainya.
+1897|Menyalakan…
+1898|Pilih live akan tayang di mana.
+1899|Twitch menolak kunci.
+1900|Twitch tidak merespons.
+1901|Tidak merespons
+1902|Memeriksa…
+1903|Sudah diisi, dan server merespons.
+1904|Twitch menerimanya.
+1905|Memeriksa semua…
+1906|Masih ada satu yang perlu dibereskan
+1907|Bisa mulai, tapi lihat ini
+1908|Semua siap untuk live
+1909|Masih ada beberapa yang perlu dibereskan
+1910|Bereskan
+1911|Periksa lagi

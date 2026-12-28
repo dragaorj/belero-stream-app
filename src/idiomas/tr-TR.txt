@@ -1854,3 +1854,58 @@
 1854|Pix kodunu kopyala
 1855|Pix kodu kopyalandı. Şimdi banka uygulamasına yapıştırman yeterli.
 1856|Burada kamera tüm ekranı kaplıyor. Taşımak için küçült.
+1857|Yayından önce her şeyi denetle
+1858|Kaliteyi kendiliğinden ayarla
+1859|Yayın sırasında internet zayıflarsa yayın kopmasın diye görüntü hafifler. İnternet düzelince kalite geri gelir. Genel bölümünde.
+1860|Mikrofon kapalıyken uyar
+1861|Yayında ya da kayıtta mikrofon kapalıyken konuşursan, oyunun üstünde bile bir uyarı çıkar. Yalnızca sen görürsün. Genel bölümünde.
+1862|Önizlemeleri bulanıklaştır
+1863|Uygulama yayında görününce içindeki önizleme bulanık olur. Her şeyi net görmek için Genel bölümünden ya da gözün yanındaki damla düğmesinden kapat.
+1864|İnternet, mikrofon, web kamerası ve anahtar hazır mı diye bakar. Denemeyi kimse görmez.
+1865|Önizlemeler yayında bulanık görünüyor.
+1866|Bulanıklık yok: önizlemeler yayında net görünüyor.
+1867|Belero Stream yayında görününce önizlemeleri bulanık olur.
+1868|İnternet zayıflarsa yayın kopmasın diye görüntü hafifler.
+1869|Yayında ya da kayıtta, o kapalıyken konuştuğunda.
+1870|düşük kalite
+1871|Önce her şeyi denetle
+1872|Önizlemelerin bulanıklığını kaldır
+1873|Mikrofonun kapalıyken konuşuyorsun.
+1874|İnternet zayıfladı. Yayın kopmasın diye kaliteyi düşürdüm.
+1875|İnternet düzeldi. Kalite normale döndü.
+1876|İnternet yetişemiyor, yayın takılabilir.
+1877|İnternet zayıf ve yayın takılıyor.
+1878|İnternet yok.
+1879|Zayıf: {} için yetmedi. Kaliteyi düşür.
+1880|{} için sınırda. Daha düşük kalite daha güvenli.
+1881|{} kaldırdı. Tüm platformlarla toplam
+1882|İyi: {} sorunsuz gönderildi.
+1883|Gönderiliyor: {}…
+1884|İyi yanıt veriyor, {} ms.
+1885|Yavaş yanıt veriyor, {} ms.
+1886|Ölçülemedi.
+1887|Ölçülüyor…
+1888|Kapalı.
+1889|Ses gelmiyor. Ses bölümünden başka birini seç.
+1890|Bir şey söyle…
+1891|Ses patlıyor. Sesini kıs.
+1892|Seni duydum.
+1893|Seni henüz duymadım. Bir şey söyle.
+1894|Bu sahnede yok.
+1895|Görüntü var.
+1896|Görüntü yok. Onu kullanan diğer programları kapat.
+1897|Açılıyor…
+1898|Yayının nereye gideceğini seç.
+1899|Twitch anahtarı reddetti.
+1900|Twitch yanıt vermedi.
+1901|Yanıt vermedi
+1902|Denetleniyor…
+1903|Girilmiş ve sunucu yanıt veriyor.
+1904|Twitch kabul etti.
+1905|Her şey denetleniyor…
+1906|Düzeltilecek bir şey kaldı
+1907|Başlayabilirsin ama buna bak
+1908|Yayın için her şey hazır
+1909|Düzeltilecek birkaç şey kaldı
+1910|Çöz
+1911|Yeniden denetle

@@ -1854,3 +1854,58 @@
 1854|Pix-code kopiëren
 1855|Pix-code gekopieerd. Plak hem nu in je bank-app.
 1856|Hier vult de webcam het hele scherm. Maak hem kleiner om hem te verplaatsen.
+1857|Alles controleren voor de stream
+1858|Kwaliteit automatisch aanpassen
+1859|Als je internet tijdens de stream zwak wordt, wordt het beeld lichter zodat de stream niet wegvalt. Wordt het beter, dan komt de kwaliteit terug. Staat in Algemeen.
+1860|Waarschuwen bij gedempte microfoon
+1861|Praat je live of tijdens een opname met gedempte microfoon, dan verschijnt een melding, zelfs over je game. Alleen jij ziet die. Staat in Algemeen.
+1862|Voorbeelden vervagen
+1863|Als de app in de stream te zien is, wordt het voorbeeld erin vervaagd. Wil je alles scherp, zet dit uit in Algemeen of met de druppelknop naast het oog.
+1864|Kijkt of internet, microfoon, webcam en sleutel klaar zijn. Niemand ziet de test.
+1865|De voorbeelden zijn vervaagd in de stream.
+1866|Geen vervaging: de voorbeelden zijn scherp in de stream.
+1867|Als Belero Stream in de stream te zien is, worden de voorbeelden vervaagd.
+1868|Als je internet zwak wordt, wordt het beeld lichter zodat de stream niet wegvalt.
+1869|Als je praat, live of tijdens een opname, terwijl hij uit staat.
+1870|lagere kwaliteit
+1871|Eerst alles controleren
+1872|Vervaging van voorbeelden weghalen
+1873|Je praat met een gedempte microfoon.
+1874|Je internet werd zwak. Ik heb de kwaliteit verlaagd zodat de stream niet wegvalt.
+1875|Je internet is beter. De kwaliteit is weer normaal.
+1876|Je internet kan het niet bijhouden, de stream kan haperen.
+1877|Je internet is zwak en de stream hapert.
+1878|Geen internet.
+1879|Zwak: {} lukte niet. Verlaag de kwaliteit.
+1880|Op de grens voor {}. Een lagere kwaliteit is veiliger.
+1881|{} lukte. Met alle platforms is het
+1882|Goed: {} verstuurd zonder fouten.
+1883|{} versturen…
+1884|Reageert goed, in {} ms.
+1885|Reageert traag, in {} ms.
+1886|Meten lukte niet.
+1887|Meten…
+1888|Staat gedempt.
+1889|Er komt geen geluid. Kies een andere bij Geluid.
+1890|Zeg iets…
+1891|Hij overstuurt. Zet hem zachter.
+1892|Ik heb je gehoord.
+1893|Ik heb je nog niet gehoord. Zeg iets.
+1894|Niet in deze scène.
+1895|Beeld is er.
+1896|Geen beeld. Sluit andere programma's die hem gebruiken.
+1897|Aanzetten…
+1898|Kies waar de stream naartoe gaat.
+1899|Twitch weigerde de sleutel.
+1900|Twitch reageerde niet.
+1901|Reageerde niet
+1902|Controleren…
+1903|Ingevuld, en de server reageert.
+1904|Twitch heeft hem geaccepteerd.
+1905|Alles controleren…
+1906|Nog één ding te regelen
+1907|Je kunt live, maar kijk hier even naar
+1908|Alles klaar voor de stream
+1909|Nog een paar dingen te regelen
+1910|Oplossen
+1911|Opnieuw controleren

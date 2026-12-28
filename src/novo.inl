@@ -1463,7 +1463,11 @@ static void NvTop(bool thin)
 static std::wstring NvState(DWORD &c)
 {
 	c = 0;
-	if (AnyLive()) { c = M().live; return Tr((liveTest ? L"Testando há " : L"Ao vivo há ") + Clock(liveSince)); }
+	if (AnyLive()) {
+		const bool low = CareQual() < 1;
+		c = low ? M().warn : M().live;
+		return Tr((liveTest ? L"Testando há " : L"Ao vivo há ") + Clock(liveSince)) + (low ? L", " + Tr(L"qualidade reduzida") : L"");
+	}
 	if (OutState(O_REC)) { c = M().live; return Tr(L"Gravando há " + Clock(recSince)); }
 	if (markSince) { c = M().live; return Tr(L"Clipando há " + Clock(markSince)); }
 	if (paused) { c = M().warn; return Tr(L"Em pausa há " + Clock(pauseSince)); }
@@ -1564,6 +1568,8 @@ static void NvRow(RectF r, bool thin = false)
 	if (left + H <= right) { // o olho: quem assiste vê a tela como a pessoa vê, com o Belero junto
 		NvRound(L"nvolho", RectF(left, ty, H, H), cfg.hideApp ? L"\uED1A" : L"\uE7B3", !cfg.hideApp, [] { HideApp(!cfg.hideApp); Redraw(); }, 17);
 		left += H + 8;
+		// Com o app aparecendo na live, a gota tira ou põe o desfoque das prévias.
+		if (!cfg.hideApp && left + H <= right) { NvRound(L"nvgota", RectF(left, ty, H, H), L"\uEB42", cfg.preSoft, SoftFlip, 17); left += H + 8; }
 	}
 	DWORD dot = 0;
 	std::wstring t = NvState(dot);
@@ -2562,7 +2568,7 @@ static void NvPopLive()
 	for (int i = 0; i < P_COUNT; i++) if (PlatSee(i)) ps.push_back(i);
 	const bool room = std::none_of(nvAt.begin(), nvAt.end(), [](const NvBlk &q) { return q.b == 2 || q.b == NB_LIVE; }); // com o título já à vista, ele não repete
 	const float w = 380, rh = 48, th = room ? max(titH, 150.f) : 0;
-	float h = 60 + th + 30 + ps.size() * rh + 44 + rh + 76;
+	float h = 60 + th + 30 + ps.size() * rh + 44 + 2 * rh + 76;
 	const RectF r = NvPopBox(w, h, CW < 600 ? 1 : 0); // ao lado da barra
 	nvPopR = r;
 	Fill(r, 24, Mix(M().panel | 0xFF000000, M().text, DarkMode() ? .05f : 0.f));
@@ -2574,7 +2580,7 @@ static void NvPopLive()
 	Txt(L"Onde vai passar", RectF(r.X + 20, y + 2, w - 40, 24), 13, SEMI, M().soft);
 	y += 28;
 	// Janela baixa ou muitas plataformas: a lista rola.
-	const float high = min(ps.size() * rh, max(rh, r.GetBottom() - 76 - rh - 44 - y));
+	const float high = min(ps.size() * rh, max(rh, r.GetBottom() - 76 - 2 * rh - 44 - y));
 	const RectF list(r.X + 6, y, w - 12, high);
 	nvLiveView = list;
 	nvLiveMax = max(0, (int)ceilf(ps.size() * rh - high));
@@ -2606,6 +2612,7 @@ static void NvPopLive()
 	y = end;
 	NvLine(L"nvpmais", RectF(r.X + 12, y, w - 24, 42), L"\uE710", L"Adicionar plataforma", L"", PlatAddMenu);
 	NvLineOn(L"nvprec", RectF(r.X + 12, r.GetBottom() - 72 - rh, w - 24, rh), L"\uE7C8", L"Gravar também no PC", cfg.recLive, [] { cfg.recLive = !cfg.recLive; SaveCfg(); Redraw(); });
+	NvLine(L"nvpconf", RectF(r.X + 12, r.GetBottom() - 72 - 2 * rh, w - 24, rh), L"\uE73E", L"Conferir tudo antes", L"", [] { nvPop = POP_NONE; CkOpen(); });
 	const RectF b(r.X + 16, r.GetBottom() - 66, w - 32, 50);
 	Shrink z(L"nvpvai", b);
 	Fill(b, 25, A().bg);
@@ -2910,7 +2917,7 @@ static void NvPaint()
 	if (thin && !up) nvRailAt = 3;
 	if (nvEdit && (page != PG_STUDIO || fxOn || nvOneTab || thin)) nvEdit = false;
 	if (nvPop == POP_LIVE && AnyLive()) nvPop = POP_NONE; // começou por um atalho
-	if (nvPop && nvPop != POP_ONE && (tour >= 0 || useOn || byeOn)) nvPop = POP_NONE;
+	if (nvPop && nvPop != POP_ONE && (tour >= 0 || useOn || byeOn || ckOn)) nvPop = POP_NONE;
 	NvTop(thin);
 	if (dashFull && page == PG_DASH && !fxOn) { DashBig(RectF(m, top, CW - 2 * m, CH - top - m)); }
 	else if (thin) NvSmall(RectF(m, top - 4, CW - 2 * m, CH - top + 4 - m));
@@ -2955,6 +2962,7 @@ static void NvPaint()
 	TourDraw();
 	UseDraw();
 	ByeDraw();
+	CkDraw();
 	if (nvFull) { nvCW = CW; nvCH = CH; }
 	Tip();
 	if (!warm) Kids();
@@ -2979,7 +2987,7 @@ static bool NvWheel(POINT q, int dir)
 }
 static bool NvKey(WPARAM w)
 {
-	if (w != VK_ESCAPE || tour >= 0 || useOn || byeOn || grabDown || framing) return false;
+	if (w != VK_ESCAPE || tour >= 0 || useOn || byeOn || ckOn || grabDown || framing) return false;
 	if (nvDrag >= 0) { dragId.clear(); NvStop(); if (GetCapture() == wnd) ReleaseCapture(); return true; } // desistiu no meio do caminho
 	if (nvPop) { NvPopEnd(); return true; }
 	if (nvEdit) { NvEdit(false); return true; }
@@ -2999,6 +3007,13 @@ static bool NvRight(PointF p, const std::wstring &id)
 		else cfg.nvSz[n == 77 ? 4 : n == 78 ? 7 : 8] = 0;
 		SaveCfg();
 		Redraw();
+		return true;
+	}
+	if (id == L"nvolho" || id == L"nvgota") {
+		MenuB b;
+		b.add(b.m, L"Esconder o Belero Stream da live", [] { HideApp(!cfg.hideApp); }, cfg.hideApp);
+		b.add(b.m, L"Desfocar as prévias", SoftFlip, cfg.preSoft, !cfg.hideApp);
+		b.show();
 		return true;
 	}
 	if (nvRailR.Contains(p) && id == L"nvum") {
@@ -3055,6 +3070,7 @@ static const wchar_t *NvTip(const std::wstring &at)
 	if (at == L"clipe" && markSince) return L"Terminar clipe";
 	if (at == L"pausa") return paused ? L"Voltei" : L"Pausar";
 	if (at == L"nvatr") return L"Atraso da live";
+	if (at == L"nvgota") return cfg.preSoft ? L"Tirar o desfoque das prévias" : L"Desfocar as prévias";
 	if (at == L"nvolho") return cfg.hideApp ? L"Mostrar o Belero Stream na live" : L"Esconder o Belero Stream da live";
 	if (at == L"nvgrade") return L"Mudar o jeito das cenas";
 	if (at == L"nvtranca") return cfg.nvLock ? L"Destrancar os painéis" : L"Trancar os painéis";

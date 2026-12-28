@@ -363,6 +363,7 @@ void LoadCfg()
 			cfg.apps.push_back(s);
 		}
 	}
+	cfg.preSoft = GI(L"previas_desfocadas", 1) != 0; cfg.care = GI(L"cuidar_da_live", 1) != 0; cfg.micTell = GI(L"avisar_mudo", 1) != 0;
 	cfg.duck = GI(L"abaixar", 0); cfg.soundUp = GI(L"som_em_pe", 1); cfg.platWide = GI(L"plataformas_largas", 1);
 	cfg.title = GS(L"app", L"titulo");
 	cfg.game = GS(L"app", L"jogo");
@@ -755,6 +756,7 @@ static void CfgWrite2()
 		}
 		PS(L"app", L"programas", v);
 	}
+	PI(L"previas_desfocadas", cfg.preSoft); PI(L"cuidar_da_live", cfg.care); PI(L"avisar_mudo", cfg.micTell);
 	PI(L"abaixar", cfg.duck); PI(L"som_em_pe", cfg.soundUp); PI(L"plataformas_largas", cfg.platWide); PS(L"app", L"titulo", cfg.title); PS(L"app", L"jogo", cfg.game);
 	for (int i = 0; i < P_COUNT; i++) { PS(L"app", (L"titulo" + std::to_wstring(i + 1)).c_str(), cfg.titleP[i]); PS(L"app", (L"jogo" + std::to_wstring(i + 1)).c_str(), cfg.gameP[i]); }
 	PI(L"qualidade", cfg.quality); PI(L"atraso", cfg.delay); PI(L"modo", cfg.mode); PI(L"tema", cfg.accent);
@@ -1124,7 +1126,37 @@ static void Box(obs_sceneitem_t *i, float x, float y, float w, float h, obs_boun
 	obs_sceneitem_set_pos(i, &p);
 }
 static float MaxDb(const float v[MAX_AUDIO_CHANNELS]) { return max(v[0], v[1]); }
-static void OnMic(void *, const float *, const float *peak, const float *) { levelMic = MaxDb(peak); }
+static std::atomic<float> micTop{-100.f};
+static std::atomic<ULONGLONG> micAt{0};
+// raw: como o som chega, sem o volume e sem o mudo. Só o tamanho dele; o som em si não é guardado.
+static void OnMic(void *, const float *, const float *peak, const float *raw)
+{
+	levelMic = MaxDb(peak);
+	const float v = MaxDb(raw);
+	if (v > micTop) micTop = v;
+	micAt = GetTickCount64();
+}
+#ifdef FYW_MEDIR
+static int FakeVoice() { static const int k = _wgetenv(L"FYW_FALA") ? _wtoi(_wgetenv(L"FYW_FALA")) : 0; return k; } // 1: alguém falando; 2: teclado; 3: silêncio
+#endif
+float MicPeak()
+{
+#ifdef FYW_MEDIR
+	if (const int k = FakeVoice()) {
+		static int n;
+		n++;
+		return k == 1 ? (n % 9 < 7 ? -18.f - n % 5 : -55.f) : k == 2 ? (n % 5 < 2 ? -30.f : -58.f) : -62.f;
+	}
+#endif
+	return micTop.exchange(-100.f);
+}
+bool MicFlows()
+{
+#ifdef FYW_MEDIR
+	if (FakeVoice()) return true;
+#endif
+	return GetTickCount64() - micAt < 1500;
+}
 static void OnDesk(void *, const float *, const float *peak, const float *) { levelDesk = MaxDb(peak); }
 
 static const char *PropOf(int what)
@@ -4150,7 +4182,7 @@ void CoverSet(const std::vector<RECT> &r, const RECT &mon)
 	coverR = r;
 	coverMon = mon;
 #ifdef FYW_MEDIR
-	if (GI(L"tampa", 0)) { coverMon = {0, 0, 1920, 1080}; coverR = {{900, 120, 1800, 620}, {1200, 700, 1500, 1000}}; } // teste: finge que as prévias estão aqui
+	if (GI(L"tampa", 0) && cfg.preSoft) { coverMon = {0, 0, 1920, 1080}; coverR = {{900, 120, 1800, 620}, {1200, 700, 1500, 1000}}; } // teste: finge que as prévias estão aqui
 #endif
 }
 // Um pedaço da fonte, bem desfocado: encolhe pela metade várias vezes e volta crescendo, que é leve e sai liso.
@@ -4656,6 +4688,7 @@ static obs_encoder_t *MakeVideo(const char *name, video_t *video, bool up, Qual 
 	if (q.fps == 30 && ovi.fps_num > 30) obs_encoder_set_frame_rate_divisor(e, 2);
 	return e;
 }
+static int careFull[2], careNow[2]; // a taxa escolhida e a de agora, em kbps: deitado e em pé
 static bool Encoders()
 {
 	if (!venc) {
@@ -4663,6 +4696,7 @@ static bool Encoders()
 		video_t *v = q.h > BH ? BigVideo(q.h, 1) : nullptr;
 		if (q.h > BH && !v) q.h = BH;
 		venc = MakeVideo("Vídeo", v ? v : obs_get_video(), false, q, false);
+		careFull[0] = careNow[0] = q.kbps;
 	}
 	// Gravação e clipes têm qualidade própria, bem acima da live.
 	if (!vencR && RecQ()) {
@@ -4712,7 +4746,7 @@ static bool VertView()
 }
 static bool Vertical()
 {
-	if (!vencV && VertView()) vencV = MakeVideo("Vídeo em pé", vidV, true, LiveQual(), false);
+	if (!vencV && VertView()) { vencV = MakeVideo("Vídeo em pé", vidV, true, LiveQual(), false); careFull[1] = careNow[1] = LiveQual().kbps; }
 	return vencV != nullptr;
 }
 static bool VerticalFile()
@@ -4721,8 +4755,11 @@ static bool VerticalFile()
 	if (!vencRV && VertView()) vencRV = MakeVideo("Vídeo em pé do arquivo", vidV, true, {BH, cfg.rFps ? 60 : 30, min(RecQual().kbps, 40000)}, true);
 	return vencRV != nullptr;
 }
+static obs_output_t *chkO; // o teste antes de entrar
+static obs_service_t *chkS;
 bool EncoderBusy()
 {
+	if (chkO) return true;
 	for (auto &o : outs)
 		if (o.out) return true;
 	return false;
@@ -4793,6 +4830,100 @@ float LostNow()
 	if (t > t0) w = max(w, 100.f * (s - s0) / (t - t0));
 	return w;
 }
+static const int DELAY_S[] = {0, 10, 30, 60, 120};
+// Baixar a taxa é o que mantém a live no ar: sem isso, a fila de envio enche, a imagem trava e a conexão acaba caindo.
+// Desce rápido, para caber no que a internet está levando de verdade. Sobe devagar, e cada vez mais devagar se não deu certo.
+static bool CareSet(int g, int kbps)
+{
+	obs_encoder_t *e = g ? vencV : venc;
+	if (!e || kbps == careNow[g]) return false;
+	obs_data_t *d = obs_data_create();
+	obs_data_set_int(d, "bitrate", kbps);
+	obs_data_set_int(d, "max_bitrate", kbps * 3 / 2);
+	obs_encoder_update(e, d);
+	obs_data_release(d);
+	blog(LOG_INFO, "Belero: internet, taxa %s de %d para %d kbps", g ? "em pe" : "deitada", careNow[g], kbps);
+	careNow[g] = kbps;
+	return true;
+}
+float CareQual()
+{
+	float k = 1;
+	for (int g = 0; g < 2; g++) if (AnyLive() && careFull[g]) k = min(k, careNow[g] / (float)careFull[g]);
+	return k;
+}
+int CareTick()
+{
+	struct Flow { ULONGLONG on = 0; int drop = 0; std::vector<std::pair<ULONGLONG, uint64_t>> by; };
+	struct Side { ULONGLONG calm = 0, next = 0, rose = 0, weak = 0, told = 0; int bad = 0; ULONGLONG wait = 20000; };
+	static Flow flow[P_COUNT];
+	static Side side[2];
+	const ULONGLONG now = GetTickCount64();
+	int what = CARE_NONE;
+	for (int g = 0; g < 2; g++) {
+		Side &s = side[g];
+		bool any = false;
+		float jam = 0, rate = 1e9f;
+		int lost = 0;
+		for (int i = 0; i < P_COUNT; i++) {
+			if ((int)cfg.up[i] != g) continue;
+			Flow &f = flow[i];
+			obs_output_t *o = outs[i].out;
+			if (!o || outs[i].state != ST_ON || outs[i].cut) { f = {}; continue; }
+			any = true;
+			const uint64_t by = obs_output_get_total_bytes(o);
+			const int drop = obs_output_get_frames_dropped(o);
+			if (!f.on || by < f.by.back().second || drop < f.drop) { f = {}; f.on = now; f.drop = drop; }
+			f.by.push_back({now, by});
+			while (f.by.size() > 2 && now - f.by.front().first > 2600) f.by.erase(f.by.begin());
+			if (now - f.on < 4000) { f.drop = drop; continue; } // o começo sempre sai aos trancos
+			const float c = obs_output_get_congestion(o);
+			const ULONGLONG t = f.by.back().first - f.by.front().first;
+			if ((c > .35f || drop > f.drop) && t > 900) rate = min(rate, (f.by.back().second - f.by.front().second) * 8.f / t);
+			jam = max(jam, c);
+			lost += drop - f.drop;
+			f.drop = drop;
+		}
+		obs_encoder_t *e = g ? vencV : venc;
+		if (!any) { // a live acabou: quem ainda usa este vídeo, como os clipes, volta à qualidade inteira
+			if (e && careFull[g] && careNow[g] < careFull[g]) CareSet(g, careFull[g]);
+			s = {};
+			continue;
+		}
+		const bool bad = lost > 0 || jam > .35f;
+		s.bad = bad ? s.bad + 1 : 0;
+		if (bad || jam > .15f) s.calm = now;
+		if (!s.calm) s.calm = now;
+		const bool can = cfg.care && e && obs_encoder_get_caps(e) & OBS_ENCODER_CAP_DYN_BITRATE;
+		const int full = careFull[g], low = min(full, max(400, full / 5));
+		if (!can && e && careNow[g] < full) { CareSet(g, full); what = CARE_BACK; } // desligaram o ajuste no meio
+		// O que já está na fila do atraso saiu com a taxa antiga: espera ele passar para julgar de novo.
+		const ULONGLONG late = 1000ULL * DELAY_S[cfg.delay];
+		if (can && now >= s.next && (s.bad >= 2 || lost > 0 || jam > .6f) && careNow[g] > low) {
+			int to = (int)(careNow[g] * .75f);
+			if (rate < 1e8f) to = min(to, (int)(rate * .85f) - cfg.aAudio);
+			to = max(low, max((int)(careNow[g] * .45f), to)) / 50 * 50;
+			if (s.rose && now - s.rose < 20000 + late) s.wait = min<ULONGLONG>(s.wait * 2, 240000); // a última subida não coube
+			if (careNow[g] == full) what = CARE_DOWN;
+			CareSet(g, to);
+			s.next = now + 4000 + late;
+			s.rose = 0;
+			s.weak = 0;
+		} else if (can && careNow[g] < full && now - s.calm > s.wait && now >= s.next) {
+			const int to = min(full, careNow[g] + max(150, full / 8));
+			CareSet(g, to);
+			s.rose = now;
+			s.next = now + 8000 + late;
+			if (to == full && what == CARE_NONE) what = CARE_BACK;
+		} else if (careNow[g] == full && s.rose && now - s.rose > 120000) { s.wait = 20000; s.rose = 0; }
+		// Não dá para baixar mais, ou o ajuste está desligado, e ainda está perdendo imagem.
+		if (lost > 0 && (!can || careNow[g] <= low)) {
+			if (!s.weak) s.weak = now;
+			if (now - s.weak > 3000 && (!s.told || now - s.told > 120000)) { s.told = now; what = CARE_WEAK; }
+		} else if (s.weak && !bad && now - s.calm > 10000) s.weak = 0;
+	}
+	return what;
+}
 void SetOutState(int i, int s)
 {
 	if (outs[i].out) outs[i].state = s;
@@ -4804,7 +4935,6 @@ bool AnyLive()
 	return false;
 }
 
-static const int DELAY_S[] = {0, 10, 30, 60, 120};
 bool DelayCan() { for (int i = 0; i < P_COUNT; i++) if (outs[i].out && !DelayHas(outs[i].out)) return false; return true; }
 void DelayNow() { DelayTo(DELAY_S[cfg.delay]); }
 int DelayWait() { return DelayLeft(); }
@@ -4861,11 +4991,82 @@ static std::wstring Trim(std::wstring s)
 	return s;
 }
 bool liveTest;
+static const char *const SRV[] = {"rtmps://live.twitch.tv:443/app", "rtmps://a.rtmps.youtube.com:443/live2"}; // cifrado; as outras dão o endereço junto com a chave
+static std::string LiveUrl(int i)
+{
+#ifdef FYW_MEDIR
+	if (const wchar_t *q = _wgetenv(L"FYW_RTMP")) return "rtmp://127.0.0.1:" + std::to_string(_wtoi(q) + i) + "/app";
+#endif
+	return i < P_KICK ? SRV[i] : U8(Trim(cfg.server[i]));
+}
+void LiveHost(int i, std::string &host, std::string &port)
+{
+	const std::string u = LiveUrl(i);
+	const size_t a = u.find("://"), b = a == u.npos ? 0 : a + 3, c = u.find('/', b);
+	host = u.substr(b, c == u.npos ? c : c - b);
+	port = !u.compare(0, 6, "rtmps:") ? "443" : "1935";
+	if (const size_t p = host.rfind(':'); p != host.npos) { port = host.substr(p + 1); host.resize(p); }
+}
+static std::atomic<int> chkAt{CHK_NONE}, chkWhy{0};
+static ULONGLONG chkT;
+static uint64_t chkBy;
+static float chkLate;
+bool CheckStart()
+{
+	if (chkO || AnyLive() || Trim(cfg.key[P_TWITCH]).empty() || !Encoders()) { if (!EncoderBusy()) FreeEncoders(); return false; }
+	obs_data_t *d = obs_data_create();
+	obs_data_set_string(d, "server", LiveUrl(P_TWITCH).c_str());
+	obs_data_set_string(d, "key", (U8(Trim(cfg.key[P_TWITCH])) + "?bandwidthtest=true").c_str());
+	chkS = obs_service_create_private("rtmp_custom", "servico do teste", d);
+	obs_data_release(d);
+	chkO = chkS ? obs_output_create("rtmp_output", "teste", nullptr, nullptr) : nullptr;
+	if (!chkO) { if (chkS) obs_service_release(chkS); chkS = nullptr; FreeEncoders(); return false; }
+	chkT = 0; chkBy = 0; chkLate = 0; chkWhy = 0;
+	chkAt = CHK_OPEN;
+	obs_output_set_video_encoder(chkO, venc);
+	obs_output_set_audio_encoder(chkO, aenc, 0);
+	obs_output_set_service(chkO, chkS);
+	obs_output_set_reconnect_settings(chkO, 0, 1);
+	signal_handler_t *sh = obs_output_get_signal_handler(chkO);
+	signal_handler_connect(sh, "start", [](void *, calldata_t *) { int was = CHK_OPEN; chkAt.compare_exchange_strong(was, CHK_SEND); }, nullptr);
+	signal_handler_connect(sh, "stop", [](void *, calldata_t *c) { chkWhy = (int)calldata_int(c, "code"); chkAt = CHK_END; }, nullptr);
+	if (!obs_output_start(chkO)) { if (!chkWhy) chkWhy = -1; chkAt = CHK_END; }
+	return true;
+}
+int CheckState()
+{
+	if (chkO && chkAt == CHK_END) {
+		obs_output_release(chkO);
+		obs_service_release(chkS);
+		chkO = nullptr;
+		chkS = nullptr;
+		FreeEncoders();
+	}
+	return chkAt;
+}
+int CheckCode() { return chkWhy; }
+void CheckMeter(float &mbps, float &want, float &late, int &lost)
+{
+	want = (LiveQual().kbps + cfg.aAudio) / 1000.f;
+	mbps = 0; late = chkLate; lost = 0;
+	if (!chkO || chkAt != CHK_SEND) return;
+	const ULONGLONG now = GetTickCount64();
+	const uint64_t by = obs_output_get_total_bytes(chkO);
+	if (!chkT) { chkT = now; chkBy = by; }
+	if (now > chkT + 500) mbps = (by - chkBy) * 8.f / (now - chkT) / 1000;
+	if (now > chkT + 1500) late = chkLate = max(chkLate, obs_output_get_congestion(chkO));
+	lost = obs_output_get_frames_dropped(chkO);
+}
+void CheckStop()
+{
+	if (!chkO || chkAt == CHK_END) return;
+	// Cortar pode esperar a rede responder: fora da linha da janela, o app não congela.
+	if (obs_output_t *o = obs_output_get_ref(chkO)) std::thread([o] { obs_output_force_stop(o); obs_output_release(o); }).detach();
+}
 std::wstring GoLive()
 {
 	auto use = [](int i) { return liveTest ? i == P_TWITCH : cfg.plat[i]; };
 	static const wchar_t *NAME[] = {L"Twitch", L"YouTube", L"Kick", L"TikTok", L"Instagram", L"Facebook", L"Kwai", L"X", L"LinkedIn", L"Outra"};
-	static const char *SRV[] = {"rtmps://live.twitch.tv:443/app", "rtmps://a.rtmps.youtube.com:443/live2"}; // cifrado; as outras dão o endereço junto com a chave
 	bool any = false;
 	for (int i = 0; i < P_COUNT; i++) {
 		if (!use(i)) continue;
@@ -4879,10 +5080,7 @@ std::wstring GoLive()
 	for (int i = 0; i < P_COUNT; i++) {
 		if (!use(i) || outs[i].out) continue;
 		obs_data_t *d = obs_data_create();
-		obs_data_set_string(d, "server", i < P_KICK ? SRV[i] : U8(Trim(cfg.server[i])).c_str());
-#ifdef FYW_MEDIR
-		if (const wchar_t *q = _wgetenv(L"FYW_RTMP")) obs_data_set_string(d, "server", ("rtmp://127.0.0.1:" + std::to_string(_wtoi(q) + i) + "/app").c_str());
-#endif
+		obs_data_set_string(d, "server", LiveUrl(i).c_str());
 		obs_data_set_string(d, "key", (U8(Trim(cfg.key[i])) + (liveTest ? "?bandwidthtest=true" : "")).c_str());
 		obs_service_t *s = obs_service_create_private("rtmp_custom", "servico", d);
 		obs_data_release(d);
@@ -5041,6 +5239,8 @@ void EngineStop()
 		OutputEnded(i);
 	}
 	while (cutting) Sleep(20); // ainda conectava quando mandaram encerrar
+	CheckStop();
+	while (chkO && CheckState() != CHK_END) Sleep(20);
 	// O motor desenha em outra linha de execução: para de desenhar antes de soltar a webcam.
 	BallSet(false, 0, 0);
 	obs_remove_tick_callback(DisplayPace, nullptr);

@@ -442,6 +442,17 @@ static int NetTry(const wchar_t *host, const wchar_t *port)
 	FreeAddrInfoW(r);
 	return ms;
 }
+// Uma tentativa só, para saber se o servidor da live responde.
+void NetProbe(const std::string &host, const std::string &port, std::shared_ptr<std::atomic<int>> to)
+{
+	std::thread([to, h = std::wstring(host.begin(), host.end()), p = std::wstring(port.begin(), port.end())] {
+		WSADATA d;
+		WSAStartup(MAKEWORD(2, 2), &d);
+		int ms = NetTry(h.c_str(), p.c_str());
+		if (ms < 0) ms = NetTry(h.c_str(), p.c_str());
+		*to = ms < 0 ? -2 : ms;
+	}).detach();
+}
 static std::atomic<float> netUp{0}, netDown{0};
 // Soma o que passou pelas placas de rede de verdade desde a última vez.
 static void NetCount()

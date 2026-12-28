@@ -1854,3 +1854,58 @@
 1854|Copy Pix code
 1855|Pix code copied. Now just paste it into your bank app.
 1856|The webcam fills the whole screen here. Make it smaller to move it.
+1857|Check everything before going live
+1858|Adjust quality automatically
+1859|If your internet gets weak mid-stream, the picture gets lighter so the stream doesn't drop. When it improves, the quality comes back. It's in General.
+1860|Warn me when my mic is muted
+1861|If you talk while live or recording with the mic muted, a warning shows up, even on top of your game. Only you see it. It's in General.
+1862|Blur the previews
+1863|When the app shows on stream, the preview inside it is blurred. To keep everything sharp, turn this off in General or with the drop button next to the eye.
+1864|Checks that your internet, mic, webcam and key are ready. Nobody sees the test.
+1865|Previews are now blurred on stream.
+1866|No blur: previews look sharp on stream.
+1867|When Belero Stream shows on stream, its previews are blurred.
+1868|If your internet gets weak, the picture gets lighter so the stream doesn't drop.
+1869|When you talk, live or recording, while it's off.
+1870|reduced quality
+1871|Check everything first
+1872|Remove the blur from previews
+1873|You're talking with your mic muted.
+1874|Your internet got weak. I lowered the quality so the stream doesn't drop.
+1875|Your internet improved. Quality is back to normal.
+1876|Your internet can't keep up, and the stream may stutter.
+1877|Your internet is weak and the stream is stuttering.
+1878|No internet.
+1879|Weak: it couldn't handle {}. Lower the quality.
+1880|At the limit for {}. A lower quality is safer.
+1881|It handled {}. With all platforms, that's
+1882|Good: it sent {} without failing.
+1883|Sending {}…
+1884|Responds well, in {} ms.
+1885|Responds slowly, in {} ms.
+1886|Couldn't measure it.
+1887|Measuring…
+1888|It's muted.
+1889|No sound coming in. Pick another one in Audio.
+1890|Say something…
+1891|It's clipping. Turn its volume down.
+1892|I heard you.
+1893|I haven't heard you yet. Say something.
+1894|Not in this scene.
+1895|Picture is on.
+1896|No picture. Close other programs that use it.
+1897|Turning on…
+1898|Choose where the stream will go.
+1899|Twitch rejected the key.
+1900|Twitch didn't respond.
+1901|Didn't respond
+1902|Checking…
+1903|Filled in, and the server responds.
+1904|Twitch accepted it.
+1905|Checking everything…
+1906|One thing left to fix
+1907|You can go live, but look at this
+1908|All set for your stream
+1909|A few things left to fix
+1910|Fix
+1911|Check again

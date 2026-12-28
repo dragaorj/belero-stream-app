@@ -1854,3 +1854,58 @@
 1854|Copiar código Pix
 1855|Código Pix copiado. Ahora solo pégalo en la app del banco.
 1856|Aquí la webcam ocupa toda la pantalla. Reduce el tamaño para moverla.
+1857|Comprobar todo antes del directo
+1858|Ajustar la calidad automáticamente
+1859|Si internet va flojo en mitad del directo, la imagen se aligera para que el directo no se caiga. Cuando mejora, la calidad vuelve. Está en General.
+1860|Avisar del micrófono silenciado
+1861|Si hablas en directo o grabando con el micrófono silenciado, aparece un aviso, incluso encima del juego. Solo lo ves tú. Está en General.
+1862|Desenfocar las previas
+1863|Cuando la app aparece en el directo, la previa que lleva dentro sale desenfocada. Para verlo todo nítido, desactívalo en General o en el botón de la gota, junto al ojo.
+1864|Mira si internet, el micrófono, la webcam y la clave están listos. Nadie ve la prueba.
+1865|Las previas salen desenfocadas en el directo.
+1866|Sin desenfoque: las previas se ven nítidas en el directo.
+1867|Cuando Belero Stream aparece en el directo, sus previas salen desenfocadas.
+1868|Si internet va flojo, la imagen se aligera para que el directo no se caiga.
+1869|Cuando hablas, en directo o grabando, con él apagado.
+1870|calidad reducida
+1871|Comprobar todo antes
+1872|Quitar el desenfoque de las previas
+1873|Estás hablando con el micrófono silenciado.
+1874|Internet va flojo. He bajado la calidad para que el directo no se caiga.
+1875|Internet ha mejorado. La calidad ha vuelto a la normalidad.
+1876|Internet no da abasto y el directo puede entrecortarse.
+1877|Internet va flojo y el directo se está entrecortando.
+1878|Sin internet.
+1879|Flojo: no aguantó {}. Baja la calidad.
+1880|Al límite para {}. Una calidad menor es más segura.
+1881|Aguantó {}. Con todas las plataformas, son
+1882|Bien: envió {} sin fallar.
+1883|Enviando {}…
+1884|Responde bien, en {} ms.
+1885|Responde despacio, en {} ms.
+1886|No se pudo medir.
+1887|Midiendo…
+1888|Está silenciado.
+1889|No llega sonido. Elige otro en Audio.
+1890|Di algo…
+1891|Está saturando. Baja su volumen.
+1892|Te he oído.
+1893|Aún no te he oído. Di algo.
+1894|No aparece en esta escena.
+1895|Con imagen.
+1896|Sin imagen. Cierra otros programas que la usen.
+1897|Encendiendo…
+1898|Elige dónde se verá el directo.
+1899|Twitch rechazó la clave.
+1900|Twitch no respondió.
+1901|No respondió
+1902|Comprobando…
+1903|Rellenada, y el servidor responde.
+1904|Twitch la aceptó.
+1905|Comprobando todo…
+1906|Falta arreglar una cosa
+1907|Puedes empezar, pero mira esto
+1908|Todo listo para el directo
+1909|Falta arreglar algunas cosas
+1910|Resolver
+1911|Comprobar de nuevo

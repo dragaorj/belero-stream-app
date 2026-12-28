@@ -1854,3 +1854,58 @@
 1854|Pix-kód másolása
 1855|Pix-kód másolva. Most már csak illeszd be a banki appba.
 1856|Itt a webkamera kitölti az egész képernyőt. Kicsinyítsd le az áthelyezéshez.
+1857|Minden ellenőrzése élő előtt
+1858|Minőség automatikus igazítása
+1859|Ha az internet gyenge lesz adás közben, a kép könnyebb lesz, hogy az adás ne szakadjon meg. Ha javul, a minőség visszatér. Az Általános részben van.
+1860|Szóljon, ha a mikrofon némítva van
+1861|Ha élőben vagy felvétel közben némított mikrofonnal beszélsz, figyelmeztetés jelenik meg, akár a játék fölött is. Csak te látod. Az Általános részben van.
+1862|Előnézetek elmosása
+1863|Ha az app látszik az adásban, a benne lévő előnézet elmosódik. Ha mindent élesen akarsz, kapcsold ki az Általános részben vagy a szem melletti csepp gombbal.
+1864|Megnézi, hogy az internet, a mikrofon, a webkamera és a kulcs kész-e. A tesztet senki sem látja.
+1865|Az előnézetek elmosva látszanak az adásban.
+1866|Nincs elmosás: az előnézetek élesek az adásban.
+1867|Ha a Belero Stream látszik az adásban, az előnézetei elmosódnak.
+1868|Ha az internet gyenge lesz, a kép könnyebb lesz, hogy az adás ne szakadjon meg.
+1869|Ha élőben vagy felvétel közben beszélsz, miközben ki van kapcsolva.
+1870|csökkentett minőség
+1871|Előbb minden ellenőrzése
+1872|Előnézetek elmosásának kikapcsolása
+1873|Némított mikrofonnal beszélsz.
+1874|Gyenge lett az internet. Csökkentettem a minőséget, hogy az adás ne szakadjon meg.
+1875|Javult az internet. A minőség újra a régi.
+1876|Az internet nem bírja, az adás akadozhat.
+1877|Gyenge az internet, és akadozik az adás.
+1878|Nincs internet.
+1879|Gyenge: nem bírta: {}. Csökkentsd a minőséget.
+1880|Épp a határon: {}. Kisebb minőség biztonságosabb.
+1881|Bírta: {}. Az összes platformmal ez
+1882|Jó: hiba nélkül elküldve: {}.
+1883|Küldés: {}…
+1884|Jól válaszol, {} ms alatt.
+1885|Lassan válaszol, {} ms alatt.
+1886|Nem sikerült megmérni.
+1887|Mérés…
+1888|Némítva van.
+1889|Nem jön hang. Válassz másikat a Hang részben.
+1890|Mondj valamit…
+1891|Túl hangos, torzít. Vedd lejjebb.
+1892|Hallottalak.
+1893|Még nem hallottalak. Mondj valamit.
+1894|Nem szerepel ebben a jelenetben.
+1895|Van kép.
+1896|Nincs kép. Zárd be a többi programot, ami használja.
+1897|Bekapcsolás…
+1898|Válaszd ki, hová menjen az adás.
+1899|A Twitch elutasította a kulcsot.
+1900|A Twitch nem válaszolt.
+1901|Nem válaszolt
+1902|Ellenőrzés…
+1903|Kitöltve, és a szerver válaszol.
+1904|A Twitch elfogadta.
+1905|Minden ellenőrzése…
+1906|Egy dolgot még rendbe kell tenni
+1907|Indulhatsz, de ezt nézd meg
+1908|Minden kész az adáshoz
+1909|Pár dolgot még rendbe kell tenni
+1910|Megoldás
+1911|Újraellenőrzés

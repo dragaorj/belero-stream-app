@@ -1854,3 +1854,58 @@
 1854|Copiază codul Pix
 1855|Codul Pix a fost copiat. Acum lipește-l în aplicația băncii.
 1856|Aici camera ocupă tot ecranul. Micșoreaz-o ca să o muți.
+1857|Verifică tot înainte de live
+1858|Ajustează calitatea automat
+1859|Dacă internetul slăbește în timpul live-ului, imaginea devine mai ușoară ca să nu pice. Când își revine, revine și calitatea. E în General.
+1860|Avertizează când microfonul e oprit
+1861|Dacă vorbești live sau la înregistrare cu microfonul oprit, apare un avertisment, chiar și peste joc. Doar tu îl vezi. E în General.
+1862|Estompează previzualizările
+1863|Când aplicația apare în live, previzualizarea din ea este estompată. Ca să vezi totul clar, oprește în General sau din butonul cu picătură, lângă ochi.
+1864|Verifică dacă internetul, microfonul, camera și cheia sunt gata. Nimeni nu vede testul.
+1865|Previzualizările apar estompate în live.
+1866|Fără estompare: previzualizările apar clar în live.
+1867|Când Belero Stream apare în live, previzualizările lui sunt estompate.
+1868|Dacă internetul slăbește, imaginea devine mai ușoară ca live-ul să nu pice.
+1869|Când vorbești, live sau la înregistrare, cu el oprit.
+1870|calitate redusă
+1871|Verifică tot înainte
+1872|Scoate estomparea previzualizărilor
+1873|Vorbești cu microfonul oprit.
+1874|Internetul a slăbit. Am redus calitatea ca live-ul să nu pice.
+1875|Internetul și-a revenit. Calitatea e din nou normală.
+1876|Internetul nu face față și live-ul se poate bloca.
+1877|Internetul e slab și live-ul se blochează.
+1878|Fără internet.
+1879|Slab: nu a rezistat la {}. Redu calitatea.
+1880|La limită pentru {}. O calitate mai mică e mai sigură.
+1881|A rezistat la {}. Cu toate platformele, sunt
+1882|Bun: a trimis {} fără erori.
+1883|Se trimit {}…
+1884|Răspunde bine, în {} ms.
+1885|Răspunde încet, în {} ms.
+1886|Nu s-a putut măsura.
+1887|Se măsoară…
+1888|E oprit.
+1889|Nu vine sunet. Alege altul în Sunet.
+1890|Spune ceva…
+1891|E distorsionat. Dă-i volumul mai încet.
+1892|Te-am auzit.
+1893|Încă nu te-am auzit. Spune ceva.
+1894|Nu apare în această scenă.
+1895|Are imagine.
+1896|Fără imagine. Închide alte programe care o folosesc.
+1897|Pornește…
+1898|Alege unde va merge live-ul.
+1899|Twitch a refuzat cheia.
+1900|Twitch nu a răspuns.
+1901|Nu a răspuns
+1902|Se verifică…
+1903|Completată, iar serverul răspunde.
+1904|Twitch a acceptat-o.
+1905|Se verifică totul…
+1906|Mai e un lucru de rezolvat
+1907|Poți intra, dar uită-te la asta
+1908|Totul e gata pentru live
+1909|Mai sunt câteva lucruri de rezolvat
+1910|Rezolvă
+1911|Verifică din nou

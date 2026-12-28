@@ -1854,3 +1854,58 @@
 1854|Copiar código Pix
 1855|Código Pix copiado. Agora é só colar na app do banco.
 1856|Aqui a webcam ocupa o ecrã todo. Diminui o tamanho para mudar o lugar.
+1857|Verificar tudo antes do direto
+1858|Ajustar a qualidade sozinho
+1859|Se a internet ficar fraca a meio do direto, a imagem fica mais leve para o direto não cair. Quando a internet melhora, a qualidade volta. Fica em Geral.
+1860|Avisar do microfone sem som
+1861|Se falares em direto ou a gravar com o microfone sem som, aparece um aviso, até por cima do jogo. Só tu o vês. Fica em Geral.
+1862|Desfocar as prévias
+1863|Quando a app aparece no direto, a prévia dentro dela sai desfocada. Para ver tudo nítido, desliga em Geral ou no botão da gota, ao lado do olho.
+1864|Vê se a internet, o microfone, a webcam e a chave estão prontos. Ninguém vê o teste.
+1865|As prévias saem desfocadas no direto.
+1866|Sem desfoque: as prévias aparecem nítidas no direto.
+1867|Quando o Belero Stream aparece no direto, as prévias dele saem desfocadas.
+1868|Se a internet ficar fraca, a imagem fica mais leve para o direto não cair.
+1869|Quando falas, em direto ou a gravar, com ele desligado.
+1870|qualidade reduzida
+1871|Verificar tudo antes
+1872|Tirar o desfoque das prévias
+1873|Estás a falar com o microfone sem som.
+1874|A internet ficou fraca. Baixei a qualidade para o direto não cair.
+1875|A internet melhorou. A qualidade voltou ao normal.
+1876|A internet não está a dar conta, e o direto pode bloquear.
+1877|A internet está fraca e o direto está a bloquear.
+1878|Sem internet.
+1879|Fraca: não aguentou {}. Baixa a qualidade.
+1880|No limite para {}. Uma qualidade menor é mais segura.
+1881|Aguentou {}. Com todas as plataformas, são
+1882|Boa: enviou {} sem falhar.
+1883|A enviar {}…
+1884|Responde bem, em {} ms.
+1885|Responde devagar, em {} ms.
+1886|Não deu para medir.
+1887|A medir…
+1888|Está sem som.
+1889|Não chega som. Escolhe outro em Som.
+1890|Diz alguma coisa…
+1891|Está a saturar. Baixa o volume dele.
+1892|Ouvi-te.
+1893|Ainda não te ouvi. Diz alguma coisa.
+1894|Não aparece nesta cena.
+1895|Com imagem.
+1896|Sem imagem. Fecha outros programas que a usem.
+1897|A ligar…
+1898|Escolhe onde o direto vai passar.
+1899|A Twitch recusou a chave.
+1900|A Twitch não respondeu.
+1901|Não respondeu
+1902|A verificar…
+1903|Preenchida, e o servidor responde.
+1904|A Twitch aceitou.
+1905|A verificar tudo…
+1906|Falta acertar uma coisa
+1907|Dá para entrar, mas vê isto
+1908|Tudo pronto para o direto
+1909|Falta acertar algumas coisas
+1910|Resolver
+1911|Verificar de novo

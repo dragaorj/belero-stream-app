@@ -1854,3 +1854,58 @@
 1854|Copia codice Pix
 1855|Codice Pix copiato. Ora basta incollarlo nell'app della banca.
 1856|Qui la webcam occupa tutto lo schermo. Riducila per spostarla.
+1857|Controlla tutto prima della diretta
+1858|Regola la qualità da sola
+1859|Se internet si indebolisce durante la diretta, l'immagine si alleggerisce per non farla cadere. Quando migliora, la qualità torna. Si trova in Generali.
+1860|Avvisa se il microfono è muto
+1861|Se parli in diretta o registrando con il microfono muto, appare un avviso, anche sopra il gioco. Lo vedi solo tu. Si trova in Generali.
+1862|Sfoca le anteprime
+1863|Quando l'app appare nella diretta, la sua anteprima è sfocata. Per vedere tutto nitido, disattivalo in Generali o con il pulsante a goccia, accanto all'occhio.
+1864|Controlla se internet, microfono, webcam e chiave sono pronti. Nessuno vede la prova.
+1865|Le anteprime sono sfocate nella diretta.
+1866|Senza sfocatura: le anteprime sono nitide nella diretta.
+1867|Quando Belero Stream appare nella diretta, le sue anteprime sono sfocate.
+1868|Se internet si indebolisce, l'immagine si alleggerisce per non far cadere la diretta.
+1869|Quando parli, in diretta o registrando, mentre è spento.
+1870|qualità ridotta
+1871|Controlla tutto prima
+1872|Togli la sfocatura dalle anteprime
+1873|Stai parlando con il microfono muto.
+1874|Internet si è indebolito. Ho abbassato la qualità per non far cadere la diretta.
+1875|Internet è migliorato. La qualità è tornata normale.
+1876|Internet non ce la fa e la diretta può andare a scatti.
+1877|Internet è debole e la diretta va a scatti.
+1878|Niente internet.
+1879|Debole: non ha retto {}. Abbassa la qualità.
+1880|Al limite per {}. Una qualità più bassa è più sicura.
+1881|Ha retto {}. Con tutte le piattaforme sono
+1882|Buona: ha inviato {} senza errori.
+1883|Invio {}…
+1884|Risponde bene, in {} ms.
+1885|Risponde lentamente, in {} ms.
+1886|Impossibile misurare.
+1887|Misurazione…
+1888|È muto.
+1889|Non arriva audio. Scegline un altro in Audio.
+1890|Di' qualcosa…
+1891|È distorto. Abbassa il suo volume.
+1892|Ti ho sentito.
+1893|Non ti ho ancora sentito. Di' qualcosa.
+1894|Non appare in questa scena.
+1895|Immagine presente.
+1896|Nessuna immagine. Chiudi gli altri programmi che la usano.
+1897|Accensione…
+1898|Scegli dove andrà la diretta.
+1899|Twitch ha rifiutato la chiave.
+1900|Twitch non ha risposto.
+1901|Non ha risposto
+1902|Controllo…
+1903|Inserita, e il server risponde.
+1904|Twitch l'ha accettata.
+1905|Controllo tutto…
+1906|Manca una cosa da sistemare
+1907|Puoi iniziare, ma guarda qui
+1908|Tutto pronto per la diretta
+1909|Mancano alcune cose da sistemare
+1910|Risolvi
+1911|Controlla di nuovo

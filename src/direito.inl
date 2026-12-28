@@ -5,6 +5,7 @@ static void PlatItems(MenuB &b)
 	int p = b.sub(L"Mandar a live para cá");
 	for (int i = 0; i < P_COUNT; i++) if (PlatSee(i)) b.add(p, PLAT[i], [i] { PlatToggle(i); }, cfg.plat[i]);
 	b.add(b.m, L"Testar sem aparecer", [] { liveTest = !liveTest; Say(liveTest ? L"Teste ligado: só a Twitch recebe, e ninguém vê." : L"Teste desligado: a próxima live é de verdade."); }, liveTest, !AnyLive());
+	b.add(b.m, L"Conferir tudo antes da live", CkOpen, false, !AnyLive());
 	b.add(b.m, L"Esconder o Belero Stream da live", [] { HideApp(!cfg.hideApp); }, cfg.hideApp);
 	b.line();
 	b.add(b.m, L"Qualidade e atraso", [] { Go(PG_LIVE); });

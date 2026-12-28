@@ -1854,3 +1854,58 @@
 1854|Kopiera Pix-kod
 1855|Pix-koden är kopierad. Klistra in den i bankappen.
 1856|Här fyller webbkameran hela skärmen. Gör den mindre för att flytta den.
+1857|Kontrollera allt före sändningen
+1858|Anpassa kvaliteten automatiskt
+1859|Om internet blir svagt mitt i sändningen blir bilden lättare så att sändningen inte bryts. När det blir bättre kommer kvaliteten tillbaka. Finns i Allmänt.
+1860|Varna när mikrofonen är avstängd
+1861|Om du pratar live eller under inspelning med avstängd mikrofon visas en varning, även ovanpå spelet. Bara du ser den. Finns i Allmänt.
+1862|Gör förhandsvisningarna suddiga
+1863|När appen syns i sändningen blir förhandsvisningen i den suddig. Vill du se allt skarpt, stäng av det i Allmänt eller med droppen bredvid ögat.
+1864|Ser om internet, mikrofon, webbkamera och nyckel är redo. Ingen ser testet.
+1865|Förhandsvisningarna är suddiga i sändningen.
+1866|Ingen oskärpa: förhandsvisningarna är skarpa i sändningen.
+1867|När Belero Stream syns i sändningen blir dess förhandsvisningar suddiga.
+1868|Om internet blir svagt blir bilden lättare så att sändningen inte bryts.
+1869|När du pratar, live eller under inspelning, medan den är av.
+1870|sänkt kvalitet
+1871|Kontrollera allt först
+1872|Ta bort oskärpan från förhandsvisningarna
+1873|Du pratar med mikrofonen avstängd.
+1874|Internet blev svagt. Jag sänkte kvaliteten så att sändningen inte bryts.
+1875|Internet är bättre. Kvaliteten är tillbaka till det normala.
+1876|Internet hinner inte med, och sändningen kan hacka.
+1877|Internet är svagt och sändningen hackar.
+1878|Inget internet.
+1879|Svagt: klarade inte {}. Sänk kvaliteten.
+1880|På gränsen för {}. En lägre kvalitet är säkrare.
+1881|Klarade {}. Med alla plattformar blir det
+1882|Bra: skickade {} utan fel.
+1883|Skickar {}…
+1884|Svarar bra, på {} ms.
+1885|Svarar långsamt, på {} ms.
+1886|Det gick inte att mäta.
+1887|Mäter…
+1888|Den är avstängd.
+1889|Inget ljud kommer in. Välj en annan i Ljud.
+1890|Säg något…
+1891|Ljudet är för starkt. Sänk volymen.
+1892|Jag hörde dig.
+1893|Jag har inte hört dig än. Säg något.
+1894|Syns inte i den här scenen.
+1895|Bilden fungerar.
+1896|Ingen bild. Stäng andra program som använder den.
+1897|Slår på…
+1898|Välj var sändningen ska visas.
+1899|Twitch nekade nyckeln.
+1900|Twitch svarade inte.
+1901|Svarade inte
+1902|Kontrollerar…
+1903|Ifylld, och servern svarar.
+1904|Twitch godkände den.
+1905|Kontrollerar allt…
+1906|En sak kvar att fixa
+1907|Du kan gå live, men titta på det här
+1908|Allt är klart för sändningen
+1909|Några saker kvar att fixa
+1910|Fixa
+1911|Kontrollera igen

@@ -1854,3 +1854,58 @@
 1854|Copier le code Pix
 1855|Code Pix copié. Il ne reste qu'à le coller dans l'app de la banque.
 1856|Ici, la webcam occupe tout l’écran. Réduisez sa taille pour la déplacer.
+1857|Tout vérifier avant le direct
+1858|Ajuster la qualité automatiquement
+1859|Si votre connexion faiblit en plein direct, l'image s'allège pour éviter la coupure. Quand elle s'améliore, la qualité revient. C'est dans Général.
+1860|Avertir si le micro est coupé
+1861|Si vous parlez en direct ou en enregistrant avec le micro coupé, un avertissement s'affiche, même par-dessus le jeu. Vous seul le voyez. C'est dans Général.
+1862|Flouter les aperçus
+1863|Quand l'app apparaît dans le direct, son aperçu est flouté. Pour tout voir net, désactivez-le dans Général ou avec le bouton goutte, à côté de l'œil.
+1864|Vérifie que la connexion, le micro, la webcam et la clé sont prêts. Personne ne voit le test.
+1865|Les aperçus sont floutés dans le direct.
+1866|Sans flou : les aperçus sont nets dans le direct.
+1867|Quand Belero Stream apparaît dans le direct, ses aperçus sont floutés.
+1868|Si votre connexion faiblit, l'image s'allège pour éviter la coupure.
+1869|Quand vous parlez, en direct ou en enregistrant, alors qu'il est coupé.
+1870|qualité réduite
+1871|Tout vérifier avant
+1872|Retirer le flou des aperçus
+1873|Vous parlez avec le micro coupé.
+1874|La connexion a faibli. J'ai baissé la qualité pour éviter la coupure.
+1875|La connexion s'est améliorée. La qualité est revenue à la normale.
+1876|La connexion ne suit pas, et le direct peut saccader.
+1877|La connexion est faible et le direct saccade.
+1878|Pas d'internet.
+1879|Faible : n'a pas tenu {}. Baissez la qualité.
+1880|À la limite pour {}. Une qualité plus basse est plus sûre.
+1881|A tenu {}. Avec toutes les plateformes, cela fait
+1882|Bonne : {} envoyés sans erreur.
+1883|Envoi à {}…
+1884|Répond bien, en {} ms.
+1885|Répond lentement, en {} ms.
+1886|Mesure impossible.
+1887|Mesure en cours…
+1888|Il est coupé.
+1889|Aucun son. Choisissez-en un autre dans Audio.
+1890|Dites quelque chose…
+1891|Il sature. Baissez son volume.
+1892|Je vous ai entendu.
+1893|Je ne vous ai pas encore entendu. Dites quelque chose.
+1894|Absente de cette scène.
+1895|Image reçue.
+1896|Pas d'image. Fermez les autres programmes qui l'utilisent.
+1897|Allumage…
+1898|Choisissez où passera le direct.
+1899|Twitch a refusé la clé.
+1900|Twitch n'a pas répondu.
+1901|Pas de réponse
+1902|Vérification…
+1903|Remplie, et le serveur répond.
+1904|Twitch l'a acceptée.
+1905|Vérification en cours…
+1906|Il reste une chose à régler
+1907|Vous pouvez y aller, mais voyez ceci
+1908|Tout est prêt pour le direct
+1909|Il reste quelques points à régler
+1910|Régler
+1911|Revérifier

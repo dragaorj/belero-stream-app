@@ -587,13 +587,14 @@ static void Redraw() { InvalidateRect(wnd, nullptr, FALSE); }
 static std::wstring noteT; // o aviso grande que está na tela
 static ULONGLONG noteAt;
 static bool noteOk; // o aviso grande é uma boa notícia
+static bool noteTop; // aparece até por cima do jogo
 static int sayN; // quantos avisos já saíram
 static void Say(const std::wstring &s, bool bad = false)
 {
 	sayN++;
 	toast = s;
 	toastBad = bad;
-	if (bad && !s.empty()) { noteT = s; noteAt = GetTickCount64(); noteOk = false; } // erro também aparece grande, perto da barra
+	if (bad && !s.empty()) { noteT = s; noteAt = GetTickCount64(); noteOk = noteTop = false; } // erro também aparece grande, perto da barra
 	Redraw();
 }
 // Deu certo, em letra grande: para quando a mudança pode não estar à vista.
@@ -603,6 +604,7 @@ static void Done(const std::wstring &s)
 	noteT = Tr(s);
 	noteAt = GetTickCount64();
 	noteOk = true;
+	noteTop = false;
 }
 
 // ---------- desenho ----------
@@ -1276,6 +1278,7 @@ static const struct { const wchar_t *name, *say; } AJUDA[] = {
 	{L"Live sem música", L"O YouTube guarda a live como ela foi ao ar. Por isso, a música não vai para lá, mas você continua ouvindo."},
 	{L"Este som é música", L"Este som sai do VOD e do YouTube quando essa opção está ligada em Plataformas."},
 	{L"Testar sem aparecer", L"Faz uma live de teste na Twitch. Ninguém vê."},
+	{L"Conferir tudo antes da live", L"Vê se a internet, o microfone, a webcam e a chave estão prontos. Ninguém vê o teste."},
 	{L"Atraso da live", L"Quem assiste vê tudo atrasado. Ajuda contra quem usa a sua live para achar você no jogo."},
 	{L"Qualidade da live", L"Leve é para internet fraca. Equilibrado serve para a maioria. Máximo pede internet boa."},
 	{L"Qualidade", L"Leve é para internet fraca. Equilibrado serve para a maioria. Máximo pede internet boa."},
@@ -1719,6 +1722,12 @@ static void SetPause(bool on, int scene = 3)
 	Say(on ? L"Pausa ligada: quem assiste vê o seu aviso." : L"Você voltou.");
 }
 static void Confirm(const std::wstring &ask, const std::wstring &yes, std::function<void()> fn);
+static bool ckOn; // o teste antes de entrar está aberto
+static void CkOpen();
+static void CkDraw();
+static bool CkHold();
+static void CareFlip();
+static void MicTellFlip();
 // Minimizado ou guardado na bandeja.
 static void BallPaint();
 static bool Away() { return IsIconic(wnd) || !IsWindowVisible(wnd); }
@@ -1737,7 +1746,7 @@ static void ToggleLive()
 		return;
 	}
 	SaveCfg();
-	if (PlatMissing()) return;
+	if (PlatMissing() || CkHold()) return;
 	Say(L"Conectando…");
 	std::wstring e = GoLive();
 	if (!e.empty()) {
@@ -3241,6 +3250,12 @@ static void CursorTick()
 	if (_wgetenv(L"FYW_MOUSE")) mine = GetTickCount64() / 1500 % 2;
 #endif
 	CursorLive(!mine);
+}
+static void SoftFlip()
+{
+	cfg.preSoft = !cfg.preSoft;
+	SaveCfg();
+	Say(cfg.preSoft ? L"As prévias saem desfocadas na live." : L"Sem desfoque: as prévias aparecem nítidas na live.");
 }
 static bool HideApp(bool on)
 {
@@ -7118,8 +7133,13 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 		Group(x, y, w, L"Programa", {
 			Sw(w, L"gban", L"Ao fechar, deixar na bandeja", L"O app continua ligado, do lado do relógio.", cfg.tray, [] { TrayToggle(); SaveCfg(); Redraw(); }),
 			Sw(w, L"ghid", L"Esconder o Belero Stream", L"Esta janela não aparece na live nem na gravação.", cfg.hideApp, [] { HideApp(!cfg.hideApp); SaveCfg(); Redraw(); }),
+			Sw(w, L"gsoft", L"Desfocar as prévias", L"Quando o Belero Stream aparece na live, as prévias dele saem desfocadas.", cfg.preSoft, SoftFlip),
 			Sw(w, L"guso", L"Mostrar o consumo", Novo() ? L"" : L"CPU, placa de vídeo, memória e quadros, ao lado do Pausar.", (cfg.use & 1) != 0, [] { UseToggle(); SaveCfg(); Redraw(); }),
 			Sw(w, L"gpro", L"Webcam sempre pronta", L"Aparece na hora. A luz da câmera fica acesa.", cfg.camReady, [] { cfg.camReady = !cfg.camReady; ApplyScene(); SaveCfg(); Redraw(); })});
+		Group(x, y, w, L"Ao vivo", {
+			Sw(w, L"gcuida", L"Ajustar a qualidade sozinho", L"Se a internet ficar fraca, a imagem fica mais leve para a live não cair.", cfg.care, CareFlip),
+			Sw(w, L"gmudo", L"Avisar do microfone mudo", L"Quando você fala, ao vivo ou gravando, com ele desligado.", cfg.micTell, MicTellFlip),
+			To(L"gconf", L"Conferir tudo antes da live", CkOpen, L"\uE73E")});
 		Group(x, y, w, L"Um monitor", {
 			Sw(w, L"gone", L"Modo um monitor", L"Ao minimizar, ficam só a webcam e a barrinha.", cfg.one, [] { OneToggle(); SaveCfg(); Redraw(); }),
 			Sw(w, L"onec", L"Webcam flutuante", L"", cfg.oneCam, [] { cfg.oneCam = !cfg.oneCam; SaveCfg(); Redraw(); }),
@@ -9081,7 +9101,7 @@ static std::vector<UseCell> UseCells(bool all = false)
 		NetUse(up, down);
 		const bool live = NetLive(mb, lo);
 		nt = Mbps(cfg.useApp ? mb : up + down);
-		if (live) nbad = lo >= 5 ? 2 : lo >= .5f ? 1 : 0;
+		if (live) nbad = lo >= 5 ? 2 : lo >= .5f || CareQual() < 1 ? 1 : 0;
 		if (NetMs() == -2) { nt = Tr(L"Caiu"); nbad = 2; }
 	}
 	const bool drop = lost >= .5f;
@@ -9526,15 +9546,27 @@ static void Tip()
 	if (!tipKept && tipOn) { tipOn = false; ShowWindow(tipW, SW_HIDE); }
 }
 // O erro em letra grande, em cima da barra, por alguns segundos. É uma janelinha para ficar na frente da prévia.
-static HWND noteW;
+static HWND noteW, noteF; // dentro do app e por cima de tudo
 static void NoteDraw()
 {
+	// O aviso importante vai para onde a pessoa está olhando: com o app escondido ou outro programa na frente, por cima dele.
+	bool over = false;
+	HWND ahead = noteTop && !noteT.empty() ? GetForegroundWindow() : nullptr;
+	if (noteTop && !noteT.empty()) {
+		DWORD pid = 0;
+		if (ahead) GetWindowThreadProcessId(ahead, &pid);
+		over = Away() || pid != GetCurrentProcessId();
+	}
+	const HWND noteAtW = over ? noteF : noteW, rest = over ? noteW : noteF;
 	static Dib d;
 	static bool up;
 	static std::wstring seen;
 	const double t = (GetTickCount64() - noteAt) / 1000., life = noteOk ? 3.5 : max(7., 4 + noteT.size() * .06);
-	if (noteT.empty() || t > life || IsIconic(wnd) || !IsWindowVisible(wnd)) {
-		if (up) { up = false; ShowWindow(noteW, SW_HIDE); }
+	static HWND at;
+	if (up && at != noteAtW) { up = false; ShowWindow(rest, SW_HIDE); seen.clear(); }
+	at = noteAtW;
+	if (noteT.empty() || t > life || (!over && Away())) {
+		if (up) { up = false; ShowWindow(noteAtW, SW_HIDE); }
 		if (t > life) noteT.clear();
 		return;
 	}
@@ -9545,7 +9577,7 @@ static void NoteDraw()
 	Graphics mg(&mb);
 	mg.SetTextRenderingHint(TextRenderingHintAntiAlias);
 	G = &mg;
-	const float full = min(620.f, CW - 48.f), in = 62, one = TextW(noteT, 17, SEMI);
+	const float full = over ? 620.f : min(620.f, CW - 48.f), in = 62, one = TextW(noteT, 17, SEMI);
 	const float w = min(full, one + in + 28), tw = w - in - 24;
 	const bool many = one > tw;
 	const float th = many ? TextH(noteT, tw, 17, SEMI) : 24, H = max(60.f, th + 32);
@@ -9553,7 +9585,14 @@ static void NoteDraw()
 	const float base = !NavAt() && navR.Width > 1 ? navR.Y : (float)CH;
 	POINT o{};
 	ClientToScreen(wnd, &o);
-	const int pw = Px(w), ph = Px(H), x = o.x + Px((CW - w) / 2), y = o.y + Px(base - 18 - H);
+	const int pw = Px(w), ph = Px(H);
+	int x = o.x + Px((CW - w) / 2), y = o.y + Px(base - 18 - H);
+	if (over) {
+		MONITORINFO mi{sizeof mi};
+		GetMonitorInfoW(MonitorFromWindow(ahead ? ahead : wnd, MONITOR_DEFAULTTOPRIMARY), &mi);
+		x = (mi.rcMonitor.left + mi.rcMonitor.right - pw) / 2;
+		y = mi.rcMonitor.top + Px(28);
+	}
 	const std::wstring key = noteT + L"/" + std::to_wstring(x) + L"/" + std::to_wstring(y) + L"/" + std::to_wstring(pw) + L"/" + std::to_wstring((int)(v * 100)) + (DarkMode() ? L"e" : L"c") + (noteOk ? L"+" : L"");
 	if (up && key == seen) return;
 	seen = key;
@@ -9585,7 +9624,7 @@ static void NoteDraw()
 	POINT p{x, y}, z{};
 	SIZE sz{pw, ph};
 	BLENDFUNCTION bf{AC_SRC_OVER, 0, (BYTE)(255 * max(0.f, v)), AC_SRC_ALPHA};
-	UpdateLayeredWindow(noteW, nullptr, &p, &sz, d.dc, &z, 0, &bf, ULW_ALPHA);
+	UpdateLayeredWindow(noteAtW, nullptr, &p, &sz, d.dc, &z, 0, &bf, ULW_ALPHA);
 #ifdef FYW_MEDIR
 	if (v >= 1) { // foto do aviso para os testes
 		Bitmap b(pw, ph, pw * 4, PixelFormat32bppPARGB, (BYTE *)d.bits);
@@ -9593,7 +9632,7 @@ static void NoteDraw()
 		b.Save((dataDir + L"\\aviso.png").c_str(), &png);
 	}
 #endif
-	if (!up) { Veil(noteW); HideSet(noteW, cfg.hideApp); SetWindowPos(noteW, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW); }
+	if (!up) { Veil(noteAtW); HideSet(noteAtW, over || cfg.hideApp); SetWindowPos(noteAtW, over ? HWND_TOPMOST : HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW); }
 	up = true;
 }
 static const wchar_t *MyTip(const std::wstring &id);
@@ -9950,6 +9989,7 @@ static void Paint()
 	TourDraw();
 	UseDraw();
 	ByeDraw();
+	CkDraw();
 	Tip();
 	if (!warm) Kids();
 	camSelColor = A().bg & 0xFFFFFF;
@@ -10889,6 +10929,7 @@ static void MenuScreen(int k)
 	b.line();
 	if (Seen(0)) b.add(b.m, L"Preencher a tela, sem faixas pretas", [] { cfg.fillScreen = !cfg.fillScreen; ApplyScene(); }, cfg.fillScreen);
 	b.add(b.m, L"Esconder o Belero Stream da live", [] { HideApp(!cfg.hideApp); }, cfg.hideApp);
+	b.add(b.m, L"Desfocar as prévias", SoftFlip, cfg.preSoft, !cfg.hideApp);
 	b.add(b.m, L"Mostrar o mouse", [] { cfg.cursor = !cfg.cursor; ApplyMonitor(); }, cfg.cursor);
 	b.add(b.m, cfg.screenOn ? L"Esconder a tela" : L"Mostrar a tela", [] { cfg.screenOn = !cfg.screenOn; ApplyScene(); });
 	b.line();
@@ -11023,6 +11064,7 @@ static void MenuPlat(int i)
 	if (i <= P_YOUTUBE) b.add(b.m, NoMusName(i), [i] { NoMusSet(i); }, NoMus(i), !EncoderBusy());
 	if (i == P_TWITCH) b.add(b.m, L"Testar sem aparecer", [] { liveTest = !liveTest; Say(liveTest ? L"Teste ligado: só a Twitch recebe, e ninguém vê." : L"Teste desligado: a próxima live é de verdade."); }, liveTest, !AnyLive());
 	b.line();
+	b.add(b.m, L"Conferir tudo antes da live", CkOpen, false, !AnyLive());
 	b.add(b.m, L"Qualidade e atraso", [] { Go(PG_LIVE); });
 	b.show();
 }
@@ -11568,6 +11610,7 @@ static void StudioMenu(void *m)
 #include "perfil.inl"
 #include "acesso.inl"
 #include "leve.inl"
+#include "confere.inl"
 #include "ajuda.inl"
 #include "arte.inl"
 #include "cenas.inl"
@@ -13566,7 +13609,7 @@ static void CoverTick()
 	static std::wstring last = L"?";
 	static RECT mon{};
 	std::vector<RECT> v;
-	if (cfg.screenOn && cfg.winId.empty()) {
+	if (cfg.preSoft && cfg.screenOn && cfg.winId.empty()) {
 		static ULONGLONG when;
 		if (last != cfg.monId || GetTickCount64() - when > 3000) {
 			last = cfg.monId;
@@ -13994,6 +14037,8 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			CamPoll();
 			CoverTick();
 			CursorTick();
+			CkTick();
+			MicWatch();
 			NoteDraw();
 			ReadTick();
 			ZoneTick();
@@ -14032,6 +14077,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			UndoWatch();
 			ClipsWatch();
 			UltraTick();
+			CareWatch();
 #ifdef FYW_MEDIR
 			LARGE_INTEGER g0, g1, gf; QueryPerformanceCounter(&g0);
 #endif
@@ -14307,6 +14353,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 	case WM_CLIPBOARDUPDATE: OnClipboard(); return 0;
 	case WM_APP + 78: ShowWindow(edits[E_CHAN], SW_SHOWNA); SetFocus(edits[E_CHAN]); SendMessageW(edits[E_CHAN], EM_SETSEL, 0, -1); return 0;
 #ifdef FYW_MEDIR
+	case WM_APP + 96: if (w == 1) CkOpen(); else if (w == 2) CkEnter(); else if (w == 3) ToggleLive(); else if (w == 4) ToggleRec(); else if (w == 5) SoftFlip(); else NvPop(POP_LIVE, nvRailR); return 0; // só nos testes
 	case WM_APP + 95: SecGo((int)w); nvList = false; return 0; // só nos testes: abre uma página dos ajustes
 #endif
 	case WM_APP + 77: SetFocus(wnd); return 0; // o campo rolou para fora do painel
@@ -14317,6 +14364,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		if (w == VK_ESCAPE && grabDown) { GrabStop(); ReleaseCapture(); Redraw(); return 0; }
 		if (w == VK_ESCAPE && tour >= 0) { TourEnd(); return 0; }
 		if (tour >= 0 && (w == VK_RIGHT || w == VK_LEFT)) { if (w == VK_RIGHT) TourGo(tour + 1); else if (tour > 1) TourGo(tour - 1); return 0; }
+		if (w == VK_ESCAPE && ckOn) { ckOn = false; CheckStop(); StartFade(); Redraw(); return 0; }
 		if (w == VK_ESCAPE && useOn) { useOn = false; StartFade(); Redraw(); return 0; }
 		if (w == VK_ESCAPE && byeOn) { ByeEnd(false); return 0; }
 		if (w == VK_ESCAPE && dashFull) { dashFull = false; StartFade(); Redraw(); return 0; }
@@ -14639,6 +14687,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	if (cfg.two) { cfg.two = false; TwoSet(true); } else AirKeep();
 	auto over = [&](const wchar_t *t) { return CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE, L"FywFlutua", t, WS_POPUP | WS_CLIPCHILDREN, 0, 0, 10, 10, nullptr, nullptr, inst, nullptr); };
 	oneBar = over(L"Belero barrinha");
+	noteF = over(L"Belero aviso por cima");
+	SetWindowLongPtrW(noteF, GWL_EXSTYLE, GetWindowLongPtrW(noteF, GWL_EXSTYLE) | WS_EX_LAYERED | WS_EX_TRANSPARENT);
 	SetWindowLongPtrW(oneBar, GWL_EXSTYLE, GetWindowLongPtrW(oneBar, GWL_EXSTYLE) | WS_EX_LAYERED);
 	oneTip = over(L"Belero dica");
 	card[0] = over(L"Belero miniatura");

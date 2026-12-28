@@ -1854,3 +1854,58 @@
 1854|Pix-Code kopieren
 1855|Pix-Code kopiert. Jetzt nur noch in die Bank-App einfügen.
 1856|Hier füllt die Webcam den ganzen Bildschirm. Verkleinere sie, um sie zu verschieben.
+1857|Vor dem Stream alles prüfen
+1858|Qualität automatisch anpassen
+1859|Wird dein Internet mitten im Stream schwach, wird das Bild leichter, damit der Stream nicht abbricht. Wird es besser, kommt die Qualität zurück. Unter Allgemein.
+1860|Bei stummem Mikrofon warnen
+1861|Wenn du live oder bei der Aufnahme mit stummem Mikrofon sprichst, erscheint ein Hinweis, sogar über dem Spiel. Nur du siehst ihn. Unter Allgemein.
+1862|Vorschauen unscharf machen
+1863|Wenn die App im Stream zu sehen ist, wird ihre Vorschau unscharf. Für ein scharfes Bild schalte es unter Allgemein oder mit dem Tropfen neben dem Auge aus.
+1864|Prüft, ob Internet, Mikrofon, Webcam und Key bereit sind. Niemand sieht den Test.
+1865|Die Vorschauen sind im Stream unscharf.
+1866|Keine Unschärfe: Die Vorschauen sind im Stream scharf.
+1867|Wenn Belero Stream im Stream zu sehen ist, werden seine Vorschauen unscharf.
+1868|Wird dein Internet schwach, wird das Bild leichter, damit der Stream nicht abbricht.
+1869|Wenn du live oder bei der Aufnahme sprichst, während es aus ist.
+1870|reduzierte Qualität
+1871|Vorher alles prüfen
+1872|Unschärfe der Vorschauen entfernen
+1873|Du sprichst mit stummem Mikrofon.
+1874|Dein Internet ist schwach. Ich habe die Qualität gesenkt, damit der Stream nicht abbricht.
+1875|Dein Internet ist besser. Die Qualität ist wieder normal.
+1876|Dein Internet kommt nicht mit, der Stream könnte ruckeln.
+1877|Dein Internet ist schwach und der Stream ruckelt.
+1878|Kein Internet.
+1879|Schwach: {} war zu viel. Senke die Qualität.
+1880|Am Limit für {}. Eine niedrigere Qualität ist sicherer.
+1881|{} geschafft. Mit allen Plattformen sind es
+1882|Gut: {} ohne Fehler gesendet.
+1883|Sende {}…
+1884|Antwortet gut, in {} ms.
+1885|Antwortet langsam, in {} ms.
+1886|Messung nicht möglich.
+1887|Messe…
+1888|Ist stumm.
+1889|Kein Ton. Wähle ein anderes unter Audio.
+1890|Sag etwas…
+1891|Es übersteuert. Mach es leiser.
+1892|Ich habe dich gehört.
+1893|Ich habe dich noch nicht gehört. Sag etwas.
+1894|Nicht in dieser Szene.
+1895|Bild ist da.
+1896|Kein Bild. Schließe andere Programme, die sie nutzen.
+1897|Wird eingeschaltet…
+1898|Wähle, wohin der Stream geht.
+1899|Twitch hat den Key abgelehnt.
+1900|Twitch hat nicht geantwortet.
+1901|Keine Antwort
+1902|Prüfe…
+1903|Eingetragen, und der Server antwortet.
+1904|Twitch hat ihn akzeptiert.
+1905|Alles wird geprüft…
+1906|Eine Sache fehlt noch
+1907|Du kannst starten, aber sieh dir das an
+1908|Alles bereit für den Stream
+1909|Ein paar Dinge fehlen noch
+1910|Beheben
+1911|Erneut prüfen

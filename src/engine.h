@@ -1,5 +1,6 @@
 // Motor do Fyw Studio: tudo que fala com o OBS (libobs) fica aqui.
 #pragma once
+#include <memory>
 #include "versao.h"
 #include <winsock2.h>
 #include <windows.h>
@@ -107,6 +108,8 @@ struct Cfg {
 	bool camOn = true, micOn = true, deskOn = true, denoise = true, cursor = true, fillScreen = false,
 	     hideApp = false, clips = false, pauseMute = true, pauseScreen = true, pauseKey = false, voiceTalk = true, voice = false, voiceAi = false,
 	     screenOn = true, showClock = false, showTitle = false, duck = false, soundUp = true, platWide = true;
+	bool preSoft = true; // as prévias saem desfocadas quando o app aparece na live
+	bool care = true, micTell = true; // baixar a qualidade sozinho; avisar de quem fala com o microfone mudo
 	int cRes = 1, cFps = 1, cBit = 8000, recQ = 1; // qualidade "Minha" (720/1080, 30/60, kbps) e qualidade da gravação
 	bool showChat = false;
 	int camLock = 0, scrLock = 0; // travas: 1 na versão deitada, 2 na em pé, 3 nas duas
@@ -204,6 +207,13 @@ int NetMs();           // demora em ms; -1 medindo, -2 sem internet
 int NetFails();        // falhas nas últimas 5 medidas
 bool NetLive(float &mbps, float &lost); // no ar: quanto está enviando e quanto se perdeu nos últimos segundos
 float LostNow();      // quadros perdidos, em %
+// Cuidar da live: a qualidade desce quando a internet aperta e volta quando ela melhora.
+enum { CARE_NONE, CARE_DOWN, CARE_BACK, CARE_WEAK };
+int CareTick();       // de meio em meio segundo; diz o que acabou de mudar
+float CareQual();     // 1: a qualidade escolhida; menos que isso, a parte dela que está saindo agora
+float MicPeak();      // o mais alto que a voz chegou desde a última pergunta, em dB, mesmo com o microfone mudo
+bool MicFlows();      // está chegando som do microfone
+void NetProbe(const std::string &host, const std::string &port, std::shared_ptr<std::atomic<int>> to); // demora em ms; -2: não respondeu
 void AppsApply();
 bool AppsTick();
 bool MusicApp(const std::wstring &exe); // programas que só tocam música
@@ -420,6 +430,14 @@ bool BallGet(std::vector<unsigned char> &px, int &w, int &h);
 void ThumbAsk(int what, int k, int tag = -1); // tag: volta junto com a foto
 bool ThumbGet(int &what, int &k, int &tag, std::vector<unsigned char> &px, int &w, int &h);
 
+// O teste antes de entrar: manda alguns segundos para a Twitch no modo de teste dela, que ninguém vê.
+enum { CHK_NONE, CHK_OPEN, CHK_SEND, CHK_END };
+bool CheckStart();
+int CheckState();
+int CheckCode();      // por que parou; 0 se foi a gente
+void CheckMeter(float &mbps, float &want, float &late, int &lost); // want: quanto a live vai pedir; late: 0 folgado, 1 no limite
+void CheckStop();
+void LiveHost(int i, std::string &host, std::string &port); // o servidor desta plataforma
 extern bool liveTest; // live de teste: só a Twitch recebe e ninguém vê
 std::wstring GoLive(); // devolve o erro, ou vazio
 void EndLive();

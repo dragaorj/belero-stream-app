@@ -1854,3 +1854,58 @@
 1854|Copiar código Pix
 1855|Código Pix copiado. Agora é só colar no app do banco.
 1856|Aqui a webcam ocupa a tela toda. Diminua o tamanho para mudar o lugar.
+1857|Conferir tudo antes da live
+1858|Ajustar a qualidade sozinho
+1859|Se a internet ficar fraca no meio da live, a imagem fica mais leve para a live não cair. Quando a internet melhora, a qualidade volta. Fica em Geral.
+1860|Avisar do microfone mudo
+1861|Se você falar ao vivo ou gravando com o microfone mudo, aparece um aviso, até por cima do jogo. Só você vê. Fica em Geral.
+1862|Desfocar as prévias
+1863|Quando o app aparece na live, a prévia dentro dele sai desfocada. Para ver tudo nítido, desligue em Geral ou no botão da gota, ao lado do olho.
+1864|Vê se a internet, o microfone, a webcam e a chave estão prontos. Ninguém vê o teste.
+1865|As prévias saem desfocadas na live.
+1866|Sem desfoque: as prévias aparecem nítidas na live.
+1867|Quando o Belero Stream aparece na live, as prévias dele saem desfocadas.
+1868|Se a internet ficar fraca, a imagem fica mais leve para a live não cair.
+1869|Quando você fala, ao vivo ou gravando, com ele desligado.
+1870|qualidade reduzida
+1871|Conferir tudo antes
+1872|Tirar o desfoque das prévias
+1873|Você está falando com o microfone mudo.
+1874|A internet ficou fraca. Baixei a qualidade para a live não cair.
+1875|A internet melhorou. A qualidade voltou ao normal.
+1876|A internet não está dando conta, e a live pode travar.
+1877|A internet está fraca e a live está travando.
+1878|Sem internet.
+1879|Fraca: não aguentou {}. Baixe a qualidade.
+1880|No limite para {}. Uma qualidade menor fica mais segura.
+1881|Aguentou {}. Com todas as plataformas, são
+1882|Boa: enviou {} sem falhar.
+1883|Enviando {}…
+1884|Responde bem, em {} ms.
+1885|Responde devagar, em {} ms.
+1886|Não deu para medir.
+1887|Medindo…
+1888|Está mudo.
+1889|Não chega som. Escolha outro em Som.
+1890|Fale alguma coisa…
+1891|Está estourando. Abaixe o volume dele.
+1892|Ouvi você.
+1893|Ainda não ouvi você. Fale alguma coisa.
+1894|Não aparece nesta cena.
+1895|Com imagem.
+1896|Sem imagem. Feche outros programas que usam ela.
+1897|Ligando…
+1898|Escolha onde a live vai passar.
+1899|A Twitch recusou a chave.
+1900|A Twitch não respondeu.
+1901|Não respondeu
+1902|Conferindo…
+1903|Preenchida, e o servidor responde.
+1904|A Twitch aceitou.
+1905|Conferindo tudo…
+1906|Falta acertar uma coisa
+1907|Dá para entrar, mas olhe isto
+1908|Tudo certo para a live
+1909|Falta acertar algumas coisas
+1910|Resolver
+1911|Conferir de novo

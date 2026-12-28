@@ -1854,3 +1854,58 @@
 1854|Sao chép mã Pix
 1855|Đã sao chép mã Pix. Giờ chỉ cần dán vào ứng dụng ngân hàng.
 1856|Ở đây webcam chiếm toàn màn hình. Hãy thu nhỏ để di chuyển.
+1857|Kiểm tra mọi thứ trước khi live
+1858|Tự điều chỉnh chất lượng
+1859|Nếu mạng yếu giữa buổi live, hình sẽ nhẹ hơn để live không bị rớt. Khi mạng khá lên, chất lượng trở lại. Nằm trong Chung.
+1860|Báo khi micro đang tắt
+1861|Nếu bạn nói khi đang live hoặc quay mà micro tắt, một cảnh báo hiện lên, kể cả trên game. Chỉ bạn thấy. Nằm trong Chung.
+1862|Làm mờ bản xem trước
+1863|Khi ứng dụng hiện trên live, bản xem trước bên trong sẽ bị mờ. Muốn thấy rõ hết, hãy tắt trong Chung hoặc bằng nút giọt nước cạnh con mắt.
+1864|Xem mạng, micro, webcam và khóa đã sẵn sàng chưa. Không ai thấy bài thử.
+1865|Bản xem trước bị mờ trên live.
+1866|Không làm mờ: bản xem trước hiện rõ trên live.
+1867|Khi Belero Stream hiện trên live, bản xem trước của nó bị mờ.
+1868|Nếu mạng yếu, hình sẽ nhẹ hơn để live không bị rớt.
+1869|Khi bạn nói lúc đang live hoặc quay mà micro tắt.
+1870|giảm chất lượng
+1871|Kiểm tra mọi thứ trước
+1872|Bỏ làm mờ bản xem trước
+1873|Bạn đang nói khi micro tắt.
+1874|Mạng yếu đi. Mình đã giảm chất lượng để live không bị rớt.
+1875|Mạng đã khá hơn. Chất lượng trở lại bình thường.
+1876|Mạng không theo kịp, live có thể bị giật.
+1877|Mạng yếu và live đang bị giật.
+1878|Không có mạng.
+1879|Yếu: không chịu nổi {}. Hãy giảm chất lượng.
+1880|Sát giới hạn cho {}. Chất lượng thấp hơn sẽ an toàn hơn.
+1881|Chịu được {}. Với tất cả nền tảng là
+1882|Tốt: gửi {} không lỗi.
+1883|Đang gửi {}…
+1884|Phản hồi tốt, {} ms.
+1885|Phản hồi chậm, {} ms.
+1886|Không đo được.
+1887|Đang đo…
+1888|Đang tắt.
+1889|Không có tiếng. Chọn micro khác trong Tiếng.
+1890|Hãy nói gì đó…
+1891|Tiếng bị vỡ. Hãy giảm âm lượng.
+1892|Mình nghe thấy bạn.
+1893|Mình chưa nghe thấy bạn. Hãy nói gì đó.
+1894|Không có trong cảnh này.
+1895|Có hình.
+1896|Không có hình. Đóng các chương trình khác đang dùng nó.
+1897|Đang bật…
+1898|Chọn nơi phát live.
+1899|Twitch từ chối khóa.
+1900|Twitch không phản hồi.
+1901|Không phản hồi
+1902|Đang kiểm tra…
+1903|Đã điền, và máy chủ có phản hồi.
+1904|Twitch đã chấp nhận.
+1905|Đang kiểm tra mọi thứ…
+1906|Còn một việc cần sửa
+1907|Có thể live, nhưng hãy xem cái này
+1908|Mọi thứ sẵn sàng để live
+1909|Còn vài việc cần sửa
+1910|Sửa
+1911|Kiểm tra lại

@@ -1854,3 +1854,58 @@
 1854|Kopiuj kod Pix
 1855|Kod Pix skopiowany. Teraz wklej go w aplikacji banku.
 1856|Tutaj kamera zajmuje cały ekran. Zmniejsz ją, aby ją przesunąć.
+1857|Sprawdź wszystko przed transmisją
+1858|Dopasowuj jakość automatycznie
+1859|Gdy internet osłabnie w trakcie transmisji, obraz staje się lżejszy, żeby jej nie zerwało. Gdy się poprawi, jakość wraca. To jest w Ogólne.
+1860|Ostrzegaj o wyciszonym mikrofonie
+1861|Gdy mówisz na żywo lub nagrywasz z wyciszonym mikrofonem, pojawia się ostrzeżenie, nawet nad grą. Widzisz je tylko Ty. To jest w Ogólne.
+1862|Rozmyj podglądy
+1863|Gdy aplikacja jest widoczna w transmisji, jej podgląd jest rozmyty. Aby wszystko było ostre, wyłącz to w Ogólne lub przyciskiem z kroplą obok oka.
+1864|Sprawdza, czy internet, mikrofon, kamera i klucz są gotowe. Nikt nie widzi testu.
+1865|Podglądy są rozmyte w transmisji.
+1866|Bez rozmycia: podglądy są ostre w transmisji.
+1867|Gdy Belero Stream jest widoczny w transmisji, jego podglądy są rozmyte.
+1868|Gdy internet osłabnie, obraz staje się lżejszy, żeby nie zerwało transmisji.
+1869|Gdy mówisz na żywo lub nagrywasz, a on jest wyłączony.
+1870|obniżona jakość
+1871|Najpierw sprawdź wszystko
+1872|Usuń rozmycie podglądów
+1873|Mówisz z wyciszonym mikrofonem.
+1874|Internet osłabł. Jakość została obniżona, żeby nie zerwało transmisji.
+1875|Internet się poprawił. Jakość wróciła do normy.
+1876|Internet nie nadąża i transmisja może się zacinać.
+1877|Internet jest słaby i transmisja się zacina.
+1878|Brak internetu.
+1879|Słabo: nie dał rady {}. Obniż jakość.
+1880|Na granicy dla {}. Niższa jakość będzie bezpieczniejsza.
+1881|Dał radę {}. Ze wszystkimi platformami to
+1882|Dobrze: wysłano {} bez błędów.
+1883|Wysyłanie {}…
+1884|Odpowiada dobrze, w {} ms.
+1885|Odpowiada wolno, w {} ms.
+1886|Nie udało się zmierzyć.
+1887|Mierzenie…
+1888|Jest wyciszony.
+1889|Brak dźwięku. Wybierz inny w Dźwięk.
+1890|Powiedz coś…
+1891|Jest przesterowany. Ścisz go.
+1892|Słychać Cię.
+1893|Jeszcze Cię nie słychać. Powiedz coś.
+1894|Nie ma jej w tej scenie.
+1895|Obraz jest.
+1896|Brak obrazu. Zamknij inne programy, które jej używają.
+1897|Włączanie…
+1898|Wybierz, gdzie ma iść transmisja.
+1899|Twitch odrzucił klucz.
+1900|Twitch nie odpowiedział.
+1901|Brak odpowiedzi
+1902|Sprawdzanie…
+1903|Wpisany, a serwer odpowiada.
+1904|Twitch go przyjął.
+1905|Sprawdzanie wszystkiego…
+1906|Została jedna rzecz do poprawy
+1907|Możesz zacząć, ale zobacz to
+1908|Wszystko gotowe do transmisji
+1909|Zostało kilka rzeczy do poprawy
+1910|Napraw
+1911|Sprawdź ponownie

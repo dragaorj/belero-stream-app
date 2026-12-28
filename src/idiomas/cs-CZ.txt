@@ -1854,3 +1854,58 @@
 1854|Kopírovat kód Pix
 1855|Kód Pix zkopírován. Teď ho stačí vložit do aplikace banky.
 1856|Webkamera tu zabírá celou obrazovku. Zmenši ji, abys ji mohl přesunout.
+1857|Zkontrolovat vše před vysíláním
+1858|Upravovat kvalitu automaticky
+1859|Když internet během vysílání zeslábne, obraz se odlehčí, aby vysílání nespadlo. Když se zlepší, kvalita se vrátí. Najdete v Obecné.
+1860|Upozornit na ztlumený mikrofon
+1861|Když mluvíte živě nebo při nahrávání se ztlumeným mikrofonem, objeví se upozornění, i přes hru. Vidíte ho jen vy. Najdete v Obecné.
+1862|Rozmazat náhledy
+1863|Když je aplikace vidět ve vysílání, její náhled se rozmaže. Chcete-li vše ostré, vypněte to v Obecné nebo tlačítkem s kapkou vedle oka.
+1864|Zjistí, zda jsou internet, mikrofon, webkamera a klíč připravené. Test nikdo nevidí.
+1865|Náhledy jsou ve vysílání rozmazané.
+1866|Bez rozmazání: náhledy jsou ve vysílání ostré.
+1867|Když je Belero Stream vidět ve vysílání, jeho náhledy se rozmažou.
+1868|Když internet zeslábne, obraz se odlehčí, aby vysílání nespadlo.
+1869|Když mluvíte živě nebo při nahrávání a je vypnutý.
+1870|snížená kvalita
+1871|Nejdřív vše zkontrolovat
+1872|Odebrat rozmazání náhledů
+1873|Mluvíte se ztlumeným mikrofonem.
+1874|Internet zeslábl. Kvalita je snížená, aby vysílání nespadlo.
+1875|Internet se zlepšil. Kvalita je zpět v normálu.
+1876|Internet nestíhá a vysílání se může sekat.
+1877|Internet je slabý a vysílání se seká.
+1878|Bez internetu.
+1879|Slabý: nezvládl {}. Snižte kvalitu.
+1880|Na hraně pro {}. Nižší kvalita je bezpečnější.
+1881|Zvládl {}. Se všemi platformami to je
+1882|Dobrý: odeslal {} bez chyb.
+1883|Odesílám {}…
+1884|Odpovídá dobře, za {} ms.
+1885|Odpovídá pomalu, za {} ms.
+1886|Nepodařilo se změřit.
+1887|Měřím…
+1888|Je ztlumený.
+1889|Nejde z něj zvuk. Vyberte jiný ve Zvuk.
+1890|Řekněte něco…
+1891|Je přebuzený. Ztlumte ho trochu.
+1892|Slyším vás.
+1893|Zatím vás neslyším. Řekněte něco.
+1894|V této scéně není.
+1895|Obraz je.
+1896|Bez obrazu. Zavřete jiné programy, které ji používají.
+1897|Zapínám…
+1898|Vyberte, kam se bude vysílat.
+1899|Twitch klíč odmítl.
+1900|Twitch neodpověděl.
+1901|Neodpověděl
+1902|Kontroluji…
+1903|Vyplněný a server odpovídá.
+1904|Twitch ho přijal.
+1905|Kontroluji vše…
+1906|Zbývá opravit jednu věc
+1907|Vysílat můžete, ale podívejte se na toto
+1908|Vše je připravené k vysílání
+1909|Zbývá opravit pár věcí
+1910|Vyřešit
+1911|Zkontrolovat znovu
