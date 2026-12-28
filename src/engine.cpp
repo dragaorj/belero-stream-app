@@ -154,7 +154,7 @@ static std::wstring GS(const wchar_t *sec, const wchar_t *k)
 	GetPrivateProfileStringW(sec, k, L"", b.data(), (DWORD)b.size(), Ini().c_str());
 	return b.data();
 }
-static std::map<std::wstring, std::wstring> *sink; // com ele, SaveCfg só anota em vez de gravar
+static thread_local std::map<std::wstring, std::wstring> *sink; // com ele, SaveCfg só anota em vez de gravar
 // Cada gravação do Windows reescreve o arquivo inteiro. Lendo ele uma vez antes, só o que mudou é gravado.
 static thread_local std::map<std::wstring, std::wstring> *known;
 static std::wstring Low(std::wstring s) { for (auto &c : s) c = towlower(c); return s; }
@@ -650,7 +650,29 @@ static void CfgWrite()
 #ifdef FYW_MEDIR
 	if (_wgetenv(L"FYW_LENTO")) quick = false; // para comparar com o jeito antigo
 #endif
-	if (quick && KnownRead(m)) known = &m;
+	bool read = quick && KnownRead(m);
+#ifdef _WIN32
+	// Na primeira vez são mais de mil ajustes, e gravar um por um parava a janela por alguns segundos: o arquivo vai inteiro, e só as chaves vão depois.
+	if (read && !m.count(L"app|cena")) {
+		std::map<std::wstring, std::wstring> all;
+		sink = &all;
+		CfgWrite2();
+		sink = nullptr;
+		for (auto &i : all) m[Low(i.first)] = i.second;
+		std::wstring t = L"\xFEFF", last;
+		for (auto &i : m) {
+			const size_t b = i.first.find(L'|');
+			const std::wstring sec = i.first.substr(0, b);
+			if (sec != last) t += L"[" + sec + L"]\r\n";
+			last = sec;
+			if (b + 1 < i.first.size()) t += i.first.substr(b + 1) + L"=" + i.second + L"\r\n";
+		}
+		if (FILE *f = _wfopen(Ini().c_str(), L"wb")) { fwrite(t.data(), sizeof(wchar_t), t.size(), f); fclose(f); }
+		m.clear();
+		read = KnownRead(m);
+	}
+#endif
+	if (read) known = &m;
 	CfgWrite2();
 	known = nullptr;
 }
