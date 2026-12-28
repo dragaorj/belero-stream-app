@@ -523,6 +523,7 @@ static LRESULT CALLBACK DeckProc(HWND h, UINT m, WPARAM w, LPARAM l)
 			if (drag == 1 && !cfg.deckLock && abs(dx) + abs(dy) > Px(6)) {
 				// Pegou um botão: muda ele de lugar. Pegou a barra de cima ou o fundo: muda o Deck de lugar.
 				if (deckDown >= 0 && deckDown < 100) drag = 3; else { drag = 2; deckDown = deckHot = -1; }
+				SetCursor(Hand(true));
 				DeckDraw();
 			}
 			if (drag == 3) {

@@ -2729,6 +2729,7 @@ std::wstring TrOut(const std::wstring &s) { return Tr(s); }
 static const int NOGRIP = -99;
 static int gripAt = NOGRIP; // peça que pode ser arrastada na lista
 static void GrabMark(int e, RectF r, const std::wstring &id);
+static void GripPut(RectF r);
 static void MenuLock(int e);
 // Vista uma versão só, o cadeado é dela; no Completo, ele pergunta em qual.
 static bool LockSeen(int e) { return cfg.view == 2 ? ElLock(e) != 0 : (ElLock(e) >> (cfg.view == 1) & 1) != 0; }
@@ -2764,6 +2765,7 @@ static void Eye(const std::wstring &id, RectF r, const wchar_t *icon, const std:
 	const RectF all = r;
 	if (gripAt != NOGRIP && !Locked()) {
 		const DWORD d = over == id + L"a" ? M().text : Fade(M().faint, Near(curPan));
+		GripPut(RectF(r.X + (in > 0 ? 4 : Lean() ? -10 : -1), r.Y, 20, r.Height));
 		for (int i = 0; i < 6; i++) Fill(RectF(r.X + (in > 0 ? 10 : Lean() ? -5 : 5) + (i & 1) * 4.5f, r.Y + r.Height / 2 - 7 + (i / 2) * 5.f, 2.6f, 2.6f), 1.3f, d);
 	}
 	// Qual aparelho está em uso: ao lado quando cabe inteiro, embaixo quando não cabe.
@@ -4029,7 +4031,11 @@ static HWND liftW;     // o painel solto, seguindo o mouse
 #include "toque.inl"
 static POINT liftAt;   // da ponta da janela solta até o mouse
 static HCURSOR handOpen, handShut;
+#ifdef FYW_MEDIR
+static POINT handTest;
+#endif
 // Mãozinha: aberta em cima dos pontinhos, fechada segurando.
+static bool HandLight() { return !cfg.curZ || CurLight(); } // sem o cursor grande, ela acompanha a seta do Windows, que é branca
 static HCURSOR HandMake(const wchar_t *body, const wchar_t *lines)
 {
 	int n = max(18, (int)lroundf(28 * dpiK * CurZ()));
@@ -4042,9 +4048,9 @@ static HCURSOR HandMake(const wchar_t *body, const wchar_t *lines)
 		GraphicsPath f, l;
 		SvgPath(f, body);
 		SvgPath(l, lines);
-		SolidBrush w(Color(CurLight() ? 0xFFFFFFFF : 0xFF101115));
+		SolidBrush w(Color(HandLight() ? 0xFFFFFFFF : 0xFF101115));
 		g.FillPath(&w, &f);
-		Pen p(Color(CurLight() ? 0xFF101115 : 0xFFFFFFFF), 1.5f);
+		Pen p(Color(HandLight() ? 0xFF101115 : 0xFFFFFFFF), 1.5f);
 		p.SetLineJoin(LineJoinRound);
 		p.SetStartCap(LineCapRound);
 		p.SetEndCap(LineCapRound);
@@ -4070,9 +4076,8 @@ static HCURSOR HandMake(const wchar_t *body, const wchar_t *lines)
 }
 static HCURSOR Hand(bool shut)
 {
-	if (!cfg.curZ) return LoadCursor(nullptr, IDC_SIZEALL);
 	static float at;
-	const float z = dpiK * CurZ() * 10 + CurLight();
+	const float z = dpiK * CurZ() * 10 + HandLight();
 	if (at != z) {
 		at = z;
 		if (handOpen) { DestroyCursor(handOpen); DestroyCursor(handShut); handOpen = nullptr; }
@@ -4080,6 +4085,21 @@ static HCURSOR Hand(bool shut)
 		handShut = HandMake(L"M2 14C2 12.895 2.895 12 4 12C5.105 12 6 12.895 6 14L6 9C6 7.895 6.895 7 8 7C9.105 7 10 7.895 10 9L10 8C10 6.895 10.895 6 12 6C13.105 6 14 6.895 14 8L14 9C14 7.895 14.895 7 16 7C17.105 7 18 7.895 18 9L18 11C18 9.895 18.895 9 20 9C21.105 9 22 9.895 22 11L22 14C22 18.418 18.418 22 14 22L10 22C5.582 22 2 18.418 2 14Z", L"M18 11.5L18 9C18 7.895 17.105 7 16 7C14.895 7 14 7.895 14 9L14 10.4M14 10L14 8C14 6.895 13.105 6 12 6C10.895 6 10 6.895 10 8L10 10M10 9.9L10 9C10 7.895 9.105 7 8 7C6.895 7 6 7.895 6 9L6 14M6 14C6 12.895 5.105 12 4 12C2.895 12 2 12.895 2 14M18 11C18 9.895 18.895 9 20 9C21.105 9 22 9.895 22 11L22 14C22 18.418 18.418 22 14 22L10 22C5.582 22 2 18.418 2 14");
 	}
 	return shut ? handShut : handOpen;
+}
+// A mão fecha no mesmo instante do clique e abre quando solta, em qualquer janela do app.
+static void HandSync(const MSG &q)
+{
+	const UINT m = q.message;
+	const bool down = m == WM_LBUTTONDOWN || m == WM_LBUTTONDBLCLK || m == WM_MBUTTONDOWN, up = m == WM_LBUTTONUP || m == WM_MBUTTONUP;
+	if (m == WM_MOUSEMOVE) handHeld = (q.wParam & (MK_LBUTTON | MK_MBUTTON)) != 0;
+	if (down || up) handHeld = down;
+}
+static void HandShow(const MSG &q)
+{
+	const UINT m = q.message;
+	if (m != WM_LBUTTONDOWN && m != WM_LBUTTONDBLCLK && m != WM_MBUTTONDOWN && m != WM_LBUTTONUP && m != WM_MBUTTONUP) return;
+	const HCURSOR c = GetCursor();
+	if (handOpen && (c == handOpen || c == handShut)) SetCursor(Hand(handHeld));
 }
 // O painel sai do lugar: vira um cartão levemente inclinado, com sombra, preso no mouse.
 static void LiftStart(RectF r, float rad)
@@ -4317,6 +4337,7 @@ static void MenuScenesBack();
 // Os seis pontinhos só avisam que dá para arrastar: a linha inteira serve para pegar.
 static void SceneGrip(int i, RectF r)
 {
+	GripPut(r);
 	const bool on = Bare(hoverId) == L"cena" + std::to_wstring(i);
 	const DWORD d = on ? M().text : Fade(M().faint, Near(curPan));
 	for (int k = 0; k < 6; k++) Fill(RectF(r.X + r.Width / 2 - 4 + (k & 1) * 4.5f, r.Y + r.Height / 2 - 7 + (k / 2) * 5.f, 2.6f, 2.6f), 1.3f, d);
@@ -9839,6 +9860,7 @@ static void Paint()
 	MusicLook(DarkMode(), A().bg);
 	hits.clear();
 	grabRows.clear();
+	gripAreas.clear();
 	chatR = RectF();
 	sndSpots.clear();
 	HintShow(paused && !cfg.two && pauseOver.empty() && !PauseTyping());
@@ -12729,7 +12751,7 @@ static LRESULT CALLBACK OneProc(HWND h, UINT m, WPARAM w, LPARAM l)
 				BarDraw();
 				return 0;
 			}
-			if (drag == 1 && abs(dx) + abs(dy) > Px(5)) { drag = 2; ShowWindow(oneTip, SW_HIDE); }
+			if (drag == 1 && abs(dx) + abs(dy) > Px(5)) { drag = 2; ShowWindow(oneTip, SW_HIDE); SetCursor(Hand(true)); }
 			if (drag < 2) return 0;
 			if (cfg.oneBlock && !c) {
 				if (!bar) return 0;
@@ -13432,7 +13454,7 @@ static Hit *ById(const std::wstring &id)
 static void DragTo(int px, int py)
 {
 	Hit *h = ById(dragId);
-	if (h && h->grab) { auto fn = h->grab; fn(px / K, py / K); Redraw(); return; }
+	if (h && h->grab) { auto fn = h->grab; fn(px / K, py / K); if (nvDragI || nvDrag >= 0 || nvBarTo >= 0) SetCursor(Hand(true)); Redraw(); return; }
 	if (!h || !h->drag) return;
 	auto fn = h->drag;
 	fn(min(1.f, max(0.f, h->up ? (h->r.GetBottom() - 10 - py / K) / (h->r.Height - 20) : (px / K - h->r.X - 10) / (h->r.Width - 20))));
@@ -14167,14 +14189,19 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			if (dragId.empty() && GetCursorPos(&at) && ScreenToClient(h, &at) && EditUnder(at.x, at.y) >= 0) { SetCursor(Cur(IDC_IBEAM)); return TRUE; }
 			Hit *t = ById(dragId.empty() ? hoverId : dragId);
 			const std::wstring bare = t ? Bare(t->id) : L"";
-			if (t && t->grab && bare.compare(0, 4, L"pega") == 0) SetCursor(Hand(!dragId.empty()));
+			const bool move = bare.compare(0, 4, L"pega") == 0 || bare == L"barpega" || bare == L"nvbarra" || bare == L"nvmovel" || bare == L"nvmove" || bare == L"nitm" || bare.compare(0, 8, L"nvguarda") == 0;
+#ifdef FYW_MEDIR
+			if (testing) at = handTest;
+#endif
+			if (t && t->grab && move) SetCursor(Hand(!dragId.empty()));
+			else if (t && dragId.empty() && GripOn(bare, PointF(at.x / K, at.y / K))) SetCursor(Hand(handHeld));
 			else if (bare.compare(0, 4, L"solo") == 0 || bare.compare(0, 4, L"rola") == 0) SetCursor(Cur(IDC_ARROW));
 			else if (bare.compare(0, 4, L"puxa") == 0) {
 				const int d = _wtoi(bare.c_str() + bare.find(L'_') + 1);
 				SetCursor(Cur(d == 3 || d == 12 ? IDC_SIZENWSE : d == 6 || d == 9 ? IDC_SIZENESW : d == 1 || d == 4 ? IDC_SIZEWE : IDC_SIZENS));
 			}
 			else if (bare == L"cantop") SetCursor(Cur(IDC_SIZENESW));
-			else SetCursor(Cur(!t ? IDC_ARROW : !t->grab || bare.compare(0, 3, L"nvi") == 0 ? IDC_HAND : bare == L"nvbarra" ? IDC_ARROW : bare.compare(0, 3, L"cor") == 0 ? IDC_CROSS : t->row ? IDC_SIZENS : IDC_SIZEWE));
+			else SetCursor(Cur(!t ? IDC_ARROW : !t->grab || bare.compare(0, 3, L"nvi") == 0 ? IDC_HAND : bare.compare(0, 3, L"cor") == 0 ? IDC_CROSS : t->row ? IDC_SIZENS : IDC_SIZEWE));
 			return TRUE;
 		}
 		break;
@@ -14763,7 +14790,24 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 			if (!writing) { UndoGo(msg.wParam == 'Z' && GetKeyState(VK_SHIFT) >= 0); continue; }
 		}
 		TranslateMessage(&msg);
+		HandSync(msg);
+#ifdef FYW_MEDIR
+		if (testing && msg.message >= WM_MOUSEFIRST && msg.message <= WM_MBUTTONUP && msg.hwnd == wnd) handTest = {GET_X_LPARAM(msg.lParam), GET_Y_LPARAM(msg.lParam)};
+#endif
 		DispatchMessageW(&msg);
+		HandShow(msg);
+#ifdef FYW_MEDIR
+		if (testing && msg.message >= WM_MOUSEFIRST && msg.message <= WM_MBUTTONUP && IsWindow(msg.hwnd)) { // o Windows não pede o cursor em mouse de mentira
+			if (msg.message == WM_MOUSEMOVE && !GetCapture()) SendMessageW(msg.hwnd, WM_SETCURSOR, (WPARAM)msg.hwnd, HTCLIENT);
+			static int was = -1;
+			const HCURSOR c = GetCursor();
+			const int now = handOpen && c == handOpen ? 1 : handOpen && c == handShut ? 2 : 0;
+			if (now != was) {
+				was = now;
+				if (FILE *f = _wfopen((std::wstring(_wgetenv(L"FYW_DADOS")) + L"\\maos.txt").c_str(), L"a")) { fprintf(f, "%s %ls %ld,%ld\n", now == 1 ? "aberta" : now ? "fechada" : "outro", msg.hwnd == wnd ? Bare(dragId.empty() ? hoverId : dragId).c_str() : L"outra janela", (long)GET_X_LPARAM(msg.lParam), (long)GET_Y_LPARAM(msg.lParam)); fclose(f); }
+			}
+		}
+#endif
 	}
 	BarReserve(true); // devolve a faixa da tela
 	VoiceStop();

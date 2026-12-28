@@ -12,6 +12,15 @@ static int SceneFold(int i);
 static void PieceDrop(int key, int to, int how, bool out);
 static void SceneDrop(int key, int to, int how, bool out);
 static RectF GrabWin(RectF r) { return zoneOn ? RectF(zoneX + r.X * zoneS, zoneY + r.Y * zoneS, r.Width * zoneS, r.Height * zoneS) : r; }
+static std::vector<RectF> gripAreas; // onde ficam os seis pontinhos: ali o mouse vira a mãozinha
+static void GripPut(RectF r) { if (!Locked()) gripAreas.push_back(GrabWin(r)); }
+static bool GripOn(const std::wstring &id, PointF p)
+{
+	bool row = false;
+	for (auto &g : grabRows) row = row || (g.id == id && g.r.Contains(p));
+	if (row) for (auto &q : gripAreas) if (q.Contains(p)) return true;
+	return false;
+}
 static bool GrabIs(int kind, int key) { return grabOn && grabNow.kind == kind && grabNow.key == key; }
 static void GrabPut(int kind, int key, int in, RectF r, const std::wstring &id, bool side = false, bool open = false) { if (Locked()) return; grabRows.push_back({GrabWin(r), kind, key, in, id, side, open}); }
 static void GrabStop()

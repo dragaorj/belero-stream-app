@@ -59,8 +59,11 @@ static HCURSOR CurMake(int id, bool light, float z)
 }
 static bool CurLight() { return cfg.mode == 0 || (cfg.mode >= 6 && cfg.mode <= 13); }
 static float CurZ() { return cfg.curZ == 2 ? 2.2f : cfg.curZ == 1 ? 1.5f : 1.f; }
+static bool handHeld; // o botão do mouse está apertado
+static HCURSOR Hand(bool shut);
 static HCURSOR Cur(LPCWSTR id)
 {
+	if (id == IDC_SIZEALL) return Hand(handHeld); // tudo o que se leva pela mão mostra a mãozinha
 	if (!cfg.curZ) return LoadCursor(nullptr, id); // o do Windows; o do app só existe para quem pede um maior em Acessibilidade
 	static std::map<int, HCURSOR> now, old; // os da vez anterior só somem na próxima troca: um deles pode estar na tela
 	static int key = -1;
