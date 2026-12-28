@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v1.1.0/Belero-Stream-1.1.0-Windows.exe"><img src=".github/pagina/baixar-windows.webp" height="52" alt="Baixar para Windows"></a>&nbsp;
+  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v1.2.0/Belero-Stream-1.2.0-Windows.exe"><img src=".github/pagina/baixar-windows.webp" height="52" alt="Baixar para Windows"></a>&nbsp;
   <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.3/Belero-Stream-0.9.3-mac-arm64.dmg"><img src=".github/pagina/baixar-mac.webp" height="52" alt="Baixar para Mac"></a>&nbsp;
-  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v1.1.0/belero-stream_1.1.0_amd64.deb"><img src=".github/pagina/baixar-linux.webp" height="52" alt="Baixar para Linux"></a>
+  <a href="https://github.com/dragaorj/belero-stream-app/releases/download/v1.2.0/belero-stream_1.2.0_amd64.deb"><img src=".github/pagina/baixar-linux.webp" height="52" alt="Baixar para Linux"></a>
 </p>
 
 <p align="center">
-  Versão 1.1.0 (no Mac, 0.9.3) · Mac e Linux em teste · <a href="https://belerostream.live">Site</a> · <a href="https://belerostream.live/en/">English</a> · <a href="https://belerostream.live/novidades.html">Novidades</a> · <a href="https://belerostream.live/guias/">Guias</a> · <a href="#instalar">Como instalar</a> · <a href="LEIA-ME.md">Manual (Windows)</a>
+  Versão 1.2.0 (no Mac, 0.9.3) · Mac e Linux em teste · <a href="https://belerostream.live">Site</a> · <a href="https://belerostream.live/en/">English</a> · <a href="https://belerostream.live/novidades.html">Novidades</a> · <a href="https://belerostream.live/guias/">Guias</a> · <a href="#instalar">Como instalar</a> · <a href="LEIA-ME.md">Manual (Windows)</a>
 </p>
 
 O Belero Stream junta num programa só o que você precisa para fazer live: cenas, webcam, som, chat, gravação e clipes. Entra em várias plataformas ao mesmo tempo, na horizontal e na vertical, e a Simone, a assistente do app, troca de cena, clipa, grava, pausa e cuida do som por voz, em português.
@@ -100,9 +100,9 @@ Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X e LinkedIn, juntas s
 
 | Sistema | Arquivo | Precisa de | Situação |
 |---|---|---|---|
-| **Windows** | [instalador .exe](https://github.com/dragaorj/belero-stream-app/releases/download/v1.1.0/Belero-Stream-1.1.0-Windows.exe), 164 MB | Windows 10 ou 11, de 64 bits | a versão completa. [Veja como instalar](https://belerostream.live/windows.html) |
+| **Windows** | [instalador .exe](https://github.com/dragaorj/belero-stream-app/releases/download/v1.2.0/Belero-Stream-1.2.0-Windows.exe), 164 MB | Windows 10 ou 11, de 64 bits | a versão completa. [Veja como instalar](https://belerostream.live/windows.html) |
 | **Mac** | [.dmg](https://github.com/dragaorj/belero-stream-app/releases/download/v0.9.3/Belero-Stream-0.9.3-mac-arm64.dmg), 53 MB | chip Apple (M1 ou mais novo) e macOS 15 ou mais novo | em teste, ainda na versão 0.9.3. [Veja como abrir](#abrir-no-mac-pela-primeira-vez) |
-| **Linux** | [.deb](https://github.com/dragaorj/belero-stream-app/releases/download/v1.1.0/belero-stream_1.1.0_amd64.deb), 2,9 MB | Ubuntu 26.04 ou mais novo, de 64 bits (Intel ou AMD) | em teste |
+| **Linux** | [.deb](https://github.com/dragaorj/belero-stream-app/releases/download/v1.2.0/belero-stream_1.2.0_amd64.deb), 3 MB | Ubuntu 26.04 ou mais novo, de 64 bits (Intel ou AMD) | em teste |
 
 <details>
 <summary><b>Instalar no Linux</b></summary>
@@ -111,7 +111,7 @@ Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X e LinkedIn, juntas s
 Na pasta do arquivo, rode:
 
 ```bash
-sudo apt install ./belero-stream_1.1.0_amd64.deb
+sudo apt install ./belero-stream_1.2.0_amd64.deb
 ```
 
 O apt baixa o que faltar, inclusive o OBS Studio, que é o motor do app.
