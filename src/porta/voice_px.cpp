@@ -5,7 +5,9 @@
 #include <util/base.h>
 std::atomic<int> voiceSt{0}, simGet{-1};
 std::atomic<bool> simCheck{false};
-std::wstring simDir, voiceLang = L"pt-BR";
+std::wstring simDir, voiceLang = L"pt-BR", voiceName = L"Simone";
+int voiceWho = 0;
+void SimTry(const std::wstring &) {}
 static const wchar_t *NAO = L"“Comando de voz” ainda não funciona neste sistema.";
 std::wstring VoiceStart(HWND, const std::vector<std::wstring> &) { return NAO; }
 void VoiceStop() { voiceSt = 0; }

@@ -8,6 +8,7 @@
 #include "pacote.h"
 #include "engine.h"
 #include "editar.h"
+#include "homem.h"
 #include "idioma.h"
 #include <windowsx.h>
 #include <algorithm>
@@ -1821,9 +1822,11 @@ static void MarkSet(bool on, bool said = false)
 }
 static std::vector<std::wstring> VoiceScenes();
 static std::vector<std::wstring> SimScenes();
+static void SimQuem(); // assistente.inl
 static std::wstring VoiceOn()
 {
 	voiceLang = LANGS[lang].code;
+	SimQuem();
 	if (cfg.voiceAi && SimHas() && SimReady()) return SimStart(wnd, SimScenes(), cfg.micId);
 	return VoiceStart(wnd, VoiceScenes());
 }
@@ -1836,6 +1839,9 @@ static bool Falta(const wchar_t *) { return false; }
 #else
 static bool Falta(const wchar_t *what) { Say(L"“" + std::wstring(what) + L"” ainda não funciona neste sistema.", true); Redraw(); return true; }
 #endif
+static void SimPanel(float x, float &y, float w); // assistente.inl
+static void SimNamed(std::wstring t);
+static bool simAprende; // está aprendendo a ouvir o nome novo
 static void VoiceToggle()
 {
 	if (cfg.voice) { VoiceStop(); if (simGet < 0) SimStop(); cfg.voice = false; Say(L"Comando de voz desligado."); return; }
@@ -3393,6 +3399,7 @@ static void NameDone()
 		Redraw();
 		return;
 	}
+	if (i == 6001) { SimNamed(t); return; }
 	if (i == 6000) {
 		cfg.me = t.substr(0, 40);
 		naming = -1;
@@ -7204,7 +7211,7 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 			const int q = voiceSt;
 			const bool got = Now() - voiceGot < 4000, huh = !got && Now() - voiceHuh < 4000;
 			if (got || huh) moving = true;
-			const wchar_t *t = got ? L"Entendi." : huh ? L"Não entendi. Fale de novo." : q == 2 ? L"Ouvindo você…" : q == 1 ? L"Pronta. Pode falar." : q == 4 ? L"Abrindo a Simone…" : q == 5 ? L"Pensando…" : L"O Windows parou a escuta. Religando…";
+			const wchar_t *t = got ? L"Entendi." : huh ? L"Não entendi. Fale de novo." : q == 2 ? L"Ouvindo você…" : q == 1 ? L"Pronta. Pode falar." : q == 4 ? simAprende ? L"Aprendendo o nome…" : L"Abrindo a Simone…" : q == 5 ? L"Pensando…" : L"O Windows parou a escuta. Religando…";
 			const float v = Anim(L"vozbola", q == 2 ? 1.f : 0.f, 200), d = 10 + 6 * v, cy = s.Y + s.Height / 2;
 			SolidBrush b(Color(got ? M().ok : huh || q == 3 ? M().warn : Mix(M().faint, A().bg, q ? 1.f : 0.f)));
 			G->FillEllipse(&b, s.X + 24 - d / 2, cy - d / 2, d, d);
@@ -7219,6 +7226,9 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 		}});
 		v.push_back(Sw(w, L"avf", L"Responder falando", L"Ao vivo ou gravando, a resposta aparece só na tela.", cfg.voiceTalk, [] { cfg.voiceTalk = !cfg.voiceTalk; SaveCfg(); Redraw(); }));
 		Group(x, y, w, L"", v);
+#ifdef _WIN32
+		SimPanel(x, y, w);
+#endif
 		if (SimHas()) {
 			const int g = simGet;
 			std::vector<Line> a;
@@ -7249,7 +7259,7 @@ static void ConfPage(RectF R, float x, float y, float w, float h)
 			const int cols = w > 520 ? 3 : 2, rows = (18 + cols - 1) / cols;
 			const float cw = (w - 24) / cols;
 			Rules(x, y, w, {rows * 28.f + 24});
-			for (int i = 0; i < 18; i++) Txt(P[i], RectF(x + 16 + (i % cols) * cw, y + 12 + (i / cols) * 28, cw - 12, 28), 13, REG, M().soft);
+			for (int i = 0; i < 18; i++) Txt(!i || !wcsstr(P[i], L"Simone") ? std::wstring(P[i]) : L"“" + cfg.simName + (P[i] + 7), RectF(x + 16 + (i % cols) * cw, y + 12 + (i / cols) * 28, cw - 12, 28), 13, REG, M().soft);
 			pageEnd = y + rows * 28 + 24;
 		}
 		break;
@@ -11630,6 +11640,7 @@ static void StudioMenu(void *m)
 #include "conversa.inl"
 #include "painel.inl"
 #include "perfil.inl"
+#include "assistente.inl"
 #include "acesso.inl"
 #include "leve.inl"
 #include "confere.inl"
@@ -13883,7 +13894,8 @@ static void SimLine(int kind, const std::wstring &l)
 	if (!SimUp()) return;
 	static int falls;
 	if (v[0] == L"escutei") { voiceSaid = at(1).substr(0, 160); voiceSaidAt = Now(); }
-	else if (v[0] == L"pronta") { falls = 0; voiceSt = 1; Say(L"Simone pronta. Pode chamar."); }
+	else if (v[0] == L"pronta") { falls = 0; voiceSt = 1; simAprende = false; Say(L"Simone pronta. Pode chamar."); }
+	else if (v[0] == L"chama") { voiceSt = 1; simAprende = false; Say(L"Simone pronta. Pode chamar."); } // já conhece o nome novo
 	else if (v[0] == L"ouve") { if (voiceSt != 4) voiceSt = _wtoi(at(1).c_str()); }
 	else if (v[0] == L"ouvi") Say(Tr(L"Ouvi:") + L" " + at(1)); // o que ela entendeu, para a pessoa conferir
 	else if (v[0] == L"pensa") voiceSt = 5;
@@ -14641,6 +14653,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	cfgPlain = PausePlain;
 	LoadCfg();
 	SceneTidy();
+	SimQuem();
 	LangLoad(cfg.lang);
 	PauseSay(PauseReady());
 #ifndef _WIN32

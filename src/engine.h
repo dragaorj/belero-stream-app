@@ -108,6 +108,7 @@ struct Cfg {
 	bool camOn = true, micOn = true, deskOn = true, denoise = true, cursor = true, fillScreen = false,
 	     hideApp = false, clips = false, pauseMute = true, pauseScreen = true, pauseKey = false, voiceTalk = true, voice = false, voiceAi = false,
 	     screenOn = true, showClock = false, showTitle = false, duck = false, soundUp = true, platWide = true;
+	std::wstring simName = L"Simone"; int simVoz = 0; // como a pessoa chama a assistente; 0 a 2 voz de mulher, 3 a 5 de homem
 	bool preSoft = true; // as prévias saem desfocadas quando o app aparece na live
 	bool care = true, micTell = true; // baixar a qualidade sozinho; avisar de quem fala com o microfone mudo
 	int cRes = 1, cFps = 1, cBit = 8000, recQ = 1; // qualidade "Minha" (720/1080, 30/60, kbps) e qualidade da gravação
@@ -530,6 +531,9 @@ bool SimHas();   // o programa veio junto com o app
 bool SimReady(bool now = false); // a IA já foi baixada
 bool SimFits();  // este PC tem memória para ela
 bool SimUp();    // está aberta
+extern std::wstring voiceName; // o nome por que ela atende
+extern int voiceWho; // a voz: 0 a 2 mulher, 3 a 5 homem
+void SimTry(const std::wstring &t); // fala uma frase com a voz escolhida, com ela desligada
 extern std::wstring voiceLang; // o idioma do app, em que a Simone responde: "pt-BR", "en-US"…
 std::wstring SimStart(HWND notify, const std::vector<std::wstring> &scenes, const std::wstring &mic);
 void SimSend(const std::wstring &line);

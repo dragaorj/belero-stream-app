@@ -1140,5 +1140,34 @@
    }
   ],
   "corrigido": []
+ },
+ {
+  "v": "1.2.0",
+  "data": "2026-12-28",
+  "nome": {
+   "pt": "A assistente do seu jeito",
+   "en": "The assistant, your way"
+  },
+  "novo": [
+   {
+    "pt": "Mude o nome da Simone e chame a assistente pelo nome que você quiser",
+    "en": "Rename Simone and call the assistant by any name you like"
+   },
+   {
+    "pt": "Escolha voz de mulher ou de homem. Com a IA ligada, são três vozes de cada",
+    "en": "Pick a woman’s or a man’s voice. With AI on, there are three of each"
+   },
+   {
+    "pt": "Aperte “Ouvir a voz” para escutar cada uma antes de escolher",
+    "en": "Press “Hear the voice” to listen to each one before you choose"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "A busca dos Ajustes acha pelo começo da palavra: “grava” já mostra Gravação",
+    "en": "Search in Settings now works from the start of a word: “rec” already shows Recording"
+   }
+  ],
+  "corrigido": []
  }
 ]

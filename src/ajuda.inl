@@ -50,7 +50,7 @@ static const Gloss GLOSS[] = {
 	{L"Atalhos rápidos", L"Deck", nullptr, L"stream deck botoes streamdeck", [] { HelpSec(PG_DECK, -1); }},
 	{nullptr, L"Lugar do Deck", L"Arraste o Deck para perto da beirada de um painel, como o Som, e solte onde a marca aparecer. Para ele flutuar de novo, puxe para fora do app.", L"stream deck mover encaixar lado som streamdeck", [] { HelpSec(PG_DECK, -1); }},
 	{nullptr, L"Atalhos", L"São teclas que funcionam até dentro do jogo. Escolha a ação e aperte a tecla que quiser.", L"teclado tecla hotkey shortcut", [] { HelpSec(PG_CONF, 5); }},
-	{nullptr, L"Comando de voz", L"Chame a Simone e peça do seu jeito, como “Simone, clipa isso”. A sua voz não sai do seu PC.", L"simone assistente falar ia voice", [] { HelpSec(PG_CONF, 13); }},
+	{nullptr, L"Comando de voz", L"Chame a Simone e peça do seu jeito, como “Simone, clipa isso”. A sua voz não sai do seu PC.", L"simone assistente falar ia voice nome mudar homem mulher", [] { HelpSec(PG_CONF, 13); }},
 	{L"Do seu jeito", L"Painéis", L"Arraste pelos seis pontinhos para mudar um painel de lugar. O botão direito mostra como tirar ou adicionar outros.", L"organizar mover layout tela principal home", nullptr},
 	{nullptr, L"Modo livre", nullptr, L"organizar mover layout livre", nullptr},
 	{nullptr, L"Temas", nullptr, L"cor cores escuro claro theme dark light", [] { HelpSec(PG_LOOK, -1); }},

@@ -463,7 +463,7 @@ void LoadCfg()
 	cfg.oneUse = GI(L"um_consumo", 1); cfg.oneUseN = GI(L"novo_um_consumo", 0); cfg.oneChat = GI(L"um_chat", 1); cfg.ochX = min(1000, max(-1, GI(L"um_chat_x", -1))); cfg.ochY = min(1000, max(0, GI(L"um_chat_y", 1000)));
 	cfg.one = GI(L"um_monitor", 0); cfg.oneCam = GI(L"um_webcam", 1); cfg.oneMini = GI(L"um_miniatura", 1); cfg.oneHide = GI(L"um_recolhida", 0);
 	cfg.guestLay = min(4, max(0, GI(L"convidados", 3))); cfg.guestBig = GI(L"convidado_destaque", -1);
-	cfg.arte = GS(L"app", L"overlays"); cfg.transArte = GS(L"app", L"troca_tema"); cfg.me = GS(L"app", L"meu_nome"); cfg.goName = GS(L"app", L"google_nome"); cfg.chanOff = GI(L"canal_fora", 0) != 0; cfg.hello = GI(L"saudacao", 0) != 0; cfg.lookWas = GI(L"tema_antes", -1); cfg.twFace = GI(L"foto_twitch", 1) != 0;
+	cfg.arte = GS(L"app", L"overlays"); cfg.transArte = GS(L"app", L"troca_tema"); cfg.me = GS(L"app", L"meu_nome"); cfg.simName = GS(L"app", L"assistente_nome"); if (cfg.simName.empty()) cfg.simName = L"Simone"; cfg.simVoz = GI(L"assistente_voz", 0); cfg.goName = GS(L"app", L"google_nome"); cfg.chanOff = GI(L"canal_fora", 0) != 0; cfg.hello = GI(L"saudacao", 0) != 0; cfg.lookWas = GI(L"tema_antes", -1); cfg.twFace = GI(L"foto_twitch", 1) != 0;
 	cfg.monName.clear();
 	for (int i = 0; i < 16; i++) {
 		const std::wstring q = std::to_wstring(i), a = GS(L"telas", (L"id" + q).c_str()), b = GS(L"telas", (L"nome" + q).c_str());
@@ -698,7 +698,7 @@ static void CfgWrite2()
 	PI(L"grav_kbps", cfg.rBit); PI(L"grav_codec", cfg.rCodec); PI(L"grav_formato", cfg.rFmt); PI(L"grav_fps", cfg.rFps); PI(L"grav_dividir", cfg.rCut); PS(L"app", L"grav_pasta", cfg.recDir);
 	PI(L"um_consumo", cfg.oneUse); PI(L"novo_um_consumo", cfg.oneUseN); PI(L"um_chat", cfg.oneChat); PI(L"um_chat_x", cfg.ochX); PI(L"um_chat_y", cfg.ochY); PI(L"um_monitor", cfg.one); PI(L"um_webcam", cfg.oneCam); PI(L"um_miniatura", cfg.oneMini); PI(L"um_recolhida", cfg.oneHide);
 	PI(L"convidados", cfg.guestLay); PI(L"convidado_destaque", cfg.guestBig);
-	PS(L"app", L"overlays", cfg.arte); PS(L"app", L"troca_tema", cfg.transArte); PS(L"app", L"meu_nome", cfg.me); PS(L"app", L"google_nome", cfg.goName); PI(L"canal_fora", cfg.chanOff); PI(L"saudacao", cfg.hello); PI(L"tema_antes", cfg.lookWas); PI(L"foto_twitch", cfg.twFace);
+	PS(L"app", L"overlays", cfg.arte); PS(L"app", L"troca_tema", cfg.transArte); PS(L"app", L"meu_nome", cfg.me); PS(L"app", L"assistente_nome", cfg.simName); PI(L"assistente_voz", cfg.simVoz); PS(L"app", L"google_nome", cfg.goName); PI(L"canal_fora", cfg.chanOff); PI(L"saudacao", cfg.hello); PI(L"tema_antes", cfg.lookWas); PI(L"foto_twitch", cfg.twFace);
 	for (int i = 0; i < 16; i++) {
 		const std::wstring q = std::to_wstring(i);
 		const bool has = i < (int)cfg.monName.size();
@@ -5374,7 +5374,7 @@ void PastGo(const Past &p)
 		cfg = p.c;
 		for (int i = 0; i < P_COUNT; i++) { cfg.key[i] = was.key[i]; cfg.server[i] = was.server[i]; if (AnyLive()) cfg.plat[i] = was.plat[i]; }
 		cfg.twUser = was.twUser; cfg.twPass = was.twPass; for (int i = 0; i < 4; i++) cfg.link[i] = was.link[i];
-		cfg.two = was.two; cfg.voice = was.voice; cfg.voiceAi = was.voiceAi; cfg.clips = was.clips; cfg.hideApp = was.hideApp; cfg.showOne = was.showOne; cfg.trayTip = was.trayTip;
+		cfg.two = was.two; cfg.voice = was.voice; cfg.voiceAi = was.voiceAi; cfg.simName = was.simName; cfg.simVoz = was.simVoz; cfg.clips = was.clips; cfg.hideApp = was.hideApp; cfg.showOne = was.showOne; cfg.trayTip = was.trayTip;
 	}
 	for (auto &t : cfg.items) {
 		bool had = made.count(t.id) != 0;
@@ -5671,7 +5671,7 @@ bool StudioRead(const std::wstring &id, Past &p)
 		}
 	}
 	n.monName = cfg.monName; n.lang = cfg.lang; n.recDir = cfg.recDir; n.channel = cfg.channel; n.twUser = cfg.twUser; n.twPass = cfg.twPass; for (int i = 0; i < 4; i++) n.link[i] = cfg.link[i];
-	n.one = cfg.one; n.oneX = cfg.oneX; n.oneY = cfg.oneY; n.oneW = cfg.oneW; n.me = cfg.me; n.goName = cfg.goName; n.chanOff = cfg.chanOff; n.oneBlock = cfg.oneBlock; n.barDock = cfg.barDock; n.dockX = cfg.dockX; n.dockT = cfg.dockT; n.barRes = cfg.barRes; n.blkX = cfg.blkX; n.blkY = cfg.blkY; n.blkS = cfg.blkS; n.tray = cfg.tray;
+	n.one = cfg.one; n.oneX = cfg.oneX; n.oneY = cfg.oneY; n.oneW = cfg.oneW; n.me = cfg.me; n.simName = cfg.simName; n.simVoz = cfg.simVoz; n.goName = cfg.goName; n.chanOff = cfg.chanOff; n.oneBlock = cfg.oneBlock; n.barDock = cfg.barDock; n.dockX = cfg.dockX; n.dockT = cfg.dockT; n.barRes = cfg.barRes; n.blkX = cfg.blkX; n.blkY = cfg.blkY; n.blkS = cfg.blkS; n.tray = cfg.tray;
 	n.studio = id;
 	{
 		// Os temas da pessoa são do app, e não do estúdio. Dele só vem o que ele está usando, quando não está mais na lista.

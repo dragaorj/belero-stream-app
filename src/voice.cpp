@@ -64,7 +64,8 @@ void ReadSay(const std::wstring &t, const std::wstring &lang)
 	if (!t.empty()) talking = GetTickCount64() + 600 + t.size() * 75; // a Simone não obedece a esta voz
 	v->Speak(t.c_str(), SPF_ASYNC | SPF_PURGEBEFORESPEAK | SPF_IS_NOT_XML, nullptr);
 }
-std::wstring voiceLang = L"pt-BR";
+std::wstring voiceLang = L"pt-BR", voiceName = L"Simone";
+int voiceWho = 0;
 // Fala com a voz da Simone ou, nos idiomas que ela não fala, com uma voz do Windows.
 void VoiceSay(const std::wstring &t)
 {
@@ -73,20 +74,24 @@ void VoiceSay(const std::wstring &t)
 	for (auto l : {L"pt", L"en", L"es", L"fr", L"it", L"hi"}) hers |= !voiceLang.compare(0, 2, l);
 	if (hers && SimUp()) { std::wstring q = t; for (auto &c : q) if (c < 32) c = L' '; SimSend(L"diz\t" + q); return; }
 	talking = GetTickCount64() + 15000;
-	std::thread([t] {
+	std::thread([t, man = voiceWho > 2] {
 		CoInitializeEx(nullptr, COINIT_MULTITHREADED);
 		ISpVoice *v = nullptr;
 		ISpObjectToken *k = nullptr;
 		const std::wstring root = L"SOFTWARE\\Microsoft\\Speech_OneCore\\Voices\\Tokens";
 		HKEY key;
 		std::wstring best;
+		int most = -1;
 		if (!RegOpenKeyExW(HKEY_LOCAL_MACHINE, root.c_str(), 0, KEY_READ, &key)) {
 			for (DWORD i = 0;; i++) {
-				wchar_t n[256], l[64] = L"";
-				DWORD c = 256, z = sizeof l;
+				wchar_t n[256], l[64] = L"", sex[32] = L"";
+				DWORD c = 256, z = sizeof l, zs = sizeof sex;
 				if (RegEnumKeyExW(key, i, n, &c, nullptr, nullptr, nullptr, nullptr)) break;
 				RegGetValueW(key, (std::wstring(n) + L"\\Attributes").c_str(), L"Language", RRF_RT_REG_SZ, nullptr, l, &z);
-				if (PRIMARYLANGID(wcstoul(l, nullptr, 16)) == PRIMARYLANGID(LocaleNameToLCID(voiceLang.c_str(), 0)) && (best.empty() || wcsstr(n, L"Maria"))) best = n;
+				RegGetValueW(key, (std::wstring(n) + L"\\Attributes").c_str(), L"Gender", RRF_RT_REG_SZ, nullptr, sex, &zs);
+				// Primeiro a de homem ou de mulher, como a pessoa escolheu; depois, a Maria.
+				const int k = (!_wcsicmp(sex, man ? L"Male" : L"Female") ? 2 : 0) + (wcsstr(n, L"Maria") ? 1 : 0);
+				if (PRIMARYLANGID(wcstoul(l, nullptr, 16)) == PRIMARYLANGID(LocaleNameToLCID(voiceLang.c_str(), 0)) && k > most) { best = n; most = k; }
 			}
 			RegCloseKey(key);
 		}
@@ -121,11 +126,12 @@ void VoiceSay(const std::wstring &t)
 static void Run(HWND h, HANDLE ready, std::wstring *err, std::vector<std::wstring> scenes)
 {
 	init_apartment();
+	const std::wstring who = voiceName;
 	try {
 		SpeechRecognizer r{Windows::Globalization::Language(L"pt-BR")};
 		// Cada frase vale sozinha ou com o nome na frente. As que só existem com o nome são conferidas por quem recebe.
 		auto add = [&](std::vector<hstring> v, const wchar_t *tag) {
-			for (size_t i = 0, n = v.size(); i < n; i++) v.push_back(L"Simone " + v[i]);
+			for (size_t i = 0, n = v.size(); i < n; i++) v.push_back(hstring(who + L" ") + v[i]);
 			r.Constraints().Append(SpeechRecognitionListConstraint(single_threaded_vector(std::move(v)), tag));
 		};
 		for (auto &f : FRASES) {
@@ -133,7 +139,7 @@ static void Run(HWND h, HANDLE ready, std::wstring *err, std::vector<std::wstrin
 			for (auto t : f.say) if (t) q.push_back(t);
 			add(std::move(q), f.id == VOICE_PAUSE ? L"pausa" : f.id == VOICE_BACK ? L"volta" : f.id == VOICE_CLIP ? L"clipe" : std::to_wstring(f.id).c_str());
 		}
-		r.Constraints().Append(SpeechRecognitionListConstraint(single_threaded_vector(std::vector<hstring>{L"Simone", L"oi Simone", L"ei Simone"}), L"nome"));
+		r.Constraints().Append(SpeechRecognitionListConstraint(single_threaded_vector(std::vector<hstring>{hstring(who), hstring(L"oi " + who), hstring(L"ei " + who)}), L"nome"));
 		// As cenas criadas pela pessoa, pelo nome.
 		for (size_t i = 0; i < scenes.size() && i < 60; i++) if (!scenes[i].empty())
 			add({hstring(L"cena " + scenes[i]), hstring(L"muda para " + scenes[i]), hstring(L"vai para " + scenes[i])}, std::to_wstring(VOICE_SCENE + (int)i).c_str());
@@ -141,7 +147,7 @@ static void Run(HWND h, HANDLE ready, std::wstring *err, std::vector<std::wstrin
 			throw hresult_error(E_FAIL);
 		auto s = r.ContinuousRecognitionSession();
 		s.AutoStopSilenceTimeout(std::chrono::hours(24));
-		s.ResultGenerated([h](auto &&, SpeechContinuousRecognitionResultGeneratedEventArgs const &a) {
+		s.ResultGenerated([h, who](auto &&, SpeechContinuousRecognitionResultGeneratedEventArgs const &a) {
 			auto res = a.Result();
 			const auto c = res.Confidence();
 			const double raw = res.RawConfidence();
@@ -151,7 +157,7 @@ static void Run(HWND h, HANDLE ready, std::wstring *err, std::vector<std::wstrin
 			if (GetTickCount64() < talking) return;
 			if (!res.Constraint() || c == SpeechRecognitionConfidence::Rejected) { PostMessageW(h, WM_VOICE, VOICE_HUH, 0); return; }
 			std::wstring say(res.Text());
-			const bool name = say.find(L"imone") != std::wstring::npos;
+			const bool name = FindNLSStringEx(LOCALE_NAME_INVARIANT, FIND_FROMSTART | LINGUISTIC_IGNORECASE | LINGUISTIC_IGNOREDIACRITIC, say.c_str(), -1, who.c_str(), -1, nullptr, nullptr, nullptr, 0) >= 0;
 			// Com a certeza baixa do Windows ainda vale: um pouco menos exigente quando a pessoa disse o nome.
 			// "Iniciar clipe" e "terminar clipe" soam como conversa comum ("quando terminar..."): sem o nome, só com certeza boa.
 			const int id = _wtoi(t.c_str());
@@ -203,8 +209,8 @@ std::atomic<int> simGet{-1};
 std::atomic<bool> simCheck{false};
 std::wstring simDir;
 static std::mutex simM;
-static HANDLE simP[2], simIn[2]; // 0 a assistente, 1 o que baixa
-static std::atomic<int> simGen[2];
+static HANDLE simP[3], simIn[3]; // 0 a assistente, 1 o que baixa, 2 a amostra da voz
+static std::atomic<int> simGen[3];
 static std::wstring SimExe()
 {
 	wchar_t p[MAX_PATH];
@@ -286,6 +292,14 @@ static bool SimOpen(int k, HWND h, const std::wstring &args)
 		DWORD n;
 		auto tell = [&](const std::string &s) {
 			if (gen != simGen[k]) return;
+			if (k == 2) { // a amostra: fala e fecha
+				if (s != "calou" && s.compare(0, 4, "erro") && s != "fim") return;
+				HANDLE p, i;
+				{ std::lock_guard<std::mutex> g(simM); if (gen != simGen[k]) return; p = simP[k]; i = simIn[k]; simP[k] = simIn[k] = nullptr; }
+				if (i) CloseHandle(i);
+				if (p) CloseHandle(p);
+				return;
+			}
 			// No registro fica só qual comando foi, nunca o que foi dito.
 			if (!s.compare(0, 4, "faz\t")) blog(LOG_INFO, "Voz: a Simone entendeu o comando %d", atoi(s.c_str() + 4));
 			else if (!s.compare(0, 6, "pronta") || !s.compare(0, 4, "erro") || s == "fim") blog(LOG_INFO, "Voz: Simone, %s", s.c_str());
@@ -301,6 +315,19 @@ static bool SimOpen(int k, HWND h, const std::wstring &args)
 	}).detach();
 	return true;
 }
+static std::wstring Who() { return L" --idioma " + voiceLang + L" --nome \"" + voiceName + L"\" --voz " + std::to_wstring(voiceWho); }
+void SimTry(const std::wstring &t)
+{
+	std::wstring a = L" --so-fala", q = t;
+#ifdef FYW_MEDIR
+	if (const wchar_t *d = _wgetenv(L"FYW_DADOS")) a += L" --teste \"" + std::wstring(d) + L"\"";
+#endif
+	bool hers = false;
+	for (auto l : {L"pt", L"en", L"es", L"fr", L"it", L"hi"}) hers |= !voiceLang.compare(0, 2, l);
+	if (!hers) { VoiceSay(t); return; }
+	for (auto &c : q) if (c < 32) c = L' ';
+	if (SimOpen(2, nullptr, a + Who())) SimWrite(2, L"diz\t" + q);
+}
 std::wstring SimStart(HWND h, const std::vector<std::wstring> &scenes, const std::wstring &mic)
 {
 	std::wstring a;
@@ -308,7 +335,8 @@ std::wstring SimStart(HWND h, const std::vector<std::wstring> &scenes, const std
 #ifdef FYW_MEDIR
 	if (const wchar_t *d = _wgetenv(L"FYW_DADOS")) a = L" --teste \"" + std::wstring(d) + L"\""; // no teste: sem microfone e sem som
 #endif
-	a += L" --idioma " + voiceLang;
+	a += Who();
+	SimEnd(2);
 	voiceSt = 4;
 	if (!SimOpen(0, h, a)) { voiceSt = 0; return L"A Simone não abriu. Tente de novo."; }
 	std::wstring c = L"cenas";
@@ -335,7 +363,7 @@ std::wstring SimStart(HWND h, const std::vector<std::wstring> &scenes, const std
 	return L"";
 }
 void SimGet(HWND h) { simGet = 0; simCheck = false; SHCreateDirectoryExW(nullptr, SimPath().c_str(), nullptr); if (!SimOpen(1, h, L" --baixar")) simGet = -1; }
-void SimStop() { SimEnd(0); SimEnd(1); simGet = -1; voiceSt = 0; }
+void SimStop() { SimEnd(0); SimEnd(1); SimEnd(2); simGet = -1; voiceSt = 0; }
 void SimDrop()
 {
 	SimStop();

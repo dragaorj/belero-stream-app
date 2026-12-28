@@ -1909,3 +1909,13 @@
 1909|Còn vài việc cần sửa
 1910|Sửa
 1911|Kiểm tra lại
+1912|Giọng
+1913|Nữ
+1914|Nam
+1915|Nghe giọng
+1916|Đang học tên…
+1917|Chào bạn! Cứ gọi tôi là {}.
+1918|Tên cần có từ 3 đến 20 chữ cái.
+1919|Tên này trùng với một câu lệnh. Hãy chọn tên khác.
+1920|Giọng mẫu không phát khi đang live hoặc đang quay.
+1921|Khi bật AI, có 6 giọng: 3 nữ và 3 nam.

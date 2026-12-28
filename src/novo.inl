@@ -1936,7 +1936,8 @@ static void NvSecs(RectF r)
 	}
 	const RectF v(r.X + 4, y, r.Width - 8, r.GetBottom() - y - 10);
 	nvSecView = v;
-	const std::wstring need = Naked(q);
+	std::wstring need = Naked(q);
+	need.pop_back(); // basta o começo da palavra: "grava" já acha Gravação
 	const int cur = fxOn ? -1 : SecAt();
 	const size_t from = hits.size();
 	Region was;

@@ -1,5 +1,5 @@
 # Política de privacidade
-Última atualização: 23 de dezembro de 2026
+Última atualização: 28 de dezembro de 2026
 O Belero Stream é um programa de live para Windows, Mac e Linux, feito pela Fyw. Esta página conta o que ele guarda, o que ele envia e como você apaga tudo.
 ## Em resumo
 - O Belero Stream não tem servidor próprio. A Fyw não recebe seus vídeos, suas chaves, seu chat nem suas estatísticas.
@@ -9,7 +9,7 @@ O Belero Stream é um programa de live para Windows, Mac e Linux, feito pela Fyw
 ## O que fica no seu computador
 No Windows, os ajustes ficam na pasta %APPDATA%\Belero Stream. No Mac, em Biblioteca/Application Support/Belero Stream. No Linux, em .config/Belero Stream. Na versão da Microsoft Store, ficam na pasta do pacote do app, e desinstalar também apaga esses ajustes. As gravações ficam em Vídeos\Belero Stream, ou na pasta que você escolher. Os clipes ficam sempre em Vídeos\Belero Stream\Clipes.
 - Contas e chaves: as chaves das lives, a autorização da Twitch, o segredo do LivePix e a chave do YouTube ficam protegidos pelo Windows e só abrem no seu usuário deste computador. No Mac e no Linux, ficam cifrados com uma chave que só o seu usuário lê.
-- Ajustes sem essa proteção: seu nome, os canais, o nome da conta da Twitch, os títulos, os servidores das lives, o ID do LivePix, os aparelhos escolhidos, a janela capturada, os programas de som, os botões do Deck, os textos da cena, os nomes dos convidados e os caminhos dos arquivos que você usa.
+- Ajustes sem essa proteção: seu nome, os canais, o nome da conta da Twitch, os títulos, os servidores das lives, o ID do LivePix, o nome e a voz que você escolheu para a assistente, os aparelhos escolhidos, a janela capturada, os programas de som, os botões do Deck, os textos da cena, os nomes dos convidados e os caminhos dos arquivos que você usa.
 - Bot do chat: as palavras proibidas, os comandos e os avisos que você escreveu, também sem essa proteção.
 - Imagens da cena: cópias de algumas imagens, convertidas para aparecer na live.
 - Endereços das peças da cena: links de alertas e das salas de convidados também ficam sem essa proteção. Trate esses links como senhas.
@@ -26,7 +26,7 @@ O chat da Twitch passa só pela memória. As mensagens comuns não são gravadas
 - Com os clipes ligados, os últimos segundos ficam na memória e só vão para o disco quando você pede.
 - Se você mostrar um monitor inteiro, tudo o que aparecer nele pode ir para a live, até notificações.
 - O recorte de fundo é feito no seu computador. Ele só separa pessoa e fundo: não reconhece rostos nem cria dados biométricos.
-- O comando de voz vem desligado. Sem a IA, quem reconhece as frases é o Windows. Com a IA da Simone, tudo acontece dentro do seu PC: ela ouve pelo microfone enquanto está ligada, não grava o que você diz e não envia a sua voz para a internet. Em nenhum dos dois casos o app grava ou envia esse áudio. Quando você toca em baixar a IA, os arquivos vêm do GitHub e do Hugging Face, que veem o seu IP, como em qualquer download.
+- O comando de voz vem desligado. Sem a IA, quem reconhece as frases é o Windows. Com a IA da Simone, tudo acontece dentro do seu PC: ela ouve pelo microfone enquanto está ligada, não grava o que você diz e não envia a sua voz para a internet. Em nenhum dos dois casos o app grava ou envia esse áudio. Se você der outro nome à assistente, ela aprende a reconhecer esse nome aí mesmo, ouvindo vozes feitas pelo computador, nunca a sua. Quando você toca em baixar a IA, os arquivos vêm do GitHub e do Hugging Face, que veem o seu IP, como em qualquer download.
 - O nome e a capa da música vêm do Windows. O app não entra na sua conta do Spotify.
 ## Teclado e área de transferência
 - Os atalhos avisam o app só quando você aperta as combinações escolhidas. O app não registra o que você digita.

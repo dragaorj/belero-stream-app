@@ -1909,3 +1909,13 @@
 1909|Masih ada beberapa yang perlu dibereskan
 1910|Bereskan
 1911|Periksa lagi
+1912|Suara
+1913|Wanita
+1914|Pria
+1915|Dengarkan suara
+1916|Mempelajari nama…
+1917|Hai! Panggil saja aku {}.
+1918|Nama harus 3 sampai 20 huruf.
+1919|Nama itu sama dengan perintah. Pilih yang lain.
+1920|Contoh suara tidak diputar saat live atau merekam.
+1921|Dengan AI aktif ada 6 suara: 3 wanita dan 3 pria.

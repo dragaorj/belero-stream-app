@@ -1909,3 +1909,13 @@
 1909|Mai sunt câteva lucruri de rezolvat
 1910|Rezolvă
 1911|Verifică din nou
+1912|Voce
+1913|Femeie
+1914|Bărbat
+1915|Ascultă vocea
+1916|Învață numele…
+1917|Salut! Poți să-mi spui {}.
+1918|Numele trebuie să aibă între 3 și 20 de litere.
+1919|Numele acesta e la fel ca o comandă. Alege altul.
+1920|Mostra de voce nu se aude în direct sau în timpul înregistrării.
+1921|Cu IA pornită sunt 6 voci: 3 de femeie și 3 de bărbat.

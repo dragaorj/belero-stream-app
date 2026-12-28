@@ -1909,3 +1909,13 @@
 1909|Zostało kilka rzeczy do poprawy
 1910|Napraw
 1911|Sprawdź ponownie
+1912|Głos
+1913|Kobieta
+1914|Mężczyzna
+1915|Posłuchaj głosu
+1916|Uczenie się imienia…
+1917|Cześć! Możesz mówić do mnie {}.
+1918|Imię musi mieć od 3 do 20 liter.
+1919|To imię jest takie samo jak polecenie. Wybierz inne.
+1920|Próbka głosu nie odtwarza się na żywo ani podczas nagrywania.
+1921|Z włączoną AI jest 6 głosów: 3 kobiece i 3 męskie.

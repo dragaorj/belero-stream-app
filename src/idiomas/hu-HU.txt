@@ -1909,3 +1909,13 @@
 1909|Pár dolgot még rendbe kell tenni
 1910|Megoldás
 1911|Újraellenőrzés
+1912|Hang
+1913|Nő
+1914|Férfi
+1915|Hang meghallgatása
+1916|A név megtanulása…
+1917|Szia! Szólíts így: {}.
+1918|A névnek 3–20 betűből kell állnia.
+1919|Ez a név megegyezik egy paranccsal. Válassz másikat.
+1920|A hangminta nem szól élő adás vagy felvétel közben.
+1921|Bekapcsolt MI-vel 6 hang van: 3 női és 3 férfi.

@@ -12,7 +12,7 @@ O Belero Stream é um programa livre, sob a GNU GPL, versão 3. Estas são as pe
 ## Simone
 - Parakeet TDT 0.6B v3, da NVIDIA, convertido pelo projeto sherpa-onnx: o ouvido da Simone. CC BY 4.0.
 - Qwen3.5 4B, da equipe Qwen (Alibaba Cloud), convertido pela Unsloth: o entendimento da Simone. Apache 2.0.
-- Kokoro, de hexgrad: a voz da Simone. Apache 2.0. A pronúncia vem do eSpeak NG. GPL 3.
+- Kokoro, de hexgrad: as seis vozes da Simone, prontas ou misturadas no seu PC. Apache 2.0. A pronúncia vem do eSpeak NG. GPL 3.
 - Silero VAD, da equipe Silero: percebe quando alguém fala. MIT.
 - sherpa-onnx, do projeto k2-fsa. Apache 2.0.
 - llama.cpp e ggml, de Georgi Gerganov e outros. MIT.

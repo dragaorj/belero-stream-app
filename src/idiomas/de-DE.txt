@@ -1909,3 +1909,13 @@
 1909|Ein paar Dinge fehlen noch
 1910|Beheben
 1911|Erneut prüfen
+1912|Stimme
+1913|Frau
+1914|Mann
+1915|Stimme anhören
+1916|Name wird gelernt…
+1917|Hallo! Du kannst mich {} nennen.
+1918|Der Name braucht 3 bis 20 Buchstaben.
+1919|Dieser Name ist auch ein Befehl. Wähl einen anderen.
+1920|Die Stimmprobe läuft nicht, während du live bist oder aufnimmst.
+1921|Mit KI gibt es 6 Stimmen: 3 Frauen und 3 Männer.

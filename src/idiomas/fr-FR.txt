@@ -1909,3 +1909,13 @@
 1909|Il reste quelques points à régler
 1910|Régler
 1911|Revérifier
+1912|Voix
+1913|Femme
+1914|Homme
+1915|Écouter la voix
+1916|Apprentissage du nom…
+1917|Salut ! Tu peux m’appeler {}.
+1918|Le nom doit avoir de 3 à 20 lettres.
+1919|Ce nom est identique à une commande. Choisissez-en un autre.
+1920|L’extrait de voix ne se lance pas en direct ni pendant un enregistrement.
+1921|Avec l’IA activée, il y a 6 voix : 3 de femme et 3 d’homme.

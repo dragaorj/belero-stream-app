@@ -1909,3 +1909,13 @@
 1909|A few things left to fix
 1910|Fix
 1911|Check again
+1912|Voice
+1913|Woman
+1914|Man
+1915|Hear the voice
+1916|Learning the name…
+1917|Hi! You can call me {}.
+1918|The name needs 3 to 20 letters.
+1919|That name is the same as a command. Pick another one.
+1920|The voice sample doesn't play while you're live or recording.
+1921|With AI on, there are 6 voices: 3 women and 3 men.

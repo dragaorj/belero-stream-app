@@ -1909,3 +1909,13 @@
 1909|Nog een paar dingen te regelen
 1910|Oplossen
 1911|Opnieuw controleren
+1912|Stem
+1913|Vrouw
+1914|Man
+1915|Stem beluisteren
+1916|Naam wordt geleerd…
+1917|Hoi! Je mag me {} noemen.
+1918|De naam moet 3 tot 20 letters hebben.
+1919|Die naam is ook een opdracht. Kies een andere.
+1920|Het stemvoorbeeld speelt niet af tijdens een livestream of opname.
+1921|Met AI aan zijn er 6 stemmen: 3 vrouwen en 3 mannen.

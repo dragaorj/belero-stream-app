@@ -1909,3 +1909,13 @@
 1909|Zbývá opravit pár věcí
 1910|Vyřešit
 1911|Zkontrolovat znovu
+1912|Hlas
+1913|Žena
+1914|Muž
+1915|Poslechnout hlas
+1916|Učí se jméno…
+1917|Ahoj! Můžeš mi říkat {}.
+1918|Jméno musí mít 3 až 20 písmen.
+1919|Toto jméno je stejné jako příkaz. Vyberte jiné.
+1920|Ukázka hlasu se nepřehraje při živém vysílání ani nahrávání.
+1921|Se zapnutou AI je 6 hlasů: 3 ženské a 3 mužské.

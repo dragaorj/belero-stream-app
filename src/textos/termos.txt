@@ -1,5 +1,5 @@
 # Termos de uso
-Última atualização: 22 de dezembro de 2026
+Última atualização: 28 de dezembro de 2026
 Estes termos valem para o Belero Stream, programa de live para Windows, Mac e Linux, feito pela Fyw. Ao usar o app, você concorda com eles.
 ## O que o app faz
 Ele monta a sua cena, transmite para as plataformas que você escolher, grava e faz clipes no seu computador. Os instaladores do Windows e do Mac já levam o motor do OBS. No Linux, o sistema instala o OBS Studio junto.
@@ -19,6 +19,8 @@ O conteúdo é seu, e a responsabilidade por ele também.
 - Confira a prévia antes de entrar ao vivo. O que estiver no monitor escolhido pode aparecer.
 ## Bot do chat
 O bot escreve e apaga mensagens com a sua conta, seguindo as regras que você criou. Ele pode errar. Confira as regras e acompanhe o chat.
+## Assistente de voz
+A assistente começa com o nome Simone, e você pode mudar o nome e a voz. As vozes são feitas por computador. Não use o nome nem a voz para se passar por outra pessoa. Ela pode entender errado: ao vivo, confira na tela o que ela fez.
 ## Serviços de outras empresas
 Twitch, YouTube, LivePix, VDO.Ninja, as outras plataformas e as páginas que você adiciona têm termos próprios. Eles podem mudar, falhar ou acabar, e a Fyw não controla isso. Os plugins do OBS seguem a licença de quem os criou.
 O painel usa os Serviços de API do YouTube. Ao usar a parte do YouTube no app, você concorda com os Termos de Serviço do YouTube.

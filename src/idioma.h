@@ -118,8 +118,17 @@ static std::wstring TrTroca(std::wstring s) { for (size_t p; (p = s.find(L"Windo
 static bool TrCita(const std::wstring &) { return false; }
 static std::wstring TrTroca(std::wstring s) { return s; }
 #endif
+// Só as nossas frases que falam da assistente; um título ou uma cena com "Simone" no nome ficam como estão.
+static bool TrDela(const std::wstring &s)
+{
+	if (s == L"Pronta. Pode falar." || !s.compare(0, 38, L"Você fala como quiser e ela entende. U")) return true;
+	if (s.find(L"Simone") == std::wstring::npos) return false;
+	static const std::unordered_map<std::wstring, int> ours = [] { std::unordered_map<std::wstring, int> o; for (auto &k : TrFile(0)) if (k.second.find(L"Simone") != std::wstring::npos) o[k.second] = 1; return o; }();
+	return ours.count(s) != 0;
+}
 static std::wstring Tr(const std::wstring &s)
 {
+	if ((trHomem || trNome != L"Simone") && TrDela(s)) return TrVira(lang ? TrNew(s, 0) : s, LANGS[lang].code);
 	if (!lang && TrCita(s)) return TrTroca(s);
 	if (!lang || s.empty()) return s;
 	// Relógios e números não têm o que traduzir.

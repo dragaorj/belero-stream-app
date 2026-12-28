@@ -1909,3 +1909,13 @@
 1909|Några saker kvar att fixa
 1910|Fixa
 1911|Kontrollera igen
+1912|Röst
+1913|Kvinna
+1914|Man
+1915|Lyssna på rösten
+1916|Lär sig namnet…
+1917|Hej! Du kan kalla mig {}.
+1918|Namnet måste ha 3 till 20 bokstäver.
+1919|Namnet är samma som ett kommando. Välj ett annat.
+1920|Röstprovet spelas inte upp när du sänder live eller spelar in.
+1921|Med AI på finns det 6 röster: 3 kvinnor och 3 män.

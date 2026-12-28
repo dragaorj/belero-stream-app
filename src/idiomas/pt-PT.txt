@@ -1909,3 +1909,13 @@
 1909|Falta acertar algumas coisas
 1910|Resolver
 1911|Verificar de novo
+1912|Voz
+1913|Mulher
+1914|Homem
+1915|Ouvir a voz
+1916|A aprender o nome…
+1917|Olá! Podes chamar-me {}.
+1918|O nome tem de ter entre 3 e 20 letras.
+1919|Esse nome é igual a um comando. Escolhe outro.
+1920|A amostra da voz não toca em direto nem a gravar.
+1921|Com a IA ligada, há 6 vozes: 3 de mulher e 3 de homem.

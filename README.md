@@ -90,6 +90,8 @@ O Belero Stream junta num programa só o que você precisa para fazer live: cena
 
 Sem a IA, a Simone entende uma lista de frases prontas. Com a IA, você pede do seu jeito. A IA é opcional, roda dentro do PC e não manda a sua voz para a internet. Ela pede um download de 3,6 GB e 12 GB de memória ou mais.
 
+Você também pode mudar o nome dela e escolher a voz: mulher ou homem, com três vozes de cada quando a IA está ligada. Fica em **Ajustes > Comando de voz**.
+
 ### Onde dá para fazer live
 
 Twitch, YouTube, Kick, TikTok, Instagram, Facebook, Kwai, X e LinkedIn, juntas se você quiser. Também funciona com qualquer site que dê servidor e chave. Cada plataforma tem as próprias regras para liberar a live.

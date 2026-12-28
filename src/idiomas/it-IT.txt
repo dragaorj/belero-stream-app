@@ -1909,3 +1909,13 @@
 1909|Mancano alcune cose da sistemare
 1910|Risolvi
 1911|Controlla di nuovo
+1912|Voce
+1913|Donna
+1914|Uomo
+1915|Ascolta la voce
+1916|Sto imparando il nome…
+1917|Ciao! Puoi chiamarmi {}.
+1918|Il nome deve avere da 3 a 20 lettere.
+1919|Questo nome è uguale a un comando. Scegline un altro.
+1920|L’anteprima della voce non parte in diretta né durante la registrazione.
+1921|Con l’IA attiva ci sono 6 voci: 3 di donna e 3 di uomo.
