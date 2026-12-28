@@ -146,6 +146,8 @@ void PathFix(std::wstring &s)
 static std::wstring OptText(const SndOpt &o);
 static void OptRead(const wchar_t *sec, const std::wstring &k, SndOpt &o);
 static int GI(const wchar_t *k, int d) { return (int)GetPrivateProfileIntW(L"app", k, d, Ini().c_str()); }
+// Um texto com várias linhas não cabe numa linha do arquivo de ajustes: a quebra vai como um sinal e volta ao ler.
+static std::wstring Linhas(std::wstring s, bool le) { for (auto &c : s) if (c == (le ? L'\x1f' : L'\n')) c = le ? L'\n' : L'\x1f'; return s; }
 static std::wstring GS(const wchar_t *sec, const wchar_t *k)
 {
 	std::vector<wchar_t> b(8192);
@@ -463,7 +465,7 @@ void LoadCfg()
 	cfg.oneUse = GI(L"um_consumo", 1); cfg.oneUseN = GI(L"novo_um_consumo", 0); cfg.oneChat = GI(L"um_chat", 1); cfg.ochX = min(1000, max(-1, GI(L"um_chat_x", -1))); cfg.ochY = min(1000, max(0, GI(L"um_chat_y", 1000)));
 	cfg.one = GI(L"um_monitor", 0); cfg.oneCam = GI(L"um_webcam", 1); cfg.oneMini = GI(L"um_miniatura", 1); cfg.oneHide = GI(L"um_recolhida", 0);
 	cfg.guestLay = min(4, max(0, GI(L"convidados", 3))); cfg.guestBig = GI(L"convidado_destaque", -1);
-	cfg.arte = GS(L"app", L"overlays"); cfg.transArte = GS(L"app", L"troca_tema"); cfg.me = GS(L"app", L"meu_nome"); cfg.simName = GS(L"app", L"assistente_nome"); if (cfg.simName.empty()) cfg.simName = L"Simone"; cfg.simVoz = GI(L"assistente_voz", 0); cfg.goName = GS(L"app", L"google_nome"); cfg.chanOff = GI(L"canal_fora", 0) != 0; cfg.hello = GI(L"saudacao", 0) != 0; cfg.lookWas = GI(L"tema_antes", -1); cfg.twFace = GI(L"foto_twitch", 1) != 0;
+	cfg.arte = Linhas(GS(L"app", L"overlays"), true); cfg.transArte = Linhas(GS(L"app", L"troca_tema"), true); cfg.me = GS(L"app", L"meu_nome"); cfg.simName = GS(L"app", L"assistente_nome"); if (cfg.simName.empty()) cfg.simName = L"Simone"; cfg.simVoz = GI(L"assistente_voz", 0); cfg.goName = GS(L"app", L"google_nome"); cfg.chanOff = GI(L"canal_fora", 0) != 0; cfg.hello = GI(L"saudacao", 0) != 0; cfg.lookWas = GI(L"tema_antes", -1); cfg.twFace = GI(L"foto_twitch", 1) != 0;
 	cfg.monName.clear();
 	for (int i = 0; i < 16; i++) {
 		const std::wstring q = std::to_wstring(i), a = GS(L"telas", (L"id" + q).c_str()), b = GS(L"telas", (L"nome" + q).c_str());
@@ -698,7 +700,7 @@ static void CfgWrite2()
 	PI(L"grav_kbps", cfg.rBit); PI(L"grav_codec", cfg.rCodec); PI(L"grav_formato", cfg.rFmt); PI(L"grav_fps", cfg.rFps); PI(L"grav_dividir", cfg.rCut); PS(L"app", L"grav_pasta", cfg.recDir);
 	PI(L"um_consumo", cfg.oneUse); PI(L"novo_um_consumo", cfg.oneUseN); PI(L"um_chat", cfg.oneChat); PI(L"um_chat_x", cfg.ochX); PI(L"um_chat_y", cfg.ochY); PI(L"um_monitor", cfg.one); PI(L"um_webcam", cfg.oneCam); PI(L"um_miniatura", cfg.oneMini); PI(L"um_recolhida", cfg.oneHide);
 	PI(L"convidados", cfg.guestLay); PI(L"convidado_destaque", cfg.guestBig);
-	PS(L"app", L"overlays", cfg.arte); PS(L"app", L"troca_tema", cfg.transArte); PS(L"app", L"meu_nome", cfg.me); PS(L"app", L"assistente_nome", cfg.simName); PI(L"assistente_voz", cfg.simVoz); PS(L"app", L"google_nome", cfg.goName); PI(L"canal_fora", cfg.chanOff); PI(L"saudacao", cfg.hello); PI(L"tema_antes", cfg.lookWas); PI(L"foto_twitch", cfg.twFace);
+	PS(L"app", L"overlays", Linhas(cfg.arte, false)); PS(L"app", L"troca_tema", Linhas(cfg.transArte, false)); PS(L"app", L"meu_nome", cfg.me); PS(L"app", L"assistente_nome", cfg.simName); PI(L"assistente_voz", cfg.simVoz); PS(L"app", L"google_nome", cfg.goName); PI(L"canal_fora", cfg.chanOff); PI(L"saudacao", cfg.hello); PI(L"tema_antes", cfg.lookWas); PI(L"foto_twitch", cfg.twFace);
 	for (int i = 0; i < 16; i++) {
 		const std::wstring q = std::to_wstring(i);
 		const bool has = i < (int)cfg.monName.size();
@@ -4993,6 +4995,7 @@ bool DelayEnding() { for (int i = 0; i < P_COUNT; i++) if (outs[i].out && !outs[
 void DelayTick() { for (int i = 0; i < P_COUNT; i++) if (outs[i].out && !outs[i].cut && DelayDone(outs[i].out)) obs_output_stop(outs[i].out); }
 static bool Begin(int i, const char *type, obs_data_t *settings, obs_service_t *svc)
 {
+	const bool x264 = forceX264;
 	for (int attempt = 0; attempt < 2; attempt++) {
 		bool up = i < P_COUNT && cfg.up[i], file = i == O_RECV || i == O_CLIPV || i == O_MARKV;
 		if (Encoders() && (!up || Vertical()) && (!file || VerticalFile())) {
@@ -5031,6 +5034,7 @@ static bool Begin(int i, const char *type, obs_data_t *settings, obs_service_t *
 		if (EncoderBusy() || !HwEncoder()) break;
 		forceX264 = true;
 	}
+	forceX264 = x264; // nem pelo processador deu: o problema não era a placa
 	if (svc) obs_service_release(svc);
 	return false;
 }
@@ -5170,6 +5174,13 @@ std::wstring StartRec()
 	if (outs[O_REC].out) return L"";
 	std::wstring dir = cfg.recDir.empty() ? videoDir : cfg.recDir;
 	SHCreateDirectoryExW(nullptr, dir.c_str(), nullptr);
+	{ // o HD de fora pode estar desligado, ou a pasta pode não deixar gravar
+		const std::wstring f = dir + L"\\belero-teste.tmp";
+		const HANDLE h = CreateFileW(f.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+		if (h == INVALID_HANDLE_VALUE) return L"A pasta das gravações não abre. Escolha outra e grave de novo.";
+		CloseHandle(h);
+		DeleteFileW(f.c_str());
+	}
 	obs_data_t *d = obs_data_create();
 	static const wchar_t *EXT[] = {L".mp4", L".mkv", L".mov"};
 	const char *how = cfg.rFmt == 1 ? "ffmpeg_muxer" : cfg.rFmt == 2 ? "mov_output" : "mp4_output";
@@ -5196,7 +5207,7 @@ std::wstring StartRec()
 		recFileV = v;
 		obs_data_set_string(q, "path", U8(v).c_str());
 		parts(q, " vertical");
-		Begin(O_RECV, how, q, nullptr);
+		if (!Begin(O_RECV, how, q, nullptr)) recFileV.clear();
 		obs_data_release(q);
 	}
 	obs_data_release(d);
@@ -5354,6 +5365,14 @@ void PastTake(Past &p)
 	SaveCfg();
 	sink = nullptr;
 }
+// O atraso, o lado, o efeito de voz e o ouvir no fone de todos os sons, como estão nos ajustes.
+void CfgSet(const Cfg &n) { std::lock_guard<std::recursive_mutex> g(itemsMx); cfg = n; }
+void SndAll()
+{
+	SndApply(-1);
+	SndApply(-2);
+	for (auto &t : cfg.items) if (made.count(t.id)) SndApply(t.id);
+}
 // Volta tudo para como estava, inclusive um item ou filtro que foi apagado.
 void PastGo(const Past &p)
 {
@@ -5372,9 +5391,10 @@ void PastGo(const Past &p)
 	{
 		std::lock_guard<std::recursive_mutex> g(itemsMx);
 		cfg = p.c;
-		for (int i = 0; i < P_COUNT; i++) { cfg.key[i] = was.key[i]; cfg.server[i] = was.server[i]; if (AnyLive()) cfg.plat[i] = was.plat[i]; }
+		for (int i = 0; i < P_COUNT; i++) { cfg.key[i] = was.key[i]; cfg.server[i] = was.server[i]; if (AnyLive()) { cfg.plat[i] = was.plat[i]; cfg.up[i] = was.up[i]; } } // no ar, a saída em pé continua em pé
 		cfg.twUser = was.twUser; cfg.twPass = was.twPass; for (int i = 0; i < 4; i++) cfg.link[i] = was.link[i];
-		cfg.two = was.two; cfg.voice = was.voice; cfg.voiceAi = was.voiceAi; cfg.simName = was.simName; cfg.simVoz = was.simVoz; cfg.clips = was.clips; cfg.hideApp = was.hideApp; cfg.showOne = was.showOne; cfg.trayTip = was.trayTip;
+		cfg.two = was.two; cfg.voice = was.voice; cfg.voiceAi = was.voiceAi; cfg.simName = was.simName; cfg.simVoz = was.simVoz; cfg.clips = was.clips; cfg.hideApp = was.hideApp; cfg.showOne = was.showOne; cfg.trayTip = was.trayTip; cfg.goName = was.goName; cfg.chanOff = was.chanOff;
+		if (AnyLive() || outs[O_REC].out || outs[O_RECV].out || outs[O_MARK].out) { cfg.ultra = was.ultra; cfg.ultraWas = was.ultraWas; } // o tamanho da imagem não muda no meio de uma gravação
 	}
 	for (auto &t : cfg.items) {
 		bool had = made.count(t.id) != 0;
@@ -5398,6 +5418,7 @@ void PastGo(const Past &p)
 	if (was.camId != cfg.camId || was.cam4k != cfg.cam4k) ApplyCamera();
 	ApplyFilters();
 	ApplyAudio();
+	SndAll();
 	ApplyScene();
 	SaveCfg();
 }

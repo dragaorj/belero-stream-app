@@ -421,6 +421,8 @@ extern std::wstring recFile, recFileV; // última gravação
 void BallSet(bool on, int w, int h);
 SndOpt *SndOf(int e); // -1 microfone, -2 som do PC, de 10 em diante os adicionados
 void SndApply(int e);
+void SndAll();
+void CfgSet(const Cfg &n);
 void BallAround(int k, float m[4]); // moldura e grupo da webcam: beiradas, medidas em larguras da webcam
 void BallPlace(int k, float x, float y, float h); // muda a webcam e leva junto o que está com ela
 void HintIcon(const std::vector<unsigned char> &px, int w, int h); // o aviso de que a frase da pausa se edita com um clique

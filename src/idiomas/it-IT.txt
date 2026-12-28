@@ -1919,3 +1919,5 @@
 1919|Questo nome è uguale a un comando. Scegline un altro.
 1920|L’anteprima della voce non parte in diretta né durante la registrazione.
 1921|Con l’IA attiva ci sono 6 voci: 3 di donna e 3 di uomo.
+1922|La cartella delle registrazioni non si apre. Scegline un’altra e registra di nuovo.
+1923|Si sta registrando solo la versione orizzontale.

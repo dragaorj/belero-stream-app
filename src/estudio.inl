@@ -135,6 +135,7 @@ static void StudioOpen(const std::wstring &id)
 	StartFade();
 	if (presentOk) { undo.push_back(present); redo.clear(); }
 	PastApply(p);
+	NvPicsOff();
 	studioOld = true;
 	std::wstring n;
 	for (auto &q : StudioAll()) if (q.id == id) n = q.name;
@@ -220,7 +221,7 @@ static void StudioPage(float x, float y, float w, float end)
 		Button(id + L"s", RectF(r.GetRight() - 162, by - 2, 112, 36), L"Exportar", 0, [s] { StudioOut(s); }, L"\uE898");
 		RoundIcon(id + L"x", RectF(r.GetRight() - 44, by, 32, 32), L"\uE74D", [s] {
 			if (NvShut()) return;
-			Confirm(L"Apagar este estúdio?", L"Apagar", [s] { StudioDrop(s.id); if (cfg.studio == s.id) { cfg.studio.clear(); SaveCfg(); } studioOld = true; Say(L"Estúdio apagado."); });
+			Confirm(L"Apagar este estúdio?", L"Apagar", [s] { naming = -1; StudioDrop(s.id); if (cfg.studio == s.id) { cfg.studio.clear(); SaveCfg(); } studioOld = true; Say(L"Estúdio apagado."); });
 		});
 		y += rh;
 	}

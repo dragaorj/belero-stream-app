@@ -104,6 +104,7 @@ static void NvAdd(int b)
 {
 	if (page != PG_STUDIO || fxOn || nvOneTab) Go(PG_STUDIO);
 	picker = 0;
+	if (CW < 600) nvTab = b == 4 ? 0 : !b ? 1 : b == 1 ? 2 : 100 + b; // na janela estreita só cabe um bloco: é ele que aparece
 	if (b < PAN_N && b >= HOST0) hostOff[b] = 0;
 	if (NvOn(b)) { NvPulse(b); return; }
 	// Do lado em que os blocos já estão: a prévia fica onde a pessoa deixou. Com três ali, começa o outro lado.
@@ -369,6 +370,7 @@ static float NvHead(int b, RectF r, float right)
 
 // ---------- miniaturas das cenas ----------
 static std::map<int, std::shared_ptr<Bitmap>> nvPics; // cena vezes dois, mais um para a de pé; 1000: a webcam; 1010: a tela
+static void NvPicsOff() { nvPics.erase(nvPics.lower_bound(8), nvPics.lower_bound(1000)); }
 static bool nvTiles; // as cenas estão à vista
 static void NvTick()
 {
@@ -942,8 +944,8 @@ static void NvSeek(float x, float y);
 // O Windows tirou o mouse no meio do arraste: tudo volta como estava.
 static void NvStop()
 {
-	if (nvDrag < 0 && !nvDragI) return;
-	nvDrag = nvOverB = nvOverS = -1;
+	if (nvDrag < 0 && !nvDragI && nvBarTo < 0) return;
+	nvDrag = nvOverB = nvOverS = nvBarTo = -1;
 	nvDragI = 0;
 	ShowWindow(liftW, SW_HIDE);
 	Redraw();
@@ -2991,7 +2993,7 @@ static bool NvWheel(POINT q, int dir)
 static bool NvKey(WPARAM w)
 {
 	if (w != VK_ESCAPE || tour >= 0 || useOn || byeOn || ckOn || grabDown || framing) return false;
-	if (nvDrag >= 0) { dragId.clear(); NvStop(); if (GetCapture() == wnd) ReleaseCapture(); return true; } // desistiu no meio do caminho
+	if (nvDrag >= 0 || nvBarTo >= 0) { dragId.clear(); NvStop(); if (GetCapture() == wnd) ReleaseCapture(); return true; } // desistiu no meio do caminho
 	if (nvPop) { NvPopEnd(); return true; }
 	if (nvEdit) { NvEdit(false); return true; }
 	if (nvOneTab) { nvOneTab = false; Redraw(); return true; }

@@ -1919,3 +1919,5 @@
 1919|Ez a név megegyezik egy paranccsal. Válassz másikat.
 1920|A hangminta nem szól élő adás vagy felvétel közben.
 1921|Bekapcsolt MI-vel 6 hang van: 3 női és 3 férfi.
+1922|A felvételek mappája nem nyílik meg. Válassz másikat, és indítsd újra a felvételt.
+1923|Csak a fekvő változat felvétele megy.

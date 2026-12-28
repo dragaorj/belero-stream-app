@@ -1919,3 +1919,5 @@
 1919|Tên này trùng với một câu lệnh. Hãy chọn tên khác.
 1920|Giọng mẫu không phát khi đang live hoặc đang quay.
 1921|Khi bật AI, có 6 giọng: 3 nữ và 3 nam.
+1922|Không mở được thư mục bản ghi. Hãy chọn thư mục khác rồi ghi lại.
+1923|Chỉ phiên bản ngang đang được ghi.

@@ -1919,3 +1919,5 @@
 1919|Die naam is ook een opdracht. Kies een andere.
 1920|Het stemvoorbeeld speelt niet af tijdens een livestream of opname.
 1921|Met AI aan zijn er 6 stemmen: 3 vrouwen en 3 mannen.
+1922|De map voor opnames gaat niet open. Kies een andere en neem opnieuw op.
+1923|Alleen de horizontale versie wordt opgenomen.

@@ -1919,3 +1919,5 @@
 1919|Namnet är samma som ett kommando. Välj ett annat.
 1920|Röstprovet spelas inte upp när du sänder live eller spelar in.
 1921|Med AI på finns det 6 röster: 3 kvinnor och 3 män.
+1922|Mappen för inspelningar går inte att öppna. Välj en annan och spela in igen.
+1923|Bara den liggande versionen spelas in.

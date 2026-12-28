@@ -1919,3 +1919,5 @@
 1919|Nama itu sama dengan perintah. Pilih yang lain.
 1920|Contoh suara tidak diputar saat live atau merekam.
 1921|Dengan AI aktif ada 6 suara: 3 wanita dan 3 pria.
+1922|Folder rekaman tidak bisa dibuka. Pilih folder lain dan rekam lagi.
+1923|Hanya versi horizontal yang direkam.

@@ -1,5 +1,6 @@
 // Vidro fosco de verdade: o que está atrás da janela, bem desfocado, pelo compositor do Windows.
 // O desfoque comum do Windows é fraco e deixa ver riscos e bordas do papel de parede; este é escolhido aqui.
+#include <string>
 #include <windows.h>
 #include <unknwn.h>
 #include <dwmapi.h>
@@ -78,11 +79,15 @@ static winrt::com_ptr<ID3D11Device> dev;
 static winrt::com_ptr<ID3D11DeviceContext> ctx;
 static SIZE faceSz;
 static bool on_;
+static wc::Desktop::DesktopWindowTarget target{nullptr};
+static HWND win;
+static float blur_;
+bool Backdrop(HWND h, bool on, float blur);
+void EngineLog(const std::string &s);
 bool BackdropOn() { return on_; }
 // Envia só o pedaço que mudou.
-bool BackdropPaint(const void *bits, int w, int h, RECT r)
+static bool Send(const void *bits, int w, int h, RECT r)
 {
-	if (!on_) return false;
 	auto in = face.as<ABI::Windows::UI::Composition::ICompositionDrawingSurfaceInterop>();
 	if (faceSz.cx != w || faceSz.cy != h) {
 		if (FAILED(in->Resize({w, h}))) return false;
@@ -98,13 +103,31 @@ bool BackdropPaint(const void *bits, int w, int h, RECT r)
 	ctx->UpdateSubresource(t.get(), 0, &b, (const DWORD *)bits + (size_t)r.top * w + r.left, w * 4, 0);
 	return SUCCEEDED(in->EndDraw());
 }
+bool BackdropPaint(const void *bits, int w, int h, RECT r)
+{
+	if (!on_) return false;
+	if (Send(bits, w, h, r)) return true;
+	// O driver da placa de vídeo reiniciou: a folha antiga não aceita mais desenho. Faz tudo de novo, senão a tela fica parada.
+	static ULONGLONG at;
+	if (GetTickCount64() - at < 3000) return false;
+	at = GetTickCount64();
+	try {
+		if (target) { target.Root(nullptr); target.Close(); }
+		if (comp) comp.Close();
+	} catch (...) {}
+	target = nullptr; face = nullptr; comp = nullptr; ctx = nullptr; dev = nullptr;
+	on_ = false;
+	const bool ok = Backdrop(win, true, blur_) && Send(bits, w, h, {0, 0, w, h});
+	EngineLog(ok ? "o vidro da janela foi refeito" : "o vidro da janela nao voltou");
+	return ok;
+}
 
 // Liga ou desliga o vidro na janela. Devolve false se este Windows não aceitar, e aí vale o desfoque comum.
 bool Backdrop(HWND h, bool on, float blur)
 {
 	static winrt::Windows::System::DispatcherQueueController queue{nullptr};
-	static wc::Desktop::DesktopWindowTarget target{nullptr};
 	static bool bad;
+	win = h; blur_ = blur;
 	MARGINS none{}, all{-1, -1, -1, -1};
 	if (!on) {
 		on_ = false;

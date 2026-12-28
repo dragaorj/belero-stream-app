@@ -46,6 +46,16 @@ static void UltraSet(bool on)
 	ultraRedo = true;
 	Redraw();
 }
+// O desfazer ou o Redefinir tudo mudaram o modo: a imagem também precisa mudar de tamanho.
+static void UltraAgain(bool clips, bool voice)
+{
+	if (cfg.clips) ClipsOff();
+	if (cfg.voice) { VoiceStop(); if (simGet < 0) SimStop(); }
+	cfg.clips = cfg.voice = false;
+	ultraClips = clips; ultraVoice = voice;
+	MotionSync();
+	ultraRedo = true;
+}
 static void UltraTick()
 {
 	if (!ultraRedo || !VideoRedo()) return;

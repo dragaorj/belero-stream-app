@@ -209,6 +209,7 @@ static void GuestAdd()
 }
 static void GuestDrop(int e)
 {
+	if (NvShut()) return;
 	Item *t = ItemOf(e);
 	if (!t) return;
 	if (cfg.guestBig == e) cfg.guestBig = -1;
@@ -291,7 +292,7 @@ static void MenuGuest(int e)
 	b.line();
 	b.add(b.m, L"Conectar de novo", [e] { ItemReload(e); });
 	b.add(b.m, L"Filtros", [e] { FxOpen(e); });
-	b.add(b.m, L"Remover o convidado", [e] { if (!NvShut()) GuestDrop(e); });
+	b.add(b.m, L"Remover o convidado", [e] { GuestDrop(e); });
 	b.show();
 }
 static void MenuGuests()

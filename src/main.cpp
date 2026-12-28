@@ -258,6 +258,7 @@ static int DyeOf(const std::wstring &k) { auto &m = Dyes(); auto i = m.find(k); 
 static void MySet(const std::wstring &k, int c);
 static bool NvShut(); // o cadeado dos painéis está fechado? Então avisa, e quem chamou não muda nada
 static void NvLockSet(bool on);
+static void NvPicsOff(); // as cenas próprias mudaram de posição: as miniaturas delas se refazem
 static bool Locked() { return cfg.nvLock && !cfg.legado; }
 static void SceneAsk(); // Nova cena: a de agora ou uma pronta
 static void DyeSet(const std::wstring &k, int c)
@@ -1776,6 +1777,20 @@ static std::wstring QualKey()
 }
 static std::wstring clipKeyWas, clipKeyNow;
 static bool clipAgain;
+// Na abertura o microfone ou a placa podem ainda não estar prontos: tenta por um minuto antes de desligar, e aí avisa.
+static int lateClips, lateVoice;
+static std::wstring VoiceOn();
+static void LateTick()
+{
+	static ULONGLONG at;
+	if (!lateClips && !lateVoice || GetTickCount64() - at < 5000) return;
+	const bool first = !at;
+	at = GetTickCount64();
+	if (first) return;
+	std::wstring e;
+	if (lateClips) { if (!cfg.clips || (e = ClipsOn()).empty()) lateClips = 0; else if (!--lateClips) { cfg.clips = false; Say(e, true); } }
+	if (lateVoice) { if (!cfg.voice || (e = VoiceOn()).empty()) lateVoice = 0; else if (!--lateVoice) { cfg.voice = false; Say(e, true); } }
+}
 static void ClipsWatch()
 {
 	if (clipAgain) {
@@ -3116,7 +3131,7 @@ static void NewScene()
 	PadsInit();
 	SceneKeep();
 	MyScene m = SceneNow();
-	m.name = L"Cena " + std::to_wstring(cfg.mine.size() + 5);
+	for (int n = (int)cfg.mine.size() + 5;; n++) { m.name = L"Cena " + std::to_wstring(n); if (std::none_of(cfg.mine.begin(), cfg.mine.end(), [&](const MyScene &q) { return q.name == m.name; })) break; }
 	cfg.mine.push_back(m);
 	cfg.cur = (int)cfg.mine.size() - 1;
 	PauseSync();
@@ -3136,6 +3151,7 @@ static void DropScene(int i)
 	else if (cfg.cur > i) cfg.cur--;
 	if (airCur == i) airCur = -1; else if (airCur > i) airCur--;
 	cfg.mine.erase(cfg.mine.begin() + i);
+	NvPicsOff();
 	{
 		std::wstring o;
 		for (wchar_t c : cfg.scOrd) if (c != L'e' + i) o += c > L'e' + i ? (wchar_t)(c - 1) : c;
@@ -3450,6 +3466,7 @@ static void NameDone()
 		SaveCfg();
 		Say(L"Pronto, trocado.");
 	} else if (i >= 0 && i < (int)cfg.mine.size() && !t.empty()) {
+		for (auto *v : {&cfg.deck, &cfg.keys}) for (auto &k : *v) if (k.act == DK_SCENE && k.arg == L"m" + cfg.mine[i].name) k.arg = L"m" + t; // os botões do Deck e os atalhos acham a cena pelo nome
 		cfg.mine[i].name = t;
 		SaveCfg();
 		Say(L"Nome da cena guardado.");
@@ -3724,13 +3741,18 @@ static void UndoWatch()
 // Uma arrumação do próprio app não entra no desfazer. Abrindo, ainda não há de onde partir: quem marca é o relógio de sempre.
 static void PastNow(bool before) { if (!presentOk) return; if (before) UndoWatch(); else PastTake(present); }
 static bool studioOld = true; // a lista de estúdios precisa ser lida de novo
+static void UltraAgain(bool clips, bool voice);
 static void PastApply(const Past &p)
 {
 	if (naming == NAME_LOOK || naming == NAME_HEX) naming = -1; // o tema do campo aberto pode não ser mais o que está em uso
 	std::wstring lang = cfg.lang;
 	const bool dOn = cfg.deckOn;
 	const int dx = cfg.deckX, dy = cfg.deckY, dw = cfg.deckWd, dh = cfg.deckHt;
+	const size_t had = cfg.mine.size();
+	const bool ultra = cfg.ultra;
 	PastGo(p);
+	if (cfg.ultra != ultra) UltraAgain(p.c.clips, p.c.voice);
+	if (cfg.mine.size() != had) NvPicsOff();
 	cfg.deckOn = dOn; cfg.deckX = dx; cfg.deckY = dy; cfg.deckWd = dw; cfg.deckHt = dh; // o Deck fica onde está
 	DeckHotkeys(true);
 	DeckPlace();
@@ -7487,8 +7509,8 @@ static void Filters(float x, float y, float w)
 	static std::vector<std::wstring> mine;
 	static int seen = -1;
 	if (seen != lookVer) { seen = lookVer; mine = LookNames(); }
-	for (int i = max(0, (int)mine.size() - 6); i < (int)mine.size(); i++) {
-		int n = i - max(0, (int)mine.size() - 6);
+	for (int i = 0; i < (int)mine.size(); i++) {
+		const int n = i;
 		float hw = (w - 8) / 2;
 		RectF r(x + (n % 2) * (hw + 8), y + (n / 2) * 46, hw, 40);
 		std::wstring id = L"meu" + std::to_wstring(i);
@@ -7499,7 +7521,7 @@ static void Filters(float x, float y, float w)
 		Add(id, r, [i] { LookUse(i); SaveCfg(); Say(L"Filtro aplicado."); });
 		RoundIcon(id + L"x", RectF(r.GetRight() - 36, r.Y + 4, 32, 32), L"\uE74D", [i] { Confirm(L"Apagar este filtro?", L"Apagar", [i] { LookDrop(i); lookVer++; Say(L"Filtro apagado."); }); });
 	}
-	y += (min(6, (int)mine.size()) + 1) / 2 * 46.f;
+	y += ((int)mine.size() + 1) / 2 * 46.f;
 	if (naming == 100) {
 		EditAt(E_NAME, RectF(x, y, w - 108, 42));
 		Button(L"lsok", RectF(x + w - 100, y, 100, 42), L"Salvar", 1, NameDone);
@@ -11464,6 +11486,9 @@ static void MenuApp(int grip)
 // Volta tudo ao começo, sem perder contas, chaves, cenas, itens e filtros salvos.
 static void ResetAll()
 {
+	PausePlain();
+	SceneKeep(); // o que mudou na cena aberta também fica
+	const bool ultra = cfg.ultra;
 	if (cfg.voice) VoiceToggle();
 	if (cfg.clips) ClipsOff();
 	if (cfg.hideApp) HideApp(false);
@@ -11474,13 +11499,16 @@ static void ResetAll()
 	n.camId = cfg.camId; n.micId = cfg.micId; n.deskId = cfg.deskId; n.monId = cfg.monId; n.monName = cfg.monName; n.recDir = cfg.recDir;
 	n.title = cfg.title; n.game = cfg.game; for (int i = 0; i < P_COUNT; i++) { n.titleP[i] = cfg.titleP[i]; n.gameP[i] = cfg.gameP[i]; }
 	n.pauseText = cfg.pauseText; n.accRgb = cfg.accRgb; n.trayTip = cfg.trayTip;
-	n.lang = cfg.lang; n.studio = cfg.studio; n.me = cfg.me;
+	n.lang = cfg.lang; n.studio = cfg.studio; n.me = cfg.me; n.goName = cfg.goName; n.chanOff = cfg.chanOff; n.simName = cfg.simName; n.simVoz = cfg.simVoz;
 	n.deck = cfg.deck; n.deckOn = cfg.deckOn; n.deckX = cfg.deckX; n.deckY = cfg.deckY; n.deckBar = cfg.deckBar;
 	n.items = cfg.items; n.mine = cfg.mine; n.looks = cfg.looks;
 	for (auto &t : n.items) { n.z.push_back(t.id); t.hide = false; }
 	for (int t = -3; t <= 0; t++) while (!FiltList(t).empty()) FiltRemove(t, 0);
 	if (paused) SetPause(false);
-	cfg = n;
+	CfgSet(n);
+	if (ultra) UltraAgain(false, false);
+	DeckHotkeys(true);
+	Hotkeys();
 	UiFit();
 	MakeEditFont();
 	PadsInit();
@@ -11490,6 +11518,7 @@ static void ResetAll()
 	ApplyCamera();
 	ApplyFilters();
 	ApplyAudio();
+	SndAll();
 	ApplyScene();
 	SaveCfg();
 	Say(L"Tudo voltou ao padrão. Suas contas, cenas e filtros salvos continuam aqui.");
@@ -13603,8 +13632,8 @@ static void OnEngine(int idx, int ev, int code)
 			for (int i : {P_INSTA, P_FACE, P_X, P_LINKED}) if (!liveTest && OutState(i) == ST_ON) { wait += (n++ ? L", " : L"") + std::wstring(PLAT[i]); }
 			if (n == 1 && OutState(P_INSTA) == ST_ON) Say(L"O Instagram está recebendo. Agora clique em Transmitir ao vivo no site dele.");
 			else if (n) Say(Tr(L"Falta começar a live no site") + L": " + wait + L"."); }
-		if (idx < P_COUNT && cfg.recLive && !liveTest && !OutState(O_REC)) recMine = StartRec().empty();
-		if (idx == O_REC) { recSince = GetTickCount64(); Say(L"Gravando."); }
+		if (idx < P_COUNT && cfg.recLive && !liveTest && !OutState(O_REC)) { const std::wstring e = StartRec(); recMine = e.empty(); if (!recMine) Say(e, true); }
+		if (idx == O_REC) { recSince = GetTickCount64(); const bool half = cfg.both && recFileV.empty(); Say(half ? L"Só a versão horizontal está sendo gravada." : L"Gravando.", half); }
 	} else if (ev == EV_RECONNECT) {
 		SetOutState(idx, ST_RECONNECTING);
 		Say(who + L": a conexão caiu. Tentando voltar…", true);
@@ -13736,6 +13765,7 @@ static void Render(HWND h, HDC dc, RECT rc, RECT area)
 	if (moving) SetTimer(h, 3, 10, nullptr);
 	GdiFlush();
 	if (!Glass() || !BackdropPaint(src == now_.dc ? now_.bits : blend.bits, rc.right, rc.bottom, area)) BitBlt(dc, area.left, area.top, area.right - area.left, area.bottom - area.top, src, area.left, area.top, SRCCOPY);
+	{ static bool fell; if (Glass() && !BackdropOn() && !fell) { fell = true; Blur(wnd, true); } } // sem o vidro, vale o desfoque comum
 	if (ready_) { Kids(); warm = 0; }
 }
 // ---------- Simone, a assistente de voz ----------
@@ -14109,6 +14139,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			DashTick();
 			{ static ULONGLONG sys; if (cfg.sysMode && GetTickCount64() - sys > 2000) { sys = GetTickCount64(); SysSync(); } }
 			UndoWatch();
+			LateTick();
 			ClipsWatch();
 			UltraTick();
 			CareWatch();
@@ -14333,7 +14364,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 		else if (id.size() > 3 && id[0] == L's' && id[1] == L'a' && iswdigit(id[2])) MenuAppSnd(-_wtoi(id.c_str() + 2));
 		else if (id.size() > 3 && id[0] == L's' && id[1] == L'n' && iswdigit(id[2])) MenuSnd(_wtoi(id.c_str() + 2));
 		else if (id == L"recl" || id == L"grav" || id == L"pasta") MenuRec();
-		else if (id.size() >= 5 && id.compare(0, 4, L"plat") == 0) MenuPlat(id[4] - L'0');
+		else if (id.size() >= 5 && id.compare(0, 4, L"plat") == 0 && iswdigit(id[4])) MenuPlat(id[4] - L'0');
 		else if (id.size() >= 5 && id.compare(0, 4, L"cena") == 0 && iswdigit(id[4])) MenuScene(_wtoi(id.c_str() + 4));
 		else if (!id.compare(0, 4, L"menu") || id == L"live" || id == L"pausa" || id == L"claro" || id == L"estabre" || !id.compare(0, 5, L"campo")) MenuHere(id);
 		else if (inside && MenuHere(id)) {}
@@ -14505,7 +14536,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
 			Confirm(L"Você está ao vivo. Sair encerra a live.", L"Encerrar e sair", [] { PostMessageW(wnd, WM_CLOSE, 77, 0); });
 			return 0;
 		}
-		if (OutState(O_REC) && !w) {
+		if ((OutState(O_REC) || OutState(O_MARK)) && w != 77) {
 			Confirm(L"Você está gravando. Sair para a gravação.", L"Parar e sair", [] { PostMessageW(wnd, WM_CLOSE, 77, 0); });
 			return 0;
 		}
@@ -14572,8 +14603,10 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	bool test = GetEnvironmentVariableW(L"FYW_DADOS", env, MAX_PATH) > 0;
 	testing = test;
 	if (!test) {
-		CreateMutexW(nullptr, FALSE, L"FywStudioAberto");
-		if (GetLastError() == ERROR_ALREADY_EXISTS) {
+		// Sem janela, o outro está abrindo ou ainda soltando a câmera depois de fechar: espera um pouco em vez de sumir sem dizer nada.
+		for (int i = 0;; i++) {
+			const HANDLE m = CreateMutexW(nullptr, FALSE, L"FywStudioAberto");
+			if (GetLastError() != ERROR_ALREADY_EXISTS) break;
 			HWND o = FindWindowW(L"FywStudio", nullptr);
 			if (o) {
 				DWORD pid = 0;
@@ -14581,7 +14614,9 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 				AllowSetForegroundWindow(pid);
 				PostMessageW(o, WM_TRAY, 0, WM_LBUTTONUP);
 			}
-			return 0;
+			if (o || i >= 100) return 0;
+			if (m) CloseHandle(m);
+			Sleep(200);
 		}
 	}
 #ifdef _WIN32
@@ -14761,8 +14796,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show)
 	if (!SetWindowDisplayAffinity(wnd, 0x11)) cfg.hideApp = false, cfg.showOne = true; // a tela diz a verdade: aqui o app aparece
 	else if (!cfg.hideApp) SetWindowDisplayAffinity(wnd, 0);
 #endif
-	if (cfg.clips && !ClipsOn().empty()) cfg.clips = false;
-	if (cfg.voice && !VoiceOn().empty()) cfg.voice = false;
+	if (cfg.clips && !ClipsOn().empty()) lateClips = 12;
+	if (cfg.voice && !VoiceOn().empty()) lateVoice = 12;
 	AddClipboardFormatListener(wnd);
 	Hotkeys();
 	DeckHotkeys(true);

@@ -1919,3 +1919,5 @@
 1919|Bu isim bir komutla aynı. Başka bir isim seç.
 1920|Ses örneği canlı yayında veya kayıt sırasında çalmaz.
 1921|Yapay zekâ açıkken 6 ses var: 3 kadın ve 3 erkek.
+1922|Kayıt klasörü açılmıyor. Başka bir klasör seç ve yeniden kaydet.
+1923|Yalnızca yatay sürüm kaydediliyor.

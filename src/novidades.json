@@ -1185,5 +1185,46 @@
    }
   ],
   "corrigido": []
+ },
+ {
+  "v": "1.2.2",
+  "data": "2026-12-28",
+  "nome": {
+   "pt": "Mais firme no dia a dia",
+   "en": "Steadier every day"
+  },
+  "novo": [],
+  "melhor": [
+   {
+    "pt": "Se a pasta das gravações não abre, o app avisa na hora",
+    "en": "If the recordings folder won’t open, the app tells you right away"
+   },
+   {
+    "pt": "Sair do app durante uma gravação pede confirmação",
+    "en": "Quitting while you record asks you to confirm first"
+   }
+  ],
+  "corrigido": [
+   {
+    "pt": "O Deck flutuante não some mais quando é solto em cima do app",
+    "en": "The floating Deck no longer disappears when you drop it on the app"
+   },
+   {
+    "pt": "Com o cadeado fechado, o Deck, os convidados e os estúdios também ficam como estão",
+    "en": "With the padlock on, your Deck, guests and studios stay as they are too"
+   },
+   {
+    "pt": "Desfazer durante a live não mexe mais nas plataformas ligadas",
+    "en": "Undo during a stream no longer changes which platforms are on"
+   },
+   {
+    "pt": "Trocar o nome de uma cena mantém os botões do Deck e os atalhos dela",
+    "en": "Renaming a scene keeps its Deck buttons and hotkeys"
+   },
+   {
+    "pt": "O vidro da janela volta sozinho se a placa de vídeo reiniciar",
+    "en": "The window’s glass effect comes back by itself if your graphics card restarts"
+   }
+  ]
  }
 ]

@@ -1919,3 +1919,5 @@
 1919|That name is the same as a command. Pick another one.
 1920|The voice sample doesn't play while you're live or recording.
 1921|With AI on, there are 6 voices: 3 women and 3 men.
+1922|The recordings folder won’t open. Choose another one and record again.
+1923|Only the horizontal version is being recorded.

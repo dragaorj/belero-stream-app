@@ -1919,3 +1919,5 @@
 1919|Dieser Name ist auch ein Befehl. Wähl einen anderen.
 1920|Die Stimmprobe läuft nicht, während du live bist oder aufnimmst.
 1921|Mit KI gibt es 6 Stimmen: 3 Frauen und 3 Männer.
+1922|Der Ordner für Aufnahmen lässt sich nicht öffnen. Wähle einen anderen und starte die Aufnahme neu.
+1923|Nur die Querversion wird aufgenommen.

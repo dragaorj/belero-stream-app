@@ -134,7 +134,7 @@ static bool MenuHere(const std::wstring &id)
 		b.add(b.m, L"Abrir", [s] { StudioOpen(s.id); }, s.id == cfg.studio);
 		b.add(b.m, L"Mudar o nome", [i, s] { NameStart(4000 + i, s.name); });
 		b.add(b.m, L"Salvar num arquivo", [s] { StudioOut(s); });
-		b.add(b.m, L"Apagar", [s] { Confirm(L"Apagar este estúdio?", L"Apagar", [s] { StudioDrop(s.id); if (cfg.studio == s.id) { cfg.studio.clear(); SaveCfg(); } studioOld = true; Say(L"Estúdio apagado."); }); });
+		b.add(b.m, L"Apagar", [s] { if (NvShut()) return; Confirm(L"Apagar este estúdio?", L"Apagar", [s] { naming = -1; StudioDrop(s.id); if (cfg.studio == s.id) { cfg.studio.clear(); SaveCfg(); } studioOld = true; Say(L"Estúdio apagado."); }); });
 		b.show();
 		return true;
 	}

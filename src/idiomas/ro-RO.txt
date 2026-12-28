@@ -1919,3 +1919,5 @@
 1919|Numele acesta e la fel ca o comandă. Alege altul.
 1920|Mostra de voce nu se aude în direct sau în timpul înregistrării.
 1921|Cu IA pornită sunt 6 voci: 3 de femeie și 3 de bărbat.
+1922|Dosarul înregistrărilor nu se deschide. Alege altul și înregistrează din nou.
+1923|Se înregistrează doar versiunea orizontală.

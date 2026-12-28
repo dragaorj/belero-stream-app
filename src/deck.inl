@@ -382,6 +382,7 @@ static void DeckShow(bool on)
 static void DeckEdit(int i) { OpenApp(); if (page != PG_DECK) Go(PG_DECK); deckSel = i; Redraw(); }
 static void DeckDrop(int i)
 {
+	if (NvShut()) return;
 	if (i < 0 || i >= (int)cfg.deck.size()) return;
 	cfg.deck.erase(cfg.deck.begin() + i);
 	deckSel = -1;
@@ -418,9 +419,9 @@ static void DeckMenu(int i)
 	b.add(b.m, L"Trancar no lugar", [] { cfg.deckLock = !cfg.deckLock; DeckSaved(); }, cfg.deckLock);
 	const int o = b.sub(L"Lugar do Deck");
 	b.live(o, L"Flutuando por cima de tudo", [] { DeckTo(0, !cfg.deckOn); }, [] { return cfg.deckOn; });
-	b.live(o, L"Na barra principal", [] { DeckTo(1, !cfg.deckBar); }, [] { return cfg.deckBar; });
+	if (!Novo()) b.live(o, L"Na barra principal", [] { DeckTo(1, !cfg.deckBar); }, [] { return cfg.deckBar; });
 	b.live(o, L"Na home", [] { DeckTo(2, !DeckHome()); }, DeckHome);
-	if (!cfg.free[FreeK()]) {
+	if (!Novo() && !cfg.free[FreeK()]) { // esses lugares são do modo legado
 		b.line(o);
 		if (PanOn(1)) b.add(o, L"Ao lado do som", [] { DeckPut2(1, 3); });
 		b.add(o, L"À esquerda", [] { DeckPut2(EDGE, 1); });
@@ -432,6 +433,7 @@ static void DeckMenu(int i)
 // Segurando o Deck em cima do app, sem outra janela na frente: soltar ali gruda ele. 1 na barra principal, 2 na home.
 static int DeckOver(POINT p)
 {
+	if (Novo()) return 0; // no visual novo o Deck entra na home pela chave dele; solto em cima do app, só flutua
 	auto bar = [&] { ScreenToClient(wnd, &p); return navR.Contains(p.x / K, p.y / K) ? 1 : DeckFind(p.x / K, p.y / K) ? 2 : 0; };
 	if (testing) return bar(); // no teste a janela fica escondida atrás de tudo
 	for (HWND h = GetWindow(deckW, GW_HWNDNEXT); h; h = GetWindow(h, GW_HWNDNEXT)) {
@@ -522,6 +524,7 @@ static LRESULT CALLBACK DeckProc(HWND h, UINT m, WPARAM w, LPARAM l)
 			}
 			if (drag == 1 && !cfg.deckLock && abs(dx) + abs(dy) > Px(6)) {
 				// Pegou um botão: muda ele de lugar. Pegou a barra de cima ou o fundo: muda o Deck de lugar.
+				if (deckDown >= 0 && deckDown < 100 && NvShut()) { drag = 5; deckDown = deckHot = -1; DeckDraw(); return 0; } // painéis trancados: o botão fica onde está
 				if (deckDown >= 0 && deckDown < 100) drag = 3; else { drag = 2; deckDown = deckHot = -1; }
 				SetCursor(Hand(true));
 				DeckDraw();
@@ -785,11 +788,13 @@ static void DeckPage(RectF a)
 	if (deckSel < 0) {
 		Title(L"Ajustes do Deck", x + 4, y, w); y += 46;
 		Button(L"dkmais2", RectF(x, y, w, 48), L"Adicionar botão", 1, [] { DeckNew(-1); }, L"\uE710"); y += 64;
-		Group(x, y, w, L"", {
+		std::vector<Line> pl = {
 			Sw(w, L"deckon", L"Deck flutuante", L"Fica por cima de tudo, onde você quiser.", cfg.deckOn, [] { DeckShow(!cfg.deckOn); }),
 			Sw(w, L"deckbar", L"Na barra principal", L"", cfg.deckBar, [] { DeckTo(1, !cfg.deckBar); }),
 			Sw(w, L"deckcasa", L"Na home", L"", DeckHome(), [] { const bool on = !DeckHome(); DeckTo(2, on); }),
-			Sw(w, L"decktr", L"Trancar no lugar", L"", cfg.deckLock, [] { cfg.deckLock = !cfg.deckLock; DeckSaved(); })});
+			Sw(w, L"decktr", L"Trancar no lugar", L"", cfg.deckLock, [] { cfg.deckLock = !cfg.deckLock; DeckSaved(); })};
+		if (Novo()) pl.erase(pl.begin() + 1); // a barra principal é do modo legado
+		Group(x, y, w, L"", pl);
 		Label(L"Colunas", x + 4, y, w); y += 26;
 		Seg(L"dkcol", RectF(x, y, w, 42), {L"1", L"2", L"3", L"4", L"5", L"6", L"7", L"8"}, max(1, min(8, cfg.deckCols)) - 1, [](int i) { cfg.deckCols = i + 1; DeckAuto(); DeckSaved(); }); y += 56;
 		Label(L"Tamanho", x + 4, y, w); y += 26;
@@ -842,7 +847,7 @@ static void DeckPage(RectF a)
 	float hw = (w - 8) / 2;
 	Button(L"dkantes", RectF(x, y, hw, 44), L"Antes", 0, [s] { DeckSwap(s, s - 1); }, L"\uE76B");
 	Button(L"dkdepois", RectF(x + hw + 8, y, hw, 44), L"Depois", 0, [s] { DeckSwap(s, s + 1); }, L"\uE76C"); y += 54;
-	Button(L"dktira", RectF(x, y, w, 44), L"Remover este botão", 0, [s] { if (!NvShut()) DeckDrop(s); }, L"\uE74D");
+	Button(L"dktira", RectF(x, y, w, 44), L"Remover este botão", 0, [s] { DeckDrop(s); }, L"\uE74D");
 }
 // Nome ou endereço escrito na página. i vem de NameStart.
 static void DeckNamed(int i, const std::wstring &t)

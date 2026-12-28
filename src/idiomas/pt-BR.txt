@@ -1919,3 +1919,5 @@
 1919|Esse nome é igual a um comando. Escolha outro.
 1920|A amostra da voz não toca ao vivo nem gravando.
 1921|Com a IA ligada, são 6 vozes: 3 de mulher e 3 de homem.
+1922|A pasta das gravações não abre. Escolha outra e grave de novo.
+1923|Só a versão horizontal está sendo gravada.

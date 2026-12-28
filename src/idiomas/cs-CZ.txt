@@ -1919,3 +1919,5 @@
 1919|Toto jméno je stejné jako příkaz. Vyberte jiné.
 1920|Ukázka hlasu se nepřehraje při živém vysílání ani nahrávání.
 1921|Se zapnutou AI je 6 hlasů: 3 ženské a 3 mužské.
+1922|Složku s nahrávkami nejde otevřít. Vyber jinou a nahrávej znovu.
+1923|Nahrává se jen verze na šířku.

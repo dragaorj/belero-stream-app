@@ -1919,3 +1919,5 @@
 1919|Ce nom est identique à une commande. Choisissez-en un autre.
 1920|L’extrait de voix ne se lance pas en direct ni pendant un enregistrement.
 1921|Avec l’IA activée, il y a 6 voix : 3 de femme et 3 d’homme.
+1922|Le dossier des enregistrements ne s’ouvre pas. Choisis-en un autre et relance l’enregistrement.
+1923|Seule la version horizontale est enregistrée.
