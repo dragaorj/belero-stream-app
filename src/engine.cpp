@@ -5176,9 +5176,9 @@ std::wstring StartRec()
 	SHCreateDirectoryExW(nullptr, dir.c_str(), nullptr);
 	{ // o HD de fora pode estar desligado, ou a pasta pode não deixar gravar
 		const std::wstring f = dir + L"\\belero-teste.tmp";
-		const HANDLE h = CreateFileW(f.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-		if (h == INVALID_HANDLE_VALUE) return L"A pasta das gravações não abre. Escolha outra e grave de novo.";
-		CloseHandle(h);
+		FILE *h = _wfopen(f.c_str(), L"wb");
+		if (!h) return L"A pasta das gravações não abre. Escolha outra e grave de novo.";
+		fclose(h);
 		DeleteFileW(f.c_str());
 	}
 	obs_data_t *d = obs_data_create();
