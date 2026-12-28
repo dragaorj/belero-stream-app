@@ -1103,5 +1103,42 @@
     "en": "On the One monitor screen, the small bar in the picture no longer flickers or stretches"
    }
   ]
+ },
+ {
+  "v": "1.1.0",
+  "data": "2026-12-28",
+  "nome": {
+   "pt": "Proteção da live",
+   "en": "Stream protection"
+  },
+  "novo": [
+   {
+    "pt": "Com a internet fraca, a qualidade desce sozinha e volta quando ela melhora",
+    "en": "When your internet gets weak, quality drops by itself and comes back when it recovers"
+   },
+   {
+    "pt": "Um aviso aparece se você falar com o microfone mudo, até por cima do jogo",
+    "en": "A warning shows up if you talk while your mic is muted, even over the game"
+   },
+   {
+    "pt": "“Conferir tudo antes” olha internet, microfone, webcam e chave antes da live",
+    "en": "“Check everything first” looks at your internet, mic, webcam and key before you go live"
+   },
+   {
+    "pt": "Dá para tirar o desfoque das prévias, em Geral ou no botão da gota",
+    "en": "You can turn off the preview blur, in General or with the drop button"
+   }
+  ],
+  "melhor": [
+   {
+    "pt": "O cursor de arrastar é uma mãozinha que fecha quando você segura",
+    "en": "The drag cursor is now a hand that closes while you hold"
+   },
+   {
+    "pt": "O desfoque das prévias tem os cantos arredondados da prévia",
+    "en": "The preview blur has the same rounded corners as the preview"
+   }
+  ],
+  "corrigido": []
  }
 ]
