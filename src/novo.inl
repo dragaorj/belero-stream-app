@@ -31,7 +31,7 @@ static const NvIcon NVI[] = {
 	{L'c', L"\uE8BD", L"Chat", 2, 4}, {L'e', L"\uE8A9", L"Cenas", 2, 0}, {L'n', L"\uE81E", L"Nesta cena", 2, NB_SRC}, {L'u', L"\uE9D9", L"Números", 2, NB_USE},
 	{L'g', L"\uE70F", L"Organizar", 0, 0}, {L'm', L"\uE720", L"Simone", 0, 0}, {L'd', L"\uE706", L"Claro", 0, 0}, {L'y', L"\uE9A6", L"Tela cheia", 0, 0}, {L'z', L"\uE7B3", L"Esconder", 0, 0}, {L'+', L"\uE710", L"Adicionar bloco", 0, 0}, {L'@', L"\uE939", L"Mandar feedback", 0, 0}};
 static const wchar_t *NV_LAY = L";0,60,1;4;"; // a prévia grande, com cenas, nesta cena e som embaixo, e o chat na direita, de cima a baixo
-static const wchar_t *NV_BAR = L"qhwstkGja"; // a barra de quem ainda não mexeu nela
+static const wchar_t *NV_BAR = L"qhwstkGa"; // a barra de quem ainda não mexeu nela
 static const NvIcon *NvIconOf(wchar_t k) { for (auto &q : NVI) if (q.k == k) return &q; return nullptr; }
 static const wchar_t *NvName(int b) { return b == NB_SRC ? L"Nesta cena" : b == NB_LIVE ? L"Live" : b == NB_USE ? L"Números" : b == NB_PRE ? L"Prévia" : !b ? L"Cenas" : b == 4 ? L"Chat" : PanName(b); }
 static const wchar_t *NvPic(int b) { if (b == NB_LIVE) return L"\uE93E"; for (auto &q : NVI) if (q.kind == 2 && q.v == b) return q.icon; return b == 1 ? L"\uE767" : b < PAN_N ? PanIcon(b) : L"\uE8A9"; }
@@ -59,7 +59,7 @@ static void NvLoad()
 	}
 	put();
 }
-static bool NvFixed(wchar_t k) { return k == L'o' || k == L'd' || k == L'f'; } // têm lugar certo: um monitor e claro ou escuro junto da pausa, o café junto do nome de quem fez
+static bool NvFixed(wchar_t k) { return k == L'o' || k == L'd' || k == L'f' || k == L'j'; } // têm lugar certo: um monitor, claro ou escuro e ajustes junto da pausa, o café junto do nome de quem fez
 static void NvBarLoad()
 {
 	static std::wstring seen = L"?";
@@ -1181,14 +1181,15 @@ static void NvRail(RectF r)
 	struct E { std::wstring id; const wchar_t *icon; std::function<void()> fn; bool on; DWORD tint; };
 	std::vector<E> end;
 	if (verSt) end.push_back({L"novav", L"\uE896", [] { Go(PG_CONF); confTab = 0; confOff = 0; Redraw(); }, false, M().live});
-	const bool zera = page == PG_STUDIO && !fxOn && !nvOneTab && !cfg.nvLock && !NvPlain(); // algum painel mudou: voltar tudo ao padrão fica logo antes do claro ou escuro
-	const int nl = 6 + zera;
+	const bool zera = page == PG_STUDIO && !fxOn && !nvOneTab && !cfg.nvLock && !NvPlain(); // algum painel mudou: voltar tudo ao padrão fica logo antes dos ajustes
+	const int nl = 7 + zera;
 	end.push_back({L"nvmais", L"\uE712", nullptr, nvPop == POP_MORE || nvPop == POP_BAR, 0});
 	// Quem não cabe vai para Mais: as bolinhas nunca encolhem, para as pontas continuarem encaixando.
-	// Os da live ficam na outra ponta, com um respiro antes: do fim para o começo, entrar ao vivo, gravar, clipar, pausar, um monitor, claro ou escuro e voltar ao padrão.
+	// Os da live ficam na outra ponta, com um respiro antes: do fim para o começo, entrar ao vivo, gravar, clipar, pausar, um monitor, claro ou escuro, ajustes e voltar ao padrão.
 	const float gapL = 16, full = (low ? r.Width : r.Height) - 2 * NB_PAD - NB_D - gapL;
 	const int fit = max(1, (int)(full / (NB_D + 2)) + 1 - (int)end.size() - nl);
 	nvShown = nvOrd.substr(0, fit);
+	if (!nvShown.empty() && nvShown.find(L'h') == nvShown.npos && nvOrd.find(L'h') != nvOrd.npos) nvShown.back() = L'h'; // em janela baixa, o Início nunca vai para Mais
 	const int n = (int)nvShown.size(), all = n + (int)end.size() + nl;
 	const bool span = low && NvUpright(); // em pé, ela ocupa a largura toda e reparte o espaço por igual
 	const float step = min(span ? 9e3f : NB_STEP, full / max(1, all - 1));
@@ -1258,7 +1259,7 @@ static void NvRail(RectF r)
 	}
 	auto live = [&](int k) { const float p = NB_PAD + NB_D + k * step; return low ? RectF(r.GetRight() - p, r.Y + NB_PAD, NB_D, NB_D) : RectF(r.X + NB_PAD, r.GetBottom() - p, NB_D, NB_D); };
 	{ // o risquinho que separa os dois grupos
-		const RectF c0 = live(5);
+		const RectF c0 = live(6);
 		const float go = Anim(L"nvzera~v", zera ? 1.f : 0.f, 260) * step;
 		const RectF c(c0.X - (low ? go : 0), c0.Y - (low ? 0 : go), NB_D, NB_D);
 		const float d = (step - NB_D + gapL) / 2 + 1;
@@ -1281,12 +1282,13 @@ static void NvRail(RectF r)
 	act(3, L"pausa", paused ? L"\uE768" : L"\uE769", paused, false, [] { SetPause(!paused); });
 	act(4, L"nvum", L"\uE7F4", cfg.one || (page == PG_STUDIO && !fxOn && nvOneTab), false, [] { NvItemGo(L'o'); });
 	act(5, L"nvluz", AppDark() ? L"\uE706" : L"\uE708", false, false, [] { NvItemGo(L'd'); });
+	act(6, L"nvij", L"\uE713", NvAtPage(*NvIconOf(L'j')), false, [] { NvItemGo(L'j'); });
 	const float zv = Anim(L"nvzera~v", zera ? 1.f : 0.f, 260);
 	if (zera || (zv > .02f && all < fit + (int)end.size() + nl)) { // entra crescendo e sai encolhendo
-		const RectF c = live(6);
+		const RectF c = live(7);
 		const GraphicsState s = G->Save();
 		if (zv < .99f) { const float cx = c.X + NB_D / 2, cy = c.Y + NB_D / 2, k = max(.02f, zv); G->TranslateTransform(cx, cy); G->ScaleTransform(k, k); G->TranslateTransform(-cx, -cy); }
-		if (zera) act(6, L"nvzera", L"\uE72C", false, false, NvReset);
+		if (zera) act(7, L"nvzera", L"\uE72C", false, false, NvReset);
 		else Icon(L"\uE72C", c, 19, M().text);
 		G->Restore(s);
 	}
@@ -3032,7 +3034,7 @@ static bool NvRight(PointF p, const std::wstring &id)
 	if (nvRailR.Contains(p) && CW >= 600 && (id.empty() || !id.compare(0, 3, L"nvi") || id == L"nvbarra" || id == L"nvmais")) {
 		MenuB b;
 		b.add(b.m, L"O que fica na barra", [] { NvPop(POP_BAR, nvRailR); });
-		if (id.size() == 4 && !id.compare(0, 3, L"nvi")) b.add(b.m, L"Tirar da barra", [k = id[3]] { const size_t i = nvOrd.find(k); if (i != nvOrd.npos) { nvOrd.erase(i, 1); NvBarSave(); } });
+		if (id.size() == 4 && !id.compare(0, 3, L"nvi") && !NvFixed(id[3])) b.add(b.m, L"Tirar da barra", [k = id[3]] { const size_t i = nvOrd.find(k); if (i != nvOrd.npos) { nvOrd.erase(i, 1); NvBarSave(); } });
 		const int w = b.sub(L"Lugar da barra");
 		static const wchar_t *T[] = {L"Esquerda", L"Direita", L"Em cima", L"Embaixo"};
 		for (int i = 0; i < 4; i++) b.add(w, T[i], [i] { NvRailCfg() = i; }, nvRailAt == i);
